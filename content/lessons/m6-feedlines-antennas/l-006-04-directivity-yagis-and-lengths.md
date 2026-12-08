@@ -39,11 +39,18 @@ By the end of this lesson, you can:
 
 ## Directivity and gain
 
-A reference antenna makes gain numbers meaningful. Gain in dBi compares an antenna to an isotropic radiator. Gain in dBd compares it to a standard dipole reference. The dipole reference is about 2.1 dB above an isotropic radiator.
+A gain number only means something when you know what it is compared with. Two references are common:
 
-Bandwidth is the range of frequencies over which an antenna performs acceptably. Beamwidth is the angular width of the main lobe. Front-to-back ratio compares radiation in the forward direction with radiation in the opposite direction.
+- dBi compares an antenna with an isotropic radiator, the imaginary point source from the previous lesson.
+- dBd compares it with the dipole reference from the previous lesson. That dipole is about 2.1 dB above an isotropic radiator.
 
-Stacking an identical pair of antennas can add about 3 dB in the main direction before real-world losses. That 3 dB means the power density in the main direction roughly doubles because the combined pattern is concentrated. The transmitter has not created extra power.
+An antenna's pattern usually has a single strongest direction, called the main lobe. Smaller side and back lobes point elsewhere. Several terms describe the pattern and its useful range:
+
+- Beamwidth is the angular width of the main lobe.
+- Front-to-back ratio compares radiation in the forward direction with radiation in the opposite direction.
+- Bandwidth is the range of frequencies over which the antenna performs acceptably. It is about frequency, not direction.
+
+Two identical antennas can be stacked and fed in phase. In the simple exam model, the pair adds about 3 dB in the main direction. That means the power density in the main direction roughly doubles, because the combined pattern is narrower. The transmitter has not created extra power. A real stack usually gains a little less, because spacing, phasing lines, and their losses are never perfect.
 
 ### In the real world: aiming a small beam
 
@@ -80,15 +87,15 @@ Gain ≈ 9.4 dBi. Only the reference changed; the antenna did not acquire extra 
 
 ## Parasitic elements
 
-A driven element is connected to the feedline. A parasitic element is not directly fed. It receives energy from the nearby driven element by electromagnetic coupling and re-radiates that energy.
+A driven element is connected to the feedline. A parasitic element is not directly fed. It picks up energy from the nearby driven element by electromagnetic coupling and re-radiates that energy. Its length and spacing set how its re-radiated wave adds to or cancels the driven element's wave in each direction.
 
-In a simple Yagi, a reflector is slightly longer than the driven element and sits behind it. A director is slightly shorter and sits in front of it. Adding directors and increasing boom length can increase forward gain, but every design is a compromise among gain, bandwidth, mechanical size, and front-to-back ratio.
+In a simple Yagi, a reflector is slightly longer than the driven element and sits behind it. A director is slightly shorter and sits in front of it. Together they push radiation toward the director end. Adding directors and increasing boom length can increase forward gain, but every design is a compromise among gain, bandwidth, mechanical size, and front-to-back ratio.
 
 ## Yagi structure and practical HF use
 
 Yagis become more practical as frequency rises because their elements are shorter. HF beams are common on upper HF bands where a rotatable structure can fit on a tower or mast. Trap Yagis use resonant traps in the elements so one antenna can operate on several bands.
 
-Element diameter matters. Larger-diameter elements can broaden the useful frequency range. Wider element spacing can raise gain, but it changes the pattern and mechanical size too. For a Yagi with a driven element, reflector, and director, about 0.2 λ, or a fifth of a wavelength, is the Basic-bank convention for balancing forward gain with rear rejection.
+Element diameter matters. Larger-diameter elements can widen the bandwidth. Wider element spacing can raise gain, but it changes the pattern and mechanical size too. For a Yagi with a driven element, reflector, and director, about 0.2 λ, or a fifth of a wavelength, is the Basic-bank convention for balancing forward gain with rear rejection.
 
 ### Worked example: original Yagi element estimates
 
@@ -121,7 +128,9 @@ Driven ≈ 6.41 m, director ≈ 6.09 m, reflector ≈ 6.73 m. Real dimensions de
 
 ## Quarter-wave and half-wave verticals
 
-A quarter-wave vertical uses the ground, a vehicle body, or radial wires as the other half of the antenna system. The vertical element is symmetric around its upright axis, so no compass direction is favoured. That is why the simple horizontal pattern is the same all around the antenna. A useful first-cut length for many HF quarter-wave questions is:
+A quarter-wave vertical uses the ground, a vehicle body, or radial wires as the other half of the antenna system. The vertical element is symmetric around its upright axis, so no compass direction is favoured. In the simple exam model, its horizontal pattern is the same all around the antenna, which is called omnidirectional. A real installation is less even. A vertical mounted off-centre on a car, uneven radials, or nearby metal and buildings can make some directions stronger than others.
+
+A useful first-cut length for many HF quarter-wave questions is:
 
 ```text
 quarter-wave length in metres ≈ 71.3 / f(MHz)
@@ -189,13 +198,11 @@ HF start ≈ 4.37 m; VHF estimate ≈ 0.926 m. These are calculation exercises, 
 
 ## Mobile verticals and loading coils
 
-A mobile HF whip is often much shorter than a natural quarter wavelength. Electrically, that short conductor looks capacitive. A loading coil adds series inductance to tune out some of that capacitive reactance.
+A mobile HF whip is often much shorter than a natural quarter wavelength. Electrically, that short conductor looks capacitive. A loading coil adds series inductance to cancel that capacitive reactance, so the short whip can resonate on the wanted band.
 
 Compact loaded antennas may be narrow-band and less efficient than full-sized antennas. A five-eighths-wavelength VHF or UHF vertical can have more useful low-angle gain than a quarter-wave vertical, but it usually needs matching.
 
 ## Try it
-
-Try these before reading the feedback below.
 
 1. What polarization follows from horizontal Yagi elements?
 
@@ -248,11 +255,12 @@ Description: Draw a brush-style top view. Label the rear element "reflector, sli
 
 ## Summary
 
-- Gain describes concentration compared with a reference antenna.
+- Gain describes concentration compared with a reference antenna: dBi for isotropic, dBd for a dipole.
+- Stacking two identical antennas roughly doubles main-direction power density in the simple model; real stacks give a little less.
 - A parasitic element is energized by nearby RF fields, not by a direct feedline connection.
 - Directors are slightly shorter; reflectors are slightly longer, and wider spacing can raise gain.
 - A driven-element, reflector, and director Yagi spacing near 0.2 λ, or a fifth of a wavelength, is the Basic-bank convention for balancing forward gain and rear rejection.
 - Use about 143 / f(MHz) for practical HF half-wave estimates and 71.3 / f(MHz) for practical HF quarter-wave estimates.
-- A quarter-wave vertical is horizontally omnidirectional because it is symmetric around its upright axis.
+- In the simple model, a quarter-wave vertical is horizontally omnidirectional because it is symmetric around its upright axis; real mounts and surroundings can make it uneven.
 - Some VHF half-wave vertical exam items use 150 / f(MHz) as the stated convention.
 - Radials reduce ground losses and can help a vertical feed point approach common coax impedances.

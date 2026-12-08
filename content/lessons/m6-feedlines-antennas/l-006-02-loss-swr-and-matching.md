@@ -24,9 +24,9 @@ status: draft
 ---
 # Loss, SWR, and matching
 
-A feedline is never perfect. Some RF energy becomes heat before it reaches the antenna. A mismatch can also reflect energy back toward the transmitter.
+A feedline is never perfect. Some RF energy turns into heat in the cable before it reaches the antenna. A mismatch at the antenna can also send energy back toward the transmitter.
 
-The goal is not to chase magic numbers. The goal is to understand what the readings mean and place matching where it reduces real loss.
+This lesson is not about chasing a perfect meter reading. It shows what loss and SWR readings mean, and where matching actually reduces loss.
 
 ## Learning objectives
 
@@ -40,11 +40,16 @@ By the end of this lesson, you can:
 
 ## Feedline loss
 
-Feedline loss is commonly stated in decibels per unit length, such as dB per 100 m or dB per 30 m. A longer run has more total loss because the signal travels through more lossy conductor and dielectric.
+Feedline loss is commonly stated in decibels per unit length, such as dB per 100 m or dB per 30 m. A longer run has more total loss because the signal travels through more conductor and more dielectric, and both waste a little energy as heat.
 
-Higher frequencies usually have more loss in the same cable. At RF, current is concentrated near conductor surfaces; this is called skin effect. Dielectric losses also rise with frequency. Small coax that is fine for a short HF jumper may waste a lot of power on a long UHF run.
+The same cable usually loses more at higher frequencies, for two reasons:
 
-RG-58 is thin, flexible coax with higher loss in demanding runs. RG-213 is thicker and usually lower-loss, so more transmitter power can reach the antenna on the same route. Larger or lower-loss coax costs more and is less flexible. Balanced open-wire line can have very low loss when installed well.
+- Skin effect: at RF, current crowds into a thin layer near the conductor surface, so the conductor's effective resistance rises with frequency.
+- Dielectric loss: the insulation absorbs more energy as frequency rises.
+
+So small coax that is fine for a short HF jumper may waste a lot of power on a long UHF run.
+
+Cable size matters too. RG-58 is thin, flexible coax with relatively high loss. RG-213 is thicker and usually lower-loss, so more transmitter power reaches the antenna on the same route. Larger, lower-loss coax costs more and is less flexible. Balanced open-wire line can have very low loss when installed well.
 
 ### Worked example: doubling cable length
 
@@ -55,7 +60,7 @@ A coax has 0.7 dB loss over a 14 m run at a chosen frequency. The same cable and
 - Formula: for the same cable and frequency, dB loss scales with length.
 - Substitute: 28 m is 2 x 14 m, so loss is 2 x 0.7 dB.
 - Answer: loss is about 1.4 dB.
-- Sanity check: the characteristic impedance did not change; only attenuation increased.
+- Sanity check: twice the cable gives twice the dB loss. The characteristic impedance did not change; only the total attenuation grew.
 
 ### Faded practice: finish a cable-loss estimate
 
@@ -97,11 +102,17 @@ Remove 19 m. The remaining dB loss is half the original value. This does not mea
 
 ## SWR in plain language
 
-SWR means standing wave ratio. It compares forward and reflected RF voltage waves on a transmission line. An SWR near 1:1 means the line and load are closely matched at the measurement point. An SWR below about 1.5:1 is often a fairly good match for ordinary station work. A higher reading means more energy is being reflected because the load impedance does not match the line's characteristic impedance.
+SWR means standing wave ratio. An SWR meter compares the forward RF voltage wave with the reflected one at the point where the meter is inserted. Reflection happens when the load impedance does not match the line's characteristic impedance.
+
+Read the number like this:
+
+- Near 1:1: the line and load are closely matched at the measurement point.
+- Below about 1.5:1: often a fairly good match for ordinary station work.
+- Higher readings: more of the energy is being reflected.
 
 A standing wave forms when the forward wave and reflected wave add and cancel at fixed places along the line. That leaves voltage and current peaks and dips along the cable. Current peaks raise conductor heating, and voltage peaks raise dielectric heating, so high SWR increases line loss. Low-loss open-wire line can tolerate high SWR better than small coax because its basic loss is lower.
 
-A low SWR reading is useful, but it is not a complete proof that the antenna system is efficient. A lossy feedline can weaken the reflected wave before it returns to the meter. The station-end meter may look better than the antenna-end mismatch really is.
+A low SWR reading is useful, but it is not a complete proof that the antenna system is efficient. A lossy feedline weakens the reflected wave on its way back to the meter. So a meter at the station end can show a better match than really exists at the antenna.
 
 ### In the real world: reflected-power estimates
 
@@ -133,21 +144,28 @@ The coefficient is about 0.429 and the reflected fraction is about 0.184, or 18.
 
 ### In the real world: line loss masks trouble
 
-Station A and Station B both show low SWR at the transmitter. Station A uses a short, low-loss feedline. Station B uses a long old run that is warm after transmitting.
+Station A and Station B both show low SWR at the transmitter. Station A uses a short, low-loss feedline. Station B uses a long, old run. After the operator stops transmitting and checks it, the old run feels warm.
 
-The same meter reading does not mean the antennas perform the same. In the lossy system, less reflected energy returns to the meter, and less forward energy reaches the antenna.
+The same meter reading does not mean the antennas perform the same. In the lossy system, less reflected energy survives the trip back to the meter, and less forward energy reaches the antenna.
+
+Check a cable for heat only after you stop transmitting. An energized feedline or antenna can cause RF burns.
 
 ## Faults that change readings
 
-Erratic SWR readings often point to intermittent connections. Check loose connectors, water in a joint, cracked solder, or a broken conductor that moves in the wind.
+Erratic SWR readings often point to intermittent connections. Stop transmitting before you handle the feedline. Then check for loose connectors, water in a joint, cracked solder, or a broken conductor that moves in the wind.
 
 A very high reading can come from an open circuit, a short circuit, the wrong antenna, or a badly mismatched antenna. An antenna analyzer is useful because it checks a range of frequencies at low power.
 
 ## Matching networks and tuners
 
-An antenna tuner does not tune the air. It transforms impedance so the transceiver sees a load it can safely drive. Many solid-state transmitters reduce output when the load at the radio is too far from the expected range. A tuner can help the transmitter deliver power into a mismatched antenna system.
+An antenna tuner does not change the antenna. It transforms impedance so the transceiver sees a load it can safely drive. Many solid-state transmitters reduce output when the load at the radio is too far from the expected range. A tuner can let the transmitter deliver its rated power into a mismatched antenna system.
 
-A tuner near the transceiver protects the radio, but it does not remove loss in a feedline carrying high SWR. A tuner or matching transformer near the antenna feed point can reduce mismatch on the main feedline and reduce feedline loss.
+Where the tuner sits decides which part of the system it helps:
+
+- A tuner near the transceiver gives the radio a comfortable load. The feedline between the tuner and the antenna is still mismatched, so it still has high SWR and the extra loss that comes with it.
+- A tuner or matching transformer at the antenna feed point fixes the mismatch where it starts. The main feedline then runs at low SWR, so it loses less.
+
+An SWR meter reports the match at the point where it is inserted. A meter between the radio and a station-end tuner shows the load the tuner presents to the radio. A 1:1 reading there does not prove the antenna is matched to its feedline.
 
 ::figure swr-loss-matching
 Alt text: A station chain showing forward and reflected waves, plus a second sketch with the tuner at the antenna feed point.
@@ -158,7 +176,14 @@ Text equivalent:
 - Bottom sketch: the rig feeds a long main line to a tuner placed at the antenna feed point.
 ::
 
-Matching can be done with inductors, capacitors, transmission-line sections, or transformers. A transformer ratio is set mainly by its turns, not by a narrow tuned LC resonance, so a well-designed RF transformer can cover a broad frequency range. If source and load are purely resistive, maximum power transfer happens when their impedances are equal. Once the antenna is correctly matched to the line, changing feedline length does not improve the match.
+Matching can be done with inductors, capacitors, transmission-line sections, or transformers. A tuner made of coils and capacitors adds inductive or capacitive reactance to cancel the mismatch. Its settings usually need readjusting when you change frequency.
+
+A transformer works differently. Its impedance ratio is set mainly by its turns, not by a tuned coil-and-capacitor resonance. That is why a well-designed RF transformer can cover a broad frequency range.
+
+These rules hold no matter which device you use:
+
+- If source and load are purely resistive, maximum power transfer happens when their impedances are equal.
+- Once the antenna is correctly matched to the line, changing feedline length does not improve the match.
 
 ### Misconception: the tuner changes antenna length
 
@@ -167,14 +192,14 @@ Matching can be done with inductors, capacitors, transmission-line sections, or 
 
 ### Worked example: impedance ratio
 
-A folded-dipole feed point is near 300 ohms in a simplified receive experiment. The station wants to connect it to 75 ohm line.
+A receive-only experiment uses a folded dipole whose feed point is near 300 ohms. The builder wants to connect it to 75 ohm TV-style coax.
 
 - Given: load impedance = 300 ohms; line impedance = 75 ohms.
 - Find: simplified impedance transformation ratio.
 - Formula: ratio = load impedance / line impedance.
 - Substitute: ratio = 300 / 75.
 - Answer: ratio = 4.
-- Sanity check: a 4:1 impedance transformer is the first idea to investigate for this simplified resistive case.
+- Sanity check: 4 x 75 = 300 ohms, so a 4:1 impedance transformer fits this simplified resistive case. With a different line impedance, the ratio changes, so always divide by the line actually used.
 
 ### Faded practice: finish an impedance ratio
 
@@ -194,8 +219,6 @@ Fill the gaps before checking below.
 
 ## Try it
 
-Try these before reading the feedback below.
-
 1. What happens to dB loss when a 22 m feedline is replaced with 11 m of the same cable at the same frequency?
 
 :::answer
@@ -208,10 +231,10 @@ It is roughly halved because dB loss accumulates with length.
 Check connectors and conductor continuity before trimming the antenna.
 :::
 
-3. A desk tuner gives a comfortable transmitter load but the line is hot. Where might matching help more?
+3. A desk tuner gives the transmitter a comfortable load, but the main feedline feels hot when checked after transmitting stops. Where might matching help more?
 
 :::answer
-Matching closer to the antenna can reduce high-SWR loss on the main feedline.
+Matching at or near the antenna can reduce high-SWR loss on the main feedline. Always stop transmitting before touching a feedline to check for heat.
 :::
 
 4. Why can thin coax be fine for a short jumper but poor for a long roof run at VHF or UHF?
@@ -249,7 +272,7 @@ Description: Draw the transceiver, SWR meter, tuner, feedline, and antenna as se
 - Feedline loss grows with length and usually with frequency.
 - RG-58 is thin and higher-loss; RG-213 is thicker and usually lower-loss.
 - Loss is expressed in decibels per unit length and depends on cable type and installation.
-- SWR compares forward and reflected waves at the measurement point, and standing waves create voltage and current peaks along a mismatched line.
+- SWR compares forward and reflected waves at the point where the meter is inserted, and standing waves create voltage and current peaks along a mismatched line.
 - A better match reflects less power, but low station-end SWR can be misleading when the feedline is lossy.
 - Tuners and transformers transform impedance; they do not make feedline loss vanish.
-- Matching near the antenna feed point can reduce loss in the main feedline.
+- A station-end tuner gives the radio a good load, but the line to the antenna stays mismatched. Matching at the antenna feed point reduces loss in the main feedline.

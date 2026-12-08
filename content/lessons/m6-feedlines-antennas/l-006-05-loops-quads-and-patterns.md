@@ -24,9 +24,9 @@ status: draft
 ---
 # Loops, quads, and radiation patterns
 
-Wire antennas can be simple, but their patterns are not all the same. A half-wave dipole, an end-fed wire, a quad, and a delta loop use different current paths and supports.
+Wire antennas can be simple, but they do not all radiate the same way. A half-wave dipole, an end-fed wire, a quad, and a delta loop each carry current along a different path. That path sets which directions get the strongest signal.
 
-Understanding the shape helps you choose and troubleshoot antennas without memorizing every design.
+If you understand the shape, you can choose and troubleshoot antennas without memorizing every design.
 
 ## Learning objectives
 
@@ -46,9 +46,9 @@ Near real ground, the pattern changes with height, soil, and nearby objects. The
 
 ### In the real world: choosing tree supports
 
-If two good trees run east-west from the shack, a dipole between them is broadside north-south in its simplest free-space picture. That can help if the wanted stations are mostly north or south.
+Picture a straight line between two good trees. A dipole strung between them radiates best at right angles to that line, in the simple free-space picture. It radiates least along the line, past each tree.
 
-If the wanted direction is east-west, the same yard may need a different wire route, a vertical, or a rotatable antenna. The support locations are part of the antenna choice.
+So before you hang the wire, ask where the stations you want to reach are. If they lie along the line between the trees, the wire's ends point at them. The same yard may then need a different wire route, a vertical, or a rotatable antenna. The support locations are part of the antenna choice.
 
 ### Worked example: original dipole cut
 
@@ -81,11 +81,17 @@ Overall ≈ 8.56 m; each leg ≈ 4.28 m. The formula gives total dipole length, 
 
 ## Random wires and end-fed antennas
 
-A random-wire antenna can be simple to install. The station end may also carry RF voltage and current unless matching and counterpoise are handled well. That can cause RF feedback, audio distortion, computer glitches, or a hot-feeling microphone.
+A random-wire antenna is a length of wire, often not cut for any particular band, run from a tuner at the station. It can be simple to install. Because the antenna begins right at the station, the equipment there may also carry RF voltage and current. A counterpoise is a wire or set of wires that gives the RF current a return path. Unless the matching and counterpoise are handled well, the stray RF can cause:
+
+- RF feedback, which can distort your transmitted audio;
+- computer or accessory glitches; and
+- a microphone or radio case that feels hot or tingles.
+
+If equipment feels hot or tingles, stop transmitting before you touch or troubleshoot anything. Stray RF on equipment can cause RF burns.
 
 An end-fed half-wave antenna can be convenient for portable or small-property work. It can often operate on related bands with a suitable matching transformer. The feed point impedance is high, so ordinary coax is not usually attached directly.
 
-Trap antennas can cover several bands by electrically isolating sections at selected frequencies. Because the same antenna is meant for multiband use, harmonic energy from a lower band can sometimes find another section that radiates it more readily. The cost is added parts, possible loss, extra power or bandwidth limits, and that harmonic-radiation risk.
+Trap antennas cover several bands because their traps cut off parts of the wire on some bands. That convenience has a cost. A transmitter can produce weak harmonics, which are unwanted signals at whole-number multiples of the operating frequency. For example, the second harmonic of 7.1 MHz is 14.2 MHz. A single-band dipole radiates a harmonic poorly. A multiband antenna is built to radiate well on other bands, so it may radiate a harmonic that lands on another of its bands more readily. Trap antennas also add parts, possible loss, and limits on power or bandwidth.
 
 ## Quad antennas
 
@@ -135,9 +141,11 @@ Perimeter ≈ 15.85 m; each side ≈ 3.96 m. The 306 estimate is slightly longer
 
 ## Delta loops and polarization
 
-A delta loop is a triangular loop with an overall length of roughly one wavelength. When the bottom side is horizontal, feeding the centre of the bottom side tends to produce horizontal polarization. Feeding a side can produce vertical polarization in common beginner configurations.
+In a full-wave loop, where you connect the feedline decides where the current is strongest. The direction of the wire at those strong-current points sets the main electric-field direction, and so the polarization.
 
-A square quad's feed point also affects polarization. The strongest current points set the main electric-field direction. Moving the feed from the bottom horizontal side to an upright side shifts those current peaks, so the usual polarization changes from horizontal to vertical.
+A delta loop is a triangular loop with an overall length of roughly one wavelength. When the bottom side is horizontal, feeding the centre of the bottom side puts the strongest currents on level wire, so the loop is mainly horizontally polarized. Feeding partway down one of the sloping sides puts the strongest currents on wire that runs more up and down. The level parts of those currents mostly cancel, so the loop is mainly vertically polarized. The best side-feed point depends on the loop's exact shape.
+
+A square quad works the same way. Moving the feed from the bottom horizontal side to an upright side moves those current peaks onto upright wire, so the usual polarization changes from horizontal to vertical.
 
 Feed point and height affect impedance and pattern, so practical loop antennas often need a matching device. The formula gives a first cut, not a finished guarantee.
 
@@ -181,8 +189,6 @@ Total ≈ 27.08 m; each side ≈ 9.03 m. Feed point, height, and installation st
 
 ## Try it
 
-Try these before reading the feedback below.
-
 1. A dipole runs northeast-southwest in free space. Where is radiation strongest?
 
 :::answer
@@ -192,7 +198,7 @@ Broadside, roughly northwest and southeast.
 2. What should you investigate if a random wire causes transmit audio distortion?
 
 :::answer
-RF feedback, bonding, matching, and counterpoise.
+RF feedback, bonding, matching, and counterpoise. If the microphone or radio feels hot or tingles, stop transmitting before you touch or troubleshoot it.
 :::
 
 3. What happens to total wire length for a full-wave square loop designed for a higher frequency?

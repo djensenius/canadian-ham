@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-006-01-A-C1",
       "prompt": {
-        "en": "A balanced-output tuner is replaced by one with only an unbalanced output. The window line and dipole are unchanged. Which new boundary needs attention?",
+        "en": "A tuner with a balanced output is replaced by one with only an unbalanced (coax-style) output. The window line and dipole are unchanged. Where does the system now need an unbalanced-to-balanced transition, such as a balun?",
         "fr": null
       },
       "choices": [
@@ -59,7 +59,7 @@
           },
           "isCorrect": false,
           "feedback": {
-            "en": "Equal cable halves do not define a balance transition. Follow the electrical boundary instead.",
+            "en": "Equal cable halves do not define a balance transition. Look for the point where an unbalanced connection meets the balanced line.",
             "fr": null
           }
         }
@@ -173,7 +173,7 @@
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The test current can pass through a poor contact. Greater current produces more heating at that resistance; inspect and restore or replace the faulty connection before reuse.",
+            "en": "The test current can pass through a poor contact. Greater current produces more heating at that resistance. Stop transmitting and let the connector cool, then inspect and restore or replace the faulty connection before reuse.",
             "fr": null
           }
         }
