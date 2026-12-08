@@ -54,7 +54,7 @@ Each observation below is a clue, not proof. It tells you which test to run next
 | Similar trouble on several amateur bands you use | A strong signal is probably overloading the affected receiver | Overload for certain, or that your transmitter is clean on every band |
 | Trouble on only one or two channels, and only on one amateur band | Check for a frequency relationship, such as a harmonic (next lesson) | A harmonic: overload can also be worse on one band |
 | A high-pass or band-pass filter at the affected receiver's input clears the trouble | Unwanted energy from outside the receiver's band was the cause, as in overload | That no other path exists |
-| The device's volume control does not change the interference | RF is detected outside the normal audio path | Which lead or junction is doing the detecting |
+| The device's volume control does not change the interference | RF is detected after the volume control, or in a stage that bypasses it, such as a downstream amplifier input | Which lead or junction is doing the detecting |
 | Distorted speech during SSB, or clicks or hum during CW | Audio rectification in the affected device | That your transmitted audio is dirty |
 | The symptom fades smoothly as you reduce power | The strength of your signal at the device matters | Whether the receiver or your transmitter needs the cure |
 | Moving, shortening, or adding ferrite to a lead changes the symptom | That lead is part of the pickup path | That it is the only path |
@@ -147,7 +147,7 @@ The clues are different from ordinary receiver tuning:
 
 - the sound may be present even when the device is not tuned to a radio station;
 - a broadcast receiver or audio device may seem to hear the amateur transmission across the entire dial because RF is detected after it enters;
-- the volume control may not change the interference because detection occurs after or outside the normal volume-control path;
+- the volume control may not change the interference because detection occurs after the volume control or in a stage that bypasses it, such as an amplifier input or speaker lead;
 - SSB may sound like muffled or distorted speech; and
 - CW may sound like clicks, buzzes, or on-and-off hum because the carrier is keyed.
 
