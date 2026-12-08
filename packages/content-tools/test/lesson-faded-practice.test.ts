@@ -92,8 +92,24 @@ const reviewedTransfers = [
   { lessonId: "L-006-05", check: 3, prompt: /trap antenna.*unwanted-output check/u, answer: /Recheck radiation on related bands/u, excludedContent: /audio distortion|counterpoise|RF feedback/iu },
   { lessonId: "L-007-03", check: 3, prompt: /taller VHF mast.*more power/u, answer: /same route, frequency, and power/u, excludedContent: /skip zone|scatter|ground wave/iu },
   { lessonId: "L-008-01", check: 2, prompt: /switching off a charger.*rerouting/u, answer: /changes separately/u, excludedContent: /IF filter|attenuator|suitable input filter/iu },
-  { lessonId: "L-008-02", check: 2, prompt: /metal cover.*removed for cooling/u, answer: /run uncovered, recheck it that way.*refit the cover/u, excludedContent: /keying|click|symbol rate|rise time/iu },
+  { lessonId: "L-008-02", check: 2, prompt: /metal cover.*removed for cooling/u, answer: /Refit the cover.*cooling.*recheck unwanted output in that covered setup/u, excludedContent: /keying|click|symbol rate|rise time/iu },
 ];
+
+test("QZ-L-008-02-A-C2 never keys operating uncovered as correct", async () => {
+  const quiz = JSON.parse(await readFile(fileURLToPath(new URL("../../../content/quizzes/QZ-L-008-02-A.json", import.meta.url)), "utf8")) as {
+    conceptChecks: { id: string; explanation: { en: string }; choices: { text: { en: string }; isCorrect: boolean; feedback: { en: string } }[] }[];
+  };
+  const concept = quiz.conceptChecks.find((item) => item.id === "QZ-L-008-02-A-C2");
+  assert.ok(concept);
+  const correct = concept.choices.filter((choice) => choice.isCorrect);
+  assert.equal(correct.length, 1);
+  assert.doesNotMatch(correct[0]!.text.en, /uncovered|cover off|without (?:the|its) cover/iu, "the keyed answer must not permit uncovered operation");
+  assert.match(correct[0]!.feedback.en, /dangerous voltages/u);
+  const uncoveredChoices = concept.choices.filter((choice) => /operate uncovered/iu.test(choice.text.en));
+  assert.ok(uncoveredChoices.length > 0, "keep the uncovered-operation misconception as a distractor");
+  assert.ok(uncoveredChoices.every((choice) => !choice.isCorrect));
+  assert.match(concept.explanation.en, /not show that an uncovered unit is electrically safe/u);
+});
 
 for (const { lessonId, check, prompt, answer, excludedContent } of reviewedTransfers) {
   test(`QZ-${lessonId}-A-C${check} retains the reviewed transfer instead of the old recognition item`, async () => {
