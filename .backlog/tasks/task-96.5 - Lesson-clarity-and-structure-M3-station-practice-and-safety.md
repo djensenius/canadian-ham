@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T09:57:55Z'
+updated_date: '2026-12-08T13:17:46Z'
 labels:
   - content
 dependencies: []
@@ -38,6 +38,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. Revise concept-check EN text only where clarity improves (fr stays null).
 5. Run coverage, quiz, originality, focused content tests, typecheck/test/schemas/import/hints/links/figures and macOS swift test; record results.
 6. Commit; leave In Progress pending the figure-plan audit.
+
+Owner decision 2026-12-08 supersedes step 4: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-003-01..08-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -57,4 +59,6 @@ Re-review P2 fix (commit 8b8bb3febb6f4897ef419e562956aee81f76c88d): L-003-05 lin
 Copilot PR #1284 finding (thread PRRT_kwDOUxZq_M7BAFHf) fixed in commit ad9028d1fbfd47b05c76039afca7c73549df486f. L-003-01 line 55 now says an SWR meter reports the match at the point where it is inserted. In this chain it sits before the tuner, so it shows the load the tuner presents to the transmitter. A 1:1 reading there does not prove the antenna is matched to its feedline, because high SWR can remain between the tuner and the antenna (see L-006-02). The summary bullet now says the meter measures the match where it is inserted. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. Figure plan is still blocked; AC#3 is still unchecked; task stays In Progress.
 
 M3 iOS quiet figure plan passed all nine selected audits, exit 0: dark sample 204.993s; light part 1 201.000s, next lesson 200.992s; part 2 189.001s, next 183.002s; part 3 197.996s, next 180.007s; part 4 203.991s, next 210.005s. Five-minute load at launch 4.03; peak load 122.22/50.97/28.23 (1/5/15m). Artifacts: /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T091926Z/summary.txt and figures.xcresult. No macOS, tvOS, visionOS or watchOS app tests were run for this content-only branch; the content Swift package passed on macOS. AC3 remains unchecked because French concept-check text is null and translation was not authorized; task stays In Progress.
+
+Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
 <!-- SECTION:NOTES:END -->
