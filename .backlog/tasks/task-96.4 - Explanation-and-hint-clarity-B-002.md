@@ -1,9 +1,11 @@
 ---
 id: TASK-96.4
 title: 'Explanation and hint clarity: B-002'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
+updated_date: '2026-12-08T19:27:27Z'
 labels:
   - content
 dependencies:
@@ -25,3 +27,15 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 - [ ] #3 Explanation and hint lesson links match the current lesson anchors
 - [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read teaching, review and French guides and inspect all 99 B-002 explanations and 99 bilingual hints against current M2 lessons and official questions without changing official text. 2. Improve original explanation clarity while preserving quoted distractors and required parser delimiters; keep English-only fallback per owner decision. 3. Fix bilingual hint clarity, semantic answer-option leakage, French typography and lesson-link relevance without identifying or eliminating choices. 4. Run focused explanation and hint checks, required pnpm checks and macOS content-swift tests; record per-subsection review and evidence.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Owner decision: keep B-002 explanations English-only with existing fallback for now; do not translate explanation bodies or change their parser. Hints remain bilingual and must be equivalent. Scout found 99 explanations and 99 hints; semantic hint leakage is not fully covered by automated checks.
+<!-- SECTION:NOTES:END -->
