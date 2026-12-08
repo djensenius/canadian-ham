@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, it, vi } from "vitest";
 import { type QuestionProgressRecord } from "@canadian-ham/engine-ts";
 import { MORSE_BEACON_AREA_CSS_PIXELS, MORSE_LIGHT_ACCENT_RGB, MORSE_LIGHT_PAPER_INSET_RGB, evaluateMorseBeaconFlashSafety, generateMorseExamText, maxMorseFlashesPerSecond, morseBeaconPalette, morseSignalEvents, profileForName, textToTimedMorse } from "@canadian-ham/morse-engine";
 
-import { App, AppErrorBoundary, CitationLink, ExplanationPanel } from "./App";
+import { App, AppErrorBoundary, CitationLink, ExplanationPanel, readinessCopy } from "./App";
 import { answerMorseCourseSession, morseCourseSummaryMessage, type SessionState } from "./morse/course/MorseCoursePanel";
 import * as bankData from "./data/bank";
 import { ADVANCED_BANK_ID, advancedBank, bankId, categories, loadQuestions, loadQuestionsFromUrl, manifest, type Answer, type Category, type Question } from "./data/bank";
@@ -34,7 +34,7 @@ const fixedNow = "2026-01-02T03:04:05.000Z";
 const lessonRenderAsyncTimeoutMs = 5_000;
 const appFlowTestTimeoutMs = 10_000;
 const lessonRenderWaitOptions = { timeout: lessonRenderAsyncTimeoutMs };
-const referenceSheetNote = "In the real exam you are given ISED's reference sheet of formulas and block diagrams. The lessons teach everything on it.";
+const referenceSheetNote = "ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it.";
 let stores: ProgressStore[] = [];
 let testQuestions: readonly Question[] = [];
 
@@ -832,6 +832,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     cleanup();
     render(<App store={passStore} now={() => fixedNow} seedFactory={() => "home-seed"} />);
     assert.match((await screen.findByText("Pass-ready")).textContent ?? "", /Pass-ready/);
+    assert.ok(screen.getByText(t("en", "readinessPassCopy")));
 
     const readyStore = createStore("ready-home");
     await readyStore.putExamAttempt(readinessAttempt("ready-a", "2026-01-02T01:00:00.000Z", 85));
@@ -839,6 +840,23 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     cleanup();
     render(<App store={readyStore} now={() => fixedNow} seedFactory={() => "home-seed"} />);
     assert.match((await screen.findByText("Honours-ready")).textContent ?? "", /Honours-ready/);
+  });
+
+  it("words pass-ready guidance for the active course without promising Advanced Honours", () => {
+    const passReady = {
+      state: "pass-ready",
+      consideredExamCount: 2,
+      consideredSubmittedAt: ["2026-01-03T01:00:00.000Z", "2026-01-02T01:00:00.000Z"],
+      reasons: [{ type: "exam-threshold", threshold: 70, countAtOrAbove: 2 }],
+    } as const;
+    for (const language of ["en", "fr"] as const) {
+      assert.equal(readinessCopy(language, passReady, "basic"), t(language, "readinessPassCopy"));
+      assert.equal(readinessCopy(language, passReady, "advanced"), t(language, "advancedReadinessPassCopy"));
+    }
+    assert.match(readinessCopy("en", passReady, "basic"), /aim for Honours \(80%\)/);
+    assert.doesNotMatch(readinessCopy("en", passReady, "advanced"), /aim for Honours/);
+    assert.match(readinessCopy("en", passReady, "advanced"), /no Advanced Honours result/);
+    assert.match(readinessCopy("fr", passReady, "advanced"), /pas de résultat avec distinction pour la compétence supérieure/);
   });
 
   it("renders Learn and module pages in study order with no axe violations", async () => {
@@ -2180,7 +2198,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.equal(screen.queryByText(referenceSheetNote), null);
 
     await user.click(screen.getByRole("button", { name: "Mock exam" }));
-    assert.match(screen.getByText(/Generate 50 Advanced questions/).textContent ?? "", /Generate 50 Advanced questions/);
+    assert.match(screen.getByText(/Each Advanced mock exam has 50 questions/).textContent ?? "", /Each Advanced mock exam has 50 questions/);
     assert.match(screen.getByText(/No ISED reference sheet/).textContent ?? "", /No ISED reference sheet/);
     await user.click(await screen.findByRole("button", { name: "Start mock exam" }));
     await screen.findByText(/Question 1 of 50/);
@@ -2230,7 +2248,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
     fireEvent.click(within(await screen.findByRole("alertdialog", { name: "Switch course?" })).getByRole("button", { name: "Switch course" }));
     await screen.findByRole("heading", { name: "Mock exam" });
-    assert.match(screen.getByText(/Generate 50 Advanced questions/).textContent ?? "", /Generate 50 Advanced questions/);
+    assert.match(screen.getByText(/Each Advanced mock exam has 50 questions/).textContent ?? "", /Each Advanced mock exam has 50 questions/);
     assert.equal((await store.getPreferences()).activeBankId, ADVANCED_BANK_ID);
     await waitFor(() => assert.ok(document.activeElement === screen.getByRole("group", { name: "Course selection" }), "course switcher focused after Confirm"));
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -2473,16 +2491,16 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     const { container } = render(<App store={store} now={() => fixedNow} seedFactory={() => "results-seed"} />);
 
     await screen.findByRole("heading", { name: "Mock exam results" });
-    assert.match(screen.getByText(/Basic with Honours ready/).textContent ?? "", /Basic with Honours/);
+    assert.match(screen.getByText(/meets the 80% Basic with Honours threshold/).textContent ?? "", /Basic with Honours/);
     await expectNoAxeViolations(container);
   });
 
   it("shows Results boundary messages at 69, 70, 79, and 80 percent", async () => {
     const cases = [
-      { correct: 69, message: /Below pass threshold/ },
-      { correct: 70, message: /Pass achieved/ },
-      { correct: 79, message: /Pass achieved/ },
-      { correct: 80, message: /Basic with Honours ready/ },
+      { correct: 69, message: /below the pass threshold/ },
+      { correct: 70, message: /meets the pass threshold/ },
+      { correct: 79, message: /meets the pass threshold/ },
+      { correct: 80, message: /meets the 80% Basic with Honours threshold/ },
     ];
 
     for (const [index, testCase] of cases.entries()) {
@@ -2529,7 +2547,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.equal(questionBankSource.closest("a"), null);
     const rbr4Source = screen.getByText((text) => text.includes("RBR-4") && text.includes("ised-isde.canada.ca"));
     assert.equal(rbr4Source.closest("a"), null);
-    assert.ok(screen.getByText(/ISDE fournit la feuille de référence de l’examen de compétence de base/));
+    assert.ok(screen.getByText(/Selon la section 7\.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base/));
     assert.ok(screen.getByText(/aucun compte, aucune analytique, aucune télémétrie, aucune publicité/));
     const attributionHeading = screen.getByRole("heading", { name: "Attribution" });
     assert.equal(attributionHeading.getAttribute("lang"), null);
@@ -3288,7 +3306,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     }
 
     render(<AppErrorBoundary store={store} now={() => fixedNow}><BrokenContent /></AppErrorBoundary>);
-    await screen.findByText(/The app could not render saved progress/);
+    await screen.findByText(/The app could not display your saved progress/);
     const skipLink = screen.getByRole("link", { name: "Skip to main content" });
     await user.click(skipLink);
 
@@ -3308,7 +3326,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     }
 
     render(<AppErrorBoundary store={store} now={() => fixedNow}><BrokenContent /></AppErrorBoundary>);
-    await screen.findByText(/The app could not render saved progress/);
+    await screen.findByText(/The app could not display your saved progress/);
     await user.click(screen.getByLabelText("Dark"));
     await screen.findByText(/Theme preference saved: Dark/);
 
@@ -3405,7 +3423,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     const fileInput = screen.getByLabelText("Import progress JSON");
     await user.upload(fileInput, new File(["{not json"], "bad.json", { type: "application/json" }));
     await screen.findByRole("alert");
-    assert.match(screen.getByRole("alert").textContent ?? "", /not valid JSON/);
+    assert.match(screen.getByRole("alert").textContent ?? "", /could not be read as valid JSON/);
 
     await user.upload(fileInput, new File([JSON.stringify(progressExport())], "progress.json", { type: "application/json" }));
     await screen.findByText(/Import file is valid/);
@@ -3425,6 +3443,74 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await screen.findByText(/All local progress was reset/);
     assert.equal((await store.getExamAttempts()).length, 0);
   });
+
+  for (const language of ["en", "fr"] as const) {
+    it(`summarizes invalid progress imports in ${language} and keeps validator details marked as English`, async () => {
+      window.location.hash = "#/settings";
+      const store = createStore(`settings-invalid-import-${language}`);
+      await store.putPreferences({ ...defaultPreferences, language });
+      window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+      const user = userEvent.setup();
+      render(<App store={store} now={() => fixedNow} seedFactory={() => "settings-invalid-import-seed"} />);
+
+      await screen.findByRole("heading", { name: t(language, "settingsTitle") });
+      await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["[]"], "array.json", { type: "application/json" }));
+      const alert = await screen.findByRole("alert");
+      const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
+      assert.equal(items[0]?.textContent, t(language, "importInvalid"));
+      assert.equal(items[0]?.getAttribute("lang"), null);
+      assert.equal(items[1]?.textContent, "Import file must be a JSON object.");
+      assert.equal(items[1]?.querySelector("span")?.getAttribute("lang"), language === "fr" ? "en" : null);
+      assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
+    });
+
+    it(`summarizes malformed JSON imports in ${language} without guessing the browser diagnostic language or changing data`, async () => {
+      window.location.hash = "#/settings";
+      const store = createStore(`settings-malformed-json-${language}`);
+      await store.putPreferences({ ...defaultPreferences, language });
+      await store.putExamAttempt(allCorrectAttempt("kept-attempt", "2026-01-03T01:00:00.000Z"));
+      window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+      const user = userEvent.setup();
+      render(<App store={store} now={() => fixedNow} seedFactory={() => "settings-malformed-json-seed"} />);
+
+      await screen.findByRole("heading", { name: t(language, "settingsTitle") });
+      await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["{not json"], "bad.json", { type: "application/json" }));
+      const alert = await screen.findByRole("alert");
+      const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
+      assert.equal(items[0]?.textContent, t(language, "importUnreadable"));
+      assert.equal(items[0]?.getAttribute("lang"), null);
+      const detail = items[1]?.querySelector("span");
+      assert.ok(items[1]?.textContent?.startsWith(`${t(language, "importBrowserDetail")} `));
+      assert.ok((detail?.textContent ?? "").length > 0);
+      assert.equal(detail?.getAttribute("lang"), "");
+      assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
+      assert.deepEqual((await store.getExamAttempts()).map((attempt) => attempt.seed), ["kept-attempt"]);
+    });
+  }
+
+  for (const language of ["en", "fr"] as const) {
+    for (const course of ["basic", "advanced"] as const) {
+      it(`explains the not-enough-data readiness state for the ${course} course in ${language}`, async () => {
+        const store = createStore(`home-not-enough-${course}-${language}`);
+        await store.putPreferences({ ...defaultPreferences, language, ...(course === "advanced" ? { activeBankId: ADVANCED_BANK_ID } : {}) });
+        window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+        render(<App store={store} now={() => fixedNow} seedFactory={() => "home-not-enough-seed"} />);
+
+        await screen.findByText(t(language, "readinessNotEnoughData"));
+        const expected = t(language, course === "advanced" ? "advancedReadinessNotEnoughCopy" : "readinessNotEnoughCopy");
+        const panel = document.querySelector(".readiness-panel");
+        assert.ok(panel);
+        assert.ok(within(panel as HTMLElement).getByText(expected));
+        if (course === "advanced") {
+          assert.doesNotMatch(panel.textContent ?? "", language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        } else {
+          assert.match(expected, language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        }
+      });
+    }
+  }
 
   it("announces timer start, pause, and resume without making the visible timer live", async () => {
     window.location.hash = "#/mock";
@@ -3465,11 +3551,11 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await user.click(await screen.findByRole("button", { name: "Start mock exam" }));
     await user.click(screen.getAllByTestId("answer-choice")[0]!);
     await user.click(screen.getByRole("button", { name: "Submit exam" }));
-    assert.match(screen.getByText(/unanswered questions will be scored incorrect/).textContent ?? "", /99/);
+    assert.match(screen.getByText(/unanswered questions will be marked incorrect/).textContent ?? "", /99/);
     await user.click(screen.getByRole("button", { name: "Confirm submit" }));
 
     await screen.findByRole("heading", { name: "Mock exam results" }, { timeout: 5000 });
-    assert.match(screen.getByText(/Pass threshold is 70%; honours threshold is 80%/).textContent ?? "", /70%/);
+    assert.match(screen.getByText(/The pass threshold is 70%; the Honours threshold is 80%/).textContent ?? "", /70%/);
     assert.equal((await store.getExamAttempts()).length, 1);
     assert.equal(document.activeElement?.tagName, "MAIN");
 
@@ -3633,7 +3719,9 @@ describe("M1 lesson quiz rounds", { timeout: appFlowTestTimeoutMs }, () => {
         }
         const checkpoint = within(section).getByRole("heading", { name: t(language, "lessonQuizRoundCheckpoint", 1, quiz.rounds!.length + 1) });
         assert.equal(document.activeElement, checkpoint);
-        assert.ok(within(section).getByText(t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0)));
+        const expectedScore = t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0);
+        // Match exact textContent so French no-break spaces are checked rather than normalized away.
+        assert.ok(within(section).getByText((_, element) => element?.tagName === "P" && element.textContent === expectedScore));
         assert.equal(within(section).queryByTestId("answer-choice"), null);
         await expectNoAxeViolations(container);
         fireEvent.click(within(section).getByRole("button", { name: t(language, "previous") }));
