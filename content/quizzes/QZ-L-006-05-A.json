@@ -15,171 +15,171 @@
       "id": "QZ-L-006-05-A-C1",
       "prompt": {
         "en": "In the simple free-space model, a wanted station is north and a noise source is east. Which horizontal dipole wire route puts the wanted station broadside and the noise source off an end?",
-        "fr": null
+        "fr": "Dans le modèle simple en espace libre, une station recherchée est au nord et une source de bruit est à l’est. Quelle orientation du fil d’un dipôle horizontal place la station recherchée dans la direction perpendiculaire au fil et la source de bruit dans le prolongement d’une extrémité?"
       },
       "choices": [
         {
           "text": {
             "en": "East-west.",
-            "fr": null
+            "fr": "D’est en ouest."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The north station is broadside to an east-west wire, while the east noise source lies along an end direction.",
-            "fr": null
+            "fr": "La station au nord est dans la direction perpendiculaire à un fil orienté est-ouest, tandis que la source de bruit à l’est se trouve dans le prolongement d’une extrémité."
           }
         },
         {
           "text": {
             "en": "North-south.",
-            "fr": null
+            "fr": "Du nord au sud."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This reverses the intended use of the pattern: north is near an end direction and east is broadside.",
-            "fr": null
+            "fr": "Cette orientation inverse l’usage prévu du diagramme : le nord se trouve près du prolongement d’une extrémité et l’est, dans la direction perpendiculaire."
           }
         },
         {
           "text": {
             "en": "Northeast-southwest.",
-            "fr": null
+            "fr": "Du nord-est au sud-ouest."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The north station and east noise source both lie about 45 degrees from this wire axis, rather than at the broadside and end directions.",
-            "fr": null
+            "fr": "La station au nord et la source de bruit à l’est se trouvent toutes deux à environ 45 degrés de l’axe de ce fil, plutôt que dans la direction perpendiculaire et dans le prolongement d’une extrémité."
           }
         },
         {
           "text": {
             "en": "Northwest-southeast.",
-            "fr": null
+            "fr": "Du nord-ouest au sud-est."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This diagonal also places both directions between the maximum and null; its end points northwest and southeast, not east.",
-            "fr": null
+            "fr": "Cette diagonale place aussi les deux directions entre le maximum et le creux; ses extrémités pointent vers le nord-ouest et le sud-est, et non vers l’est."
           }
         }
       ],
       "explanation": {
         "en": "Use the pattern for both signal pickup and noise rejection. Real ground and surroundings can alter this ideal comparison.",
-        "fr": null
+        "fr": "Utilisez le diagramme à la fois pour capter le signal et pour rejeter le bruit. Le sol réel et l’environnement peuvent modifier cette comparaison idéale."
       }
     },
     {
       "id": "QZ-L-006-05-A-C2",
       "prompt": {
         "en": "For a square full-wave loop, a learner calculates 306 / f and uses that value for every side. What is the right correction?",
-        "fr": null
+        "fr": "Pour une boucle carrée d’une longueur d’onde, une personne en apprentissage calcule 306 / f et utilise cette valeur pour chaque côté. Quelle est la bonne correction?"
       },
       "choices": [
         {
           "text": {
             "en": "Use 300 / f on each side because loops use the free-space formula.",
-            "fr": null
+            "fr": "Utiliser 300 / f pour chaque côté, puisque les boucles utilisent la formule en espace libre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That changes the estimate slightly but leaves the perimeter-versus-side mistake. It would still use about four wavelengths of wire.",
-            "fr": null
+            "fr": "Cela modifie légèrement l’estimation, mais conserve la confusion entre périmètre et côté. On utiliserait encore environ quatre longueurs d’onde de fil."
           }
         },
         {
           "text": {
             "en": "Use 306 / (f / 4) for each side.",
-            "fr": null
+            "fr": "Utiliser 306 / (f / 4) pour chaque côté."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Dividing frequency by four makes the result four times the perimeter, rather than finding a quarter of it.",
-            "fr": null
+            "fr": "Diviser la fréquence par quatre donne quatre fois le périmètre, au lieu d’en trouver le quart."
           }
         },
         {
           "text": {
             "en": "Divide 306 / f by two for each side, as for dipole legs.",
-            "fr": null
+            "fr": "Diviser 306 / f par deux pour chaque côté, comme pour les brins d’un dipôle."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A square has four sides, unlike the two legs of a dipole. Halving would still use twice the planned perimeter.",
-            "fr": null
+            "fr": "Un carré a quatre côtés, contrairement aux deux brins d’un dipôle. En divisant par deux, on utiliserait encore le double du périmètre prévu."
           }
         },
         {
           "text": {
             "en": "Treat 306 / f as the full perimeter and divide by four for each side.",
-            "fr": null
+            "fr": "Considérer 306 / f comme le périmètre complet et le diviser par quatre pour chaque côté."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The loop estimate gives total wire around the square. Four equal sides share that perimeter.",
-            "fr": null
+            "fr": "L’estimation pour la boucle donne la longueur totale de fil autour du carré. Les quatre côtés égaux se partagent ce périmètre."
           }
         }
       ],
       "explanation": {
         "en": "Choose the antenna formula, then divide the total according to the geometry.",
-        "fr": null
+        "fr": "Choisissez la formule de l’antenne, puis divisez le total selon la géométrie."
       }
     },
     {
       "id": "QZ-L-006-05-A-C3",
       "prompt": {
         "en": "A station replaces a single-band dipole with a trap antenna for several related bands. An earlier unwanted-output check used the old antenna. What should be reconsidered?",
-        "fr": null
+        "fr": "Une station remplace un dipôle monobande par une antenne à pièges couvrant plusieurs bandes apparentées. Une vérification antérieure des émissions non désirées avait été faite avec l’ancienne antenne. Que faut-il réévaluer?"
       },
       "choices": [
         {
           "text": {
             "en": "Recheck radiation on related bands; the new antenna sections may radiate existing unwanted output more effectively.",
-            "fr": null
+            "fr": "Revérifier le rayonnement sur les bandes apparentées; les sections de la nouvelle antenne peuvent rayonner plus efficacement les émissions non désirées existantes."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The antenna change can alter how unwanted transmitter energy reaches the air. A satisfactory result with the old antenna does not validate the new arrangement.",
-            "fr": null
+            "fr": "Le changement d’antenne peut modifier la façon dont l’énergie non désirée de l’émetteur est rayonnée. Un résultat satisfaisant avec l’ancienne antenne ne valide pas la nouvelle installation."
           }
         },
         {
           "text": {
             "en": "Use the low SWR on the operating band as evidence that unwanted output on other bands is suppressed.",
-            "fr": null
+            "fr": "Considérer le faible ROS sur la bande utilisée comme une preuve que les émissions non désirées sur les autres bandes sont supprimées."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Match on the wanted band does not measure suppression on other bands. Those responses need their own checks.",
-            "fr": null
+            "fr": "L’adaptation sur la bande voulue ne mesure pas la suppression sur les autres bandes. Ces réponses doivent être vérifiées séparément."
           }
         },
         {
           "text": {
             "en": "Keep the earlier result because the transmitter settings and wanted frequency have not changed.",
-            "fr": null
+            "fr": "Conserver le résultat antérieur, puisque les réglages de l’émetteur et la fréquence voulue n’ont pas changé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Unchanged settings do not keep the radiating system unchanged. The new antenna can respond differently to the same unwanted energy.",
-            "fr": null
+            "fr": "Des réglages inchangés ne garantissent pas un système rayonnant inchangé. La nouvelle antenne peut réagir différemment à la même énergie non désirée."
           }
         },
         {
           "text": {
             "en": "Rely on the traps to attenuate output on bands other than the one currently selected.",
-            "fr": null
+            "fr": "Compter sur les pièges pour atténuer l’émission sur les bandes autres que celle qui est sélectionnée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Traps isolate sections at selected frequencies. Other sections can still respond at related bands, so traps are not a substitute for emission checks.",
-            "fr": null
+            "fr": "Les pièges isolent des sections à certaines fréquences. D’autres sections peuvent quand même répondre sur des bandes apparentées; les pièges ne remplacent donc pas les vérifications des émissions."
           }
         }
       ],
       "explanation": {
         "en": "Changing a radiating system can change unwanted radiation even with the same transmitter settings. Recheck the complete operating arrangement.",
-        "fr": null
+        "fr": "Modifier un système rayonnant peut modifier le rayonnement non désiré, même avec les mêmes réglages d’émetteur. Revérifiez l’ensemble de l’installation d’exploitation."
       }
     }
   ]
