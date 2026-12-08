@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T03:54:25Z'
+updated_date: '2026-12-08T03:57:29Z'
 labels:
   - content
 dependencies: []
@@ -28,3 +28,15 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 - [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
 - [ ] #6 Notes list the main changes per lesson
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read guides, lessons, quizzes, hints and the B-004 bank; validate scout leads against sources (Barkhausen criterion, JFET cut-off, flyback-diode orientation, bleeder/stored-charge guidance, ohmmeter isolation).
+2. L-004-01: clarify gain/dB, speech band, sustained-oscillation conditions, diode symbol, rectifier output, E12 choice; reword hum Try-it so it reasons from the stated setup instead of treating hum as proof.
+3. L-004-02: add an at-a-glance overview with the control-terminals figure before NPN arrow text; explain N/P layers and polarity; flyback diode orientation; JFET cut-off limit; tube discharge caution that does not rely on a bleeder.
+4. L-004-03: move Tolerance ranges before the worked examples; add power-off/discharge/parallel-path ohmmeter advice; keep table, anchors and Try-its.
+5. index.md: learner-facing module summary.
+6. Concept checks: QZ-L-004-02-A-C2 states the JFET stays in its conducting range; review others with minimal change.
+7. Keep every hint anchor, figure ID/alt/text equivalent and official mapping. Run focused content tests, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record results. Leave In Progress pending figure audits.
+<!-- SECTION:PLAN:END -->
