@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:43Z'
-updated_date: '2026-12-08T05:15:07Z'
+updated_date: '2026-12-08T13:36:01Z'
 labels:
   - content
 dependencies: []
@@ -38,6 +38,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. L-007-03: lead with everyday line-of-sight then enhancements; qualify the horizon model assumptions and the 800 km tropo scale; tidy meteor-scatter wording.
 5. Review concept checks QZ-L-007-01..03 (EN only, fr null); reduce near-identical C1 choice wording only where it helps; keep pinned C3 transfer wording.
 6. Run focused content tests, coverage/quiz/originality, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record figure-plan selections as blocked for coordinator.
+
+Owner decision 2026-12-08 supersedes step 5: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-007-01..03-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -55,4 +57,6 @@ Blocked: figure plan not run (no iPhone 17 Pro simulator, high host load). Trigg
 Review fixes commit 8bc6ae2489717f4a0d67a23b28f5fe1f87ba1829: (1) NVIS: below critical frequency is now the dependable planning rule; steep oblique paths can return slightly above it (secant law, BoM SWS HF pages; B-007-006-001, B-007-006-004, B-007-001-002) in L-007-01 paths and summary, L-007-02 MUF section, QZ-L-007-02-A-C3 correct choice and feedback (correctness unchanged). (2) L-007-03 tropo: direct path ends at horizon (two 100 m towers ~82 km; 800 km direct would need ~9 400 m antennas); beyond-horizon diffraction/scatter lets best-equipped stations go farther; 800 km labelled exam approximation (B-007-007-010); beyond it any enhancement such as ducting (B-007-007-011), sporadic E, aurora, meteor scatter; summary updated. (3) Horizon overlap is necessary but not sufficient: power, gain, feed-line loss, receiver sensitivity and noise. Checks: coverage 100/100; quizzes 37/92; explanations 984/984; originality 0 issues; focused node tests 87/87; pnpm typecheck, test 283/283, check:schemas 61/61, import:check, check:hints, check:links, check:figures exit 0; content-swift 27 tests 0 failures. No headings changed. Figure-plan audits still pending; stays In Progress.
 
 Reviewer note fix 5bc0bd5ce5b6e2f20cacb005097d84995355fdfa: L-007-03 accessible text formula now separates always-present weak troposcatter from weather-enhanced bending/ducting. Checks: coverage 100/100, originality 0 issues, focused node tests 87/87, check:hints, check:links, check:figures pass, content-swift 27 tests 0 failures. Figure-plan audits still pending; stays In Progress.
+
+Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
 <!-- SECTION:NOTES:END -->
