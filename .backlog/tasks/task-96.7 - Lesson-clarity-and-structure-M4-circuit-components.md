@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T19:43:46Z'
+updated_date: '2026-12-08T19:44:08Z'
 labels:
   - content
 dependencies: []
@@ -78,6 +78,8 @@ Owner explicitly chose to add missing French original quiz translations. M4 figu
 Owner-approved French translations completed and reviewed for all M4 original concept checks. On head 61484cef7ed58d90903a60d0fdb9e6797eb0da03, pnpm typecheck/test (285 web tests), check:schemas, import:check, check:links, check:hints, check:figures, build:web and URL/CSP audit passed; content-swift macOS 27 tests passed. Vite emitted its existing chunk-size warning. Initial French web assertions failed due to whitespace normalization and were corrected; four iOS figure audits and the French Try-it state test passed, with per-test evidence in PR #1285. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests; no full Apple app suite required for this content/web-test-only change.
 
 Copilot follow-up fixed: L-004-02 overview table column now 'Main current path between' with 'collector and emitter', 'drain and source', 'plate and cathode'; added sentence that the table names terminals, not direction: NPN/N-channel conventional current enters at collector/drain, PNP/P-channel reversed, triode electrons go heated cathode to plate. Anchors, figure, alt text and official text unchanged. Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; check-hints 984 files; focused node tests 149/149; content-tools test 250/250; check:schemas, import:check, check:hints, check:links, check:figures exit 0. Not run: Apple app tests, xbuild, content-swift swift test (coordinator M3 quiet figure run active).
+
+Follow-up 2 fixed: L-004-02 direction sentence now says direction depends on device type and bias; NPN/N-channel collector/drain-to-emitter/source and PNP/P-channel reversal framed as typical amplifier and switch bias, not a fixed rule (FET channel can conduct either way under suitable bias); triode electrons travel cathode toward plate in normal operation, almost no current at cut-off. Neutral table unchanged. Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; check-hints 984; focused node tests 149/149; content-tools test 250/250; check:schemas, import:check, check:hints, check:links, check:figures exit 0. Not run: Apple tests, xbuild, content-swift swift test (M3 quiet figure run active).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
