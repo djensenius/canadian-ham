@@ -16,114 +16,114 @@
       "id": "QZ-L-005-04-A-C1",
       "prompt": {
         "en": "An amplifier with a gain of some number of dB is followed by a loss of the same number of dB. What comparison is valid if neither stage is overloaded?",
-        "fr": null
+        "fr": "Un amplificateur ayant un gain d’un certain nombre de dB est suivi d’une perte du même nombre de dB. Quelle comparaison est valable si aucun des étages n’est surchargé?"
       },
       "choices": [
         {
           "text": {
             "en": "The output is above the input because gain is applied first.",
-            "fr": null
+            "fr": "La sortie est supérieure à l’entrée, car le gain est appliqué en premier."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal gain and loss ratios cancel regardless of their order in this simple model.",
-            "fr": null
+            "fr": "Dans ce modèle simple, des rapports de gain et de perte égaux s’annulent, quel que soit leur ordre."
           }
         },
         {
           "text": {
             "en": "The output is below the input because loss is applied last.",
-            "fr": null
+            "fr": "La sortie est inférieure à l’entrée, car la perte est appliquée en dernier."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The loss cancels the gain; being last does not make it count more.",
-            "fr": null
+            "fr": "La perte annule le gain; le fait d’arriver en dernier ne lui donne pas plus de poids."
           }
         },
         {
           "text": {
             "en": "The output cannot be compared with the input until the starting wattage is known.",
-            "fr": null
+            "fr": "On ne peut pas comparer la sortie à l’entrée tant que la puissance de départ en watts n’est pas connue."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A starting wattage is needed for an absolute output value. Equal opposing dB ratios are enough to compare input and output levels.",
-            "fr": null
+            "fr": "Il faut connaître la puissance de départ en watts pour obtenir une valeur absolue de sortie. Des rapports en dB égaux et opposés suffisent pour comparer les niveaux d’entrée et de sortie."
           }
         },
         {
           "text": {
             "en": "The output power is approximately the input power.",
-            "fr": null
+            "fr": "La puissance de sortie est à peu près égale à la puissance d’entrée."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The positive and negative dB values add to zero, giving a net power ratio of one.",
-            "fr": null
+            "fr": "Les valeurs positive et négative en dB s’additionnent pour donner zéro, soit un rapport de puissance net de un."
           }
         }
       ],
       "explanation": {
         "en": "Add signed dB changes to find the net ratio, then apply it to the starting power.",
-        "fr": null
+        "fr": "Additionnez les variations en dB avec leur signe pour trouver le rapport net, puis appliquez-le à la puissance de départ."
       }
     },
     {
       "id": "QZ-L-005-04-A-C2",
       "prompt": {
         "en": "Two signals each fall by 3 dB on the same receiver. One starts just above S9; the other is much stronger. Which conclusion follows?",
-        "fr": null
+        "fr": "Deux signaux baissent chacun de 3 dB sur le même récepteur. L’un commence juste au-dessus de S9; l’autre est beaucoup plus fort. Quelle conclusion en découle?"
       },
       "choices": [
         {
           "text": {
             "en": "They end at the same received power.",
-            "fr": null
+            "fr": "Ils finissent à la même puissance reçue."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal ratios do not make different starting levels equal.",
-            "fr": null
+            "fr": "Des rapports égaux ne rendent pas égaux des niveaux de départ différents."
           }
         },
         {
           "text": {
             "en": "Each loses about half its received power.",
-            "fr": null
+            "fr": "Chacun perd environ la moitié de sa puissance reçue."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The same dB change gives the same power ratio, regardless of starting level.",
-            "fr": null
+            "fr": "La même variation en dB donne le même rapport de puissance, quel que soit le niveau de départ."
           }
         },
         {
           "text": {
             "en": "Each loses the same fixed number of watts.",
-            "fr": null
+            "fr": "Chacun perd le même nombre fixe de watts."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Half of a stronger signal is a larger absolute power change.",
-            "fr": null
+            "fr": "La moitié d’un signal plus fort représente une variation absolue de puissance plus grande."
           }
         },
         {
           "text": {
             "en": "Each drops by three whole S-units.",
-            "fr": null
+            "fr": "Chacun baisse de trois unités S complètes."
           },
           "isCorrect": false,
           "feedback": {
             "en": "dB and S-units are different scales. Three dB is not three S-units.",
-            "fr": null
+            "fr": "Les dB et les unités S sont des échelles différentes. Trois dB ne correspondent pas à trois unités S."
           }
         }
       ],
       "explanation": {
         "en": "A dB change describes a relative change, including when the display is marked above S9.",
-        "fr": null
+        "fr": "Une variation en dB décrit un changement relatif, y compris lorsque l’affichage est gradué au-dessus de S9."
       }
     }
   ]

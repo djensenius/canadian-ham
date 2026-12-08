@@ -16,171 +16,171 @@
       "id": "QZ-L-005-01-A-C1",
       "prompt": {
         "en": "A parts list needs 0.82 A. A meter on the same accessory reads 820 mA. What should the learner conclude?",
-        "fr": null
+        "fr": "Une liste de pièces exige 0,82 A. Un appareil de mesure branché sur le même accessoire indique 820 mA. Que devrait en conclure l’apprenant?"
       },
       "choices": [
         {
           "text": {
             "en": "The readings differ by a factor of ten.",
-            "fr": null
+            "fr": "Les lectures diffèrent d’un facteur de dix."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That would follow from dividing by 100. Milli requires dividing by 1 000.",
-            "fr": null
+            "fr": "Ce serait le cas si l’on divisait par 100. Le préfixe milli exige de diviser par 1 000."
           }
         },
         {
           "text": {
             "en": "They describe the same current.",
-            "fr": null
+            "fr": "Elles décrivent le même courant."
           },
           "isCorrect": true,
           "feedback": {
             "en": "820 / 1 000 = 0.82 A, so only the display unit differs.",
-            "fr": null
+            "fr": "820 / 1 000 = 0,82 A; seule l’unité d’affichage diffère."
           }
         },
         {
           "text": {
             "en": "The meter reads a thousand times too high.",
-            "fr": null
+            "fr": "L’appareil de mesure indique une valeur mille fois trop élevée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "820 is a larger number because mA is a smaller unit. The current itself is unchanged.",
-            "fr": null
+            "fr": "820 est un plus grand nombre parce que le mA est une unité plus petite. Le courant lui-même ne change pas."
           }
         },
         {
           "text": {
             "en": "The readings differ by a factor of one hundred.",
-            "fr": null
+            "fr": "Les lectures diffèrent d’un facteur de cent."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This treats milli as a tenfold step. It is a thousandth of an ampere.",
-            "fr": null
+            "fr": "Cette réponse traite milli comme un facteur de dix. Il s’agit d’un millième d’ampère."
           }
         }
       ],
       "explanation": {
         "en": "Compare values only after expressing them in the same unit.",
-        "fr": null
+        "fr": "Ne comparez des valeurs qu’après les avoir exprimées dans la même unité."
       }
     },
     {
       "id": "QZ-L-005-01-A-C2",
       "prompt": {
         "en": "A meter check from one end of a cable to the other shows an unbroken path along each copper conductor. The plastic separator between the conductors is cracked. Which inspection conclusion follows?",
-        "fr": null
+        "fr": "Une vérification avec un appareil de mesure, d’une extrémité à l’autre d’un câble, montre un chemin ininterrompu le long de chaque conducteur de cuivre. Le séparateur en plastique entre les conducteurs est fissuré. Quelle conclusion d’inspection en découle?"
       },
       "choices": [
         {
           "text": {
             "en": "Unbroken conductor paths are sufficient evidence to keep using the damaged cable.",
-            "fr": null
+            "fr": "Des chemins conducteurs ininterrompus suffisent à justifier de continuer à utiliser le câble endommagé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An unbroken path along each conductor does not establish sound insulation between them. The damaged separator needs its own check.",
-            "fr": null
+            "fr": "Un chemin ininterrompu le long de chaque conducteur ne prouve pas que l’isolant entre eux est en bon état. Le séparateur endommagé doit être vérifié séparément."
           }
         },
         {
           "text": {
             "en": "A separator fault can be ignored unless a copper conductor also breaks.",
-            "fr": null
+            "fr": "Un défaut du séparateur peut être ignoré, à moins qu’un conducteur de cuivre ne se rompe aussi."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Insulation can fail while each conductor remains continuous. The faults are separate.",
-            "fr": null
+            "fr": "L’isolant peut faire défaut alors que chaque conducteur reste continu. Ce sont des défauts distincts."
           }
         },
         {
           "text": {
             "en": "The conducting paths are intact, but separation between them still needs checking.",
-            "fr": null
+            "fr": "Les chemins conducteurs sont intacts, mais la séparation entre eux doit encore être vérifiée."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The end-to-end check confirms each conductor path is unbroken. It does not show that the insulation is sound or that the conductors cannot touch each other.",
-            "fr": null
+            "fr": "La vérification d’une extrémité à l’autre confirme que chaque chemin conducteur est ininterrompu. Elle ne montre pas que l’isolant est en bon état ni que les conducteurs ne peuvent pas se toucher."
           }
         },
         {
           "text": {
             "en": "Similar end-to-end conductor resistances suggest the cracked separator remains electrically sound.",
-            "fr": null
+            "fr": "Des résistances semblables d’une extrémité à l’autre des conducteurs laissent croire que le séparateur fissuré reste électriquement en bon état."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Those readings describe the conductors, not the separator. Similar resistance cannot verify the insulation between them.",
-            "fr": null
+            "fr": "Ces lectures décrivent les conducteurs, pas le séparateur. Une résistance semblable ne permet pas de vérifier l’isolant entre eux."
           }
         }
       ],
       "explanation": {
         "en": "Check both the intended conducting paths and the insulation that keeps them apart.",
-        "fr": null
+        "fr": "Vérifiez à la fois les chemins conducteurs prévus et l’isolant qui les maintient séparés."
       }
     },
     {
       "id": "QZ-L-005-01-A-C3",
       "prompt": {
         "en": "A replacement DC supply has the specified voltage and enough current capacity. Why should the accessory's wiring instructions still be checked?",
-        "fr": null
+        "fr": "Une alimentation CC de remplacement fournit la tension spécifiée et une capacité en courant suffisante. Pourquoi faut-il quand même vérifier les instructions de câblage de l’accessoire?"
       },
       "choices": [
         {
           "text": {
             "en": "Correct voltage and current capacity do not establish the required positive and negative connections.",
-            "fr": null
+            "fr": "Une tension et une capacité en courant correctes ne garantissent pas les connexions positive et négative requises."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The accessory may be polarity-sensitive even when the supply ratings suit it.",
-            "fr": null
+            "fr": "L’accessoire peut être sensible à la polarité, même si les caractéristiques nominales de l’alimentation lui conviennent."
           }
         },
         {
           "text": {
             "en": "Extra current capacity is useful protection against accidentally reversing the leads.",
-            "fr": null
+            "fr": "Une capacité en courant supplémentaire protège utilement contre une inversion accidentelle des fils."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A larger available current does not limit reverse-polarity damage. Capacity and connection direction are separate issues.",
-            "fr": null
+            "fr": "Un courant disponible plus élevé ne limite pas les dommages causés par une inversion de polarité. La capacité et le sens de branchement sont des questions distinctes."
           }
         },
         {
           "text": {
             "en": "A matching voltage label is reasonable evidence that the plug polarity also matches.",
-            "fr": null
+            "fr": "Une étiquette indiquant la bonne tension est une preuve raisonnable que la polarité de la fiche correspond aussi."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The label gives voltage magnitude, not the plug's positive and negative contact arrangement. Check the wiring specification.",
-            "fr": null
+            "fr": "L’étiquette donne la valeur de la tension, pas la disposition des contacts positif et négatif de la fiche. Vérifiez les spécifications de câblage."
           }
         },
         {
           "text": {
             "en": "Equal-sized supply leads suggest that either connection direction is suitable.",
-            "fr": null
+            "fr": "Des fils d’alimentation de même calibre laissent croire que les deux sens de branchement conviennent."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Lead size concerns current handling. It does not show whether the accessory tolerates reversed connections.",
-            "fr": null
+            "fr": "Le calibre des fils concerne la capacité en courant. Il n’indique pas si l’accessoire tolère un branchement inversé."
           }
         }
       ],
       "explanation": {
         "en": "Suitable supply ratings do not replace a polarity check.",
-        "fr": null
+        "fr": "Des caractéristiques nominales adéquates de l’alimentation ne remplacent pas une vérification de la polarité."
       }
     }
   ]

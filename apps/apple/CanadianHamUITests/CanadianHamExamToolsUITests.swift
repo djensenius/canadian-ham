@@ -395,24 +395,41 @@ final class CanadianHamExamToolsUITests: XCTestCase {
             "-AppleLanguages", french ? "(fr)" : "(en)", "-AppleLocale", french ? "fr_CA" : "en_CA"
         ])
         defer { app.terminate() }
+        // Real bundled M5 C1 text; French is translated (TASK-96.9), so these are not English fallback.
+        let prompt = french
+            ? "Une liste de pièces exige 0,82 A. Un appareil de mesure branché sur le même accessoire indique 820 mA. Que devrait en conclure l’apprenant?"
+            : "A parts list needs 0.82 A. A meter on the same accessory reads 820 mA. What should the learner conclude?"
+        let choiceText = switch (correct, french) {
+        case (true, false): "They describe the same current."
+        case (true, true): "Elles décrivent le même courant."
+        case (false, false): "The readings differ by a factor of one hundred."
+        case (false, true): "Les lectures diffèrent d’un facteur de cent."
+        }
+        let hiddenCorrectFeedback = french ? "seule l’unité d’affichage diffère." : "so only the display unit differs."
         let answer = app.buttons[correct ? "lesson-quiz-choice-B-button" : "lesson-quiz-choice-A-button"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 10))
-        XCTAssertTrue(answer.label.contains(correct ? "They describe the same current." : "The readings differ by a factor of one hundred."))
+        XCTAssertTrue(app.staticTexts[prompt].firstMatch.exists, "The concept-check prompt must show the real \(french ? "French" : "English") text")
+        XCTAssertTrue(answer.label.contains(choiceText))
         XCTAssertFalse(app.staticTexts["lesson-quiz-feedback-status"].exists)
         XCTAssertFalse(app.staticTexts["lesson-quiz-feedback-explanation"].exists)
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "so only the display unit differs.")).firstMatch.exists)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", hiddenCorrectFeedback)).firstMatch.exists)
         scrollBackgroundUntilHittable(answer, in: app, maxSwipes: 15)
         try auditIgnoringOccludedOrMeasuredContrast(app: app)
         answer.tap()
         let status = app.staticTexts["lesson-quiz-feedback-status"].firstMatch
         XCTAssertTrue(status.waitForExistence(timeout: 5))
         let correctness = french ? "Mauvaise réponse." : "Correct."
-        let optionFeedback = correct
-            ? "820 / 1 000 = 0.82 A, so only the display unit differs."
-            : "This treats milli as a tenfold step. It is a thousandth of an ampere."
+        let optionFeedback = switch (correct, french) {
+        case (true, false): "820 / 1 000 = 0.82 A, so only the display unit differs."
+        case (true, true): "820 / 1 000 = 0,82 A; seule l’unité d’affichage diffère."
+        case (false, false): "This treats milli as a tenfold step. It is a thousandth of an ampere."
+        case (false, true): "Cette réponse traite milli comme un facteur de dix. Il s’agit d’un millième d’ampère."
+        }
         XCTAssertEqual(status.label, "\(correctness) \(optionFeedback)")
         let explanation = app.staticTexts["lesson-quiz-feedback-explanation"].firstMatch
-        XCTAssertEqual(explanation.label, "Compare values only after expressing them in the same unit.")
+        XCTAssertEqual(explanation.label, french
+            ? "Ne comparez des valeurs qu’après les avoir exprimées dans la même unité."
+            : "Compare values only after expressing them in the same unit.")
         positionConceptFeedback([status, explanation], in: app)
         XCTAssertTrue(isFullyVisible(status, in: app, requiresHittable: true))
         XCTAssertTrue(isFullyVisible(explanation, in: app, requiresHittable: true))

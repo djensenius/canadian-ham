@@ -19,171 +19,171 @@
       "id": "QZ-L-005-03-A-C1",
       "prompt": {
         "en": "A resistor in a single series string breaks internally. What happens to current in the other resistors?",
-        "fr": null
+        "fr": "Une résistance d’une chaîne en série unique se rompt à l’intérieur. Qu’arrive-t-il au courant dans les autres résistances?"
       },
       "choices": [
         {
           "text": {
             "en": "It stops throughout the string because the only path is broken.",
-            "fr": null
+            "fr": "Il s’arrête dans toute la chaîne, car le seul chemin est coupé."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Every series part is in the same path. An open part stops current in that path.",
-            "fr": null
+            "fr": "Tous les éléments en série sont dans le même chemin. Un élément ouvert arrête le courant dans ce chemin."
           }
         },
         {
           "text": {
             "en": "Only the broken part loses current; the others keep their original current.",
-            "fr": null
+            "fr": "Seul l’élément rompu perd son courant; les autres conservent leur courant d’origine."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That describes separate paths. This series string has only one path.",
-            "fr": null
+            "fr": "Cela décrit des chemins séparés. Cette chaîne en série n’a qu’un seul chemin."
           }
         },
         {
           "text": {
             "en": "It rises because one resistance has been removed.",
-            "fr": null
+            "fr": "Il augmente parce qu’une résistance a été retirée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An open is not a jumper replacing the part. It breaks the path instead.",
-            "fr": null
+            "fr": "Un circuit ouvert n’est pas un cavalier qui remplace l’élément. Il coupe plutôt le chemin."
           }
         },
         {
           "text": {
             "en": "It divides among the remaining resistors.",
-            "fr": null
+            "fr": "Il se répartit entre les résistances restantes."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The remaining resistors have no parallel branches for current to divide through.",
-            "fr": null
+            "fr": "Les résistances restantes n’ont aucune branche parallèle entre lesquelles le courant pourrait se répartir."
           }
         }
       ],
       "explanation": {
         "en": "Topology matters: a series break opens the whole loop.",
-        "fr": null
+        "fr": "La topologie compte : une coupure en série ouvre toute la boucle."
       }
     },
     {
       "id": "QZ-L-005-03-A-C2",
       "prompt": {
         "en": "A supply holds its voltage steady while a second equal resistor branch is added in parallel. How do the original branch current and total current change?",
-        "fr": null
+        "fr": "Une alimentation maintient sa tension constante pendant qu’on ajoute en parallèle une deuxième branche de résistance égale. Comment le courant de la branche d’origine et le courant total changent-ils?"
       },
       "choices": [
         {
           "text": {
             "en": "Both currents stay unchanged.",
-            "fr": null
+            "fr": "Les deux courants restent inchangés."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The original current stays unchanged, but the new branch adds its own current to the total.",
-            "fr": null
+            "fr": "Le courant d’origine reste inchangé, mais la nouvelle branche ajoute son propre courant au total."
           }
         },
         {
           "text": {
             "en": "The original branch current halves; total current stays unchanged.",
-            "fr": null
+            "fr": "Le courant de la branche d’origine diminue de moitié; le courant total reste inchangé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The supply holds the same voltage across each branch, so the original resistor still draws the same current.",
-            "fr": null
+            "fr": "L’alimentation maintient la même tension aux bornes de chaque branche; la résistance d’origine consomme donc toujours le même courant."
           }
         },
         {
           "text": {
             "en": "The original branch current stays unchanged; total current doubles.",
-            "fr": null
+            "fr": "Le courant de la branche d’origine reste inchangé; le courant total double."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Each equal branch sees the full supply voltage and draws the original branch current.",
-            "fr": null
+            "fr": "Chaque branche égale reçoit toute la tension d’alimentation et consomme le courant de la branche d’origine."
           }
         },
         {
           "text": {
             "en": "The original branch current doubles; total current doubles.",
-            "fr": null
+            "fr": "Le courant de la branche d’origine double; le courant total double."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Only the total doubles. The original branch has unchanged resistance and voltage.",
-            "fr": null
+            "fr": "Seul le total double. La branche d’origine garde la même résistance et la même tension."
           }
         }
       ],
       "explanation": {
         "en": "Adding a parallel path changes total resistance without changing the voltage of an ideal regulated supply.",
-        "fr": null
+        "fr": "L’ajout d’un chemin parallèle change la résistance totale sans changer la tension d’une alimentation régulée idéale."
       }
     },
     {
       "id": "QZ-L-005-03-A-C3",
       "prompt": {
         "en": "Four equal-resistance branches share power evenly. One resistor is rated 1 W and the other three are rated 3 W each. Which total power ceiling follows before practical margin?",
-        "fr": null
+        "fr": "Quatre branches de résistance égale se partagent la puissance également. Une résistance a une puissance nominale de 1 W et les trois autres, de 3 W chacune. Quelle puissance totale maximale en découle, avant toute marge pratique?"
       },
       "choices": [
         {
           "text": {
             "en": "10 W, by adding every nameplate rating.",
-            "fr": null
+            "fr": "10 W, en additionnant toutes les puissances nominales."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That total would put 2.5 W in each equal branch and overload the 1 W part.",
-            "fr": null
+            "fr": "Ce total mettrait 2,5 W dans chaque branche égale et surchargerait l’élément de 1 W."
           }
         },
         {
           "text": {
             "en": "4 W, because each branch reaches 1 W when the lowest-rated resistor reaches its limit.",
-            "fr": null
+            "fr": "4 W, car chaque branche atteint 1 W lorsque la résistance de plus faible puissance nominale atteint sa limite."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Equal sharing limits every branch to the weakest part's 1 W ceiling: 4 x 1 W = 4 W total.",
-            "fr": null
+            "fr": "Le partage égal limite chaque branche au plafond de 1 W de l’élément le plus faible : 4 x 1 W = 4 W au total."
           }
         },
         {
           "text": {
             "en": "12 W, by applying the largest part rating to all four branches.",
-            "fr": null
+            "fr": "12 W, en appliquant la plus grande puissance nominale aux quatre branches."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That would put 3 W in the 1 W branch. Other branches cannot lend it their unused heat rating.",
-            "fr": null
+            "fr": "Cela mettrait 3 W dans la branche de 1 W. Les autres branches ne peuvent pas lui prêter leur capacité thermique inutilisée."
           }
         },
         {
           "text": {
             "en": "3 W, because the largest individual nameplate is the whole network's rating.",
-            "fr": null
+            "fr": "3 W, car la plus grande puissance nominale individuelle est celle de tout le réseau."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The largest single rating does not set the network ceiling. At 3 W total, every branch is only at 0.75 W.",
-            "fr": null
+            "fr": "La plus grande puissance nominale individuelle ne fixe pas le plafond du réseau. À 3 W au total, chaque branche ne dissipe que 0,75 W."
           }
         }
       ],
       "explanation": {
         "en": "Use each branch's actual dissipation and rating. Summing unlike wattage labels can overstate a network's safe capability.",
-        "fr": null
+        "fr": "Utilisez la dissipation réelle et la puissance nominale de chaque branche. Additionner des puissances nominales différentes peut surestimer la capacité sécuritaire d’un réseau."
       }
     }
   ]

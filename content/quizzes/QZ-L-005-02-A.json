@@ -16,171 +16,171 @@
       "id": "QZ-L-005-02-A-C1",
       "prompt": {
         "en": "A lamp and a resistor carry the same series current. The resistor becomes warm. Which account fits?",
-        "fr": null
+        "fr": "Une lampe et une résistance sont parcourues par le même courant en série. La résistance se réchauffe. Quelle explication convient?"
       },
       "choices": [
         {
           "text": {
             "en": "Equal current means the warm resistor has almost no voltage drop.",
-            "fr": null
+            "fr": "Un courant égal signifie que la résistance chaude n’a presque aucune chute de tension."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Heating requires power. With current flowing, the resistor voltage drop accounts for energy converted to heat; warmth is not evidence of negligible voltage.",
-            "fr": null
+            "fr": "Le réchauffement exige de la puissance. Quand le courant circule, la chute de tension aux bornes de la résistance explique l’énergie convertie en chaleur; la chaleur n’indique pas une tension négligeable."
           }
         },
         {
           "text": {
             "en": "Current is unchanged through the resistor, while electrical energy becomes heat.",
-            "fr": null
+            "fr": "Le courant reste le même dans la résistance, tandis que de l’énergie électrique se transforme en chaleur."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A series path carries the same current through both parts. The voltage drop and current account for power.",
-            "fr": null
+            "fr": "Un circuit série fait passer le même courant dans les deux éléments. La chute de tension et le courant déterminent la puissance."
           }
         },
         {
           "text": {
             "en": "Equal series current means the lamp and resistor dissipate equal power.",
-            "fr": null
+            "fr": "Un courant égal en série signifie que la lampe et la résistance dissipent la même puissance."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal current does not establish equal power. Each part's voltage drop also matters in P = I x E.",
-            "fr": null
+            "fr": "Un courant égal ne garantit pas une puissance égale. La chute de tension de chaque élément compte aussi dans P = I x E."
           }
         },
         {
           "text": {
             "en": "The warmer part takes a larger share of the supply voltage because temperature alone sets that share.",
-            "fr": null
+            "fr": "L’élément le plus chaud prend une plus grande part de la tension d’alimentation, car la température seule détermine cette part."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Voltage division depends on the parts' electrical behaviour. Temperature alone does not establish which part has the larger voltage drop.",
-            "fr": null
+            "fr": "La répartition de la tension dépend du comportement électrique des éléments. La température seule ne permet pas d’établir quel élément a la plus grande chute de tension."
           }
         }
       ],
       "explanation": {
         "en": "Use current for charge flow and power for the rate of energy conversion.",
-        "fr": null
+        "fr": "Utilisez le courant pour décrire le débit des charges, et la puissance pour décrire le rythme de conversion de l’énergie."
       }
     },
     {
       "id": "QZ-L-005-02-A-C2",
       "prompt": {
         "en": "A learner divides 10.8 V by 45 and reports 0.24 ohms for a circuit drawing 45 mA. Which correction is needed?",
-        "fr": null
+        "fr": "Un apprenant divise 10,8 V par 45 et obtient 0,24 ohm pour un circuit qui consomme 45 mA. Quelle correction faut-il apporter?"
       },
       "choices": [
         {
           "text": {
             "en": "Multiply 10.8 by 45 because resistance uses E x I.",
-            "fr": null
+            "fr": "Multiplier 10,8 par 45, car la résistance utilise E x I."
           },
           "isCorrect": false,
           "feedback": {
             "en": "E x I is power when base units are used. Resistance requires E / I.",
-            "fr": null
+            "fr": "E x I donne la puissance lorsqu’on utilise les unités de base. La résistance exige E / I."
           }
         },
         {
           "text": {
             "en": "Keep 0.24 ohms because the unit prefix cancels automatically.",
-            "fr": null
+            "fr": "Garder 0,24 ohm, car le préfixe d’unité s’annule automatiquement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The prefix remains unless converted or tracked. Volts divided by milliamperes gives kilohms.",
-            "fr": null
+            "fr": "Le préfixe demeure tant qu’il n’est pas converti ou pris en compte. Des volts divisés par des milliampères donnent des kilohms."
           }
         },
         {
           "text": {
             "en": "Use 0.045 A in R = E / I, giving 240 ohms.",
-            "fr": null
+            "fr": "Utiliser 0,045 A dans R = E / I, ce qui donne 240 ohms."
           },
           "isCorrect": true,
           "feedback": {
             "en": "45 mA = 0.045 A. 10.8 / 0.045 = 240 ohms.",
-            "fr": null
+            "fr": "45 mA = 0,045 A. 10,8 / 0,045 = 240 ohms."
           }
         },
         {
           "text": {
             "en": "Use 45 000 A because milli means multiply the current by 1 000.",
-            "fr": null
+            "fr": "Utiliser 45 000 A, car milli signifie multiplier le courant par 1 000."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Milliamperes are smaller units. Convert mA to A by dividing, not multiplying.",
-            "fr": null
+            "fr": "Les milliampères sont des unités plus petites. Pour convertir des mA en A, il faut diviser, pas multiplier."
           }
         }
       ],
       "explanation": {
         "en": "The formula was chosen correctly; the missing conversion caused the wrong ohm value.",
-        "fr": null
+        "fr": "La formule était bien choisie; c’est la conversion manquante qui a donné la mauvaise valeur en ohms."
       }
     },
     {
       "id": "QZ-L-005-02-A-C3",
       "prompt": {
         "en": "A fused DC accessory works normally until its two supply wires are pinched together between the fuse and the load, so the wires touch. What explains the fuse opening?",
-        "fr": null
+        "fr": "Un accessoire CC protégé par un fusible fonctionne normalement jusqu’à ce que ses deux fils d’alimentation soient pincés ensemble entre le fusible et la charge, de sorte que les fils se touchent. Qu’est-ce qui explique que le fusible fonde?"
       },
       "choices": [
         {
           "text": {
             "en": "The new path has high resistance and stops current.",
-            "fr": null
+            "fr": "Le nouveau chemin a une résistance élevée et arrête le courant."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A high-resistance break would reduce current. Touching conductors bypass the intended load.",
-            "fr": null
+            "fr": "Une coupure à résistance élevée réduirait le courant. Des conducteurs qui se touchent contournent la charge prévue."
           }
         },
         {
           "text": {
             "en": "The fuse is primarily responding to supply voltage rather than excessive current.",
-            "fr": null
+            "fr": "Le fusible réagit surtout à la tension d’alimentation plutôt qu’à un courant excessif."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An ordinary fuse opens through excessive current and heating. The short creates the overcurrent path.",
-            "fr": null
+            "fr": "Un fusible ordinaire fond sous l’effet d’un courant excessif et de l’échauffement. Le court-circuit crée le chemin de surintensité."
           }
         },
         {
           "text": {
             "en": "The fuse opens because the intended load is now in series with more resistance.",
-            "fr": null
+            "fr": "Le fusible fond parce que la charge prévue est maintenant en série avec une résistance plus grande."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Contact between the supply wires adds a low-resistance parallel path, not a series resistance.",
-            "fr": null
+            "fr": "Le contact entre les fils d’alimentation ajoute un chemin parallèle de faible résistance, pas une résistance en série."
           }
         },
         {
           "text": {
             "en": "A low-resistance path bypasses the load and draws excessive current.",
-            "fr": null
+            "fr": "Un chemin de faible résistance contourne la charge et tire un courant excessif."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The fault is a short circuit across the supply. The fuse opens to stop that large current before the wiring overheats.",
-            "fr": null
+            "fr": "La défaillance est un court-circuit aux bornes de l’alimentation. Le fusible fond pour couper ce courant élevé avant que le câblage surchauffe."
           }
         }
       ],
       "explanation": {
         "en": "A complete intended circuit and an unintended short are different current paths.",
-        "fr": null
+        "fr": "Un circuit complet prévu et un court-circuit non voulu sont des chemins de courant différents."
       }
     }
   ]
