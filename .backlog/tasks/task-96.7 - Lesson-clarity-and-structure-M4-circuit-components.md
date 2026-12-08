@@ -1,11 +1,11 @@
 ---
 id: TASK-96.7
 title: 'Lesson clarity and structure: M4 circuit components'
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T13:24:00Z'
+updated_date: '2026-12-08T18:39:39Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m4-circuit-components is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m4-circuit-components is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -70,4 +70,12 @@ Outstanding gates unchanged: figure plan Module4 selections, and CanadianHamPrac
 Review round 2 (P2 on e02dfbf5) fix: L-004-01 LED worst case now adds low LED drop example (1.8 V with 142.5 ohms: 3.2 V / 142.5 ohms = 0.02246 A, about 22.5 mA; checked with python) and states strict check uses highest source voltage, lowest in-tolerance resistance, lowest datasheet LED forward drop, within LED and resistor ratings. Nominal 2.1 V / 150 ohm example unchanged. Source: Wikipedia Light-emitting diode (red LED forward voltage 1.63-2.03 V; forward-voltage manufacturing tolerances). Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused node tests 149/149; content-tools test 250/250; check:figures, check:hints, check:links pass; content-swift swift test (Xcode DEVELOPER_DIR) 27 tests 0 failures. No failures. Figure plan and testLessonTryItRevealFrenchLabelsAndState still outstanding.
 
 Owner explicitly chose to add missing French original quiz translations. M4 figure plan passed all four selected iOS audits: dark sample 229.007s; light part 1 221.992s, next lesson 236.998s; light part 2 198.004s; exit 0. Five-minute load at launch 9.88; peak load 102.88/45.24/27.19 (1/5/15m); artifacts /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T095721Z/. Separately, iPhone 17 Pro testLessonTryItRevealFrenchLabelsAndState passed 186.965s, 1 test / 0 failures; bundle session files/task-96.7-french-try-it.xcresult. No macOS, tvOS, visionOS or watchOS app tests were run for this content-only branch; the content Swift package passed on macOS. French quiz translations remain pending.
+
+Owner-approved French translations completed and reviewed for all M4 original concept checks. On head 61484cef7ed58d90903a60d0fdb9e6797eb0da03, pnpm typecheck/test (285 web tests), check:schemas, import:check, check:links, check:hints, check:figures, build:web and URL/CSP audit passed; content-swift macOS 27 tests passed. Vite emitted its existing chunk-size warning. Initial French web assertions failed due to whitespace normalization and were corrected; four iOS figure audits and the French Try-it state test passed, with per-test evidence in PR #1285. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests; no full Apple app suite required for this content/web-test-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across all M4 lessons and concept checks, including measurement and high-voltage safety, preserved official question text and anchors, and translated original French quiz text. Required content, web and macOS renderer checks plus targeted iOS figure and French Try-it tests passed; the earlier assertion failures and Vite warning are recorded in PR #1285.
+<!-- SECTION:FINAL_SUMMARY:END -->
