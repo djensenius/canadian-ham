@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:19Z'
-updated_date: '2026-12-08T03:33:02Z'
+updated_date: '2026-12-08T03:36:05Z'
 labels:
   - content
 dependencies: []
@@ -56,4 +56,6 @@ Checks (all pass): check-lesson-coverage 100/100; check-quizzes 37 files, 521 of
 Blocked: figure plan not run. All four M2 lessons contain figure directives, so CanadianHamLessonFiguresUITests (M2 specs L-002-01..04) via scripts/run-figure-plan-quiet.sh is required; coordinator to schedule when simulator/load gate clears.
 
 Figure selections triggered (not run; gate blocked): CanadianHamUITests/CanadianHamLessonFiguresUITests/testModule2LessonFiguresLightPart1, testModule2LessonFiguresLightPart1NextLesson, testModule2LessonFiguresLightPart2, testModule2LessonFiguresLightPart2NextLesson, testModule2LessonFigureDarkSample, via scripts/run-figure-plan-quiet.sh on iOS. Ohm's-law figure audits are not affected (no M5 change).
+
+Review fix (P2): L-002-03 'Match the priority to the danger' no longer treats emergency as universally equal to urgency. Table row is now 'Urgent'; text scopes the distress > emergency > safety ranking to the Basic exam (B-002-008-010 answer 'an emergency message'; B-002-008-002 'Urgent'; FR bank 'message d'urgence'; official text unchanged) and notes that other systems use emergency differently. Source checked: ARRL FSD-218 (1/04) defines NTS EMERGENCY precedence as 'any message having life and death urgency'. ITU Radio Regulations order distress > urgency > safety (from reference knowledge; not fetched). Life-threatening calls still come first; MAYDAY/SOS guidance and figure/text equivalent unchanged and consistent. Content commit made after this check run: originality --all 0 issues/0 stale; coverage 100/100; quizzes 37/521/92; faded+try-it 78/78; check:figures 39/39 in sync; check:hints 984; check:links pass; explanations 984/984; swift test content-swift 27 pass incl. MarkdownLessonContentTests. Figure plan still pending (same Module2 selections).
 <!-- SECTION:NOTES:END -->
