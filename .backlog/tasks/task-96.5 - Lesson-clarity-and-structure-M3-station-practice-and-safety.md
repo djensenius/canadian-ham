@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T19:37:58Z'
+updated_date: '2026-12-08T19:38:51Z'
 labels:
   - content
 dependencies: []
@@ -69,6 +69,8 @@ Owner-approved French translations completed and reviewed for all M3 original co
 Reopened before merge: final-head Copilot overview requested technical assessment. The changed text states that any voltage-dropping component converts all power to heat and implies every electrically long grounding conductor necessarily has high impedance; both require qualification. PR #1284 remains unmerged.
 
 Final Copilot technical qualifications fixed in commit 3c1c204e4442bc5861e578ba193be4bb6f3c2f7a. L-003-03: voltage-drop-times-current heating is now limited to the linear series regulator. Motors and lamps also drop voltage but turn much of that power into motion or light; the pass element does no such work, so nearly all of its (Vin - Vout) x I_load becomes heat (standard linear/LDO dissipation relation). L-003-08: a long ground wire 'can present' high RF impedance depending on frequency, length and routing, and its terminations; this matches transmission-line behaviour, where a wire near an odd quarter-wavelength is high-impedance at the far end. The electrical-code (CSA C22.1/AHJ) cautions are unchanged. The quiz EN/FR regulator and voltage-drop text was already regulator- or cable-specific, so it is unchanged. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. No Apple app tests run; the coordinator runs the targeted quiet figure plan (L-003-03 and L-003-08 figure specs affected by prose only). Task stays In Progress.
+
+Commit 17870c1d7bf0479a8d583bf75ef45da0142aa0e3: L-003-03 now says a motor or lamp 'converts some of that power into motion or light as well as heat', with no efficiency claim (incandescent lamps dissipate most of their power as heat). The linear series regulator near-all-heat statement is unchanged. Focused checks passed on the first run: coverage (Duplicate subsection coverage: none); check-quizzes M3 24; originality 0 issues; node --test 172/172; check:links and check:figures exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. No app suites run. Task stays In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
