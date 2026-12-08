@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@codex'
 created_date: '2026-12-08T02:41:03Z'
-updated_date: '2026-12-08T06:55:42Z'
+updated_date: '2026-12-08T06:55:56Z'
 labels:
   - content
 dependencies: []
@@ -21,9 +21,9 @@ Owner request 2026-12-07 (TASK-96): review the original study-aid reference shee
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 content/reference-sheet/basic.md is reviewed; formulas, units and notes are clear, accurate and follow docs/teaching-guide.md notation
-- [ ] #2 Any reference-sheet section anchors used by hints or apps still resolve
-- [ ] #3 pnpm import:check, pnpm check:hints, pnpm check:links and pnpm test pass
+- [x] #1 content/reference-sheet/basic.md is reviewed; formulas, units and notes are clear, accurate and follow docs/teaching-guide.md notation
+- [x] #2 Any reference-sheet section anchors used by hints or apps still resolve
+- [x] #3 pnpm import:check, pnpm check:hints, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
