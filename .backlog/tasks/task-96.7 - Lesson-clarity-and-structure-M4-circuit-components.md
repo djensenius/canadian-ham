@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T04:21:54Z'
+updated_date: '2026-12-08T13:24:00Z'
 labels:
   - content
 dependencies: []
@@ -39,6 +39,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. index.md: learner-facing module summary.
 6. Concept checks: QZ-L-004-02-A-C2 states the JFET stays in its conducting range; review others with minimal change.
 7. Keep every hint anchor, figure ID/alt/text equivalent and official mapping. Run focused content tests, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record results. Leave In Progress pending figure audits.
+
+Owner decision 2026-12-08: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-004-01..03-A from this branch’s final English, preserving correctness and official text. Verify completeness, run focused quiz/schema and affected tests, and preserve explicit fallback fixtures.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -66,4 +68,6 @@ Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused
 Outstanding gates unchanged: figure plan Module4 selections, and CanadianHamPracticeUITests.testLessonTryItRevealFrenchLabelsAndState (L-004-03 body changed); L-004-02 figure moved earlier and new table need renderer coverage via the figure plan.
 
 Review round 2 (P2 on e02dfbf5) fix: L-004-01 LED worst case now adds low LED drop example (1.8 V with 142.5 ohms: 3.2 V / 142.5 ohms = 0.02246 A, about 22.5 mA; checked with python) and states strict check uses highest source voltage, lowest in-tolerance resistance, lowest datasheet LED forward drop, within LED and resistor ratings. Nominal 2.1 V / 150 ohm example unchanged. Source: Wikipedia Light-emitting diode (red LED forward voltage 1.63-2.03 V; forward-voltage manufacturing tolerances). Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused node tests 149/149; content-tools test 250/250; check:figures, check:hints, check:links pass; content-swift swift test (Xcode DEVELOPER_DIR) 27 tests 0 failures. No failures. Figure plan and testLessonTryItRevealFrenchLabelsAndState still outstanding.
+
+Owner explicitly chose to add missing French original quiz translations. M4 figure plan passed all four selected iOS audits: dark sample 229.007s; light part 1 221.992s, next lesson 236.998s; light part 2 198.004s; exit 0. Five-minute load at launch 9.88; peak load 102.88/45.24/27.19 (1/5/15m); artifacts /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T095721Z/. Separately, iPhone 17 Pro testLessonTryItRevealFrenchLabelsAndState passed 186.965s, 1 test / 0 failures; bundle session files/task-96.7-french-try-it.xcresult. No macOS, tvOS, visionOS or watchOS app tests were run for this content-only branch; the content Swift package passed on macOS. French quiz translations remain pending.
 <!-- SECTION:NOTES:END -->
