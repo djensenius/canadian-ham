@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T03:07:56Z'
+updated_date: '2026-12-08T03:14:17Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m1-regulations-policies is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #1 Every lesson in content/lessons/m1-regulations-policies is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
 - [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -57,6 +57,14 @@ Main changes per lesson:
 Checks (commit 934cd154 content): pnpm typecheck pass; pnpm test pass (250/250, 23/23, 127/127, 283/283); pnpm check:schemas 61 pass 0 fail; pnpm import:check exit 0; check:links OK; check:hints 984 files; check:figures pass (39 SVG); lesson coverage 100/100; check:quizzes 37 files/521 refs; check:explanations 984/984; check:lesson-originality:all 0 issues, 0 stale allowlist; swift test content-swift 27 tests 0 failures. xbuild iOS (iPhone 17; iPhone 17 Pro sim not installed) -only-testing CanadianHamExamToolsUITests testM1QuizRoundsFrenchLargestTypeLightAndFullAccessibilityAudits passed (226 s) and testM1QuizRoundsLightAndFullAccessibilityAudits passed (189 s). Facts checked against questions.json B-001-003-005/006, 005-001, 006-005/006, 007-003, 011-010, 017/018/019, 023-001, 024-008/010.
 
 Reopened after internal review REQUEST CHANGES on 0e8820d7: legacy anchor aliases, Act/standards relationship consistency with figure, taught-facts doc section refs, QZ-L-001-02 round-flow test coverage.
+
+Review fixes (commit b100cf01):
+1. Legacy anchor: only one heading anchor was retired (L-001-04 reference-facts-automatic-signals-still-need-clean-control; L-001-02's both-sides anchor still exists, L-001-01's new ### adds an anchor). Apple has no persisted/inbound section routes (LearnRoute is not persisted; anchors come only from current hints and a test launch argument), so the alias lives in the web router: apps/web/src/data/lessons.ts legacyLessonSectionAnchors + resolveLessonSectionAnchor, used for currentLessonAnchor in App.tsx. No raw HTML in Markdown. Tests: data/lessons.test.ts (alias targets are live headings, retired keys are not) and App.test.tsx old-hash-focuses-renamed-heading (verified it fails without the resolver).
+2. L-001-01 authority intro now describes top-down layers (Act -> Regulations, which define the service and require ISED operating standards -> RBR-4 -> certificate and call sign), matching the stacked figure and its text equivalent; basis: Radiocommunication Regulations amateur conditions reflected in B-001-006-005 options (comply with RBR-4, maintain to ISED performance standards). Figure unchanged.
+3. docs/lesson-review/m1-principles-taught-facts.md: the six 'Amateur service boundaries' baseline rows now point to reference-facts-amateur-permission-covers-only-the-amateur-service.
+4. App.test.tsx adds a QZ-L-001-02 walk: checks round 1 = six B-001-005 items and round 2 = six B-001-006 items with headings/checkpoints, leaves mid-round 2 to L-001-01 and resumes at the same question, completes any review round and submits exactly one attempt covering all 40 official IDs.
+Checks: pnpm typecheck pass; pnpm test first run had 1 failure in an unchanged timing test (App accessibility and flows > announces timer start, pause, and resume) under host load average ~208; it passed alone and the full web suite rerun passed 287/287 (flaky, unrelated); other pnpm test packages 250/250, 23/23, 127/127. Targeted new web tests 4/4. pnpm build:web pass; web audit:urls 'dist URL and CSP audit passed'; check:schemas 61/0; import:check exit 0; check:links OK; check:hints 984; check:figures pass; coverage 100/100; quizzes 521 refs; originality 0 issues/0 stale; swift test content-swift 27 tests 0 failures.
+Blocked: M1 figure plan (CanadianHamLessonFiguresUITests testModule1LessonFiguresLightPart1/Part1NextLesson/Part2/Part3/Part4/Part4NextLesson and testModule1LessonFigureDarkSample) is triggered because all six M1 lesson Markdown files with figure directives changed (directive blocks unchanged). scripts/run-figure-plan-quiet.sh hard-codes 'iPhone 17 Pro', which is not installed on this host (only 'iPhone 17' exists), and host load averages were 208-311 so the quiet gate would not start anyway. Not run; did not create simulators or edit the script.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
