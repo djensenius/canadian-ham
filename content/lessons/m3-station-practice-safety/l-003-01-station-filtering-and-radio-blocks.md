@@ -52,7 +52,7 @@ Follow the chain one block at a time, starting at the transceiver.
 
 A low-pass filter passes the wanted HF signal and reduces higher-frequency harmonics. Harmonics are unwanted signals at whole-number multiples of the intended frequency. The filter belongs close to the output stage that can make or amplify those harmonics.
 
-SWR means standing wave ratio. It is a reading of how well the line and antenna match, based on the forward wave and the reflected wave on the transmission line. The SWR meter reports the match; it does not fix the match.
+SWR means standing wave ratio. An SWR meter compares the forward wave with the reflected wave at the point where it is inserted, so it reports the match at that point. It measures the match; it does not fix it. In this chain the meter sits before the tuner, so it shows the load the tuner presents to the transmitter. A 1:1 reading there does not prove the antenna is matched to its feedline: high SWR can remain on the feedline between the tuner and the antenna (see L-006-02).
 
 An antenna tuner transforms impedance. In plain terms, it makes the antenna system look like the load the transmitter was designed to feed, so the transmitter sees a safer load. It can let a transmitter load into an antenna on a band the antenna was not designed for, within the antenna system's limits. It does not remove harmonics. Antenna impedance changes with frequency, so you may need to readjust the tuner after moving to a new frequency.
 
@@ -261,7 +261,7 @@ Description: Draw a brush-style station chain across the top: transceiver or amp
 
 - Draw station equipment as signal-flow blocks.
 - A low-pass filter belongs close to the final RF source.
-- An SWR meter measures match; a tuner transforms impedance; a dummy load absorbs RF as heat.
+- An SWR meter measures the match where it is inserted; a tuner transforms impedance; a dummy load absorbs RF as heat.
 - In an FM transmitter, speech changes oscillator frequency through the modulator.
 - A superheterodyne receiver converts the selected RF signal to an IF for stable filtering and gain.
 - The RF amplifier, mixer, local oscillator, IF filter, IF amplifier, detector, and AF amplifier each solve a different receive problem.
