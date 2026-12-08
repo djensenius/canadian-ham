@@ -1,11 +1,11 @@
 ---
 id: TASK-96.5
 title: 'Lesson clarity and structure: M3 station practice and safety'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T18:38:44Z'
+updated_date: '2026-12-08T19:36:22Z'
 labels:
   - content
 dependencies: []
@@ -40,6 +40,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 6. Commit; leave In Progress pending the figure-plan audit.
 
 Owner decision 2026-12-08 supersedes step 4: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-003-01..08-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
+
+Final Copilot review identified two technical qualifications: scope voltage-times-current heating to the resistive/linear-regulator case and qualify RF ground-conductor impedance as frequency and geometry dependent. Verify against sources, run focused checks and rerun affected figure audits before finalization.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -63,6 +65,8 @@ M3 iOS quiet figure plan passed all nine selected audits, exit 0: dark sample 20
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
 
 Owner-approved French translations completed and reviewed for all M3 original concept checks. On head 8599cbc440a69df11756122253cd8f2f7c9fc660, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. All nine M3 figure audits passed with per-test evidence in PR #1284. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
+
+Reopened before merge: final-head Copilot overview requested technical assessment. The changed text states that any voltage-dropping component converts all power to heat and implies every electrically long grounding conductor necessarily has high impedance; both require qualification. PR #1284 remains unmerged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
