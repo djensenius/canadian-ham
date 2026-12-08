@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:19Z'
-updated_date: '2026-12-08T03:32:53Z'
+updated_date: '2026-12-08T03:33:02Z'
 labels:
   - content
 dependencies: []
@@ -54,4 +54,6 @@ Per lesson:
 Quizzes (EN; FR is null for all M2 concept checks, so no FR text was present to review; translating is out of scope): QZ-L-002-01-A C1 prompt split into short sentences; C3 prompt clarified. QZ-L-002-03-A C1 prompt ('relay stations', 'next station in the relay chain'), correct choice and its feedback clarified. QZ-L-002-04-A C2 reciprocal-distractor feedback now describes reciprocal as half a turn from the same centre (as for long path), removing the reversed-path ambiguity. QZ-L-002-02-A reviewed, no change needed. Official IDs 44/33/11/11 unchanged.
 Checks (all pass): check-lesson-coverage 100/100; check-quizzes 37 files, 521 official refs, 92 concept checks; check-lesson-originality --all 0 issues, 0 stale; check-explanations 984/984; faded-practice + try-it tests 78/78; pnpm check:hints 984 files; pnpm check:figures 39 SVG/39 refs in sync; pnpm check:links; pnpm check:schemas 61 pass; pnpm import:check verified; pnpm test:watch-alphabet-reference 26/26; pnpm typecheck exit 0; pnpm test exit 0 (250, 23, 127, 283 tests pass); swift test packages/content-swift 27 XCTest pass incl. MarkdownLessonContentTests. Originality checker flagged two intermediate drafts (numeric reuse with B-002-001-011 and B-002-006-008); both were reworded before commit, no allowlist change.
 Blocked: figure plan not run. All four M2 lessons contain figure directives, so CanadianHamLessonFiguresUITests (M2 specs L-002-01..04) via scripts/run-figure-plan-quiet.sh is required; coordinator to schedule when simulator/load gate clears.
+
+Figure selections triggered (not run; gate blocked): CanadianHamUITests/CanadianHamLessonFiguresUITests/testModule2LessonFiguresLightPart1, testModule2LessonFiguresLightPart1NextLesson, testModule2LessonFiguresLightPart2, testModule2LessonFiguresLightPart2NextLesson, testModule2LessonFigureDarkSample, via scripts/run-figure-plan-quiet.sh on iOS. Ohm's-law figure audits are not affected (no M5 change).
 <!-- SECTION:NOTES:END -->
