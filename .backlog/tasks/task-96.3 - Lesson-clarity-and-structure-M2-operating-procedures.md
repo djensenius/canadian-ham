@@ -1,9 +1,11 @@
 ---
 id: TASK-96.3
 title: 'Lesson clarity and structure: M2 operating procedures'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-08T02:40:19Z'
+updated_date: '2026-12-08T03:24:03Z'
 labels:
   - content
 dependencies: []
