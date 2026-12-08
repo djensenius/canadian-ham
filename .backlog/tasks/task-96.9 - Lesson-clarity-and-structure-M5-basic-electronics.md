@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T04:42:53Z'
+updated_date: '2026-12-08T04:57:56Z'
 labels:
   - content
 dependencies: []
@@ -52,4 +52,6 @@ Blocked: figure gate not run (missing iPhone 17 Pro simulator, host load). Trigg
 Review fixes commit dc116ab5f38745c300917c266b71db8002798bdc: L-005-06 VA vs real power and power factor, resistive-load qualifiers on transformer worked examples and Try-it 1; L-005-03 dummy-load guidance (stray reactance depends on construction and frequency; maker RF, frequency-range, power and duty ratings). Sources: OpenStax University Physics Vol 2 §15.4 (power factor cos phi), EEPower resistor inductance (all real resistors have construction-dependent parasitic inductance, significant at high frequency). Checks all pass first run: coverage 100/100; originality 0 issues 0 stale; focused content tests 172/172; check-quizzes 37/92; check:hints, check:links, check:figures, check:schemas exit 0; content-swift 27 XCTests 0 failures. Figure gate still blocked; same selections as before.
 
 Re-review low fix commit be51ebdc5548478bc9e5d9ad32f869ea7b8e9d17: L-005-03 dummy load now matches the transmitter's design impedance, usually 50 ohms. Checks all pass first run: coverage 100/100; originality 0 issues/0 stale; focused content tests 172/172; check-quizzes 37/92; check:hints, check:links, check:figures, check:schemas exit 0; content-swift 27 XCTests 0 failures. Figure gate still blocked.
+
+Review fix (commit 7b05283b611adfcfac1a18f63f8e988f3cce97bf): restored L-005-01 headings 'Faded practice/Check your work: finish a label power check' (8.0 V x 2 200 mA = 17.6 W) as a signposted optional lesson 2 preview so legacy #faded-practice-finish-a-label-power-check and #check-your-work-finish-a-label-power-check links resolve; no web alias added, avoiding conflict with TASK-96.1's unmerged alias code. New MarkdownContent.test.tsx test pins both anchors (failed against prior lesson text, passes now). L-005-02 now says the Basic limit applies to final-stage DC input when expressed as DC input, noting SSB PEP and non-SSB carrier-power alternatives (docs/exam-facts.md, RBR-4 s.10). Checks: web MarkdownContent 40/40; content-tools focused 172/172; originality 0 issues; coverage 100/100; check-quizzes 521 refs/92 checks; check:hints/links/figures/schemas pass; typecheck pass; pnpm test pass (250, 23, 127, 284; 0 fail); import:check pass; content-swift 27 tests 0 failures. Figure plan and Ohm's-law audits still not run (blocked); task stays In Progress.
 <!-- SECTION:NOTES:END -->
