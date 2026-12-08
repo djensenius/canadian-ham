@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-08T21:31:53Z'
+updated_date: '2026-12-08T21:45:19Z'
 labels:
   - content
 dependencies:
@@ -60,4 +60,6 @@ Review round 1 fixes, commit 479ed73826631ad6312da48423eb56930b4c9d0b:
 - Kept the removal of the b-007-006-005 reference-sheet pointer, as the reviewer agreed.
 Sources: Wikipedia Sporadic E propagation (single Es cloud 800-2200 km), Tropospheric propagation (ducting beyond 1600 km), Ionosphere (plasma refractive index < 1, frequency-dependent), plus standard plasma physics (v_group = c*n < c).
 Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; check:schemas 61/61; check:hints 984 OK; self-test passed; all explanations 984/984; content-tools test 251/251. No Apple lanes or swift test run.
+
+Review round 2, commit ff4c508f5fdea1a3669f4f4caece082f21fac798: b-007-004-010 idx1 and idx3 no longer say 'slight'. The phase (crest) speed in the ionosphere exceeds c and sets a longer local wavelength, which can become much longer near the turning height. The group (energy and information) speed is below c and drops sharply near the turning height. Transmitted frequency is unchanged, and the wavelength returns to the original in air; the lasting shared change is polarization. Basis: cold-plasma relation n^2 = 1 - fN^2/f^2 (n < 1), v_phase = c/n, v_group = c*n, v_phase*v_group = c^2 (standard ionospheric radio texts, for example Davies, Ionospheric Radio; Wikipedia Ionosphere confirms n < 1 and frequency dependence). Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; all explanations 984/984; check:schemas 61/61; content-tools test 251/251. No Apple or swift lanes run.
 <!-- SECTION:NOTES:END -->
