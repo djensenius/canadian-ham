@@ -1,11 +1,11 @@
 ---
 id: TASK-96.1
 title: 'Lesson clarity and structure: M1 regulations and policies'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T02:54:30Z'
+updated_date: '2026-12-08T03:05:24Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m1-regulations-policies is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m1-regulations-policies is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -53,4 +53,12 @@ Main changes per lesson:
 - index.md: learner-facing module intro.
 - Quizzes: QZ-L-001-02 gains a round 2 for the new section (5 rounds); QZ-L-001-04 round 5 renamed; all 25 M1 FR round titles use U+00A0 before ':' and ISED 'compétences' wording; conceptChecks remain [] (M1 policy).
 - Anchors: reference-facts-both-sides-need-authority (B-001-006 only) -> reference-facts-amateur-permission-covers-only-the-amateur-service; reference-facts-automatic-signals-still-need-clean-control -> reference-facts-repeaters-and-signal-quality. Updated quizzes, 14 hint lessonLinks, m1-principles.test.ts mapping, docs/lesson-review/m1-principles-taught-facts.md; no explanations/apps/web references. Apple UI test FR title literal updated to U+00A0.
+
+Checks (commit 934cd154 content): pnpm typecheck pass; pnpm test pass (250/250, 23/23, 127/127, 283/283); pnpm check:schemas 61 pass 0 fail; pnpm import:check exit 0; check:links OK; check:hints 984 files; check:figures pass (39 SVG); lesson coverage 100/100; check:quizzes 37 files/521 refs; check:explanations 984/984; check:lesson-originality:all 0 issues, 0 stale allowlist; swift test content-swift 27 tests 0 failures. xbuild iOS (iPhone 17; iPhone 17 Pro sim not installed) -only-testing CanadianHamExamToolsUITests testM1QuizRoundsFrenchLargestTypeLightAndFullAccessibilityAudits passed (226 s) and testM1QuizRoundsLightAndFullAccessibilityAudits passed (189 s). Facts checked against questions.json B-001-003-005/006, 005-001, 006-005/006, 007-003, 011-010, 017/018/019, 023-001, 024-008/010.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Deeper clarity and structure pass over all six M1 lessons and index. Split L-001-02's authority section so service-scope facts have their own section and quiz round; renamed L-001-04's last section to 'Repeaters and signal quality'; split crowded tables (L-001-01 exam arrangements and enforcement, L-001-05 visit arrangements); defined power quantities, land-use authority and proponent before use; taught missing true facts from bank options (suspension grounds, occupant duty, RBR-4 compliance and maintenance, courtesy, siting duties, Safety Code 6 quantities). FR round titles now use U+00A0 before ':' and ISED 'compétences'. All anchors updated in quizzes, hints, tests and the M1 taught-facts audit; Apple UI test literal updated and the targeted M1 round UI tests pass. Risks: QZ-L-001-02 now has 5 rounds (saved in-progress round state for that quiz may reset); full iOS suite left for the merge batch.
+<!-- SECTION:FINAL_SUMMARY:END -->
