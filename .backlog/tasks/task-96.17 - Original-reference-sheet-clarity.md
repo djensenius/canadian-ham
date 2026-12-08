@@ -1,11 +1,11 @@
 ---
 id: TASK-96.17
 title: Original reference sheet clarity
-status: In Progress
+status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-08T02:41:03Z'
-updated_date: '2026-12-08T06:55:56Z'
+updated_date: '2026-12-08T06:56:00Z'
 labels:
   - content
 dependencies: []
@@ -48,3 +48,31 @@ Targeted iPhone 17 Pro run (coordinator, PR #1290) failed deterministically in b
 
 Targeted iPhone 17 Pro results on head 0050b3fc4bb8c08023f9a252d6c301e817adcc27 (run by the coordinator), with the existing accessibility audits included: CanadianHamExamToolsUITests/testMockExamOfficialReferenceSheetDarkPreservesPausedExam PASSED (222.999 s); CanadianHamExamToolsUITests/testMockExamOfficialReferenceSheetLightPreservesRunningExam PASSED (215.999 s). Result bundle: session files/task-96.17-reference-ui-repair.xcresult. These follow the deterministic NSInternalInconsistencyException failures on the previous head (128-character query limit) and the exact label predicate fix in 956202949fa978b8a1d062de2d9d99cb91374dd6. PR body approval marker: Test-guard-approved: owner decision 2026-12-08. AC verification (read-only, no new runs): git diff 027edfd5..HEAD shows no heading-line changes in basic.md and no changes under content/reference or content/hints; non-Backlog changes are limited to basic.md, check-reference-sheet.ts and its test, and one UI assertion. The pnpm checks (import:check, check:hints, check:links, pnpm test exit 0) ran at b0d1663; later commits change only one Swift UI assertion, and import:check plus the 8/8 reference-sheet tests were rerun at 9562029.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed and clarified the original study-aid sheet (content/reference-sheet/basic.md); the official ISED reference was not touched.
+
+Changes:
+- Symbols and units are defined (E, I, R, P, λ, f).
+- Ohm's law and power apply to DC or purely resistive AC, using RMS values (P = I x E gives average power, not peak).
+- Parallel resistance: take the reciprocal of the summed reciprocals; the two-resistor shortcut is pair-only; the series/parallel sanity checks need two or more resistors, each above zero ohms.
+- dB: these are power ratios; 10 dB is exact, 3 dB steps are approximate and the error accumulates; doubling voltage is about +6 dB.
+- 300 / f is rounded; 143 / f is the total dipole first cut, not each leg.
+- Prefixes: M/m are case-sensitive, and the table skips nano between micro and pico.
+- Resistor colour code: reading direction, and nominal value versus tolerance, with a worked example.
+- The disclaimer no longer claims the exam provides the sheet; it now follows RIC-1 s7.2 (closed book; only the ISED-approved sheet may be used). check-reference-sheet.ts enforces this, with 2 new focused tests. The coupled iOS UI assertion uses an exact label predicate.
+
+All headings and anchors, hint keys and the 34 checked formula strings are unchanged.
+
+Verification:
+- pnpm import:check, check:hints (984 files), check:links, typecheck, check:schemas 61/61 and pnpm test (exit 0) pass.
+- Reference-sheet tests: 8/8.
+- Test guard passes with "Test-guard-approved: owner decision 2026-12-08".
+- iPhone 17 Pro targeted tests on 0050b3fc: testMockExamOfficialReferenceSheetDarkPreservesPausedExam PASSED (222.999 s) and testMockExamOfficialReferenceSheetLightPreservesRunningExam PASSED (215.999 s), audits included. These follow earlier deterministic failures caused by the 128-character query limit.
+
+Pending: the full Apple merge-batch suites (iOS, plus any other platform the coordinator counts as changed) run in the merge train, not here.
+
+Follow-up candidates (not created): the same "exam provides/gives the sheet" claim remains in docs/requirements.md:299/303, StudyViews.swift:1284 with its string-catalogue entry, and apps/apple/README.md:69/71.
+<!-- SECTION:FINAL_SUMMARY:END -->
