@@ -1,11 +1,11 @@
 ---
 id: TASK-96.15
 title: 'Lesson clarity and structure: M8 interference and suppression'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T13:39:20Z'
+updated_date: '2026-12-08T18:43:17Z'
 labels:
   - content
 dependencies: []
@@ -23,7 +23,7 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 <!-- AC:BEGIN -->
 - [x] #1 Every lesson in content/lessons/m8-interference-suppression is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
 - [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
 - [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
 - [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
 - [x] #6 Notes list the main changes per lesson
@@ -62,4 +62,12 @@ Review round 3 fix (commit c0825410c2eee810aedf130c3a30785841997cb7): L-008-02 s
 PR #1289 Copilot fix (commit c4469c2a731d5987e7b01741c694c6e5e3725391): L-008-01 observation table and audio-rectification clue now say volume-independent interference points to detection after the volume control or in a stage that bypasses it (amplifier input, speaker lead), not outside the audio path. Checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test exit 0; content-swift 27 tests 0 failures. Module 8 figure-plan audits pending; AC3 FR not authorized.
 
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
+
+Owner-approved French translations completed and reviewed for all M8 original concept checks. On head 4187f398c8ed4607d0429ecf5eeaebf884a71c54, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. Three quiet iOS figure audits passed; per-test results in PR #1289. Existing tests do not specifically verify M8 table layout or scrolling at small screen sizes. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across both M8 interference lessons and concept checks, including diagnostic clues, emissions and safe troubleshooting; preserved official question text and anchors and translated original French quiz text. Required content and macOS renderer checks plus targeted iOS figure audits passed; per-test details and the M8 small-screen table coverage limitation are recorded in PR #1289.
+<!-- SECTION:FINAL_SUMMARY:END -->
