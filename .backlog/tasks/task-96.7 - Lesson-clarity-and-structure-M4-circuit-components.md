@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T03:57:30Z'
+updated_date: '2026-12-08T04:03:12Z'
 labels:
   - content
 dependencies: []
@@ -45,4 +45,14 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 <!-- SECTION:NOTES:BEGIN -->
 Baseline before edits (worktree at 027edfd5): check-lesson-originality --all 0 issues; coverage 100/100; quizzes 37 files/92 concept checks OK; check-hints 984 OK.
+
+Readability pass done (EN only, fr:null kept, no anchors renamed, figure alt/text equivalents byte-identical, official ISED text untouched).
+L-004-01: gain as ratio/dB and attenuator loss; feedback rewritten (negative vs positive, two oscillation conditions: in-phase return and loop gain >= 1, growth limited by stage, oscillator vs accidental oscillation, effects); diode threshold ~0.6-0.7 V Si, symbol description; rectifier half-cycle/pulsating DC/filter capacitor; E12 explained; hum Try-it now gives setup and says ripple is the most likely cause, check wiring/grounding if hum remains.
+L-004-02: new 'Three active devices at a glance' table and control-terminals figure moved before NPN arrow text; NPN/PNP layers and polarity; clearer terminal roles and bias/active region; relay flyback diode orientation and turn-off behaviour; JFET reverse bias and cut-off; heated cathode; tube caution: unplug, bleeder may fail or be slow so don't rely on it, discharge per service procedure with an insulated tool, verify with a meter, leave to trained people; added common mistake.
+L-004-03: Tolerance ranges section moved before worked examples, percentage-to-fraction step; ohmmeter advice (loose part, fingers off tips; in circuit: power off/unplug/discharge, lift one lead because parallel paths lower the reading).
+index.md: learner-facing summary replaces author instruction.
+Quizzes: QZ-L-004-02-A-C2 prompt says the JFET keeps conducting at both settings, short of cut-off; QZ-L-004-03-A-C2 says measured out of circuit. Other checks reviewed, unchanged.
+Sources: Barkhausen criterion (TI Op Amps for Everyone via Wikipedia); flyback diode (Wikipedia citing Herrick/Wilcher); JFET V_GS(off) device spread (J308 -1 to -6.5 V); CCOHS lockout (CSA Z460-20) discharge and verify; Fluke resistance measurement guide; existing M3 bleeder guidance.
+Checks: originality --all 0 issues (15 allow-listed, 0 stale); coverage 100/100; quizzes 37 files/521 refs/92 checks; focused node tests 149 pass after one failure (first C2 wording 'not cut off' tripped the NOT-prompt rule in lesson-faded-practice.test.ts; reworded; this was a real content failure, not flakiness); pnpm typecheck pass (pnpm auto-installed deps); pnpm test exit 0; check:schemas, import:check, check:hints, check:links, check:figures all exit 0; swift test content-swift failed under CommandLineTools (no XCTest module, environment), passed with DEVELOPER_DIR=Xcode: 27 tests 0 failures incl MarkdownLessonContentTests.
+Blocked: figure plan not run (no iPhone 17 Pro simulator, host load). Triggered: CanadianHamLessonFiguresUITests testModule4LessonFiguresLightPart1, testModule4LessonFiguresLightPart1NextLesson, testModule4LessonFiguresLightPart2, testModule4LessonFigureDarkSample; also affected: CanadianHamPracticeUITests testLessonTryItRevealFrenchLabelsAndState (L-004-03 Try-it).
 <!-- SECTION:NOTES:END -->
