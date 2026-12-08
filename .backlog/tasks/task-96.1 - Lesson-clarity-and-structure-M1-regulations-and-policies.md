@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T03:21:18Z'
+updated_date: '2026-12-08T03:23:00Z'
 labels:
   - content
 dependencies: []
@@ -67,6 +67,8 @@ Checks: pnpm typecheck pass; pnpm test first run had 1 failure in an unchanged t
 Blocked: M1 figure plan (CanadianHamLessonFiguresUITests testModule1LessonFiguresLightPart1/Part1NextLesson/Part2/Part3/Part4/Part4NextLesson and testModule1LessonFigureDarkSample) is triggered because all six M1 lesson Markdown files with figure directives changed (directive blocks unchanged). scripts/run-figure-plan-quiet.sh hard-codes 'iPhone 17 Pro', which is not installed on this host (only 'iPhone 17' exists), and host load averages were 208-311 so the quiet gate would not start anyway. Not run; did not create simulators or edit the script.
 
 Review round 2 fixes (eb5be760c0135fc61d183e43b812c3c766165b4d): (1) Verified Radiocommunication Act s. 5(2) on laws-lois.justice.gc.ca: (b) written notice plus a reasonable opportunity to make representations for contravention/misrepresentation; (c) written notice only for unpaid fees or interest; consent route in (a). L-001-01 enforcement row now states this; taught-facts doc updated. B-001-003-005 keyed answer unaffected. (2) Web: LessonPage section-focus effect now also depends on the raw route hash (targetFocusKey), so history moves between the legacy L-001-04 alias and its current anchor refocus the section after route focus moves to main. New App tests cover back/forward between old and current hashes and a same-lesson hint jump from the old link; both fail without the fix and pass with it. Checks: pnpm typecheck, check:schemas (2071 targets), import:check, check:links, check:hints (984), check:figures, lesson coverage 100/100, originality 0 issues, check:quizzes 37 files, build:web + audit:urls passed, content-swift swift test 27 tests 0 failures. pnpm test: first run had 1 failure in the unrelated 'keeps helped state across the lesson link in review-later mode' (1097 ms waitFor timeout at load avg ~170); it passed alone 3/3 and on full reruns (web 289/289, pnpm test exit 0). Treated as flaky under load, not clean evidence. Figure-plan audit still blocked; status stays In Progress.
+
+Review round 3 fix (45c353bdcfdd9d42cbcb09614741851e8017468d): re-verified Radiocommunication Act s. 5(2)(c) on laws-lois.justice.gc.ca (written notice without representations 'where the holder has failed to comply with a request to pay fees or interest due under paragraph 6(1)(l)'). L-001-01 suspension row now says written notice alone suffices if the holder has not paid fees or interest after a request to pay; consent exception kept; taught-facts doc matched. Checks: lesson coverage 100/100, originality 0 issues, check:quizzes 37 files, check:links verified, check:schemas 2071 targets, m1-principles test 10 pass 0 fail, content-swift swift test 27 tests 0 failures. Figure audit still blocked; status stays In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
