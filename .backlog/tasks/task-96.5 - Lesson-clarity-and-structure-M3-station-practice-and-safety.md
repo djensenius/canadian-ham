@@ -1,11 +1,11 @@
 ---
 id: TASK-96.5
 title: 'Lesson clarity and structure: M3 station practice and safety'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T13:17:46Z'
+updated_date: '2026-12-08T18:38:44Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m3-station-practice-safety is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m3-station-practice-safety is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -61,4 +61,12 @@ Copilot PR #1284 finding (thread PRRT_kwDOUxZq_M7BAFHf) fixed in commit ad9028d1
 M3 iOS quiet figure plan passed all nine selected audits, exit 0: dark sample 204.993s; light part 1 201.000s, next lesson 200.992s; part 2 189.001s, next 183.002s; part 3 197.996s, next 180.007s; part 4 203.991s, next 210.005s. Five-minute load at launch 4.03; peak load 122.22/50.97/28.23 (1/5/15m). Artifacts: /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T091926Z/summary.txt and figures.xcresult. No macOS, tvOS, visionOS or watchOS app tests were run for this content-only branch; the content Swift package passed on macOS. AC3 remains unchecked because French concept-check text is null and translation was not authorized; task stays In Progress.
 
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
+
+Owner-approved French translations completed and reviewed for all M3 original concept checks. On head 8599cbc440a69df11756122253cd8f2f7c9fc660, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. All nine M3 figure audits passed with per-test evidence in PR #1284. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across all M3 lessons and concept checks, including station safety and Canadian operating rules, preserved official question text and anchors, and translated original French quiz text. Required content and macOS renderer checks and nine targeted iOS figure audits passed; details are recorded in PR #1284.
+<!-- SECTION:FINAL_SUMMARY:END -->
