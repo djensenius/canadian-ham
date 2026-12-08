@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T14:52:02Z'
+updated_date: '2026-12-08T15:49:35Z'
 labels:
   - content
 dependencies: []
@@ -60,4 +60,6 @@ Review fix (commit 7b05283b611adfcfac1a18f63f8e988f3cce97bf): restored L-005-01 
 Owner decision: translate missing French original lesson quiz fields. M5 figure run: 8/9 passed; testModule5LessonFiguresLightPart4 timed out with accessibilityAudit Code=-56 after 236.981s; isolated quiet rerun passed in 226.017s. Peak loads 122.99/58.63/47.38 and 101.06/47.40/27.86. Cause unproven; linked to #1257. Details and artifact locations in #1286. Outstanding: text-equivalent figure audit and L-005-04 Try-it audit.
 
 French concept checks commit e295c2eb4e7ed6bff043a0221730a8ea2fce133a: translated all 170 null FR fields (17 checks: prompt, 4 choices, 4 feedback, explanation) in QZ-L-005-01..06-A per docs/french-style.md and official ISED French terms (exactitude, fidélité de mesure (précision), résolution, condensateur de filtrage, unités S, CC); IDs/answers/EN unchanged. CanadianHamExamToolsUITests French concept-option light/dark tests now assert real French prompt, choice A, feedback and explanation (audits, handlers, method names unchanged); LocalizationCatalogTests fallback fixture untouched. Checks (first run, no failures): check-quizzes 37 files/521 refs/92 checks; originality --all 0 issues/0 stale; coverage 100/100; check-quizzes+faded-practice tests 84/84; content-tools 250/250; web 284/284; check:schemas 61/61; typecheck, import:check, check:hints exit 0; test guard passed; swiftc -parse OK. Not run (coordinator Apple lane): the two French UI tests, content-swift swift test.
+
+Fix commit b0964c0ee5fb6f7807e14847d1d8212de64d264c: QZ-L-005-03-A-C1 FR feedback now uses plural 'branches parallèles' so 'lesquelles' agrees (Copilot #1286). French concept-option UI tests failed at line 411 (prompt over XCTest 128-char identifier subscript limit; dark 129.003s, light 128.993s; English correct, Try-it and wheel tests passed); the prompt check now uses exact NSPredicate label == prompt; assertion and audits unchanged. Checks: check-quizzes 37/521/92; check-quizzes tests 23/23; originality 0 issues/0 stale; check:schemas 61/61; swiftc -parse OK; test guard passed (HEAD~1..HEAD and 8acf7e76..HEAD). Outstanding: rerun the two French UI tests on iOS.
 <!-- SECTION:NOTES:END -->
