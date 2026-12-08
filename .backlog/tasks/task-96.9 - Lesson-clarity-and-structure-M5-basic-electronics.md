@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T04:09:25Z'
+updated_date: '2026-12-08T04:20:34Z'
 labels:
   - content
 dependencies: []
@@ -39,3 +39,13 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. Run focused content tests, coverage/quiz/originality, pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures, swift test in packages/content-swift.
 6. Commit, record notes; keep In Progress while figure plan blocked.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit 0db843f3a385116cbb739645e3b793782f45dd42 on task-96.9-m5-lesson-clarity.
+Per lesson: L-005-01 charger example now a units-only label read (no power duplication with L-005-02), faded practice converts mA to A; memory-trick limit clarified; conductor/semiconductor/carbon split; voltage analogy moved into voltage drop; series drops add to supply; coax repetition trimmed. L-005-02 explains wheel forms, defines E12 and continuity test, separates whole-radio supply power from final-stage DC input (no 250 W number). L-005-03 parallel examples reordered (equal cases, then product-over-sum, then unequal), current-sharing steps shown, Ah/Wh defined first, battery pairing safety added, divider formula before example with ideal-source and loading explanation, power-sharing conditions, power section reordered, non-inductive dummy-load resistors. L-005-04 cycle, LF/MF/HF/VHF ranges, wavelength reason, harmonic example, dB section restructured with new S-meter subsection and stable-path assumption, worked formulas 10-3 and -10+3. L-005-05 steady-DC behaviour, units, coupling assumption before table, L and C construction directions, dielectric, electrolytic reverse-voltage reason, reactance unit and Xc reason, choke/bypass, RLC and resistor/bandwidth point together. L-005-06 magnetic-field section reordered, laminations and RMS defined, VA vs W for rectifier loads, do-not-open plug-in supply, RF wattmeter rating, meter current-mode steps, fuse protects meter not user, de-energized resistance/continuity, CAT rating and mains cautions. index.md L-005-03 title fixed. Concept checks: QZ-01 C2 no longer uses continuity before definition; QZ-02 C1/C3 and QZ-04 C1 wording clarified. Removed stale L-005-04 originality allow-list entry (checker demanded it after dB rewrite).
+Checks (all pass, no failures or reruns): lesson coverage 100/100; originality --all 0 issues, 0 stale; lesson-faded-practice 61/61; try-it-answers+check-hints+check-quizzes+originality+coverage tests 111/111; check-quizzes 37 files/92 concept checks; check-explanations 984; pnpm typecheck, pnpm test, check:schemas (61/61), import:check, check:hints, check:links, check:figures all exit 0; content-swift swift test 27 XCTests 0 failures.
+Sources: Battery University BU-302 (match type/voltage/capacity, never mix, weak cell); Fluke continuity guide (test de-energized); Wikipedia Multimeter/IEC 61010 CAT categories and meter fuses; CCOHS electrical safety (mains can kill, qualified people, lockout); ITU band designations.
+Blocked: figure gate not run (missing iPhone 17 Pro simulator, host load). Triggered: CanadianHamLessonFiguresUITests testModule5LessonFiguresLightPart1, Part2, Part3, Part3NextLesson, Part4, Part5, testModule5LessonFigureDarkSample, testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce; CanadianHamPracticeUITests testOhmsLawLessonFiguresAndAccessibilityLight/Dark (via scripts/run-figure-plan-quiet.sh). Also consider testOhmsLawWheelFitsAndEnlargesAtLargestAccessibilityTextSize and the L-005-04 Try-it reveal audits (L-005-04 grew; 'shortest Try-it lesson' comment may be stale).
+<!-- SECTION:NOTES:END -->
