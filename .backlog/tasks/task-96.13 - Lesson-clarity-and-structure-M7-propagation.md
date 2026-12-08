@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:43Z'
-updated_date: '2026-12-08T04:45:28Z'
+updated_date: '2026-12-08T04:54:29Z'
 labels:
   - content
 dependencies: []
@@ -39,3 +39,16 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. Review concept checks QZ-L-007-01..03 (EN only, fr null); reduce near-identical C1 choice wording only where it helps; keep pinned C3 transfer wording.
 6. Run focused content tests, coverage/quiz/originality, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record figure-plan selections as blocked for coordinator.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit c24ee385 (branch task-96.13-m7-lesson-clarity).
+L-007-01: NVIS critical frequency defined where first used; ground-wave split into basic + daytime D-region paragraphs (~200 km conditional); HF NVIS backup needs HF-qualified operators and an open band; figure moved to lead the skip section; hop and geometry rules clarified (each rule holds the other factor fixed); worked example now finds at least three F2 hops; band-name section moved after skip content (tables unchanged) with a Canadian qualification note (Basic: above 30 MHz; below 30 MHz needs 80 % Basic, Morse or Advanced); 300 / f objective and NVIS summary bullet added.
+L-007-02: phase/selective fading and polarization explained; solar section split (sunspots, radiation types, NRC 10.7 cm flux at DRAO Penticton, cycle); MUF/LUF/critical/OWF reordered as a window with two edges plus a model-limit paragraph (85 % shortcut can fall below LUF when the window is narrow); worked example checks both edges; SID defined.
+L-007-03: sections reordered (horizon, tropo, sporadic E, aurora/meteor, clues); horizon model assumptions stated; 800 km qualified as the exam's normal-tropo figure and an outer limit for well-sited stations; inversion and tropo scatter explained; meteor scatter 30-100 MHz, 2 m possible but harder; summary reordered.
+index.md: learner-facing scope sentence. QZ-L-007-01 C1-C3 and QZ-L-007-02 C3: plainer wording (ground wave, steeper angle, below the critical frequency); correctness, IDs, fr:null unchanged; QZ-L-007-03 untouched.
+Sources: official B-007 bank answers; docs/exam-facts.md and B-001-015-003; Australian BoM Space Weather Services HF propagation pages; ITU-R P.373 concepts and 4/3-Earth horizon from established knowledge.
+Checks: lesson coverage 100/100; check:quizzes 37 files/92 concept checks; check:explanations 984; originality first FAILED during editing (4 hits: shared numeric tokens and 8-word runs with B-007-003-002/-003/-004, B-007-004-004, B-007-007-010), reworded, then Originality issues: 0; focused node tests 87/87 pass; pnpm typecheck, test (283 passed), check:schemas (61 pass), import:check, check:hints, check:links, check:figures all exit 0; content-swift swift test 27 tests 0 failures.
+Blocked: figure plan not run (no iPhone 17 Pro simulator, high host load). Triggered: CanadianHamLessonFiguresUITests M7 light/dark audits for L-007-01, L-007-02, L-007-03, testModule7LessonFigureDarkSample, testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. Coordinator to run via scripts/run-figure-plan-quiet.sh. Task stays In Progress.
+<!-- SECTION:NOTES:END -->
