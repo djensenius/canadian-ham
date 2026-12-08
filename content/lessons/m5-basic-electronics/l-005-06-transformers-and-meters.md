@@ -199,7 +199,7 @@ The meter fuse is there to stop a wrong current-mode connection from destroying 
 - Use a meter and test leads rated for the circuit. Meters carry a measurement category (CAT) rating and a voltage rating; a meter rated only for low-voltage electronics is not suitable for mains.
 - Household mains and the inside of mains-powered equipment can kill. A meter fuse does not make that work safe. Leave mains measurements and repairs to people trained and equipped for them.
 
-This lesson's examples stay with low-voltage DC circuits such as a 12 V station supply.
+The mains transformer examples in this lesson are calculations only. For hands-on meter practice, use low-voltage DC circuits such as a 12 V station supply.
 
 ## Try it
 
