@@ -112,7 +112,7 @@ Enforcement has limits too. Inspection and suspension follow set steps that prot
 | Warrant and force | A warrant may follow refused entry needed for inspection duties. Force needs warrant authorization and a peace officer. | Inspection powers have conditions. |
 | After lawful entry | The person responsible for the dwelling must give the inspector the information requested. | Cooperation follows once entry is lawful. |
 | Grounds for suspension | The Minister responsible for the Act may suspend a certificate for breaking the Act, its regulations or the certificate's terms, for obtaining it by misrepresentation, or for unpaid fees or interest. | Suspension responds to specific conduct. |
-| Notice of suspension | Unless the holder consents, the Minister gives written notice. For a breach of the rules or misrepresentation, the holder also gets a reasonable chance to make representations, that is, to give their side, first. For unpaid fees or interest, written notice alone is enough. | The steps depend on the reason for the suspension. |
+| Notice of suspension | Unless the holder consents, the Minister gives written notice. For a breach of the rules or misrepresentation, the holder also gets a reasonable chance to make representations, that is, to give their side, first. If the holder has not paid fees or interest after a request to pay, written notice alone is enough. | The steps depend on the reason for the suspension. |
 
 ## Reference facts: Exam aids support skills, not stored answers
 
