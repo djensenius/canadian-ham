@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Turn each value into its colour bands with the four-band colour code.",
-      "fr": "Convertissez chaque valeur en bandes de couleur à l’aide du code de couleurs à quatre bandes."
+      "en": "Write each nominal resistance as two significant digits followed by a power-of-ten multiplier.",
+      "fr": "Écrivez chaque résistance nominale sous la forme de deux chiffres significatifs suivis d’un multiplicateur en puissance de dix."
     },
     {
       "level": 2,
-      "en": "Write the bands for 33 ohms and for 39 ohms side by side, then compare them one position at a time.",
-      "fr": "Écrivez côte à côte les bandes pour 33 ohms et pour 39 ohms, puis comparez-les une position à la fois."
+      "en": "Do this for 33 ohms and for 39 ohms, match each part to the band that encodes it, then compare the two resistors part by part.",
+      "fr": "Faites-le pour 33 ohms et pour 39 ohms, associez chaque partie à la bande qui la code, puis comparez les deux résistances partie par partie."
     }
   ],
   "lessonLink": {
