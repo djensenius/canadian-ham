@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:31Z'
-updated_date: '2026-12-08T21:49:43Z'
+updated_date: '2026-12-08T21:49:49Z'
 labels:
   - content
 dependencies:
@@ -27,3 +27,15 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 - [ ] #3 Explanation and hint lesson links match the current lesson anchors
 - [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read teaching, review, hint and French guides; inspect all 63 B-004 explanations and 63 bilingual hints against official EN/FR questions/choices and current M4 lessons (001-002 L-004-01, 003-005 L-004-02, 006 L-004-03). 2. Clarify explanations and distractor notes where needed, preserving quoted official text, sourceIndex format, citations and parser delimiters; keep English-only fallback. 3. Fix hint leakage, EN/FR equivalence, French typography and lesson-link relevance; verify scout flags (006-005/010, 003-004, 005-003). 4. Run focused B-004 explanation/hint checks and required pnpm checks (no Apple/xbuild/swift test while coordinator suite runs); record per-subsection review in notes.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Owner decision: B-001 and B-003 to B-008 explanations remain English-only with the existing fallback for now; do not translate explanation bodies. Hints must stay equivalent in EN and FR. Scout: 63 explanations, 63 hints (59 single-level, 4 two-level); semantic leakage is not fully covered by automated checks.
+<!-- SECTION:NOTES:END -->
