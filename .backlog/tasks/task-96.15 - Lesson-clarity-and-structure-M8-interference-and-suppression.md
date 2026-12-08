@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T05:04:56Z'
+updated_date: '2026-12-08T05:07:33Z'
 labels:
   - content
 dependencies: []
@@ -28,3 +28,13 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 - [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
 - [ ] #6 Notes list the main changes per lesson
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review L-008-01, L-008-02, index and QZ-L-008-01/02-A against teaching guide, rubric, hints README and bank B-008.
+2. L-008-01: add roadmap; move common/differential-mode definitions to first need (ferrite section); turn troubleshooting observations into clue-not-proof interpretations; correct dummy-load wording; define filters at first use and reduce repeated filter/placement text; add ferrite material, mains-rated filter, receive-only filter and safety notes.
+3. L-008-02: umbrella unwanted-emission definitions; fix objective wording; realistic in-band harmonic frequencies; define flat topping; low-pass placement and limits; clearer mic-gain story; key-click and troubleshooting sequence with safety (covers, HV, dummy load limits).
+4. Quizzes: review C1-C3; update 02-C1 frequencies and 02-C2 feedback (emissions pass is not electrical-safety proof). Keep IDs, official lists, regex-pinned answers.
+5. Preserve every ##/### slug, hint anchors, figures, Try-it/faded counts. Run content checks and macOS swift test; record per-lesson changes and sources.
+<!-- SECTION:PLAN:END -->
