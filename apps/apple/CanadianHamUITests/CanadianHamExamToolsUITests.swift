@@ -408,7 +408,8 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         let hiddenCorrectFeedback = french ? "seule l’unité d’affichage diffère." : "so only the display unit differs."
         let answer = app.buttons[correct ? "lesson-quiz-choice-B-button" : "lesson-quiz-choice-A-button"].firstMatch
         XCTAssertTrue(answer.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts[prompt].firstMatch.exists, "The concept-check prompt must show the real \(french ? "French" : "English") text")
+        // Exact full-label match: the French prompt exceeds the 128-character identifier subscript limit.
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", prompt)).firstMatch.exists, "The concept-check prompt must show the real \(french ? "French" : "English") text")
         XCTAssertTrue(answer.label.contains(choiceText))
         XCTAssertFalse(app.staticTexts["lesson-quiz-feedback-status"].exists)
         XCTAssertFalse(app.staticTexts["lesson-quiz-feedback-explanation"].exists)

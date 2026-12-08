@@ -63,7 +63,7 @@
           "isCorrect": false,
           "feedback": {
             "en": "The remaining resistors have no parallel branches for current to divide through.",
-            "fr": "Les résistances restantes n’ont aucune branche parallèle entre lesquelles le courant pourrait se répartir."
+            "fr": "Les résistances restantes ne forment pas de branches parallèles entre lesquelles le courant pourrait se répartir."
           }
         }
       ],
