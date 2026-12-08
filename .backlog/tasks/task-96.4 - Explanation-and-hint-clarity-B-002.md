@@ -1,11 +1,11 @@
 ---
 id: TASK-96.4
 title: 'Explanation and hint clarity: B-002'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T19:42:44Z'
+updated_date: '2026-12-08T21:04:18Z'
 labels:
   - content
 dependencies:
@@ -57,6 +57,8 @@ Internal review requested changes on f42ea82976e03743c669779b3720f180da954e31: r
 Review fixes (worker, follow-up commit): explanation 001-009 idx1 now says the option waits for the transmission to end but then calls the wanted station straight away, so it skips announcing yourself and being acknowledged. Hint 006-004 is now a single-level pointer ('Review how to read voice signal reports.'), because its old L1 ruled out the latitude and serial-number options. Hint 009-010: L1 is a neutral conversion pointer; L2 is a method (the zone label gives the gap; work out whether local time is earlier or later, apply it, check the date) without saying behind/subtract. Restoring second levels for 003-007, 006-003, 006-005 and 006-011 was re-evaluated against the official options and content/hints/README.md self-test: every candidate L2 (digit/scale structure, what the dB figure measures, which signal or frequency must be heard) eliminates at least one option, so they stay single-level, with reasons rewritten per option. Checks: check-explanations B-002 99/99 (297 notes); check-hints B-002 --require-complete 99 files; check:hints 984; hints self-test passed; check:schemas pass 61 fail 0; check:links verified; originality issues 0; coverage 100/100; pnpm test exit 0 (250/250, 23, 127/127, 304); content-swift swift test 27 tests 0 failures.
 
 Internal re-review APPROVE on 0a8057a37bd0013660e5ec577da4a7b53e6142d5: corrected distractor and UTC and signal-report hints; five single-level hints justified under the non-elimination rule. All 99 explanations and 99 EN/FR hints reviewed. B-002 explanation French remains the owner-approved existing fallback.
+
+Reopened for PR #1425 Copilot finding. Plan: 1. Correct the B-002-009-010 sourceIndex 3 note, which mixed zones (7 AM local tomorrow at UTC-6 is 13:00 UTC tomorrow, 18 h after the 19:00 UTC net). 2. Recheck every calculation for this question in both zones. 3. Run focused B-002 explanation, hint and schema checks and the content-tools tests (no Apple lanes during the M4 figure run).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
