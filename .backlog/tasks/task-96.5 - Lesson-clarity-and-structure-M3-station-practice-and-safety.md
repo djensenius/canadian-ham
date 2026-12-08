@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T03:53:28Z'
+updated_date: '2026-12-08T03:53:42Z'
 labels:
   - content
 dependencies: []
@@ -49,4 +49,6 @@ Checks (all first-run pass, no reruns): check-lesson-coverage 100/100; check-qui
 Blocked: figure plan (CanadianHamLessonFiguresUITests M3 L-003-01..08 specs, triggered because lesson Markdown with figure directives changed) not run: missing iPhone 17 Pro simulator and host load; coordinator to run via scripts/run-figure-plan-quiet.sh. Task stays In Progress.
 
 Review fixes (commit 1d6c2e0b): P1 L-003-08 grounding paragraph now separates electrical-safety grounding (material, size, length, routing per adopted CSA C22.1 Canadian Electrical Code / authority having jurisdiction; long or undersized conductors raise fault voltage) from RF impedance; states RF and safety are separate checks. P2 L-003-07 now gives both RBR-4 s.10.2 Basic limit forms (DC input to final RF stage or RF output into matched load) and cross-references L-001-04; whole-radio draw is neither. P2 L-003-05 now cites RBR-4 Schedule I limits below 28 MHz (6 kHz most bands, 60 m 2.8 kHz, 30 m 1 kHz; 10 m 20 kHz) and says the rules limit bandwidth, not FM as such. Source: https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/regulations-reference-rbr/rbr-4-standards-operation-radio-stations-amateur-radio-service. QZ-L-003-05-A explanations unchanged (accurate: all limits below 28 MHz are 6 kHz or narrower). Checks all first-run pass: coverage, check-quizzes 92 (M3 24), explanations, originality 0 issues, node --test 172/172, typecheck, check:schemas, check:hints, check:links, check:figures, import:check, pnpm test (250+23+127+283), content-swift swift test 27/0 failures. AC#3 limitation: French concept-check strings remain null by design; translations not authorized, so AC#3 left unchecked. Figure plan (CanadianHamLessonFiguresUITests M3 specs via scripts/run-figure-plan-quiet.sh) still blocked; task stays In Progress.
+
+Correction: the review-fix content commit is f7fee3aa6c55fbfc3d92f16d15da2f21b0cae21d (not 1d6c2e0b as written in the previous note).
 <!-- SECTION:NOTES:END -->
