@@ -20,6 +20,7 @@ describe("ReferenceSheetTool official English exam sheet", () => {
         assert.match(image.getAttribute("src") ?? "", /page-1.png/);
         await user.click(screen.getByRole("button", { name: t(language, "sheetZoomIn") }));
         assert.ok(container.querySelector(".sheet-zoom-150"));
+        assert.equal(container.querySelector("output")?.textContent, language === "fr" ? "150\u00a0%" : "150%");
         for (let page = 1; page < 5; page++) {
           await user.selectOptions(screen.getByRole("combobox", { name: t(language, "sheetPage") }), String(page));
           assert.match(image.getAttribute("src") ?? "", new RegExp(`page-${page + 1}.png`));

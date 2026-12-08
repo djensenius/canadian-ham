@@ -35,7 +35,7 @@ export function ReferenceSheetTool({ interfaceLanguage }: { readonly interfaceLa
               </label>
               <div className="sheet-zoom-controls">
                 <button type="button" disabled={zoom <= 100} onClick={() => setZoom(zoom - 50)}>{t(interfaceLanguage, "sheetZoomOut")}</button>
-                <output aria-label={t(interfaceLanguage, "sheetZoom")}>{zoom}%</output>
+                <output aria-label={t(interfaceLanguage, "sheetZoom")}>{zoom}{interfaceLanguage === "fr" ? " %" : "%"}</output>
                 <button type="button" disabled={zoom >= 300} onClick={() => setZoom(zoom + 50)}>{t(interfaceLanguage, "sheetZoomIn")}</button>
               </div>
               <div className={`official-sheet-viewport sheet-zoom-${zoom}`} role="region" aria-label={t(interfaceLanguage, "officialSheet")} tabIndex={0}>

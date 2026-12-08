@@ -957,7 +957,7 @@ function Home({ activeBank, interfaceLanguage, readiness, weakSubsections, dueRe
       <div className="readiness-panel" aria-labelledby="readiness-title">
         <h3 id="readiness-title">{t(interfaceLanguage, "readinessTitle")}</h3>
         <p><strong>{readinessLabel(interfaceLanguage, readiness.state)}</strong></p>
-        <p>{readinessCopy(interfaceLanguage, readiness)}</p>
+        <p>{readinessCopy(interfaceLanguage, readiness, activeBank.course)}</p>
         <p>{t(interfaceLanguage, "readinessDueCount")} <strong>{dueReviewCount}</strong></p>
         <p>{t(interfaceLanguage, "readinessCompletedExams")} <strong>{examAttempts.length}</strong></p>
         {weakCategories.size > 0 ? (
@@ -2902,7 +2902,7 @@ interface SettingsProps {
 }
 
 function Settings({ activeBank, interfaceLanguage, store, now, preferences, statusMessage, onProgressImported, onReset, onSetPreferences }: SettingsProps) {
-  const [errors, setErrors] = useState<readonly string[]>([]);
+  const [errors, setErrors] = useState<readonly SettingsError[]>([]);
   const [pendingImport, setPendingImport] = useState<ProgressExportV1 | null>(null);
   const [message, setMessage] = useState(statusMessage);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -2951,7 +2951,8 @@ function Settings({ activeBank, interfaceLanguage, store, now, preferences, stat
       const parsed = JSON.parse(await readFileText(file, interfaceLanguage)) as unknown;
       const result = validateProgressImport(parsed, activeBank);
       if (!result.ok || result.data === undefined) {
-        setErrors(result.errors);
+        // Validator diagnostics stay English; French UI adds a localized summary and marks the details as English.
+        setErrors([t(interfaceLanguage, "importInvalid"), ...result.errors.map((text) => ({ text, lang: englishTextLang(interfaceLanguage) }))]);
         return;
       }
       setPendingImport(result.data);
@@ -3054,10 +3055,12 @@ function Settings({ activeBank, interfaceLanguage, store, now, preferences, stat
       <div role="status" aria-live="polite" ref={statusRef} tabIndex={-1}>
         {message ? <p>{message}</p> : null}
       </div>
-      {errors.length > 0 ? <div role="alert"><ul>{errors.map((error) => <li key={error}>{error}</li>)}</ul></div> : null}
+      {errors.length > 0 ? <div role="alert"><ul>{errors.map((error) => typeof error === "string" ? <li key={error}>{error}</li> : <li key={error.text} lang={error.lang}>{error.text}</li>)}</ul></div> : null}
     </section>
   );
 }
+
+type SettingsError = string | { readonly text: string; readonly lang: "en" | undefined };
 
 function languagePreferenceLabel(interfaceLanguage: InterfaceLanguage, language: WebPreferences["language"]): string {
   switch (language) {
@@ -3221,12 +3224,12 @@ function readinessLabel(interfaceLanguage: InterfaceLanguage, state: ReadinessRe
   }
 }
 
-function readinessCopy(interfaceLanguage: InterfaceLanguage, readiness: ReadinessResult): string {
+export function readinessCopy(interfaceLanguage: InterfaceLanguage, readiness: ReadinessResult, course: BankData["course"]): string {
   if (readiness.state === "honours-ready") {
     return t(interfaceLanguage, "readinessHonoursCopy");
   }
   if (readiness.state === "pass-ready") {
-    return t(interfaceLanguage, "readinessPassCopy");
+    return t(interfaceLanguage, course === "advanced" ? "advancedReadinessPassCopy" : "readinessPassCopy");
   }
   if (readiness.state === "not-enough-data") {
     return t(interfaceLanguage, "readinessNotEnoughCopy");
