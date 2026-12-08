@@ -1,11 +1,11 @@
 ---
 id: TASK-96.7
 title: 'Lesson clarity and structure: M4 circuit components'
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T19:44:08Z'
+updated_date: '2026-12-08T21:09:19Z'
 labels:
   - content
 dependencies: []
@@ -80,10 +80,12 @@ Owner-approved French translations completed and reviewed for all M4 original co
 Copilot follow-up fixed: L-004-02 overview table column now 'Main current path between' with 'collector and emitter', 'drain and source', 'plate and cathode'; added sentence that the table names terminals, not direction: NPN/N-channel conventional current enters at collector/drain, PNP/P-channel reversed, triode electrons go heated cathode to plate. Anchors, figure, alt text and official text unchanged. Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; check-hints 984 files; focused node tests 149/149; content-tools test 250/250; check:schemas, import:check, check:hints, check:links, check:figures exit 0. Not run: Apple app tests, xbuild, content-swift swift test (coordinator M3 quiet figure run active).
 
 Follow-up 2 fixed: L-004-02 direction sentence now says direction depends on device type and bias; NPN/N-channel collector/drain-to-emitter/source and PNP/P-channel reversal framed as typical amplifier and switch bias, not a fixed rule (FET channel can conduct either way under suitable bias); triode electrons travel cathode toward plate in normal operation, almost no current at cut-off. Neutral table unchanged. Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; check-hints 984; focused node tests 149/149; content-tools test 250/250; check:schemas, import:check, check:hints, check:links, check:figures exit 0. Not run: Apple tests, xbuild, content-swift swift test (M3 quiet figure run active).
+
+Final corrected source cd13a71bc18ad9fe3e1c45335e2e98bf83f64bab internal review APPROVE. Targeted iPhone 17 Pro quiet figure audit testModule4LessonFiguresLightPart2 passed 204.952s, exit 0; launch load 4.12/5.12/5.11, peak 195.49/88.35/43.67, artifacts /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T210310Z/. content-swift macOS swift test passed 27 tests, zero failures with DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer. An initial invocation without that required environment could not build because CommandLineTools lacks XCTest; no test ran. Other non-Apple focused checks are recorded above. No other Apple app platforms run for content-only correction.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Improved clarity and teaching flow across all M4 lessons and concept checks, including measurement and high-voltage safety, preserved official question text and anchors, and translated original French quiz text. Required content, web and macOS renderer checks plus targeted iOS figure and French Try-it tests passed; the earlier assertion failures and Vite warning are recorded in PR #1285.
+Improved clarity and teaching flow across all M4 lessons and concept checks, including measurement and high-voltage safety; clarified transistor/FET current paths and typical bias, preserved official text and anchors, and translated original French quiz text. Required content, web and macOS renderer checks plus targeted iOS figure and French Try-it tests passed.
 <!-- SECTION:FINAL_SUMMARY:END -->
