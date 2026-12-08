@@ -15,51 +15,51 @@
     {
       "id": "QZ-L-007-01-A-C1",
       "prompt": {
-        "en": "A path sketch is revised with both a higher refracting region and a higher antenna launch angle. What can be concluded about the first return point?",
+        "en": "A skip sketch is redrawn with two changes: the refracting region is higher, and the antenna launch angle is steeper. What can be concluded about where the first sky wave lands?",
         "fr": null
       },
       "choices": [
         {
           "text": {
-            "en": "The return moves farther away because the higher region lengthens the path even at the steeper launch angle.",
+            "en": "It lands farther away, because the higher region outweighs the steeper angle.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "Greater region height lengthens the path at fixed angle, but the angle also changed. Its opposing effect cannot be discarded without comparing the changes.",
+            "en": "A higher region lengthens skip when the angle stays the same, but the angle changed too. Its opposite effect cannot be set aside without comparing sizes.",
             "fr": null
           }
         },
         {
           "text": {
-            "en": "The return moves closer because the steeper launch angle shortens the path even with the higher region.",
+            "en": "It lands closer, because the steeper angle outweighs the higher region.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A higher angle shortens skip at fixed region height, but region height also rose. The sizes of both changes matter.",
+            "en": "A steeper angle shortens skip when the region height stays the same, but the height rose too. The sizes of both changes matter.",
             "fr": null
           }
         },
         {
           "text": {
-            "en": "The return stays in the same place because higher altitude and a steeper angle produce equal distance changes.",
+            "en": "It lands in the same place, because the two changes cancel exactly.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "Opposing trends do not establish equal effects. Their magnitudes are needed before estimating the net movement.",
+            "en": "Opposite trends do not mean equal effects. Their sizes are needed before estimating any net movement.",
             "fr": null
           }
         },
         {
           "text": {
-            "en": "The two changes act in opposite directions, so their net effect needs more information.",
+            "en": "The changes push in opposite directions, so the net effect needs more information.",
             "fr": null
           },
           "isCorrect": true,
           "feedback": {
-            "en": "More height tends to lengthen skip while a higher launch angle tends to shorten it. Neither fixed-condition rule settles the combined change.",
+            "en": "More height tends to lengthen skip, while a steeper launch angle tends to shorten it. Each rule holds the other factor fixed, so neither settles the combined change.",
             "fr": null
           }
         }
@@ -72,13 +72,13 @@
     {
       "id": "QZ-L-007-01-A-C2",
       "prompt": {
-        "en": "A shoreline ground-wave route is moved much higher in frequency while the checkpoints stay fixed. Which revised expectation fits?",
+        "en": "A net reaches fixed shoreline checkpoints by ground wave. It then moves to a much higher frequency. Which revised expectation fits?",
         "fr": null
       },
       "choices": [
         {
           "text": {
-            "en": "Useful surface-wave coverage may shrink, so the old checkpoint route may need a different band or path.",
+            "en": "Useful ground-wave coverage may shrink, so the same checkpoints may need a different band or path.",
             "fr": null
           },
           "isCorrect": true,
@@ -89,7 +89,7 @@
         },
         {
           "text": {
-            "en": "Higher frequency should follow the shoreline more closely and extend surface-wave coverage.",
+            "en": "The higher frequency should follow the shoreline more closely and extend ground-wave coverage.",
             "fr": null
           },
           "isCorrect": false,
@@ -100,18 +100,18 @@
         },
         {
           "text": {
-            "en": "A higher band should replace the surface path with a useful F2 return at the old checkpoints.",
+            "en": "A higher band should replace the ground-wave path with a useful F2 return at the same checkpoints.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A sky-wave path depends on ionization and geometry as well as frequency. It need not cover the former surface-wave checkpoints.",
+            "en": "A sky-wave path depends on ionization and geometry as well as frequency. It need not land on the checkpoints the ground wave used to cover.",
             "fr": null
           }
         },
         {
           "text": {
-            "en": "Allow for smaller antennas but keep the earlier surface-wave coverage estimate.",
+            "en": "The antennas can be smaller, and the earlier ground-wave coverage estimate still holds.",
             "fr": null
           },
           "isCorrect": false,
@@ -122,14 +122,14 @@
         }
       ],
       "explanation": {
-        "en": "Do not carry a coverage map from a lower-frequency surface path onto a much higher band without new evidence.",
+        "en": "Do not carry a coverage map from a lower-frequency ground-wave path onto a much higher band without new evidence.",
         "fr": null
       }
     },
     {
       "id": "QZ-L-007-01-A-C3",
       "prompt": {
-        "en": "A multi-hop sketch adds enough hop distance to span a route. Which assessment of its backup coverage is justified?",
+        "en": "A backup HF plan strings together enough hops to cover a whole route on paper. Which assessment of that plan is justified?",
         "fr": null
       },
       "choices": [
@@ -146,7 +146,7 @@
         },
         {
           "text": {
-            "en": "Each extra surface return can add loss, and the required ionospheric path still has to exist.",
+            "en": "Each extra ground reflection can add loss, and the ionosphere still has to support every hop.",
             "fr": null
           },
           "isCorrect": true,
@@ -157,12 +157,12 @@
         },
         {
           "text": {
-            "en": "Surface reflections largely restore the signal, so hop count adds little to the loss budget.",
+            "en": "Ground reflections largely restore the signal, so hop count adds little to the loss budget.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A surface reflection redirects part of the arriving energy. It does not regenerate losses accumulated along the path.",
+            "en": "A ground reflection redirects part of the arriving energy. It does not make up for losses built up along the path.",
             "fr": null
           }
         },

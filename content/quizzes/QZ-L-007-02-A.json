@@ -168,12 +168,12 @@
         },
         {
           "text": {
-            "en": "No; the near-vertical path has a different geometry and must meet the vertical-frequency condition.",
+            "en": "No; the near-vertical path has a different geometry and needs a frequency below the critical frequency.",
             "fr": null
           },
           "isCorrect": true,
           "feedback": {
-            "en": "An oblique path MUF cannot be applied unchanged to NVIS. Check frequency against the relevant near-vertical conditions.",
+            "en": "An oblique path MUF cannot be applied unchanged to NVIS. A near-vertical signal above the critical frequency passes through.",
             "fr": null
           }
         }
