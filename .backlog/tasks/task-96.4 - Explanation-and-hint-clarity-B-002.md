@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T19:27:27Z'
+updated_date: '2026-12-08T19:35:39Z'
 labels:
   - content
 dependencies:
@@ -38,4 +38,17 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner decision: keep B-002 explanations English-only with existing fallback for now; do not translate explanation bodies or change their parser. Hints remain bilingual and must be equivalent. Scout found 99 explanations and 99 hints; semantic hint leakage is not fully covered by automated checks.
+
+Worker review (commit 5bfde928): every one of the 99 B-002 explanations and 99 hints reviewed against official EN/FR questions and the L-002-01..04 lesson sections. Explanations stay English-only (fr:null, owner decision); official text, quoted distractors, delimiters, IDs and citations are unchanged.
+- B-002-001: explanation 001-009 idx1 clarified (calling straight away skips the gap and acknowledgement). Hints OK.
+- B-002-002: explanation 002-008 now says Item comes from an older alphabet and the ITU word is India. Hints OK.
+- B-002-003: explanations 003-003 (simplex = taking turns on one frequency), 003-004 (phone call says nothing about the direct path), 003-009/010 (LSB below 10 MHz, USB from 10 MHz up, with worked frequencies). Hint 003-007 changed to single level with singleLevelReason, because the old H2 pointed to the repeater input frequency (leak).
+- B-002-004: hint 004-003 H2 reworded so it no longer says to leave room from the net (that eliminated the on-net option); 004-005 no longer points to a nonexistent testing section; 004-008 FR uses ISED term brouillage. Explanations OK.
+- B-002-005: explanations 005-005 (R vs DE) and 005-006 (KN is called-station-only; KN is enrichment, not in the lesson). Hint 005-009 EN adds (QSK) to match FR.
+- B-002-006: explanations 006-007 and 006-008 now use approximate decibel ratios (6 dB ~ 4x, exact ~3.98; 3 dB, ~1.2 dB, ~4.8 dB, ~7 dB). Hints 006-003, 006-005 and 006-011 changed to single level with singleLevelReason (old H2s eliminated tone/omission or single-dB-number options, or identified what +dB is measured against). 006-004/007/008 FR colon now preceded by NBSP; 006-010 FR force -> intensité. 006-004 stays two level (its stem already excludes the latitude and serial options).
+- B-002-007: explanations 007-005 (idx2 is QRU) and 007-010 (QRP? asks whether to reduce power). Hints OK.
+- B-002-008: explanation 008-010 rewritten (distress is highest, then urgency/emergency). Hints: 008-002 EN/FR aligned; 008-005, 008-008 and 008-009 FR wording fixed (008-009 was missing its object).
+- B-002-009: explanations 009-002, 009-007 (NOT question: regulations do not require a log; distractors marked as true statements), 009-009 and 009-010 (12 h after, not 6 h before). Hints: 009-003 FR guillemets use NBSP; 009-004 link now points to take-bearings-from-your-own-station; 009-010 H2 EN/FR made equivalent (no 12-hour conversion, because the FR answers use 24-hour time) with a curly apostrophe.
+Checks (all pass): check-explanations --category B-002 (99 files, 297 per-choice notes, 99/99); check-hints --category B-002 --require-complete (99 files); pnpm check:hints (984); check:hints:self-test passed; pnpm check:schemas (pass 61 fail 0); pnpm check:links verified; lesson-originality:all (Originality issues: 0); lesson coverage 100/100; pnpm test exit 0 (250/250, 23, 127/127, 304 passed); swift test content-swift (macOS) 27 tests, 0 failures. No app suites (content-only).
+Follow-ups (out of scope): French hints in other categories still use ASCII spaces before colons and inside guillemets (about 58 colons and 6 guillemet pairs), so the B-002 NBSP use is now inconsistent with them; B-002 explanation French translation stays deferred.
 <!-- SECTION:NOTES:END -->
