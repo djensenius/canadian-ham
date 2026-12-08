@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T19:35:39Z'
+updated_date: '2026-12-08T19:37:46Z'
 labels:
   - content
 dependencies:
@@ -51,4 +51,6 @@ Worker review (commit 5bfde928): every one of the 99 B-002 explanations and 99 h
 - B-002-009: explanations 009-002, 009-007 (NOT question: regulations do not require a log; distractors marked as true statements), 009-009 and 009-010 (12 h after, not 6 h before). Hints: 009-003 FR guillemets use NBSP; 009-004 link now points to take-bearings-from-your-own-station; 009-010 H2 EN/FR made equivalent (no 12-hour conversion, because the FR answers use 24-hour time) with a curly apostrophe.
 Checks (all pass): check-explanations --category B-002 (99 files, 297 per-choice notes, 99/99); check-hints --category B-002 --require-complete (99 files); pnpm check:hints (984); check:hints:self-test passed; pnpm check:schemas (pass 61 fail 0); pnpm check:links verified; lesson-originality:all (Originality issues: 0); lesson coverage 100/100; pnpm test exit 0 (250/250, 23, 127/127, 304 passed); swift test content-swift (macOS) 27 tests, 0 failures. No app suites (content-only).
 Follow-ups (out of scope): French hints in other categories still use ASCII spaces before colons and inside guillemets (about 58 colons and 6 guillemet pairs), so the B-002 NBSP use is now inconsistent with them; B-002 explanation French translation stays deferred.
+
+Internal review requested changes on f42ea82976e03743c669779b3720f180da954e31: retained hints B-002-006-004 and B-002-009-010 may eliminate options; explanation B-002-001-009 incorrectly says a distractor skips a gap it actually waits for. Preserve progressive hints where a useful non-eliminating second level is possible; validate semantic leakage and targeted regression coverage.
 <!-- SECTION:NOTES:END -->
