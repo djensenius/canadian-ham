@@ -40,21 +40,28 @@ By the end of this lesson, you can:
 
 ## Transformers and magnetic fields
 
-A transformer has windings coupled by a changing magnetic field. AC in the primary winding creates a changing magnetic field. That changing field induces voltage in the secondary winding.
+Start with two facts about magnetism and current:
 
-A stronger current in a conductor produces a stronger magnetic field around it. A permanent magnet is different: it keeps its own field without any current. Permanent magnets are made from ferromagnetic materials that hold magnetism, such as hardened steel. Copper, aluminum, and brass are not useful permanent-magnet materials. Induced voltage is strongest during the fastest current change, not while current is simply sitting at a steady value.
+- Current makes a magnetic field. A stronger current in a conductor produces a stronger magnetic field around it.
+- A changing magnetic field induces voltage in a nearby conductor. Induced voltage is strongest during the fastest current change. A steady DC current makes a steady field, and a steady field induces no lasting voltage.
 
-Coupling between wires is strongest when they are close and parallel. Transformer cores and winding arrangements are designed to make coupling useful, but energy transfer is not perfect. Warm iron laminations show that some energy is being lost as heat.
+A transformer puts those facts to work. It has two windings, the primary and the secondary, that share a magnetic field. AC in the primary creates a field that changes all the time. That changing field induces voltage in the secondary winding.
 
-A transformer can also change the impedance seen by a circuit. Each winding has its own voltage and current relationship. Because impedance is E / I for AC, changing the voltage and current ratio changes the impedance presented to the connected circuit.
+Coupling between wires is strongest when they are close and parallel. Transformer cores and winding arrangements are designed to make coupling useful, but energy transfer is not perfect. An iron core is built from thin, insulated sheets called laminations to reduce wasted current in the core. Warm iron laminations still show that some energy is being lost as heat.
+
+A transformer can also change the impedance seen by a circuit. Each winding has its own voltage and current. Because impedance is E / I for AC, changing the voltage and current ratio changes the impedance presented to the connected circuit.
+
+A permanent magnet is different from all of this: it keeps its own field without any current. Permanent magnets are made from ferromagnetic materials that hold magnetism, such as hardened steel. Copper, aluminum, and brass are not useful permanent-magnet materials.
 
 ### In the real world: wall-wart transformer
 
-An older wall-wart supply may use a small transformer before rectifiers and filters. A 120 V AC primary and a 15 V AC secondary is an 8:1 voltage step-down.
+An older wall-wart supply may use a small transformer before rectifiers and filters. A 120 V AC primary and a 15 V AC secondary is an 8:1 voltage step-down. Do not open a plug-in supply: parts inside connect directly to household mains.
 
-If the secondary supplies 15 V at 1.6 A to a purely resistive load, the output is 24 W. The calculation is 15 V x 1.6 A = 24 W. Real rectifier-and-filter loads are not purely resistive, so transformer labels often use VA. VA means apparent power.
+AC voltages and currents in these calculations are RMS values. RMS, short for root mean square, is the AC value that heats a resistor as much as the same DC value would. Household 120 V is an RMS figure.
 
-An ideal transformer delivering 24 W from a 120 V primary would draw I = P / E = 24 W / 120 V = 0.20 A. A real small transformer supply draws more input current than the ideal calculation because some power becomes heat.
+Suppose the secondary fed a purely resistive load at 15 V and 1.6 A. The output would be 15 V x 1.6 A = 24 W. An ideal transformer delivering 24 W from a 120 V primary would draw I = P / E = 24 W / 120 V = 0.20 A. A real small transformer draws more input current than that because some power becomes heat.
+
+A real wall-wart feeds a rectifier and filter capacitor, not a resistor. That load draws current in short pulses near each voltage peak, which heats the transformer more than the watts alone suggest. That is why transformer labels often use VA, or apparent power: RMS volts x RMS amperes. For a purely resistive load, VA and watts are equal. For a rectifier-and-capacitor load, size the transformer from its VA and current ratings, with margin.
 
 ### Faded practice: finish a wall-wart estimate
 
@@ -149,7 +156,7 @@ A meter should disturb the circuit as little as practical.
 | Voltage or potential difference | Voltmeter | In parallel with the component or circuit | High resistance |
 | Current | Ammeter | In series with the circuit | Low resistance |
 | Voltage, current, resistance | Multimeter | Depends on selected mode | Follow the selected function |
-| RF transmitter output power | RF wattmeter | In the feedline between the transmitter and load or antenna | Matched to the RF system |
+| RF transmitter output power | RF wattmeter | In the feedline between the transmitter and load or antenna | Rated for the frequency, power, and feedline impedance, usually 50 ohms |
 | Final power amplifier current | Ammeter | In series with the final amplifier DC current path | Low resistance |
 
 ::figure transformer-resonance-meters
@@ -173,9 +180,24 @@ Accuracy tells how close a meter reading is to the actual value being measured. 
 
 ### In the real world: meter fuse check
 
-Most digital multimeters have a fuse in the current input. If you put the meter across a battery while it is set for current, the meter can create a near short circuit. That can blow the meter fuse.
+In current mode, a meter is close to a short circuit between its leads. If you put the meter across a battery or supply while it is set for current, it can create a near short circuit. Most digital multimeters have a fuse in the current input, and that fuse may blow.
 
-Before measuring current, move the lead to the current jack, choose the current range, and open the circuit so the meter can go in series.
+Before measuring current:
+
+- Turn the circuit off.
+- Move the lead to the current jack and choose a current range high enough for the expected current.
+- Open the circuit and connect the meter in series, then turn the power back on.
+- Afterward, move the lead back to the voltage jack before your next voltage reading.
+
+The meter fuse is there to stop a wrong current-mode connection from destroying the meter. It does not make a dangerous circuit safe to measure. Replace a blown fuse only with the exact type and rating the meter maker specifies.
+
+### Safety: meters and live circuits
+
+- Measure resistance and continuity only with the power off. Capacitors can hold a charge after power is removed.
+- Use a meter and test leads rated for the circuit. Meters carry a measurement category (CAT) rating and a voltage rating; a meter rated only for low-voltage electronics is not suitable for mains.
+- Household mains and the inside of mains-powered equipment can kill. A meter fuse does not make that work safe. Leave mains measurements and repairs to people trained and equipped for them.
+
+This lesson's examples stay with low-voltage DC circuits such as a 12 V station supply.
 
 ## Try it
 
@@ -213,7 +235,7 @@ It changes the AC voltage and current ratio. Impedance is E / I for AC.
 
 ## Radio connection
 
-Transformers appear in power supplies, audio stages, and impedance-matching networks. Meters help you check a station safely. Use a multimeter for DC work, an ammeter for current, a voltmeter for voltage, and an RF wattmeter for transmitter output.
+Transformers appear in power supplies, audio stages, and impedance-matching networks. Meters help you check a station safely. A multimeter covers voltage, current, and resistance in low-voltage station circuits. An RF wattmeter measures transmitter output in the feedline.
 
 Good operators measure before guessing. A wrong meter connection can blow a meter fuse or disturb the circuit, so knowing series versus parallel connections is a practical safety skill.
 

@@ -38,15 +38,22 @@ By the end of this lesson, you can:
 
 ## AC basics
 
-Frequency is the number of complete cycles per second. The unit is hertz. A 400 Hz tone completes 400 cycles each second.
+A cycle is one complete back-and-forth swing of an AC signal: it rises, falls, reverses, and returns to where it started. Frequency is the number of complete cycles per second. The unit is hertz. A 400 Hz tone completes 400 cycles each second.
 
-Most humans can hear roughly 20 Hz to 20 000 Hz. That is why this range is called audio frequency. Radio frequencies are much higher. HF means high frequency and covers 3 MHz to 30 MHz, so many familiar shortwave amateur bands sit in HF. From lower to higher radio-frequency labels, the order is LF, MF, HF, then VHF.
+Most humans can hear roughly 20 Hz to 20 000 Hz. That is why this range is called audio frequency. Radio frequencies are much higher, and they are grouped into named ranges. From lower to higher frequency:
 
-Wavelength is the distance a signal travels during a complete cycle. As frequency increases, wavelength decreases. As wavelength gets shorter, frequency is higher.
+- LF, low frequency: 30 kHz to 300 kHz.
+- MF, medium frequency: 300 kHz to 3 MHz.
+- HF, high frequency: 3 MHz to 30 MHz. Many familiar shortwave amateur bands sit here.
+- VHF, very high frequency: 30 MHz to 300 MHz.
+
+Wavelength is the distance a signal travels during one complete cycle. In free space, a radio wave travels at a fixed speed, so packing more cycles into each second leaves less distance for each one. As frequency increases, wavelength decreases. As wavelength gets shorter, frequency is higher.
 
 Phase describes timing between waveforms. A pair of AC signals may have the same frequency but not start their cycles at the same instant; that timing difference is phase.
 
-A sine wave is the smooth waveform associated with ideal AC. Household mains from a receptacle is AC and is intended to be sinusoidal. A harmonic is a signal at an integer multiple of a fundamental frequency, so harmonic signals sit above the fundamental at regular frequency intervals.
+A sine wave is the smooth, regular waveform of ideal AC. Household mains from a receptacle is AC and is intended to be sinusoidal.
+
+A harmonic is a signal at a whole-number multiple of a starting frequency, called the fundamental. For a 3.6 MHz fundamental, the second harmonic is 2 x 3.6 = 7.2 MHz and the third is 3 x 3.6 = 10.8 MHz. Harmonics always sit above the fundamental, spaced at regular intervals equal to the fundamental frequency.
 
 ### Misconception: phase is the same as DC polarity
 
@@ -55,13 +62,17 @@ A sine wave is the smooth waveform associated with ideal AC. Household mains fro
 
 ## Decibels as power ratios
 
-The decibel compares two levels. Receiver signal reports may use an S-meter, the receiver's signal-strength meter. A reading such as S9 can be extended with decibels above S9 for stronger signals.
+The decibel, written dB, compares two power levels. It is a ratio, not a watt value. A positive dB value means more power; a negative dB value means less.
 
-For example, a monitor reading of S9 plus 18 dB that loses 6 dB would be expected near S9 plus 12 dB. The change is subtracted from the amount above S9.
+For Basic-level estimating, use the practical shortcuts in the table below. About +3 dB doubles power, and +10 dB multiplies it by ten. Negative values give the matching reductions.
 
-For Basic-level estimating, use practical power shortcuts. Decibel values add when power ratios multiply. For example, three +3 dB steps stack to about 8x power. A +10 dB step followed by a -3 dB step leaves about 5x power. Three -10 dB steps stack to 1/10 x 1/10 x 1/10, or 1/1000 power.
+The key rule: decibel values add when power ratios multiply. For example:
 
-When attenuators are cascaded, add their dB losses first and then convert the total. A 13 dB loss uses the tenfold-loss row plus one 3 dB loss step, so its ratio is about 0.1 x 0.5 = 0.05.
+- Three +3 dB steps add to +9 dB, and 2 x 2 x 2 = about 8x power.
+- A +10 dB step followed by a -3 dB step adds to +7 dB, and 10 x 0.5 = about 5x power.
+- Three -10 dB steps add to -30 dB, and 1/10 x 1/10 x 1/10 = 1/1000 power.
+
+When gain or loss stages are cascaded, add their dB values first, then convert the total to a power ratio.
 
 | dB change | Power ratio |
 |---:|---:|
@@ -89,8 +100,8 @@ A 4 W handheld feeds a 7 dB gain amplifier.
 
 - Given: starting power = 4 W; gain = 7 dB.
 - Find: estimated output power.
-- Formula: 7 dB is 3 dB below the tenfold-gain row, so use that row and then halve it.
-- Substitute: 4 W x tenfold x 0.5.
+- Formula: 7 dB = 10 dB - 3 dB, so the power ratio is 10 x 0.5 = 5.
+- Substitute: 4 W x 5.
 - Answer: about 20 W.
 - Sanity check: the estimate is above the starting power but still in a small-amplifier range.
 
@@ -100,7 +111,7 @@ A transmitter is 44 W and the line loss is 7 dB.
 
 - Given: starting power = 44 W; loss = 7 dB.
 - Find: power reaching the antenna.
-- Formula: 7 dB loss is one 3 dB step less loss than the tenfold-loss row, so use 0.1 / 0.5 = 0.2.
+- Formula: -7 dB = -10 dB + 3 dB, so the power ratio is 0.1 x 2 = 0.2.
 - Substitute: 44 W x 0.2.
 - Answer: about 8.8 W.
 - Sanity check: a loss must leave less power than the transmitter started with.
@@ -138,11 +149,19 @@ Antenna switches, filters, and feedlines may list gain or loss in dB. A short pa
 
 The dB number is a ratio, not a watt value. You need the starting power before you can estimate the final power.
 
+### S-meter reports in decibels
+
+A receiver's S-meter shows signal strength on a scale from S1 up to S9. Stronger signals are read as decibels above S9, such as "S9 plus 18 dB". Because that extra amount is in dB, a change in transmitter power changes it by the same number of dB.
+
+For example, a reading of S9 plus 18 dB that loses 6 dB would be expected near S9 plus 12 dB. Subtract the change from the amount above S9.
+
+This works only when everything else stays the same: the same propagation path, the same antennas, and the same receiver settings. Real signals fade and change, so treat the result as an estimate.
+
 ### Worked example: power ratio to S-meter reading
 
 A station is reported as S9 plus 25 dB while transmitting 80 W. The operator reduces power to 40 W.
 
-- Given: 80 W to 40 W is a -3 dB power change.
+- Given: initial report = S9 plus 25 dB; power falls from 80 W to 40 W, which is a -3 dB change; the path and receiver settings stay the same.
 - Find: the new S-meter reading above S9.
 - Formula: subtract the dB reduction from the amount above S9.
 - Substitute: 25 dB - 3 dB.

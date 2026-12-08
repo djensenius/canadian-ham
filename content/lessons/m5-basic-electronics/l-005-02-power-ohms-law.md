@@ -116,6 +116,8 @@ Alt text: Ohm’s law triangle with E above I and R, showing E = I x R, I = E / 
 
 Always use volts, amperes, and ohms together. If the current is in milliamperes, convert it to amperes before using Ohm’s law.
 
+The wheel below collects the power formula and Ohm’s law in one place. Its extra forms come from putting one formula inside the other. For example, P = I x E and E = I x R combine to give P = I x I x R, written I² x R. You do not need to memorize the wheel; the two triangles are enough to rebuild any of its forms.
+
 ::figure ohms-law-power-wheel
 Alt text: Ohm’s law and power wheel with quadrants for P, E, I, and R and three formulas in each quadrant.
 Text equivalent:
@@ -212,7 +214,9 @@ Suppose a red LED drops about 2.1 V and should run near 20 mA from a 5.0 V USB s
 - Answer: R = 145 ohms ideal.
 - Sanity check: the resistor drops the extra voltage that the LED does not use.
 
-E12 is a common resistor-value series. The nearest E12 value above 145 ohms is 150 ohms. With 150 ohms, current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
+Resistors are sold in standard values rather than every possible number. E12 is a common standard series with 12 values in each decade. Between 100 and 999 ohms, they are 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, and 820 ohms; the same pattern repeats in every other decade. Choosing the next value above the ideal keeps the current slightly below the target.
+
+The nearest E12 value above 145 ohms is 150 ohms. With 150 ohms, current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
 
 ### In the real world: 9 V battery LED choice
 
@@ -225,7 +229,7 @@ The same red LED from a 9.0 V battery needs a larger series resistor. The resist
 - Answer: R = 345 ohms ideal.
 - Sanity check: a higher supply voltage needs more resistance for the same LED current.
 
-A common E12 value above 345 ohms is 390 ohms. With 390 ohms, current is I = 6.9 V / 390 ohms = 0.0177 A, or 17.7 mA. Resistor power is P = 0.0177 A x 6.9 V = 0.122 W, so a 0.25 W resistor is suitable.
+The next E12 value above 345 ohms is 390 ohms. With 390 ohms, current is I = 6.9 V / 390 ohms = 0.0177 A, or 17.7 mA. Resistor power is P = 0.0177 A x 6.9 V = 0.122 W, so a 0.25 W resistor is suitable.
 
 ### Faded practice: finish an LED resistor check
 
@@ -245,21 +249,26 @@ Ideal R ≈ 316.7 ohms. With 330 ohms, I is about 11.5 mA and P is about 0.044 W
 
 ## Open, closed, and short circuits
 
-A closed circuit has a complete path for current. Continuity means the path is complete. A continuity test is often a quick way to ask, "Can current get through here?"
+A closed circuit has a complete path for current. Continuity means the path is complete. A continuity test uses a meter, with the circuit's power off, to ask, "Is there a complete path from here to there?" Many meters beep when they find one.
 
 An open circuit has a break in the path. If a battery and load are connected through a broken wire or open switch, no current is drawn.
 
-A short circuit is an unintended low-resistance path. It can draw too much current. That is why a fuse may blow immediately when equipment with a short is connected to a power supply.
+A short circuit is an unintended low-resistance path, for example two supply wires touching. It can draw far more current than the circuit was designed for. That is why a fuse may blow immediately when equipment with a short is connected to a power supply.
 
 ### In the real world: fuses protect wiring
 
 A fuse is a thin conductor chosen to melt before the wire overheats. It is placed in series with the load, so all load current passes through it.
 
-If a radio manual states a 20 A maximum DC draw at 13.8 V, calculate the whole-radio supply power this way:
+If a radio manual states a 20 A maximum DC draw at 13.8 V, the whole-radio supply power is:
 
 P = I x E = 20 A x 13.8 V = 276 W
 
-That is the power at the radio's DC supply connector, not the Basic regulatory DC input limit. The final RF stage is the transmitter output amplifier stage that feeds the antenna system. The Basic limit applies to DC input to that stage, not to the whole radio supply connector. Follow the manufacturer's fuse value for the radio and cable. Do not guess a universal fuse size from RF output power.
+Keep two different numbers apart:
+
+- Whole-radio supply power: the 276 W above, measured at the radio's DC power connector. It feeds the receiver, display, control circuits, and transmitter together.
+- Final-stage DC input: the power into the final RF stage only. That stage is the transmitter's output amplifier, the one that feeds the antenna system. The Basic regulatory limit applies to this number, not to the whole-radio figure.
+
+For the fuse, follow the manufacturer's value for the radio and its power cable. Do not guess a fuse size from the RF output power.
 
 ### Faded practice: finish a whole-radio input calculation
 

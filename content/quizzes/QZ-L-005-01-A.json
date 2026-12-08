@@ -72,13 +72,13 @@
     {
       "id": "QZ-L-005-01-A-C2",
       "prompt": {
-        "en": "A cable passes a continuity test along each copper conductor, but the plastic separator is cracked. Which inspection conclusion follows?",
+        "en": "A meter check from one end of a cable to the other shows an unbroken path along each copper conductor. The plastic separator between the conductors is cracked. Which inspection conclusion follows?",
         "fr": null
       },
       "choices": [
         {
           "text": {
-            "en": "Good conductor continuity is sufficient evidence to keep using the damaged cable.",
+            "en": "Unbroken conductor paths are sufficient evidence to keep using the damaged cable.",
             "fr": null
           },
           "isCorrect": false,
@@ -105,7 +105,7 @@
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The test confirms an unbroken conductor path, not sound insulation or freedom from an unintended cross-connection.",
+            "en": "The end-to-end check confirms each conductor path is unbroken. It does not show that the insulation is sound or that the conductors cannot touch each other.",
             "fr": null
           }
         },

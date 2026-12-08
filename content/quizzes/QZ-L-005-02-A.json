@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-005-02-A-C1",
       "prompt": {
-        "en": "A lamp and a resistor carry the same series current. The resistor becomes warm. Which account fits the measurements?",
+        "en": "A lamp and a resistor carry the same series current. The resistor becomes warm. Which account fits?",
         "fr": null
       },
       "choices": [
@@ -129,7 +129,7 @@
     {
       "id": "QZ-L-005-02-A-C3",
       "prompt": {
-        "en": "A fused DC accessory works until its supply wires are pinched together before the load. What explains the fuse opening?",
+        "en": "A fused DC accessory works normally until its two supply wires are pinched together between the fuse and the load, so the wires touch. What explains the fuse opening?",
         "fr": null
       },
       "choices": [
@@ -173,7 +173,7 @@
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The fault is a short across the supply. The fuse limits the resulting overcurrent hazard.",
+            "en": "The fault is a short circuit across the supply. The fuse opens to stop that large current before the wiring overheats.",
             "fr": null
           }
         }

@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-005-04-A-C1",
       "prompt": {
-        "en": "An amplifier is followed by an equal dB loss. What comparison is valid if neither stage is overloaded?",
+        "en": "An amplifier with a gain of some number of dB is followed by a loss of the same number of dB. What comparison is valid if neither stage is overloaded?",
         "fr": null
       },
       "choices": [

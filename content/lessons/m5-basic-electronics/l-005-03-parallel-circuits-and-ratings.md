@@ -105,12 +105,6 @@ Text equivalent:
 - The branch currents rejoin, so total current equals I1 plus I2.
 ::
 
-### Memory trick: product over sum
-
-- Helps remember: the shortcut for two resistors in parallel.
-- Trick: for a pair of resistors, Rt = (R1 x R2) / (R1 + R2).
-- Limit: this shortcut is for a pair. For larger networks, use the reciprocal formula or combine pairs carefully.
-
 ### Worked example: four 220 ohm resistors in parallel
 
 Four equal 220 ohm resistors are in parallel across 11 V.
@@ -133,17 +127,6 @@ A pair of equal 680 ohm resistors is in parallel across 10.2 V.
 - Answer: I = 0.030 A, or 30 mA.
 - Sanity check: adding an equal path lowers the total resistance.
 
-### Worked example: two unequal resistors in parallel
-
-Product over sum is handy when a pair of branch resistors are not equal.
-
-- Given: R1 = 330 ohms; R2 = 470 ohms.
-- Find: total resistance Rt.
-- Formula: Rt = (R1 x R2) / (R1 + R2).
-- Substitute: Rt = (330 x 470) / (330 + 470) = 155 100 / 800.
-- Answer: Rt = 193.875 ohms, about 194 ohms.
-- Sanity check: the total is lower than 330 ohms, the smaller branch value.
-
 ### Worked example: four 180 ohm resistors in parallel
 
 Four equal 180 ohm resistors are in parallel.
@@ -154,6 +137,25 @@ Four equal 180 ohm resistors are in parallel.
 - Substitute: Rt = 180 / 4.
 - Answer: Rt = 45 ohms.
 - Sanity check: this shortcut only works because all four values are equal.
+
+### Memory trick: product over sum
+
+When the branches are not equal, the divide-by-count shortcut no longer works. For two branches, there is another shortcut.
+
+- Helps remember: the shortcut for two resistors in parallel.
+- Trick: for a pair of resistors, Rt = (R1 x R2) / (R1 + R2).
+- Limit: this shortcut is for a pair. For larger networks, use the reciprocal formula or combine pairs carefully.
+
+### Worked example: two unequal resistors in parallel
+
+Product over sum is handy when a pair of branch resistors are not equal.
+
+- Given: R1 = 330 ohms; R2 = 470 ohms.
+- Find: total resistance Rt.
+- Formula: Rt = (R1 x R2) / (R1 + R2).
+- Substitute: Rt = (330 x 470) / (330 + 470) = 155 100 / 800.
+- Answer: Rt = 193.875 ohms, about 194 ohms.
+- Sanity check: the total is lower than 330 ohms, the smaller branch value.
 
 ### Faded practice: finish an unequal parallel pair
 
@@ -173,9 +175,12 @@ Rt = 145 800 / 810 = 180 ohms. The equal-value shortcut would be wrong because t
 
 ## Current sharing in parallel
 
-Each branch current depends on that branch resistance. Suppose a branch across 14 V draws 70 mA while another branch across the same supply draws 35 mA. Ohm’s law gives 200 ohms for the higher-current branch and 400 ohms for the lower-current branch.
+Each branch current depends on that branch resistance. Suppose one branch across 14 V draws 70 mA while another branch across the same supply draws 35 mA. Use R = E / I for each branch:
 
-That is just Ohm’s law again: I = E / R. With the same E, lower R gives higher I.
+- Higher-current branch: R = 14 V / 0.070 A = 200 ohms.
+- Lower-current branch: R = 14 V / 0.035 A = 400 ohms.
+
+That is just Ohm’s law again: I = E / R. With the same E, lower R gives higher I. The resistances are in the inverse proportion of the branch currents: the branch with more current has proportionally less resistance.
 
 ### Faded practice: finish branch-current totals
 
@@ -195,9 +200,11 @@ I2 = 0.021 A. Total I = 0.042 + 0.021 = 0.063 A, or 63 mA. Each branch has the f
 
 ### In the real world: batteries in series and parallel
 
-Battery packs can be wired in series or parallel. In series, voltages add. In parallel, capacity can add. Battery safety matters, so use matched battery type, age, and state of charge when a pack is designed for series or parallel use.
+Battery labels often show capacity and energy ratings. Ah means ampere-hour, a capacity rating: an ideal 3 Ah pack could supply 0.6 A for 5 hours. Real packs deliver less at high current or in the cold. Wh means watt-hour, an energy rating, found from Wh = V x Ah.
 
-Ah means ampere-hour, a battery capacity rating. Wh means watt-hour, an energy rating.
+Battery packs can be wired in series or parallel. In series, voltages add and capacity stays the same. In parallel, voltage stays the same and capacity adds.
+
+Battery safety comes first. Packs at different voltages or states of charge push current into each other when connected in parallel, and that current can be large. In a series string, a weaker cell runs flat first and can be driven below its safe voltage. Combine only cells or packs of the same type, chemistry, capacity, age, and state of charge, and only in an arrangement the manufacturer allows. Lithium cells also need a pack design with protection and monitoring.
 
 Three 1.2 V cells in series make 3.6 V. If each cell is rated 2.4 Ah, the pack is still 2.4 Ah. Energy is 3.6 V x 2.4 Ah = 8.64 Wh.
 
@@ -221,13 +228,17 @@ Series: 4.8 V at 2.2 Ah, or 10.56 Wh. Parallel: 6.4 V at 6.4 Ah, or 40.96 Wh. Re
 
 ### In the real world: a voltage divider can be loaded
 
-A voltage divider uses a top resistor and a lower resistor in series and takes the output from the junction between them. It is useful for small signals and light loads.
+A voltage divider uses a top resistor and a lower resistor in series and takes the output from the junction between them. The output is the share of the source voltage that the lower resistor holds:
 
-With a 15 kilohm top resistor and a 15 kilohm lower resistor across 9 V, the output across the lower resistor is 4.5 V.
+output E = source E x lower R / (top R + lower R)
 
-If a 15 kilohm load is connected across the lower resistor, that leg becomes 7.5 kilohms because the equal lower paths share current. Now output E = 9 V x 7.5 / (15 + 7.5) = 3.0 V.
+These examples treat the source as ideal, so its voltage does not sag.
 
-The caveat is important: a divider is not a power supply. A load can pull the output away from the no-load value.
+With a 15 kilohm top resistor and a 15 kilohm lower resistor across 9 V, output E = 9 V x 15 / (15 + 15) = 4.5 V.
+
+Now connect a 15 kilohm load across the lower resistor. The load and the lower resistor are in parallel, so together they act like 15 / 2 = 7.5 kilohms. Use that combined value as the new lower leg: output E = 9 V x 7.5 / (15 + 7.5) = 3.0 V.
+
+The caveat is important: a divider is not a power supply. It suits small signals and light loads only. A load can pull the output well below the no-load value.
 
 ### Faded practice: finish a loaded divider
 
@@ -247,9 +258,63 @@ Unloaded output = 4.0 V. The loaded lower leg is 7 kilohms, giving 8.0 x 7 / 21 
 
 ## Power ratings and heat
 
-A resistor wattage rating is about heat dissipation. A physically larger resistor of the same resistance can often dissipate more heat safely.
+A resistor wattage rating is about heat. Current through a resistor turns electrical energy into heat, and the rating tells you how much heat the part can safely release. A physically larger resistor of the same resistance can often dissipate more heat safely. The value in ohms and the rating in watts are separate ideas.
 
-If three equal 330 ohm, 0.5 W resistors share power properly, their total safe dissipation can be 1.5 W. The rule is simple: N equal resistors in series or in parallel can dissipate N times the rating of one resistor when the current and heat share evenly. The value and the wattage are separate ideas.
+Several equal resistors can share a heat load. If three equal 330 ohm, 0.5 W resistors are connected in series or in parallel, each carries the same current and has the same voltage across it, so each takes one third of the total power. Together they can dissipate up to 1.5 W. The general rule: N equal resistors in series or in parallel can dissipate N times the rating of one, but only if the values truly match and every part is cooled equally. Practical designs still run below the full total.
+
+### Misconception: a larger resistor body means more ohms
+
+- Mistaken idea: a physically larger resistor must have a higher resistance value.
+- Correction: physical size often indicates heat rating. The colour code or marking gives the ohmic value.
+
+### Worked example: shared power in a test load
+
+A temporary 72 ohm bench test load can be made from three 216 ohm resistors in parallel.
+
+- Given: three equal 216 ohm resistors; each resistor is rated 4 W.
+- Find: total resistance and shared power rating.
+- Formula: Rt = R / branches; total rating = branch rating x branches when sharing is even.
+- Substitute: Rt = 216 / 3; total rating = 4 W x 3.
+- Answer: Rt = 72 ohms and total rating = 12 W.
+- Sanity check: 72 ohms is below one 216 ohm branch, as a parallel total should be. The 12 W total holds only with even sharing and good cooling; under those conditions, an 8 W test stays inside it with margin.
+
+### Faded practice: finish a shared load rating
+
+Build a temporary resistive bench load with equal branches.
+
+- Given: four 320 ohm resistors in parallel; each rated 3 W; equal sharing and suitable cooling.
+- Find: total resistance and combined heat rating.
+- Formula: Rt = R / branches; total rating = branch rating x branches.
+- Complete: Rt = 320 / ___ = ___ ohms; total rating = 3 x ___ = ___ W.
+- Sanity check: Have you kept resistance and heat rating as separate quantities?
+
+Fill the gaps before checking below.
+
+### Check your work: finish a shared load rating
+
+Rt = 80 ohms; combined rating = 12 W under the stated sharing and cooling conditions. Unequal sharing can overload one part before reaching that total.
+
+### Principle: voltage doubled, power changes four times
+
+For any fixed resistance, doubling voltage doubles current because I = E / R. Power is P = I x E, so both current and voltage doubled together make four times the power.
+
+That is why applying too much voltage to a resistor can overheat it quickly.
+
+### Faded practice: finish a voltage-change comparison
+
+Compare heat in a fixed resistor at two DC voltages.
+
+- Given: R = 240 ohms; E rises from 6.0 V to 12.0 V.
+- Find: initial and final power.
+- Formula: I = E / R; P = I x E.
+- Complete: initial I = 6.0 / 240 = 0.025 A, P = 0.15 W; final I = 12.0 / ___ = ___ A; final P = ___ W.
+- Sanity check: Did both voltage and current increase, making power rise faster than voltage?
+
+Fill the gaps before checking below.
+
+### Check your work: finish a voltage-change comparison
+
+Final I = 0.050 A and P = 0.60 W. The voltage doubled and the heat power became four times larger.
 
 ### Worked example: transformer or supply power
 
@@ -277,60 +342,6 @@ Fill the gaps before checking below.
 ### Check your work: finish supply sizing
 
 P = 34 W. A practical supply needs suitable current and power ratings with margin, not just the right voltage.
-
-### Principle: voltage doubled, power changes four times
-
-For any fixed resistance, doubling voltage doubles current because I = E / R. Power is P = I x E, so both current and voltage doubled together make four times the power.
-
-That is why applying too much voltage to a resistor can overheat it quickly.
-
-### Faded practice: finish a voltage-change comparison
-
-Compare heat in a fixed resistor at two DC voltages.
-
-- Given: R = 240 ohms; E rises from 6.0 V to 12.0 V.
-- Find: initial and final power.
-- Formula: I = E / R; P = I x E.
-- Complete: initial I = 6.0 / 240 = 0.025 A, P = 0.15 W; final I = 12.0 / ___ = ___ A; final P = ___ W.
-- Sanity check: Did both voltage and current increase, making power rise faster than voltage?
-
-Fill the gaps before checking below.
-
-### Check your work: finish a voltage-change comparison
-
-Final I = 0.050 A and P = 0.60 W. The voltage doubled and the heat power became four times larger.
-
-### Misconception: a larger resistor body means more ohms
-
-- Mistaken idea: a physically larger resistor must have a higher resistance value.
-- Correction: physical size often indicates heat rating. The colour code or marking gives the ohmic value.
-
-### Worked example: shared power in a test load
-
-A temporary 72 ohm bench test load can be made from three 216 ohm resistors in parallel.
-
-- Given: three equal 216 ohm resistors; each resistor is rated 4 W.
-- Find: total resistance and shared power rating.
-- Formula: Rt = R / branches; total rating = branch rating x branches when sharing is even.
-- Substitute: Rt = 216 / 3; total rating = 4 W x 3.
-- Answer: Rt = 72 ohms and total rating = 12 W.
-- Sanity check: the network rating is higher than an 8 W test level, but only if the parts share current and are cooled correctly.
-
-### Faded practice: finish a shared load rating
-
-Build a temporary resistive bench load with equal branches.
-
-- Given: four 320 ohm resistors in parallel; each rated 3 W; equal sharing and suitable cooling.
-- Find: total resistance and combined heat rating.
-- Formula: Rt = R / branches; total rating = branch rating x branches.
-- Complete: Rt = 320 / ___ = ___ ohms; total rating = 3 x ___ = ___ W.
-- Sanity check: Have you kept resistance and heat rating as separate quantities?
-
-Fill the gaps before checking below.
-
-### Check your work: finish a shared load rating
-
-Rt = 80 ohms; combined rating = 12 W under the stated sharing and cooling conditions. Unequal sharing can overload one part before reaching that total.
 
 ## Try it
 
@@ -368,7 +379,7 @@ Confirm even current sharing and that each part remains within its own heat rati
 
 ## Radio connection
 
-A dummy load lets you test a transmitter without radiating a signal. It often needs a 50 ohm resistance and enough wattage rating to turn RF energy into heat safely. Parallel resistor networks are a practical way to get the right resistance and spread heat across several parts.
+A dummy load lets you test a transmitter without radiating a signal. It often needs a 50 ohm resistance and enough wattage rating to turn RF energy into heat safely. Parallel resistor networks are a practical way to get the right resistance and spread heat across several parts. The resistors must be non-inductive types, such as carbon or metal-film; wirewound resistors behave like coils at radio frequencies.
 
 Power supply sizing is another station skill. A radio that needs several amperes at 12 V requires a supply rated for the power and current, not just the voltage.
 
