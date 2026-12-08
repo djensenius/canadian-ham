@@ -1,9 +1,11 @@
 ---
 id: TASK-96.14
 title: 'Explanation and hint clarity: B-007'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
+updated_date: '2026-12-08T21:21:45Z'
 labels:
   - content
 dependencies:
