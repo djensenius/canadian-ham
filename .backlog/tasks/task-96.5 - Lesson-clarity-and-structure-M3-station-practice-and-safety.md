@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T19:36:22Z'
+updated_date: '2026-12-08T19:37:58Z'
 labels:
   - content
 dependencies: []
@@ -67,6 +67,8 @@ Owner explicitly chose to add the missing French original quiz translations; pre
 Owner-approved French translations completed and reviewed for all M3 original concept checks. On head 8599cbc440a69df11756122253cd8f2f7c9fc660, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. All nine M3 figure audits passed with per-test evidence in PR #1284. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
 
 Reopened before merge: final-head Copilot overview requested technical assessment. The changed text states that any voltage-dropping component converts all power to heat and implies every electrically long grounding conductor necessarily has high impedance; both require qualification. PR #1284 remains unmerged.
+
+Final Copilot technical qualifications fixed in commit 3c1c204e4442bc5861e578ba193be4bb6f3c2f7a. L-003-03: voltage-drop-times-current heating is now limited to the linear series regulator. Motors and lamps also drop voltage but turn much of that power into motion or light; the pass element does no such work, so nearly all of its (Vin - Vout) x I_load becomes heat (standard linear/LDO dissipation relation). L-003-08: a long ground wire 'can present' high RF impedance depending on frequency, length and routing, and its terminations; this matches transmission-line behaviour, where a wire near an odd quarter-wavelength is high-impedance at the far end. The electrical-code (CSA C22.1/AHJ) cautions are unchanged. The quiz EN/FR regulator and voltage-drop text was already regulator- or cable-specific, so it is unchanged. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. No Apple app tests run; the coordinator runs the targeted quiet figure plan (L-003-03 and L-003-08 figure specs affected by prose only). Task stays In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
