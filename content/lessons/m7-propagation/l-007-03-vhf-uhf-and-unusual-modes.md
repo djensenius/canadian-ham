@@ -96,7 +96,7 @@ Sometimes the weather bends VHF and UHF signals much more than usual. Normally t
 
 Tropospheric scatter is different from ducting. It does not need a special weather layer. Small, ever-present variations in the density and water-vapour content of the lower atmosphere redirect a small amount of energy beyond the radio horizon. Scattering sends small pieces of a wave in many directions instead of bending the whole wave smoothly, so tropospheric-scatter signals are weak.
 
-Accessible text formula: ordinary VHF range starts with antenna height and radio horizon. Enhanced tropospheric propagation adds bending, ducting, or scatter when lower-atmosphere conditions help.
+Accessible text formula: ordinary VHF range starts with antenna height and radio horizon. Weak tropospheric scatter is always present and adds a little range beyond the horizon. Enhanced tropospheric propagation, meaning stronger bending or ducting, adds much more when the weather helps.
 
 ### In the real world: lake-path ducting
 
