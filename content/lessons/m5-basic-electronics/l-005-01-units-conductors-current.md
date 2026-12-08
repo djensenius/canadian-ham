@@ -123,21 +123,21 @@ A USB charger label might list its output as 5.0 V and 2 400 mA. The volts give 
 
 Labels often mix prefixes, so convert before comparing: 2 400 mA / 1 000 = 2.4 A. Some labels also list watts (W), the unit of power. Lesson 2 explains power and how to calculate it.
 
-### Faded practice: finish a label current check
+### Faded practice: finish a label power check
 
-A different charger label lists its rated output current in milliamperes.
+Optional preview: lesson 2 teaches power. For now, take one formula as given: a label's watts equal its amperes times its volts, P = I x E. The skill to practise here is converting milliamperes to amperes before you multiply.
 
-- Given: rated output current = 1 600 mA; 1 A = 1 000 mA.
-- Find: the same current in amperes.
-- Formula: A = mA / 1 000.
-- Complete: 1 600 / ___ = ___ A.
-- Sanity check: Should the number get smaller when you change to the larger unit?
+- Given: E = 8.0 V; I = 2 200 mA.
+- Find: rated output power P.
+- Formula: P = I x E.
+- Complete: I = 2 200 / ___ = ___ A; P = ___ A x 8.0 V = ___ W.
+- Sanity check: Should the power exceed 8 W when current exceeds 1 A?
 
 Fill the gaps before checking below.
 
-### Check your work: finish a label current check
+### Check your work: finish a label power check
 
-1 600 / 1 000 = 1.6 A. This is the most the charger is rated to supply, not a promise that every connected device draws that much.
+I = 2 200 / 1 000 = 2.2 A, so P = 2.2 x 8.0 = 17.6 W. Using 2 200 directly would give 17 600 W, far too much for a charger. This checks the label relationship, not a promise that every connected device draws that power.
 
 ## Conductors, insulators, and semiconductors
 

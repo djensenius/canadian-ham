@@ -266,7 +266,7 @@ P = I x E = 20 A x 13.8 V = 276 W
 Keep two different numbers apart:
 
 - Whole-radio supply power: the 276 W above, measured at the radio's DC power connector. It feeds the receiver, display, control circuits, and transmitter together.
-- Final-stage DC input: the power into the final RF stage only. That stage is the transmitter's output amplifier, the one that feeds the antenna system. The Basic regulatory limit applies to this number, not to the whole-radio figure.
+- Final-stage DC input: the power into the final RF stage only. That stage is the transmitter's output amplifier, the one that feeds the antenna system. When the Basic regulatory power limit is expressed as DC input, it applies to this number, not to the whole-radio figure. The regulations also give alternative limits in RF output terms: peak envelope power (PEP) for single sideband and carrier power for other emission types. The Module 1 lesson on privileges, bandwidth, power, and repeaters covers those limits.
 
 For the fuse, follow the manufacturer's value for the radio and its power cable. Do not guess a fuse size from the RF output power.
 
