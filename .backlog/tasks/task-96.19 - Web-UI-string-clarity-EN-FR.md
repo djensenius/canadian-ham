@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:07Z'
-updated_date: '2026-12-08T06:04:45Z'
+updated_date: '2026-12-08T06:18:26Z'
 labels:
   - web
   - content
@@ -45,4 +45,6 @@ Writing phase complete (validation NOT run: quiet M1 figure runner active; coord
 Validation (after quiet runner ended), on fix commit 4e2470893b0ad2fc913bd5c9c29bd6bbef041950: initial targeted run, App.test.tsx 2 failed | 127 passed (FR lesson-quiz checkpoint light/dark): getByText(t(...)) string matcher kept the new FR no-break spaces while Testing Library normalized DOM text; fixed test to match exact textContent (catalogue unchanged). Initial pnpm typecheck failed with 'tsc: command not found' (worktree deps not linked); pnpm install --frozen-lockfile --offline reported up to date, no lockfile change. Final: vitest i18n/startupLanguage/ReferenceSheetTool 3 files, 16 tests passed; App.test.tsx 129 passed; pnpm typecheck exit 0; pnpm test exit 0 (content-tools 250 pass, 23 + 127 pass, web 19 files 295 tests pass); pnpm build:web exit 0 (reference-sheet gate passed); audit:urls passed. No Apple lanes (no Apple files changed). Awaiting review.
 
 Review fixes (P2 x2) in 4f76d54025bf16ab80718c8c58d0bd388d2408de: (1) Advanced not-enough-data readiness copy (advancedReadinessNotEnoughCopy EN/FR) no longer promises Honours; Basic unchanged. (2) Malformed/unreadable JSON import shows localized importUnreadable summary plus a localized 'browser detail' label with the raw browser diagnostic in a span lang="" (language unknown); removed the now-unused errorImportJson key; validator details keep span lang=en in FR. No confirmation, no data change (tested). Checks: focused vitest i18n.test.ts + App.test.tsx 2 files 142 passed; pnpm typecheck exit 0; pnpm test exit 0 (250 pass/0 skipped; 23 passed; 127 pass/0 skipped; web 19 files 302 passed); pnpm build:web exit 0; audit:urls passed. No Apple lanes.
+
+PR #1291 Copilot finding: morseDiffFailMark EN grammar fixed in 539030299941e4a4347eb9c6c1173d9a6b9fb578 ('more than 5 errors result in a score below the required 100%'); FR already grammatical, unchanged; regression assertion added. Checks: pnpm --filter @canadian-ham/web exec vitest run src/lib/i18n.test.ts src/morse/copyExam -> 1 file, 8 tests passed (no copyExam test files exist); pnpm --filter @canadian-ham/web typecheck exit 0. No Apple lanes.
 <!-- SECTION:NOTES:END -->
