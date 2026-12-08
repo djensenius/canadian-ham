@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T04:20:34Z'
+updated_date: '2026-12-08T04:25:15Z'
 labels:
   - content
 dependencies: []
@@ -48,4 +48,6 @@ Per lesson: L-005-01 charger example now a units-only label read (no power dupli
 Checks (all pass, no failures or reruns): lesson coverage 100/100; originality --all 0 issues, 0 stale; lesson-faded-practice 61/61; try-it-answers+check-hints+check-quizzes+originality+coverage tests 111/111; check-quizzes 37 files/92 concept checks; check-explanations 984; pnpm typecheck, pnpm test, check:schemas (61/61), import:check, check:hints, check:links, check:figures all exit 0; content-swift swift test 27 XCTests 0 failures.
 Sources: Battery University BU-302 (match type/voltage/capacity, never mix, weak cell); Fluke continuity guide (test de-energized); Wikipedia Multimeter/IEC 61010 CAT categories and meter fuses; CCOHS electrical safety (mains can kill, qualified people, lockout); ITU band designations.
 Blocked: figure gate not run (missing iPhone 17 Pro simulator, host load). Triggered: CanadianHamLessonFiguresUITests testModule5LessonFiguresLightPart1, Part2, Part3, Part3NextLesson, Part4, Part5, testModule5LessonFigureDarkSample, testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce; CanadianHamPracticeUITests testOhmsLawLessonFiguresAndAccessibilityLight/Dark (via scripts/run-figure-plan-quiet.sh). Also consider testOhmsLawWheelFitsAndEnlargesAtLargestAccessibilityTextSize and the L-005-04 Try-it reveal audits (L-005-04 grew; 'shortest Try-it lesson' comment may be stale).
+
+Review fixes commit dc116ab5f38745c300917c266b71db8002798bdc: L-005-06 VA vs real power and power factor, resistive-load qualifiers on transformer worked examples and Try-it 1; L-005-03 dummy-load guidance (stray reactance depends on construction and frequency; maker RF, frequency-range, power and duty ratings). Sources: OpenStax University Physics Vol 2 §15.4 (power factor cos phi), EEPower resistor inductance (all real resistors have construction-dependent parasitic inductance, significant at high frequency). Checks all pass first run: coverage 100/100; originality 0 issues 0 stale; focused content tests 172/172; check-quizzes 37/92; check:hints, check:links, check:figures, check:schemas exit 0; content-swift 27 XCTests 0 failures. Figure gate still blocked; same selections as before.
 <!-- SECTION:NOTES:END -->
