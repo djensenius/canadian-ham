@@ -1,11 +1,11 @@
 ---
 id: TASK-96.13
 title: 'Lesson clarity and structure: M7 propagation'
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:43Z'
-updated_date: '2026-12-08T13:36:01Z'
+updated_date: '2026-12-08T18:41:33Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m7-propagation is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m7-propagation is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -59,4 +59,12 @@ Review fixes commit 8bc6ae2489717f4a0d67a23b28f5fe1f87ba1829: (1) NVIS: below cr
 Reviewer note fix 5bc0bd5ce5b6e2f20cacb005097d84995355fdfa: L-007-03 accessible text formula now separates always-present weak troposcatter from weather-enhanced bending/ducting. Checks: coverage 100/100, originality 0 issues, focused node tests 87/87, check:hints, check:links, check:figures pass, content-swift 27 tests 0 failures. Figure-plan audits still pending; stays In Progress.
 
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
+
+Owner-approved French translations completed and reviewed for all M7 original concept checks. On head 08e2b58868d134aadab73b9f1319f6154da68c45, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. Five quiet iOS figure and text-equivalent tests passed; per-test results in PR #1288. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across M7 propagation lessons and concept checks, including NVIS, propagation windows and horizon models; preserved official question text and anchors and translated original French quiz text. Required content and macOS renderer checks plus targeted iOS figure and text-equivalent tests passed; per-test details are recorded in PR #1288.
+<!-- SECTION:FINAL_SUMMARY:END -->
