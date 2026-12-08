@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T19:42:31Z'
+updated_date: '2026-12-08T19:43:20Z'
 labels:
   - content
 dependencies: []
@@ -74,6 +74,8 @@ Review round 2 (P2 on e02dfbf5) fix: L-004-01 LED worst case now adds low LED dr
 Owner explicitly chose to add missing French original quiz translations. M4 figure plan passed all four selected iOS audits: dark sample 229.007s; light part 1 221.992s, next lesson 236.998s; light part 2 198.004s; exit 0. Five-minute load at launch 9.88; peak load 102.88/45.24/27.19 (1/5/15m); artifacts /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T095721Z/. Separately, iPhone 17 Pro testLessonTryItRevealFrenchLabelsAndState passed 186.965s, 1 test / 0 failures; bundle session files/task-96.7-french-try-it.xcresult. No macOS, tvOS, visionOS or watchOS app tests were run for this content-only branch; the content Swift package passed on macOS. French quiz translations remain pending.
 
 Owner-approved French translations completed and reviewed for all M4 original concept checks. On head 61484cef7ed58d90903a60d0fdb9e6797eb0da03, pnpm typecheck/test (285 web tests), check:schemas, import:check, check:links, check:hints, check:figures, build:web and URL/CSP audit passed; content-swift macOS 27 tests passed. Vite emitted its existing chunk-size warning. Initial French web assertions failed due to whitespace normalization and were corrected; four iOS figure audits and the French Try-it state test passed, with per-test evidence in PR #1285. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests; no full Apple app suite required for this content/web-test-only change.
+
+Copilot follow-up fixed: L-004-02 overview table column now 'Main current path between' with 'collector and emitter', 'drain and source', 'plate and cathode'; added sentence that the table names terminals, not direction: NPN/N-channel conventional current enters at collector/drain, PNP/P-channel reversed, triode electrons go heated cathode to plate. Anchors, figure, alt text and official text unchanged. Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; check-hints 984 files; focused node tests 149/149; content-tools test 250/250; check:schemas, import:check, check:hints, check:links, check:figures exit 0. Not run: Apple app tests, xbuild, content-swift swift test (coordinator M3 quiet figure run active).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
