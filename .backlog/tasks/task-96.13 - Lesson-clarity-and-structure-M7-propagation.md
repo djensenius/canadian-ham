@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:43Z'
-updated_date: '2026-12-08T05:04:08Z'
+updated_date: '2026-12-08T05:15:07Z'
 labels:
   - content
 dependencies: []
@@ -53,4 +53,6 @@ Checks: lesson coverage 100/100; check:quizzes 37 files/92 concept checks; check
 Blocked: figure plan not run (no iPhone 17 Pro simulator, high host load). Triggered: CanadianHamLessonFiguresUITests M7 light/dark audits for L-007-01, L-007-02, L-007-03, testModule7LessonFigureDarkSample, testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. Coordinator to run via scripts/run-figure-plan-quiet.sh. Task stays In Progress.
 
 Review fixes commit 8bc6ae2489717f4a0d67a23b28f5fe1f87ba1829: (1) NVIS: below critical frequency is now the dependable planning rule; steep oblique paths can return slightly above it (secant law, BoM SWS HF pages; B-007-006-001, B-007-006-004, B-007-001-002) in L-007-01 paths and summary, L-007-02 MUF section, QZ-L-007-02-A-C3 correct choice and feedback (correctness unchanged). (2) L-007-03 tropo: direct path ends at horizon (two 100 m towers ~82 km; 800 km direct would need ~9 400 m antennas); beyond-horizon diffraction/scatter lets best-equipped stations go farther; 800 km labelled exam approximation (B-007-007-010); beyond it any enhancement such as ducting (B-007-007-011), sporadic E, aurora, meteor scatter; summary updated. (3) Horizon overlap is necessary but not sufficient: power, gain, feed-line loss, receiver sensitivity and noise. Checks: coverage 100/100; quizzes 37/92; explanations 984/984; originality 0 issues; focused node tests 87/87; pnpm typecheck, test 283/283, check:schemas 61/61, import:check, check:hints, check:links, check:figures exit 0; content-swift 27 tests 0 failures. No headings changed. Figure-plan audits still pending; stays In Progress.
+
+Reviewer note fix 5bc0bd5ce5b6e2f20cacb005097d84995355fdfa: L-007-03 accessible text formula now separates always-present weak troposcatter from weather-enhanced bending/ducting. Checks: coverage 100/100, originality 0 issues, focused node tests 87/87, check:hints, check:links, check:figures pass, content-swift 27 tests 0 failures. Figure-plan audits still pending; stays In Progress.
 <!-- SECTION:NOTES:END -->
