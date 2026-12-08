@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:07Z'
-updated_date: '2026-12-08T05:56:57Z'
+updated_date: '2026-12-08T06:00:18Z'
 labels:
   - web
   - content
@@ -41,4 +41,6 @@ Owner request 2026-12-07 (TASK-96): review original web UI text (apps/web/src/li
 
 <!-- SECTION:NOTES:BEGIN -->
 Writing phase complete (validation NOT run: quiet M1 figure runner active; coordinator will authorize checks). Audited all EN/FR i18n catalogue strings screen by screen (Home/readiness, Learn/modules/lessons/lesson quizzes, Practice, Mock exam/results/timer, Advanced, Reference sheet, Exam day, Morse, Settings/import/reset, About, PWA status, error boundary, startup fallback). Changes: corrected the reference-sheet claim (RIC-1 s.7.2 permits, does not guarantee provision) in referenceSheetNote and aboutReferenceSheetSource, EN/FR, licensing sentence unchanged; EN/FR plural helpers for 0/1/many counts; FR NBSP fixes; Apple-aligned FR terms; Advanced-specific pass-ready readiness copy; localized invalid-import summary with English validator details marked lang=en in French; localized startup loading fallback (startupLanguage.ts); FR zoom percent NBSP; french-style.md plural rule and glossary rows. Legal attribution/footer English fallback and official ISED text untouched. Planned checks: pnpm typecheck; vitest for i18n.test.ts, startupLanguage.test.ts, ReferenceSheetTool.test.tsx, App.test.tsx; pnpm test; pnpm build:web plus URL/CSP audit. Follow-ups (out of scope): Apple Localizable.xcstrings repeats the 'ISED provides/you are given the reference sheet' claim; progressStore import validator messages remain English; morseAudio diagnostics are English inside FR messages; ExplanationPanel sourceIndex fallback label.
+
+Validation (after quiet runner ended), on fix commit 4e2470893b0ad2fc913bd5c9c29bd6bbef041950: initial targeted run, App.test.tsx 2 failed | 127 passed (FR lesson-quiz checkpoint light/dark): getByText(t(...)) string matcher kept the new FR no-break spaces while Testing Library normalized DOM text; fixed test to match exact textContent (catalogue unchanged). Initial pnpm typecheck failed with 'tsc: command not found' (worktree deps not linked); pnpm install --frozen-lockfile --offline reported up to date, no lockfile change. Final: vitest i18n/startupLanguage/ReferenceSheetTool 3 files, 16 tests passed; App.test.tsx 129 passed; pnpm typecheck exit 0; pnpm test exit 0 (content-tools 250 pass, 23 + 127 pass, web 19 files 295 tests pass); pnpm build:web exit 0 (reference-sheet gate passed); audit:urls passed. No Apple lanes (no Apple files changed). Awaiting review.
 <!-- SECTION:NOTES:END -->
