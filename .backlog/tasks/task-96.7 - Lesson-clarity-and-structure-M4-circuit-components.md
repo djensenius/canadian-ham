@@ -1,11 +1,11 @@
 ---
 id: TASK-96.7
 title: 'Lesson clarity and structure: M4 circuit components'
-status: Done
+status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T18:39:39Z'
+updated_date: '2026-12-08T19:42:31Z'
 labels:
   - content
 dependencies: []
@@ -41,6 +41,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 7. Keep every hint anchor, figure ID/alt/text equivalent and official mapping. Run focused content tests, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record results. Leave In Progress pending figure audits.
 
 Owner decision 2026-12-08: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-004-01..03-A from this branch’s final English, preserving correctness and official text. Verify completeness, run focused quiz/schema and affected tests, and preserve explicit fallback fixtures.
+
+Copilot follow-up: relabel L-004-02 overview table column as terminal path (not a current direction), use 'collector and emitter' / 'drain and source' / 'plate and cathode', and add one sentence: NPN and N-channel conventional current enters at collector/drain; PNP and P-channel reverse it. Run focused non-Apple checks only (M3 figure run active).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
