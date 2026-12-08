@@ -24,9 +24,9 @@ status: draft
 ---
 # Absorption, solar cycle, and usable frequencies
 
-HF propagation changes because the ionosphere changes. Sunlight can make the upper atmosphere more useful for long paths. The lower daylight ionosphere can also soak up energy on lower HF bands.
+HF propagation changes because the ionosphere changes. Sunlight helps the upper ionosphere return higher frequencies over long paths. The same sunlight also makes the lowest part of the ionosphere soak up energy on the lower HF bands.
 
-The same signal can arrive over several paths and fade as those paths add or cancel at the receiver. This lesson gives you the words to read a propagation forecast without treating it as a promise.
+Even when a band is open, a signal can fade. Parts of it arrive over different paths, and those parts add or cancel at the receiver. This lesson gives you the words to read a propagation forecast without treating it as a promise.
 
 ## Learning objectives
 
@@ -40,19 +40,19 @@ By the end of this lesson, you can:
 
 ## Absorption and fading
 
-The D region is the usual daylight troublemaker for lower HF. A lower-frequency HF wave may lose too much energy before it reaches a higher region and returns. That is why lower HF and medium-frequency signals often improve after sunset, when the D region weakens.
+The D region is the usual daylight troublemaker for lower HF. To reach the higher regions that return it, a lower-frequency HF wave must first pass through D. In daylight, it can lose too much energy on the way. That is why lower HF and medium-frequency signals often improve after sunset, when the D region weakens.
 
-Fading can happen even when the band is open. A signal may arrive by a shorter hop and a longer hop at the same time. If those components arrive with different phase, they can partly cancel.
+Fading can happen even when the band is open. A signal may arrive by a shorter hop and a longer hop at the same time. The two parts travel different distances, so they arrive slightly out of step, or with different phase. When they are in step, they add. When they are out of step, they partly cancel. As the ionosphere moves, the mix keeps changing, and the signal rises and falls.
 
-Different delays can also smear the signal's phase relationships. That can cause phase distortion, not just a change in strength.
+Different delays can also smear the timing within the signal itself. That is called phase distortion, and it damages the sound, not just the strength.
 
-Selective fading happens when those phase differences cancel some parts of the transmitted signal more than others. It can make a wider voice or data signal sound hollow, rough, or distorted.
+Selective fading happens when those phase differences cancel some frequencies in the transmitted signal more than others. A wide voice or data signal covers more frequencies, so it suffers more. It can sound hollow, rough, or distorted while a narrow signal on the same path stays readable.
 
 On VHF and UHF, moving a handheld less than a metre in a city can change the received signal. Reflections from walls, vehicles, and metal structures create multiple paths. A small move can turn cancellation into reinforcement.
 
-Polarization means the orientation of the radio wave's electric field. On VHF and UHF line-of-sight contacts, matching antenna polarization can make a large difference. On HF sky-wave paths, the ionosphere can rotate or otherwise change the wave's polarization as it refracts the signal.
+Polarization means the orientation of the radio wave's electric field, for example horizontal or vertical. On VHF and UHF line-of-sight contacts, matching the polarization of both antennas can make a large difference.
 
-Faraday rotation is that polarization twist as a wave travels through an ionized region in the Earth's magnetic field. Reflection can also change the arriving polarization.
+On HF sky-wave paths, the arriving polarization is hard to predict. Refraction in the ionosphere and reflection from the ground can both change it. Faraday rotation adds a further twist as the wave travels through ionized gas in the Earth's magnetic field. So matching polarization matters much less on HF sky-wave contacts.
 
 ### In the real world: why AM broadcast carries farther at night
 
@@ -73,11 +73,15 @@ A likely explanation is multipath fading. Parts of the same transmission are arr
 
 ## Solar activity and the solar cycle
 
-Sunspots are visible signs of solar magnetic activity. More sunspots usually mean more ultraviolet (UV) and X-ray radiation that can increase ionization in the upper atmosphere. Day to day, both the Sun's electromagnetic radiation and its particle radiation shape the ionosphere. Storms such as coronal mass ejections are occasional disturbances on top of that.
+Sunspots are dark patches on the Sun that mark strong magnetic activity. More sunspots usually mean more ultraviolet (UV) and X-ray radiation, and that radiation increases ionization in the upper atmosphere.
 
-Solar flux is radio-frequency energy from the Sun measured as a practical activity indicator. The common solar-flux index is measured at a fixed wavelength of 10.7 cm, or 2 800 MHz, so readings can be compared over time. In Canada, NRC reports solar radio flux from the Dominion Radio Astrophysical Observatory near Penticton, BC. A higher solar-flux value often goes with stronger ionization. Forecasts must still account for geomagnetic disturbance, time of day, season, and path direction.
+Day to day, two kinds of solar output shape the ionosphere: electromagnetic radiation, such as UV light, and particle radiation, a stream of charged particles. Large storms such as coronal mass ejections are occasional disturbances on top of that daily influence.
 
-The solar cycle rises and falls over an average of about 11 years. Near a strong high part of the cycle, upper HF and sometimes around 40 MHz or a little higher can produce long-distance openings. Near a low part, lower HF may still work well, but higher HF bands may be quiet for long periods.
+Solar flux is the radio energy the Sun gives off. Operators use it as a simple daily sign of solar activity. The usual solar-flux index is measured at one fixed wavelength, 10.7 cm or 2 800 MHz, so readings can be compared from day to day and year to year. In Canada, the National Research Council (NRC) measures it at the Dominion Radio Astrophysical Observatory near Penticton, BC.
+
+A higher solar-flux value often goes with stronger ionization. Forecasts still have to allow for magnetic storms, time of day, season, and the direction of the path.
+
+The solar cycle rises and falls over an average of about 11 years. Near solar maximum, the upper HF bands, and sometimes frequencies around 40 MHz or a little higher, can support long-distance contacts. Near solar minimum, lower HF may still work well, but the higher HF bands may be quiet for long periods.
 
 The 20-metre band is a useful daylight planning anchor. It often supports worldwide propagation during low, middle, and high parts of the cycle because 14 MHz commonly stays below the daytime F2 MUF. The exact hours and paths still change.
 
@@ -89,15 +93,21 @@ In a high-activity month, the operator also checks a higher HF band because the 
 
 ## MUF, LUF, critical frequency, and OWF
 
-Critical frequency is measured with a signal sent straight upward. It is the highest frequency that an ionospheric region can return for that vertical test at that moment.
+For any one HF path at any one time, the frequencies that work form a window with an upper edge and a lower edge. Four related terms describe the window and how it moves.
 
-Maximum usable frequency, or MUF, is path-specific. It means the highest frequency expected to support communication between two chosen places over a chosen ionospheric path.
+Maximum usable frequency, or MUF, is the upper edge. It is the highest frequency expected to reach a chosen destination over a chosen ionospheric path. A frequency above the MUF is not bent enough and passes through the ionosphere into space. The MUF belongs to one path: a different destination or launch angle has its own MUF.
 
-A signal sent at a slant can work above the local vertical critical frequency. A wave arriving at a shallow angle needs less bending to turn back, so the same layer can return a higher frequency than it returns for a straight-up test.
+Lowest usable frequency, or LUF, is the lower edge. Below it, absorption, mostly in the D region, takes so much energy that the received signal is too weak to use. Unlike the MUF, the LUF also depends on the station: more power, better antennas, or a quieter receiving site can lower it a little. LUF is a planning term, not a Basic-bank definition.
 
-Lowest usable frequency, or LUF, is the low-frequency limit set mainly by absorption and needed signal strength. LUF is a planning term, not a Basic-bank definition. If a frequency is below the LUF, too much energy is lost or the received signal is not usable.
+Critical frequency is a measurement, not a path. Observatories send signals straight up and find the highest frequency that an ionospheric region returns at that moment. That vertical test gives the critical frequency.
 
-Optimum working frequency, or OWF, is the practical choice a little below the MUF. Accessible text formula: choose a working frequency below the MUF but above the LUF. Too high may pass through; too low may be absorbed.
+A signal sent at a slant can work above the critical frequency. A wave that meets the layer at a shallow angle needs less bending to turn back, so the same layer returns a higher frequency than it does for a straight-up signal. That is why the MUF for a long path is usually well above the critical frequency. NVIS sends signals almost straight up, so it gains little from this effect. Its steep paths can return only slightly above the critical frequency, which is why NVIS planning treats the critical frequency as the practical upper limit.
+
+Optimum working frequency, or OWF, is the practical choice a little below the MUF. Working just under the upper edge gives a strong path with less absorption, plus a margin in case the MUF drops. A common planning shortcut puts the OWF at about 85 % of the MUF.
+
+The shortcut only looks at the upper edge. It assumes the window is wide. When the LUF is close to the MUF, 85 % of the MUF can land below the LUF. Always check the result against both edges. If it falls outside the window, pick a frequency inside the window, or try another time or path.
+
+Accessible text formula: choose a working frequency below the MUF but above the LUF. Too high may pass through; too low may be absorbed.
 
 ::figure daytime-absorption-frequency-window
 Alt text: Daytime HF path diagram with D-region absorption, F-region return, and a frequency window labelled LUF, OWF, and MUF.
@@ -111,16 +121,16 @@ Text equivalent:
 
 ### Worked example: picking a working frequency
 
-A forecast for a coastal-to-prairie path suggests the LUF is near 5.8 MHz and the MUF is near 18.6 MHz during the afternoon. A common planning estimate for OWF is about 85 % of the MUF.
+A forecast for a coastal-to-prairie path suggests the LUF is near 5.8 MHz and the MUF is near 18.6 MHz during the afternoon. Use the 85 % planning shortcut, then check the answer against both edges.
 
 - Given: MUF = 18.6 MHz; planning factor = 85 % = 0.85.
 - Find: estimated OWF.
 - Formula: OWF = MUF x 0.85.
 - Substitute: OWF = 18.6 MHz x 0.85.
 - Answer: OWF = 15.8 MHz, rounded to one decimal place.
-- Sanity check: 15.8 MHz is below the MUF and above the example LUF.
+- Sanity check: 15.8 MHz is below the 18.6 MHz MUF and above the 5.8 MHz LUF, so it passes both edge checks.
 
-The 20-metre band is comfortably inside that usable window. The 17-metre band is closer to the upper edge. A voice operator would start with a real band inside the window rather than park at the top edge.
+The estimate is a target, not a channel. Compare it with real amateur bands: the 20-metre band, near 14 MHz, is comfortably inside the window. The 17-metre band, near 18.1 MHz, is close to the upper edge and would fail first if the MUF dropped. A voice operator would start with a real band inside the window rather than sit at the top edge.
 
 ### Faded practice: finish an OWF planning check
 
@@ -140,11 +150,11 @@ OWF ≈ 19.89 MHz, or about 19.9 MHz. It lies between 6.8 and 23.4 MHz. This is 
 
 ## What to try when a path fails
 
-When a lower HF band is poor in bright daylight, try a higher HF band if the path and licence privileges allow it. The higher frequency may suffer less D-region absorption while still being below the MUF. If a high band suddenly stops supporting the path, try a lower band because the MUF may have fallen.
+When a lower HF band is poor in bright daylight, try a higher HF band if the path allows it and your qualification includes that band. The higher frequency suffers less D-region absorption and may still be below the MUF. If a high band suddenly stops supporting the path, try a lower band, because the MUF may have fallen.
 
-Season changes the low bands too. Summer daylight is usually hardest on 160 and 80 metres for sky-wave paths beyond ground-wave range because long daylight and stronger D-region absorption reduce sky-wave usefulness. Winter evenings are often friendlier because darkness weakens the D region.
+Season changes the low bands too. On 160 and 80 metres, summer daytime is usually the hardest time for sky-wave paths beyond ground-wave range. Long days and stronger D-region absorption leave little useful sky wave. Winter evenings are often friendlier because darkness weakens the D region.
 
-During a sudden ionospheric disturbance, a solar flare's X-rays can quickly increase D-region absorption on sunlit paths. Lower HF usually suffers most. The practical response is not to change sideband or blame microphone gain. Try a higher frequency or wait for the disturbance to pass.
+A sudden ionospheric disturbance, or SID, starts when a solar flare's X-rays quickly increase D-region absorption on the sunlit side of the Earth. Lower HF usually suffers most. Changing sideband or microphone gain will not help, because the loss is on the path. Try a higher frequency, or wait for the disturbance to pass.
 
 Use evidence from the band you want to use. A beacon in that same amateur band and from the right direction is useful evidence. Signals on other bands or far-away time-signal frequencies do not prove that your planned path is open.
 
@@ -209,6 +219,6 @@ Description: Draw two panels. In the first, show the Sun lighting the lower iono
 - Multipath propagation can cause fading, selective fading, and phase distortion.
 - More sunspots and higher 10.7 cm solar flux usually indicate stronger ionization and higher usable HF frequencies; the average solar cycle is about 11 years.
 - HF sky-wave paths can change polarization through refraction, reflection, and Faraday rotation.
-- Critical frequency is a vertical-incidence measurement; MUF is for a particular path.
-- A practical working frequency is below the MUF and above the LUF, often estimated near 85 % of the MUF for planning.
+- Critical frequency is a straight-up (vertical-incidence) measurement; MUF is for a particular path, and slanted paths can use frequencies above the critical frequency.
+- A practical working frequency is below the MUF and above the LUF. The 85 % of MUF shortcut is a starting estimate; check it against the LUF, especially when the window is narrow.
 - When propagation changes, changing band is often more useful than changing audio settings or adding power.
