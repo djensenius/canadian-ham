@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T19:43:20Z'
+updated_date: '2026-12-08T19:43:46Z'
 labels:
   - content
 dependencies: []
@@ -43,6 +43,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 Owner decision 2026-12-08: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-004-01..03-A from this branch’s final English, preserving correctness and official text. Verify completeness, run focused quiz/schema and affected tests, and preserve explicit fallback fixtures.
 
 Copilot follow-up: relabel L-004-02 overview table column as terminal path (not a current direction), use 'collector and emitter' / 'drain and source' / 'plate and cathode', and add one sentence: NPN and N-channel conventional current enters at collector/drain; PNP and P-channel reverse it. Run focused non-Apple checks only (M3 figure run active).
+
+Follow-up 2: qualify the direction sentence as typical amplifier/switch bias (not universal; FET channels can conduct either way), and triode electron flow as normal operation, not 'always'. Same focused non-Apple checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
