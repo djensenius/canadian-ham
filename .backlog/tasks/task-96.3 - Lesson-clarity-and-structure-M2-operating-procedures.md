@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:19Z'
-updated_date: '2026-12-08T03:26:20Z'
+updated_date: '2026-12-08T03:32:53Z'
 labels:
   - content
 dependencies: []
@@ -39,3 +39,19 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. Run focused content checks (coverage, quizzes, originality, explanations, links, hints, figures, schemas, import, watch alphabet, faded-practice and try-it tests), swift test in packages/content-swift, pnpm typecheck and pnpm test.
 6. Record per-lesson notes and the figure-plan selections triggered (lesson Markdown with figure directives changed); leave In Progress until the coordinator runs the figure plan.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit f7d66f98e4711bae2c9107aff9dd940aea54defa. No headings renamed: every hint/quiz/explanation anchor unchanged. Figure directives, illustration briefs, Try-it counts/answers and faded-practice blocks unchanged.
+Per lesson:
+- index.md: replaced author-facing 'Teach ...' sentence with a learner-facing module intro.
+- L-002-01: split repeater paragraph into relay/input-output/offset steps; defined offset direction (positive/negative); defined access tone before CTCSS and explained sub-audible; moved 'before calling' setup after the terms it uses; gave frequency coordination a purpose sentence; explained how to check a direct path on the input (reverse function) and why a quiet repeater input is still unsafe for simplex; defined 'over', time-out timer purpose; distress break-in contrasted with ordinary join; fixed wrong 'next lesson' pointer (priority traffic is L-002-03, not L-002-02); defined 10-codes; reordered directed-call vs CQ explanation and clarified repeater use; turned tuner-adjust rule into numbered steps; defined dummy load and net; split propagation/power advice.
+- L-002-02: defined CW plainly; reordered QRL? (define, send, listen, act); DE now taught as 'from'; reason-first speed advice; clarified K vs R; explained full break-in; RST parts as a list; explained why voice has no tone digit; S-meter and 'S9 plus' explained; repeater report reasoning clarified; 6 dB/S-unit power model split into three steps with conditions; Q-signal definition and question-mark rule clarified; noted Q signals are Morse-origin.
+- L-002-03: replaced compressed distress/emergency/urgency paragraph with a three-level priority table plus a note that the middle level is named urgent, urgency or emergency (consistent with bank B-002-008-002/-010 and French 'message d'urgence'; ITU Radio Regulations order distress > urgency > safety); distress signals in their own paragraph; break-in procedure written from the caller's and the routine station's viewpoints; defined 'maintaining a watch'; record-keeping as a list; outage/battery paragraphs reordered with units defined.
+- L-002-04: defined QSL card; log fields as a list; Canadian optional-log wording; explained 4 vs 6 character locators and that a locator is not a bearing; defined bearing; defined great circle and short/long path before the reciprocal rule; UTC conversion as numbered steps (Canadian zones are UTC minus); clarified CHU/WWV/WWVH use.
+- Try-it intros now say 'before you reveal each answer' (answers are hidden).
+Quizzes (EN; FR is null for all M2 concept checks, so no FR text was present to review; translating is out of scope): QZ-L-002-01-A C1 prompt split into short sentences; C3 prompt clarified. QZ-L-002-03-A C1 prompt ('relay stations', 'next station in the relay chain'), correct choice and its feedback clarified. QZ-L-002-04-A C2 reciprocal-distractor feedback now describes reciprocal as half a turn from the same centre (as for long path), removing the reversed-path ambiguity. QZ-L-002-02-A reviewed, no change needed. Official IDs 44/33/11/11 unchanged.
+Checks (all pass): check-lesson-coverage 100/100; check-quizzes 37 files, 521 official refs, 92 concept checks; check-lesson-originality --all 0 issues, 0 stale; check-explanations 984/984; faded-practice + try-it tests 78/78; pnpm check:hints 984 files; pnpm check:figures 39 SVG/39 refs in sync; pnpm check:links; pnpm check:schemas 61 pass; pnpm import:check verified; pnpm test:watch-alphabet-reference 26/26; pnpm typecheck exit 0; pnpm test exit 0 (250, 23, 127, 283 tests pass); swift test packages/content-swift 27 XCTest pass incl. MarkdownLessonContentTests. Originality checker flagged two intermediate drafts (numeric reuse with B-002-001-011 and B-002-006-008); both were reworded before commit, no allowlist change.
+Blocked: figure plan not run. All four M2 lessons contain figure directives, so CanadianHamLessonFiguresUITests (M2 specs L-002-01..04) via scripts/run-figure-plan-quiet.sh is required; coordinator to schedule when simulator/load gate clears.
+<!-- SECTION:NOTES:END -->
