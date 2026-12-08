@@ -163,7 +163,7 @@ A typical mobile transceiver needs a different kind of supply. If the manual lis
 - Answer: P = 262.2 W.
 - Sanity check: this is power drawn by the whole radio, including the receiver, display, and other circuits. It is not the same as the DC input to the transmitter's final RF stage, which is the stage that supplies RF energy to the antenna.
 
-The Basic power limit is measured at the transmitter's final RF stage, not at the supply input; you will meet it in the regulations module (M1). A 262.2 W whole-radio figure does not by itself show that the radio exceeds any limit. Follow the radio manual for supply current and fuse ratings.
+Canadian power limits are not stated as whole-radio supply draw. The Basic limit can be expressed either as DC input power to the transmitter's final RF stage or as RF output power measured into a matched load; L-001-04 covers the values. A 262.2 W whole-radio figure is neither of those quantities, so it does not by itself show that the radio exceeds any limit. Follow the radio manual for supply current and fuse ratings.
 
 ### Faded practice: read a DC input budget
 

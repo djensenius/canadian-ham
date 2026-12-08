@@ -181,7 +181,7 @@ Text formula: FM bandwidth by Carson's rule ≈ 2 x (peak deviation + highest au
 
 A typical FM voice signal is somewhere between about 11 kHz and 16 kHz wide, so plan for a channel many kilohertz wide. Higher deviation produces a wider channel by the same formula.
 
-That width is why FM voice is not used below 28 MHz. Canadian rules cap occupied bandwidth there at 6 kHz on most bands, and even narrower on 10.1 MHz. Even a narrow FM voice signal of about 10 kHz is well over that limit. Wider limits apply from 28 MHz up (20 kHz on 10 m), which leaves room for FM voice.
+That width is the reason typical FM voice is kept above 28 MHz. Below 28 MHz, Canadian rules limit the bandwidth a signal may occupy: 6 kHz on most bands, and narrower on 60 m (2.8 kHz) and 30 m (1 kHz). A typical FM voice signal of about 10 kHz or more would exceed those limits. The rules limit bandwidth, not FM as such, so any signal you send there must fit the band's limit. Wider limits apply from 28 MHz up (20 kHz on 10 m), which leaves room for typical FM voice.
 
 ### Worked example: FM bandwidth estimate
 
