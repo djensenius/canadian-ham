@@ -1,9 +1,11 @@
 ---
 id: TASK-96.13
 title: 'Lesson clarity and structure: M7 propagation'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-08T02:40:43Z'
+updated_date: '2026-12-08T04:43:33Z'
 labels:
   - content
 dependencies: []
