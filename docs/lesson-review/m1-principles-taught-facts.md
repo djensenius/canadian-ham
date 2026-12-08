@@ -176,12 +176,12 @@ The active bank is `content/generated/basic-2025-07-15/questions.json`. Regulato
 | Reference facts: Power quantities and limits | Advanced, single-sideband peak envelope power: 2 250 W PEP. | Retained; reference-facts-qualification-by-privilege-matrix-for-access-and-power. The matrix retains the general ceiling, including eligible HF bands. |
 | Reference facts: Power quantities and limits | Advanced on the special band: On 60 metres, 100 W ERP expressed as PEP. | Retained; reference-facts-power-needs-a-quantity-and-a-measurement-point. |
 | Reference facts: Power quantities and limits | 630 metres and 2200 metres: Antenna gain must be taken into account because limits are expressed as EIRP. | Retained; reference-facts-power-needs-a-quantity-and-a-measurement-point. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Repeater station: Automatically retransmits the signals of other stations. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Unmodulated carrier: May be transmitted only for brief tests on frequencies below 30 MHz. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Frequency stability: Equivalent to crystal control below 148 MHz; with crystal control, a quartz crystal sets the frequency so it drifts very little. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Overmodulation indication or prevention: Required for SSB and for voice-transmission quality control; overmodulation means driving the audio past the clean limit so the signal distorts and can splatter. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Voice modulation maximum: 100%, meaning full modulation without going past the clean voice limit. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
-| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Frequency measurement: All amateur stations must be capable of reliably measuring frequency, regardless of emission mode. | Retained; reference-facts-automatic-signals-still-need-clean-control. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Repeater station: Automatically retransmits the signals of other stations. | Retained; reference-facts-repeaters-and-signal-quality. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Unmodulated carrier: May be transmitted only for brief tests on frequencies below 30 MHz. | Retained; reference-facts-repeaters-and-signal-quality. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Frequency stability: Equivalent to crystal control below 148 MHz; with crystal control, a quartz crystal sets the frequency so it drifts very little. | Retained; reference-facts-repeaters-and-signal-quality. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Overmodulation indication or prevention: Required for SSB and for voice-transmission quality control; overmodulation means driving the audio past the clean limit so the signal distorts and can splatter. | Retained; reference-facts-repeaters-and-signal-quality. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Voice modulation maximum: 100%, meaning full modulation without going past the clean voice limit. | Retained; reference-facts-repeaters-and-signal-quality. |
+| Reference facts: Repeaters, automatic transmissions, stability, and modulation quality | Frequency measurement: All amateur stations must be capable of reliably measuring frequency, regardless of emission mode. | Retained; reference-facts-repeaters-and-signal-quality. |
 
 ## L-001-05 baseline inventory
 
@@ -260,7 +260,7 @@ The baseline inventory above includes all 202 reference-table rows (including re
 | L-001-04 | Fewer qualifications governs both call-sign-owner and control-operator cases. Basic-only direct transmission stays above 30 MHz; the 29.500 MHz fact concerns repeater output. Honours/Morse keep Basic power. | Retained in companion access/power matrix, including distinction between repeater input and output. |
 | L-001-04 | Whole emission must fit at an edge; dial value is not full signal width. Lower edges double 3.5 → 7 → 14 → 28 MHz; 21 MHz is 3 x 7. Upper edges must be learned separately. Thirty metres is too narrow for SSB. | Retained in Band edges contain the whole signal and Mode width must fit the band. The exact bank examples for ATV and SSB are now applications of these band-wide rules, not individual answer-key rows. |
 | L-001-04 | DC input, carrier output, PEP, ERP and EIRP are different quantities. ERP uses dipole reference; EIRP isotropic reference; gain matters. Minimum-power and special-band/exposure ceilings coexist. | Retained in access/power matrix and Power needs a quantity and a measurement point. |
-| L-001-04 | Whole-radio 20 A x 13.8 V = 276 W is not final-stage DC input; 100 W RF display is not DC input. Output connector is before tuner; radiated limits include gain. Quartz control resists drift; overdrive distorts/splatters. | Retained in supply-draw connection, power table and Automatic signals still need clean control. |
+| L-001-04 | Whole-radio 20 A x 13.8 V = 276 W is not final-stage DC input; 100 W RF display is not DC input. Output connector is before tuner; radiated limits include gain. Quartz control resists drift; overdrive distorts/splatters. | Retained in supply-draw connection, power table and Repeaters and signal quality. |
 | L-001-05 | Third parties may be present at both stations; certified supervision continues if a foreign station joins. The foreign administration may object. | Retained in A guest speaks under supervision and International permission includes purpose. |
 | L-001-05 | Region 2 includes the Americas; regions do not replace destination authority. Seven kilometres is about 3.8 nautical miles, inside the 12-nautical-mile (about 22 km) US territorial sea. | Retained in Location decides the applicable limits. |
 | L-001-05 | US visits lead with home call, CEPT with host prefix. CEPT pairs with Advanced in both directions. Travel card records location, permission, limits, ID and third-party conditions. | Retained in Visit arrangements pair permission with identification, How these rules fit together and travel card connection. |
@@ -308,12 +308,12 @@ Each row below was checked against the active bank and both lesson versions. The
 | B-001-005-004 | Basic-plus-Morse installer still checks recipient’s amateur certificate. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
 | B-001-005-005 | Two certificates needed for repairing another person’s amateur transmitter. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
 | B-001-005-006 | Two certificates needed for commissioning another person’s amateur transmitter. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-001 | 2 W does not remove qualified supervision and call-sign duties. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-002 | Normal contacts use stations with similar authorization. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-003 | Amateur amplifier cannot boost licence-exempt transmitter. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-004 | Modification does not certify amateur equipment for other bands. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-005 | Amateur authorization does not cover aeronautical, marine or land-mobile use. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
-| B-001-006-006 | Land-mobile channels require equipment certification and licensing for that service. | Retained; L-001-02#reference-facts-both-sides-need-authority. |
+| B-001-006-001 | 2 W does not remove qualified supervision and call-sign duties. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
+| B-001-006-002 | Normal contacts use stations with similar authorization. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
+| B-001-006-003 | Amateur amplifier cannot boost licence-exempt transmitter. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
+| B-001-006-004 | Modification does not certify amateur equipment for other bands. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
+| B-001-006-005 | Amateur authorization does not cover aeronautical, marine or land-mobile use. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
+| B-001-006-006 | Land-mobile channels require equipment certification and licensing for that service. | Retained; L-001-02#reference-facts-amateur-permission-covers-only-the-amateur-service. |
 | B-001-007-001 | Club-net business planning is outside amateur purposes. | Retained; L-001-02#reference-facts-messages-stay-open-and-non-commercial. |
 | B-001-007-002 | No routine broadcasting to the general public. | Retained; L-001-02#reference-facts-messages-stay-open-and-non-commercial. |
 | B-001-007-003 | Occasional business is still business. | Retained; L-001-02#reference-facts-messages-stay-open-and-non-commercial. |
@@ -420,16 +420,16 @@ Each row below was checked against the active bank and both lesson versions. The
 | B-001-017-008 | 630 m and 2 200 m EIRP checks include antenna gain. | Retained; L-001-04#reference-facts-power-needs-a-quantity-and-a-measurement-point. |
 | B-001-017-009 | Basic final-stage DC input ceiling: 250 W. | Retained; L-001-04#reference-facts-qualification-by-privilege-matrix-for-access-and-power. |
 | B-001-017-010 | Without Advanced, non-SSB carrier ceiling: 190 W. | Retained; L-001-04#reference-facts-qualification-by-privilege-matrix-for-access-and-power. |
-| B-001-018-001 | Repeater automatically retransmits other stations. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-018-002 | Below-30-MHz unmodulated carrier is for brief tests. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
+| B-001-018-001 | Repeater automatically retransmits other stations. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-018-002 | Below-30-MHz unmodulated carrier is for brief tests. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
 | B-001-018-003 | Basic-only repeater output lower boundary: 29.500 MHz; own input still above 30 MHz. | Retained; L-001-04#reference-facts-qualification-by-privilege-matrix-for-access-and-power. |
 | B-001-018-004 | Lowest Basic-only repeater output segment: 29.500–29.700 MHz. | Retained; L-001-04#reference-facts-qualification-by-privilege-matrix-for-access-and-power. |
-| B-001-019-001 | Below-148-MHz stability equivalent to crystal control. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-019-002 | SSB needs overmodulation prevention or indication. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-019-003 | Voice quality controls address overmodulation. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-019-004 | Voice modulation maximum: 100%. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-019-005 | All modes require reliable frequency measurement. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
-| B-001-019-006 | Voice modulation maximum: 100%. | Retained; L-001-04#reference-facts-automatic-signals-still-need-clean-control. |
+| B-001-019-001 | Below-148-MHz stability equivalent to crystal control. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-019-002 | SSB needs overmodulation prevention or indication. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-019-003 | Voice quality controls address overmodulation. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-019-004 | Voice modulation maximum: 100%. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-019-005 | All modes require reliable frequency measurement. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
+| B-001-019-006 | Voice modulation maximum: 100%. | Retained; L-001-04#reference-facts-repeaters-and-signal-quality. |
 | B-001-020-001 | Foreign messages stay amateur-purpose or personal. | Retained; L-001-05#reference-facts-international-permission-includes-purpose. |
 | B-001-020-002 | Operator ensures international message-purpose limit. | Retained; L-001-05#reference-facts-international-permission-includes-purpose. |
 | B-001-020-003 | International permission depends on absence of administration objection. | Retained; L-001-05#reference-facts-international-permission-includes-purpose. |
