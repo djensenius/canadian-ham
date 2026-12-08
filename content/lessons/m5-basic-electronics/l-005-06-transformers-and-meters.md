@@ -85,11 +85,13 @@ For ideal transformer questions, input power and output power are treated as equ
 
 Primary power = secondary power
 
-Power is still P = I x E.
+Power is still found with P = I x E, but AC needs one extra check. RMS volts x RMS amperes gives apparent power in VA. It equals real power in watts only when the current stays in step with the voltage, as it does in a purely resistive load. In a load with reactance, current and voltage are out of step, and real power is VA x power factor. The power factor is a number below 1 for such loads, so the real power is less than the VA.
+
+The worked examples in this section use resistive loads, where the power factor is 1 and P = I x E gives watts directly.
 
 ### Worked example: primary current
 
-A transformer primary is 240 V and supplies 360 W to a bench supply, neglecting losses.
+A transformer primary is 240 V and supplies 360 W to a resistive load, neglecting losses.
 
 - Given: E = 240 V; P = 360 W.
 - Find: primary current I.
@@ -100,7 +102,7 @@ A transformer primary is 240 V and supplies 360 W to a bench supply, neglecting 
 
 ### Worked example: secondary current
 
-A transformer has a 240 V primary drawing 0.3 A and a 36 V secondary, with no losses.
+A transformer has a 240 V primary drawing 0.3 A and a 36 V secondary feeding a resistive load, with no losses.
 
 - Given: primary E = 240 V; primary I = 0.3 A; secondary E = 36 V.
 - Find: secondary current I.
@@ -203,7 +205,7 @@ This lesson's examples stay with low-voltage DC circuits such as a 12 V station 
 
 Try these before reading the feedback below.
 
-1. An ideal transformer takes 54 W at its primary. Find secondary current at 18 V.
+1. An ideal transformer takes 54 W at its primary and feeds a resistive load. Find secondary current at 18 V.
 
 :::answer
 I = P / E = 54 / 18 = 3 A.

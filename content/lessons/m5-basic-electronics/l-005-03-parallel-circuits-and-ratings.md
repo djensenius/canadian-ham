@@ -379,7 +379,9 @@ Confirm even current sharing and that each part remains within its own heat rati
 
 ## Radio connection
 
-A dummy load lets you test a transmitter without radiating a signal. It often needs a 50 ohm resistance and enough wattage rating to turn RF energy into heat safely. Parallel resistor networks are a practical way to get the right resistance and spread heat across several parts. The resistors must be non-inductive types, such as carbon or metal-film; wirewound resistors behave like coils at radio frequencies.
+A dummy load lets you test a transmitter without radiating a signal. It often needs a 50 ohm resistance and enough wattage rating to turn RF energy into heat safely. Parallel resistor networks are a practical way to get the right resistance and spread heat across several parts.
+
+A dummy load must look like close to 50 ohms of pure resistance at every frequency you use it on, and it must handle the transmitter power for as long as you transmit into it. Every real resistor also has some stray inductance and capacitance. How much depends on its construction and gets more important as frequency rises, so the resistor material alone does not make a part suitable for RF. Wirewound resistors are a poor choice because their windings form a coil. Choose a dummy load, or resistors, that the maker rates for RF use at your frequency range, with a power rating and duty rating (how long and how often you may transmit) that suit your test.
 
 Power supply sizing is another station skill. A radio that needs several amperes at 12 V requires a supply rated for the power and current, not just the voltage.
 
