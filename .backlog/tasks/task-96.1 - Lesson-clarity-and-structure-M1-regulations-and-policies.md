@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T02:45:54Z'
+updated_date: '2026-12-08T02:54:30Z'
 labels:
   - content
 dependencies: []
@@ -39,3 +39,18 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. Review round titles EN/FR (NBSP before colon) for changed sections; conceptChecks stay empty per M1 policy.
 6. Run typecheck, test, check:schemas, import:check, check:links, check:hints, check:figures, coverage/quizzes/originality and swift test in packages/content-swift.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Main changes per lesson:
+- L-001-01: intro previews the five parts; authority intro explains Act -> Regulations and standards (RBR-4); qualifications table split with a ### 'Exam fees, examiners and accommodations' subtable and clearer accommodation wording; records intro tightened; trust section split into transmission rules and enforcement steps, adding suspension grounds (B-001-003-005) and the occupant's duty to give information (B-001-003-006); 'ISED publishes the sheet'; mock-exam rehearsal moved into the exam-aids section; objective updated.
+- L-001-02: 'Both sides need authority' now holds only B-001-005 work-for-others rows (clearer Advanced row); new '## Reference facts: Amateur permission covers only the amateur service' holds B-001-006 rows plus RBR-4 compliance and maintenance to ISED performance standards (B-001-006-005); special-work definition is a bulleted list; courtesy row added (B-001-007-003).
+- L-001-03: grammatical harmful-interference definition; life-safety intro names the three situations; interference exception restated plainly and moved next to own-distress row; message-handling intro explains the two separate rules.
+- L-001-04: matrix intro defines DC input, PEP, SSB and carrier power before the numbers; output and RF-exposure verification rows merged; section renamed 'Reference facts: Repeaters and signal quality' with a repeater row and clearer intro.
+- L-001-05: visit-arrangements table split into 'Visitors operating in Canada' and 'Canadians operating abroad' with a clearer intro.
+- L-001-06: defines land-use authority and proponent; federal-authority row first; antenna-change row teaches B-001-023-001 true duties; limit-quantities row lists E/H field strength (own units), induced and contact currents, SAR (B-001-024-008/010).
+- index.md: learner-facing module intro.
+- Quizzes: QZ-L-001-02 gains a round 2 for the new section (5 rounds); QZ-L-001-04 round 5 renamed; all 25 M1 FR round titles use U+00A0 before ':' and ISED 'compétences' wording; conceptChecks remain [] (M1 policy).
+- Anchors: reference-facts-both-sides-need-authority (B-001-006 only) -> reference-facts-amateur-permission-covers-only-the-amateur-service; reference-facts-automatic-signals-still-need-clean-control -> reference-facts-repeaters-and-signal-quality. Updated quizzes, 14 hint lessonLinks, m1-principles.test.ts mapping, docs/lesson-review/m1-principles-taught-facts.md; no explanations/apps/web references. Apple UI test FR title literal updated to U+00A0.
+<!-- SECTION:NOTES:END -->
