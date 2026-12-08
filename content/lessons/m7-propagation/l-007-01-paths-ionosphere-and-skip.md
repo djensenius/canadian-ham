@@ -55,7 +55,7 @@ On lower HF in daytime, ground wave does much of the regional work. A low part o
 
 Near vertical incidence sky wave, or NVIS, is a special sky-wave path. A low horizontal HF antenna sends most of its signal almost straight up. The ionosphere bends it back down over a regional area around the station, filling in the gaps that terrain leaves. That makes NVIS useful in hilly or forested country.
 
-NVIS works only when the frequency is low enough. The highest frequency the ionosphere can return from a signal sent straight up is called the critical frequency. Above it, a near-vertical signal passes through the ionosphere and is lost to space. The critical frequency changes with the Sun and the time of day; the next lesson shows how. So NVIS depends on choosing a lower HF band that stays below the critical frequency, as well as on current conditions.
+NVIS works only when the frequency is low enough. The highest frequency the ionosphere can return from a signal sent straight up is called the critical frequency. A straight-up signal above it passes through the ionosphere and is lost to space. NVIS signals leave at steep angles rather than exactly straight up, so a layer can sometimes return them a little above the critical frequency, but there is little margin. The dependable planning rule is to choose a lower HF band below the critical frequency. The critical frequency changes with the Sun and the time of day; the next lesson shows how.
 
 ### In the real world: valley, ridge, and town
 
@@ -280,7 +280,7 @@ Description: Draw a gentle curved Earth at the bottom with three stations. Show 
 - VHF and UHF usually rely on line-of-sight paths, with the radio horizon slightly beyond the visual horizon.
 - Ground wave follows and is affected by the Earth's surface, and it is most useful at lower frequencies.
 - Sky wave, or ionospheric wave, is energy refracted by the ionosphere back toward Earth.
-- NVIS sends a lower HF signal almost straight up for regional coverage, so it works only below the critical frequency.
+- NVIS sends a lower HF signal almost straight up for regional coverage, so plan it below the critical frequency for dependable returns.
 - Solar ultraviolet radiation is a major source of ionization; daily ionization is usually highest around midday and lowest shortly before sunrise.
 - D, E, F1, and F2 are ordered upward, and the D region is often a daylight absorber on lower HF.
 - Skip distance is the first sky-wave return distance, and the skip zone is the uncovered gap before that return.

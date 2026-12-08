@@ -168,12 +168,12 @@
         },
         {
           "text": {
-            "en": "No; the near-vertical path has a different geometry and needs a frequency below the critical frequency.",
+            "en": "No; the near-vertical path has a different geometry, so plan it below the critical frequency.",
             "fr": null
           },
           "isCorrect": true,
           "feedback": {
-            "en": "An oblique path MUF cannot be applied unchanged to NVIS. A near-vertical signal above the critical frequency passes through.",
+            "en": "An oblique path MUF cannot be applied unchanged to NVIS. Steep paths can return only slightly above the critical frequency, so planning below it is the dependable choice.",
             "fr": null
           }
         }

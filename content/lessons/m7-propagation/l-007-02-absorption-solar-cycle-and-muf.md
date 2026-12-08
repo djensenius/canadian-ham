@@ -101,7 +101,7 @@ Lowest usable frequency, or LUF, is the lower edge. Below it, absorption, mostly
 
 Critical frequency is a measurement, not a path. Observatories send signals straight up and find the highest frequency that an ionospheric region returns at that moment. That vertical test gives the critical frequency.
 
-A signal sent at a slant can work above the critical frequency. A wave that meets the layer at a shallow angle needs less bending to turn back, so the same layer returns a higher frequency than it does for a straight-up signal. That is why the MUF for a long path is usually well above the critical frequency. It is also why NVIS, which sends signals almost straight up, must stay below the critical frequency.
+A signal sent at a slant can work above the critical frequency. A wave that meets the layer at a shallow angle needs less bending to turn back, so the same layer returns a higher frequency than it does for a straight-up signal. That is why the MUF for a long path is usually well above the critical frequency. NVIS sends signals almost straight up, so it gains little from this effect. Its steep paths can return only slightly above the critical frequency, which is why NVIS planning treats the critical frequency as the practical upper limit.
 
 Optimum working frequency, or OWF, is the practical choice a little below the MUF. Working just under the upper edge gives a strong path with less absorption, plus a margin in case the MUF drops. A common planning shortcut puts the OWF at about 85 % of the MUF.
 

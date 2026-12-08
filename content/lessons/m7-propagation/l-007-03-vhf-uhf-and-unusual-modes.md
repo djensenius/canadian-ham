@@ -50,7 +50,7 @@ A practical radio-horizon estimate is:
 
 radio horizon in km = 4.12 x square root of antenna height in metres
 
-This is a planning estimate, not an ISED exam formula. It assumes smooth Earth with no hills or buildings, and normal tropospheric bending. That normal bending is already built into the 4.12. Each antenna has its own horizon. On this model, two stations can reach each other when the sum of their two horizons is at least the distance between them.
+This is a planning estimate, not an ISED exam formula. It assumes smooth Earth with no hills or buildings, and normal tropospheric bending. That normal bending is already built into the 4.12. Each antenna has its own horizon. On this model, two stations have a clear direct path when the sum of their two horizons is at least the distance between them. A clear path is needed, but it does not guarantee a contact. The signal must still arrive strong enough for the receiver to use, so transmitter power, antenna gain, feed-line loss, receiver sensitivity, and noise still decide the result.
 
 - Given: handheld antenna height = 1.8 m; repeater antenna height = 100 m.
 - Find: combined horizon estimate.
@@ -88,7 +88,9 @@ Distance ≈ 8.24 + 37.08 = 45.32 km. Buildings, terrain, clutter, and actual pr
 
 The troposphere is the lower atmosphere where weather happens. Its normal bending is what pushes the radio horizon past the visible horizon. When that bending keeps part of a VHF or UHF wave close to the Earth so it reaches farther than straight-line travel would, operators call it a tropospheric wave. That is different from ground wave, which travels along the surface and is affected by the surface itself.
 
-Normal tropospheric propagation still has a limit. Without an enhanced mode, the exam treats about 800 km as how far ordinary VHF tropospheric paths reach. Treat that as an outer limit for well-sited stations with high, directional antennas and sensitive weak-signal modes. It is not a daily promise: ordinary handheld or mobile FM range is far shorter, as the horizon estimate above shows. A VHF path well beyond about 800 km is a clue that tropospheric ducting or another enhancement is at work.
+Normal tropospheric propagation still has a limit, and two different distances describe it. The horizon estimate above gives the direct path: two 100 m towers have a combined horizon of only about 82 km. The signal does not stop sharply at the horizon. Some energy bends over the Earth's edge, and some is scattered by the lower atmosphere, as described below. That energy weakens quickly with distance. Well-sited stations with high, directional antennas, sensitive receivers, and weak-signal modes can still use it for contacts several hundred kilometres long, with no unusual weather.
+
+The exam gives about 800 km as the outer edge of ordinary VHF tropospheric paths. That is not a horizon distance. By the horizon formula, an 800 km direct path would need two antennas each roughly 9 400 m high. Treat 800 km as an exam approximation for the best-equipped weak-signal stations, not a daily promise; ordinary handheld or mobile FM range is far shorter. A VHF path well beyond about 800 km is a clue that an enhancement is at work, such as tropospheric ducting, sporadic E, aurora, or meteor scatter.
 
 Sometimes the weather bends VHF and UHF signals much more than usual. Normally the air gets cooler with height. In a temperature inversion, a layer of warmer air sits on top of cooler air. The sharp change at that boundary can form a duct. A duct traps part of the wave and guides it along, so it travels much farther than expected.
 
@@ -212,7 +214,7 @@ Description: Draw four labelled sketches on a single page. Panel A shows a six-m
 - Ordinary VHF and UHF range starts with antenna height, radio horizon, and clear paths.
 - The 4.12 x square root of height estimate assumes smooth Earth and normal bending; terrain and buildings can shorten real coverage.
 - Tropospheric bending slightly extends VHF/UHF range; a tropospheric wave is kept near the surface by lower-atmosphere bending, not by surface-following ground-wave action.
-- Without enhancement, normal VHF tropospheric range tops out at roughly 800 km, and only for well-sited stations; a longer VHF path points to ducting.
+- The direct path ends at the radio horizon. Weak beyond-horizon energy lets the best-equipped stations reach farther, and the exam rounds that ordinary tropospheric limit to about 800 km; a much longer VHF path points to an enhancement such as ducting, sporadic E, aurora, or meteor scatter.
 - Tropospheric scatter redirects a small amount of VHF/UHF energy beyond the normal horizon.
 - Sporadic E is patchy E-region ionization and is especially important on six metres.
 - Auroral propagation is often distorted; CW is usually more readable than analog voice FM.
