@@ -1,9 +1,11 @@
 ---
 id: TASK-96.17
 title: Original reference sheet clarity
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@codex'
 created_date: '2026-12-08T02:41:03Z'
+updated_date: '2026-12-08T05:18:53Z'
 labels:
   - content
 dependencies: []
