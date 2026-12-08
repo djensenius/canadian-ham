@@ -1,9 +1,11 @@
 ---
 id: TASK-96.19
 title: Web UI string clarity (EN/FR)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:41:07Z'
+updated_date: '2026-12-08T05:47:23Z'
 labels:
   - web
   - content
