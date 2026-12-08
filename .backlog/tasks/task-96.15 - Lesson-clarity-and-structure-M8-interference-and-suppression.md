@@ -1,9 +1,11 @@
 ---
 id: TASK-96.15
 title: 'Lesson clarity and structure: M8 interference and suppression'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
+updated_date: '2026-12-08T05:04:56Z'
 labels:
   - content
 dependencies: []
