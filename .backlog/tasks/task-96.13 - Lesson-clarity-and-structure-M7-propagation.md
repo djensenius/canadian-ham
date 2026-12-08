@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:43Z'
-updated_date: '2026-12-08T04:43:33Z'
+updated_date: '2026-12-08T04:45:28Z'
 labels:
   - content
 dependencies: []
@@ -28,3 +28,14 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 - [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
 - [ ] #6 Notes list the main changes per lesson
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review M7 index and L-007-01..03 against teaching guide, rubric and the official B-007 bank; verify substantive claims (ground wave, NVIS/critical frequency, OWF/LUF limits, horizon model, 800 km tropo scale, meteor scatter range, Canadian band access) against the bank, exam-facts and authoritative references.
+2. L-007-01: define critical frequency locally for NVIS, split overcompressed path paragraphs, move the band-name reference after skip geometry so paths -> layers -> figure -> skip flow is unbroken; keep all anchors, table, figure text and worked/faded practice.
+3. L-007-02: clarify critical frequency vs MUF, state the 85 % OWF shortcut's limits (narrow window can drop below LUF), and Canadian qualification wording for band changes.
+4. L-007-03: lead with everyday line-of-sight then enhancements; qualify the horizon model assumptions and the 800 km tropo scale; tidy meteor-scatter wording.
+5. Review concept checks QZ-L-007-01..03 (EN only, fr null); reduce near-identical C1 choice wording only where it helps; keep pinned C3 transfer wording.
+6. Run focused content tests, coverage/quiz/originality, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record figure-plan selections as blocked for coordinator.
+<!-- SECTION:PLAN:END -->
