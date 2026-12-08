@@ -93,6 +93,11 @@ describe("interface message catalogue", () => {
     assert.match(frMessages.aboutReferenceSheetSource, /Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle\.$/);
   });
 
+  it("explains the Morse copy exam fail mark grammatically in both languages", () => {
+    assert.equal(enMessages.morseDiffFailMark("90"), "Exam rule: fail at 90% because more than 5 errors result in a score below the required 100%.");
+    assert.equal(frMessages.morseDiffFailMark("90"), "Règle d’examen\u00a0: échec à 90\u00a0%, car plus de 5 erreurs donnent une note inférieure aux 100\u00a0% requis.");
+  });
+
   it("does not promise an Advanced Honours estimate", () => {
     assert.match(enMessages.readinessNotEnoughCopy, /or earn Honours/);
     assert.match(frMessages.readinessNotEnoughCopy, /ou à la distinction/);

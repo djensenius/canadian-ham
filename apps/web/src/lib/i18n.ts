@@ -430,7 +430,7 @@ export const enMessages = defineMessages({
   morseDiffSummary: (errors: string, wrong: string, missing: string, inserted: string) => `${errors} total ${errors === "1" ? "error" : "errors"}: ${wrong} wrong, ${missing} missing, ${inserted} inserted.`,
   morsePracticeResultSummary: (accuracy: string, errors: string) => `Practice accuracy: ${accuracy}%. ${errors}`,
   morseDiffPassMark: (mark: string) => `Exam rule: pass at ${mark}% because 5 or fewer errors count as 100%.`,
-  morseDiffFailMark: (mark: string) => `Exam rule: fail at ${mark}% because more than 5 errors scores below the required 100%.`,
+  morseDiffFailMark: (mark: string) => `Exam rule: fail at ${mark}% because more than 5 errors result in a score below the required 100%.`,
   morseExpectedTranscript: "Expected transcript",
   morseDiffWrongLabel: (expected: string, received: string) => `Wrong: expected ${expected}, received ${received}`,
   morseDiffMissingLabel: (expected: string) => `Missing: expected ${expected}`,
