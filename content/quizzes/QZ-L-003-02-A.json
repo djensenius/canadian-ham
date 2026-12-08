@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-003-02-A-C1",
       "prompt": {
-        "en": "A tracer finds the selected IF signal at an SSB receiver product-detector input, but no sound reaches the speaker. Where should the next checks be concentrated?",
+        "en": "A signal tracer finds the selected IF signal at the input of an SSB receiver's product detector, but no sound reaches the speaker. Where should you check next?",
         "fr": null
       },
       "choices": [
@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-003-02-A-C2",
       "prompt": {
-        "en": "An SSB exciter mixes a filtered 9.000 MHz signal with a 5.250 MHz VFO. The following network passes 14.0 to 14.35 MHz. Which frequency should it select?",
+        "en": "An SSB exciter mixes a filtered 9.000 MHz signal with a 5.250 MHz VFO. The filter after the mixer passes 14.0 to 14.35 MHz. Which frequency should it select?",
         "fr": null
       },
       "choices": [
@@ -94,7 +94,7 @@
           },
           "isCorrect": false,
           "feedback": {
-            "en": "This is the difference product. It is a mixer output, but outside this network's passband.",
+            "en": "This is the difference product. It is a mixer output, but outside this filter's passband.",
             "fr": null
           }
         },
@@ -129,7 +129,7 @@
     {
       "id": "QZ-L-003-02-A-C3",
       "prompt": {
-        "en": "A CW oscillator drifts upward during a dash. In a separate SSB exciter, a VFO rises 120 Hz after the sideband is formed; the sum product is selected. What is expected?",
+        "en": "Two separate transmitters each have a drift. In a CW transmitter, the oscillator drifts upward during a dash. In an SSB exciter, the VFO rises 120 Hz after the sideband is formed, and the mixer's sum product is selected. What happens in each case?",
         "fr": null
       },
       "choices": [

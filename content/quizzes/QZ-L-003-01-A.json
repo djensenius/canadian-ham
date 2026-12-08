@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-003-01-A-C2",
       "prompt": {
-        "en": "A block diagram connects microphone audio directly to a frequency multiplier in an FM transmitter. Which correction follows the signal types?",
+        "en": "A block diagram connects microphone audio directly to a frequency multiplier in an FM transmitter. Which correction puts each signal type in the right block?",
         "fr": null
       },
       "choices": [
@@ -129,7 +129,7 @@
     {
       "id": "QZ-L-003-01-A-C3",
       "prompt": {
-        "en": "A receiver uses a 10.700 MHz IF and a high-side oscillator for a 144.390 MHz signal. Its injection filter passes 154 to 156 MHz. Which oscillator setting fits?",
+        "en": "A receiver uses a 10.700 MHz IF and a high-side oscillator for a 144.390 MHz signal. A filter between the oscillator and the mixer passes only 154 to 156 MHz. Which oscillator setting fits?",
         "fr": null
       },
       "choices": [
@@ -179,7 +179,7 @@
         }
       ],
       "explanation": {
-        "en": "For high-side injection, the oscillator is one IF above the wanted signal. Check the result against the injection filter range.",
+        "en": "For high-side injection, the oscillator is one IF above the wanted signal. Check the result against that oscillator filter's range.",
         "fr": null
       }
     }

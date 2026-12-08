@@ -25,7 +25,7 @@ status: draft
 ---
 # Digital interfaces and linear supplies
 
-Computer-based amateur modes often use audio as the bridge between a radio and software. The radio still transmits RF. The computer handles bits and symbols. The interface keeps signal type and level under control.
+Computer-based amateur modes often use audio as the bridge between a radio and software. The radio still transmits and receives RF. The computer turns audio tones into bits and text, and back again. The interface between them has three jobs: convert between analog audio and digital samples, keep audio levels right, and switch the radio between receive and transmit.
 
 Power supplies are also easier to learn as blocks. A linear supply changes AC mains into steady DC. It does that with a transformer, rectifier, filter, and regulator.
 
@@ -52,7 +52,9 @@ On receive, the transceiver demodulates RF into audio tones. The interface or so
 
 Many interfaces also switch the radio between receive and transmit. They may use a push-to-talk line, a data-control signal, or a radio-specific connection. Switching is separate from decoding text or drawing a waterfall display.
 
-Isolation transformers often sit in the audio lines. They pass audio but break direct electrical paths. That can reduce hum, ground-loop current, or computer noise. Level controls or fixed pads keep audio strong enough to decode but not strong enough to overdrive the radio. A fixed pad is a set attenuator that reduces signal level by a known amount.
+Isolation transformers often sit in the audio lines. They pass audio but break the direct wire connection between the computer and the radio. When two pieces of equipment share more than one ground path, a small current can circulate around that loop and add hum or computer noise. This is called a ground loop. Breaking the direct connection can reduce it.
+
+Level controls or fixed pads keep audio strong enough to decode but not strong enough to overdrive the radio. A fixed pad is a set attenuator that reduces signal level by a known amount.
 
 Some radios include their own audio codec. A codec converts between analog audio and digital samples. In that design, the connector is only the access point; the codec is the conversion block.
 
@@ -68,9 +70,9 @@ Text equivalent:
 
 ### In the real world: setting interface levels
 
-A club laptop sends a digital-mode audio tone that is too strong for the radio data input. The transmitted signal becomes wide and splattery. The cure is not more RF power.
+A club laptop sends a digital-mode audio tone that is too strong for the radio data input. The overdriven audio distorts, and the distortion adds extra frequencies that the transmitter sends too. The signal becomes wide and splattery: it spills onto nearby frequencies. The cure is not more RF power.
 
-The operator lowers the computer playback level from 80% to 35%. That is a 45 percentage-point reduction in audio drive. The large audio reduction can clean the signal without changing antenna power.
+The operator lowers the computer playback level from 80% to 35%. That is a 45 percentage-point reduction in audio drive. Removing the distortion can clean up the signal without changing antenna power.
 
 After that, raise the radio data input gain only enough to reach the needed transmitter drive.
 
@@ -84,9 +86,9 @@ AC mains -> transformer -> rectifier -> filter -> regulator -> DC output
 
 The transformer steps the AC voltage up or down, depending on its turns ratio, and provides isolation from the mains. A low-voltage station supply steps it down. The rectifier changes alternating current into one-polarity, pulsating direct current. The filter, often a large capacitor, smooths the pulses. The regulator holds the output voltage closer to a constant value as line voltage and load current change.
 
-A regulator that drops voltage while carrying current makes heat. That is why the regulator stage often needs a heat sink. Rectifiers and transformers can also get warm, but the regulator is the series control stage deliberately turning voltage drop times current into heat.
+A linear regulator works like a resistor in series with the load that adjusts itself automatically. It takes up the difference between its input voltage and the output voltage. Any part that drops voltage while carrying current turns that power into heat: heat = voltage drop x current. That is why the regulator stage often needs a heat sink. Rectifiers and transformers can also get warm, but the regulator is the stage that deliberately turns voltage drop times current into heat.
 
-Overvoltage protection must monitor the regulated output. The radio is connected to the output terminals, so that is where unsafe voltage must be detected.
+Overvoltage protection must monitor the regulated output. The radio is connected to the output terminals, so that is where unsafe voltage must be detected. For example, if the regulator fails as a short, the higher unregulated voltage can pass straight through to the radio. Only a sensor at the output can catch that.
 
 ### Worked example: transformer and rectifier roles
 
@@ -99,7 +101,7 @@ A bench supply transformer reduces mains voltage to 18 V AC RMS. RMS is the effe
 - Answer: peak E is about 25.5 V before diode drops, or roughly 23 V to 24 V after the bridge, before ripple and load.
 - Sanity check: filtered DC is related to the sine-wave peaks, not simply the AC RMS label.
 
-The regulator then holds the output near 13.8 V DC. The separate regulator-heat example below starts with a different stated DC input. Real diode drops, ripple, and loading change the available voltage.
+The regulator then holds the output near 13.8 V DC. Real diode drops, ripple, and loading change the voltage available to it. (The regulator-heat example later in this section uses its own input voltage.)
 
 ### Faded practice: estimate a sine-wave peak
 
@@ -122,10 +124,6 @@ Fill the gaps before checking below.
 A training supply has a rectifier-only test point and a filtered test point. Under the same load, the rectifier-only point has a strong rising and falling waveform. The filtered point has a smaller ripple riding on DC, such as 0.35 V peak-to-peak.
 
 The filter has not regulated the final voltage. It has given the regulator a steadier input to control.
-
-### In the real world: stored charge after unplugging
-
-Never open or probe inside a mains-powered supply unless you are qualified and equipped for that work. Unplug the supply. Use the service procedure and a proper insulated discharge tool with an inline resistor. Verify with a meter that stored charge is gone. A bleeder resistor may help, but it can fail or take longer than expected, so waiting for it is not a safe substitute for controlled discharge and verification. Do not trust a dark pilot lamp or unlit power LED as proof that capacitors are discharged.
 
 ### Worked example: regulator heat
 
@@ -155,6 +153,10 @@ Fill the gaps before checking below.
 ### Check your work: finish a heat budget
 
 The drop is 4.0 V and heat is 7.2 W. A larger input-output difference at the same current makes more heat; it does not give the radio more output voltage.
+
+### In the real world: stored charge after unplugging
+
+The large filter capacitors in a supply can hold a dangerous charge after the plug is pulled. Never open or probe inside a mains-powered supply unless you are qualified and equipped for that work. Unplug the supply. Use the service procedure and a proper insulated discharge tool with an inline resistor. Verify with a meter that stored charge is gone. A bleeder resistor may help, but it can fail or take longer than expected, so waiting for it is not a safe substitute for controlled discharge and verification. Do not trust a dark pilot lamp or unlit power LED as proof that capacitors are discharged.
 
 ## Try it
 

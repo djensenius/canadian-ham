@@ -21,7 +21,7 @@
       "choices": [
         {
           "text": {
-            "en": "Less RF frequency drift; little change to the existing keying-edge spectrum.",
+            "en": "Less RF frequency drift; little change to key-click energy.",
             "fr": null
           },
           "isCorrect": true,
@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-003-05-A-C2",
       "prompt": {
-        "en": "An SSB transmitter has pinned ALC and adjacent-frequency splatter. Which adjustment sequence addresses the likely cause?",
+        "en": "An SSB transmitter's ALC meter sits pinned at the top of its scale, and nearby stations report splatter on adjacent frequencies. Which adjustment sequence addresses the likely cause?",
         "fr": null
       },
       "choices": [
@@ -179,7 +179,7 @@
         }
       ],
       "explanation": {
-        "en": "The occupied-width estimate must come before band choice. Wide FM voice does not fit the narrow voice limits below 28 MHz.",
+        "en": "The occupied-width estimate must come before band choice. Wide FM voice does not fit the bandwidth limits below 28 MHz, which are 6 kHz or narrower.",
         "fr": null
       }
     }

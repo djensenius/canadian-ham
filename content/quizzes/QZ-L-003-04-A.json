@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-003-04-A-C1",
       "prompt": {
-        "en": "A simple three-element Yagi points from left to right. The feedline is on the centre element. Which order fits its RF roles, from rear to front?",
+        "en": "A simple three-element Yagi has its main beam pointing to the right. The feedline is on the centre element. Which order fits its RF roles, from rear to front?",
         "fr": null
       },
       "choices": [

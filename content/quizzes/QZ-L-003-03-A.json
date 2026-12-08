@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-003-03-A-C1",
       "prompt": {
-        "en": "The receive-input meter in digital-mode software clips because the audio interface is overdriven. The incoming RF signal is normal. Which adjustment targets the fault?",
+        "en": "The receive-level meter in digital-mode software shows clipping: too much audio is reaching the interface input. The incoming RF signal is normal. Which adjustment fixes the fault?",
         "fr": null
       },
       "choices": [
@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-003-03-A-C2",
       "prompt": {
-        "en": "A linear regulator has 19 V input, 13.8 V output, and a 3 A load. The exercise heat sink can handle 10 W. Which heat estimate and decision fit?",
+        "en": "A linear regulator has 19 V input, 13.8 V output, and a 3 A load. The heat sink can safely remove 10 W. Which heat estimate and decision fit?",
         "fr": null
       },
       "choices": [
