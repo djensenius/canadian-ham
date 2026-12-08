@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T05:12:52Z'
+updated_date: '2026-12-08T05:12:53Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m8-interference-suppression is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #1 Every lesson in content/lessons/m8-interference-suppression is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
 - [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
