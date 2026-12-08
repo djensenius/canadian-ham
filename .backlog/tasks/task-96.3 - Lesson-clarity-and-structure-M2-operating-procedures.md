@@ -1,11 +1,11 @@
 ---
 id: TASK-96.3
 title: 'Lesson clarity and structure: M2 operating procedures'
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:19Z'
-updated_date: '2026-12-08T13:11:27Z'
+updated_date: '2026-12-08T18:37:22Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m2-operating-procedures is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m2-operating-procedures is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -62,4 +62,12 @@ Figure selections triggered (not run; gate blocked): CanadianHamUITests/Canadian
 Review fix (P2): L-002-03 'Match the priority to the danger' no longer treats emergency as universally equal to urgency. Table row is now 'Urgent'; text scopes the distress > emergency > safety ranking to the Basic exam (B-002-008-010 answer 'an emergency message'; B-002-008-002 'Urgent'; FR bank 'message d'urgence'; official text unchanged) and notes that other systems use emergency differently. Source checked: ARRL FSD-218 (1/04) defines NTS EMERGENCY precedence as 'any message having life and death urgency'. ITU Radio Regulations order distress > urgency > safety (from reference knowledge; not fetched). Life-threatening calls still come first; MAYDAY/SOS guidance and figure/text equivalent unchanged and consistent. Content commit made after this check run: originality --all 0 issues/0 stale; coverage 100/100; quizzes 37/521/92; faded+try-it 78/78; check:figures 39/39 in sync; check:hints 984; check:links pass; explanations 984/984; swift test content-swift 27 pass incl. MarkdownLessonContentTests. Figure plan still pending (same Module2 selections).
 
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. The M2 figure plan passed all five selected audits on 2026-12-08; full per-test evidence is recorded on PR #1283. French translations and their validation remain pending.
+
+Owner-approved French translations completed and reviewed for all M2 original concept checks; the completeness regression verifies required French fields. On head 282fc9ccab82571b5fc5a4947049bf356f220bb4, pnpm typecheck/test (284 web tests), check:schemas, import:check, check:links, check:hints, check:figures, build:web, and URL/CSP audit passed; content-swift macOS 27 tests passed. Vite emitted its existing chunk-size warning. All five M2 figure audits passed; per-test results are in PR #1283. Apple French quiz rendering was independently exercised by the M5 real-bundled French quiz accessibility tests; no full Apple suite is required for this content/web-test-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across all M2 lessons and concept checks, preserved official question text and existing anchors, and translated the original French quiz text. Reviewed content accuracy and tested all required content, web and macOS renderer checks plus targeted iOS figure audits; details and per-test results are recorded in PR #1283. Existing Vite chunk-size warning remains.
+<!-- SECTION:FINAL_SUMMARY:END -->
