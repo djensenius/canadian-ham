@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T05:28:36Z'
+updated_date: '2026-12-08T06:02:06Z'
 labels:
   - content
 dependencies: []
@@ -56,4 +56,6 @@ Review round 1 fixes (commit 6cc1535948f64a75751008290a9659794120558f): (P1) QZ-
 Review round 2 fixes (commit 49a70e7850d0b14123007ff180fbf54f7f7e0e6f): L-008-02 intermod now classified by producing process as well as position (ITU RR 1.144/1.145, RSS-Gen definitions; official B-008-003-002 shows spurious emissions near your frequency); spurious products may be near the signal, no fixed gap. Low-pass: transition band added; 14.1 MHz example (28.2 MHz 2nd harmonic in passband, 42.3 MHz 3rd only if in published stopband); external amplifier 3.6->7.2 MHz harmonic needs amplifier output filtering or a suitably rated filter after it. L-008-01 low-pass bullet says stopband. Checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test exit 0; content-swift swift test 27 tests 0 failures. Module 8 figure-plan audits still pending; AC3 FR not authorized.
 
 Review round 3 fix (commit c0825410c2eee810aedf130c3a30785841997cb7): L-008-02 separate-signal intermod bullet now says such products are spurious when they fall outside the necessary bandwidth, close or far; table and summary already say outside necessary bandwidth. Focused checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; check:links and check:hints exit 0; content-swift 27 tests 0 failures. Full pnpm test deferred while M1 figure runner is active. Module 8 figure-plan audits pending; AC3 FR not authorized.
+
+PR #1289 Copilot fix (commit c4469c2a731d5987e7b01741c694c6e5e3725391): L-008-01 observation table and audio-rectification clue now say volume-independent interference points to detection after the volume control or in a stage that bypasses it (amplifier input, speaker lead), not outside the audio path. Checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test exit 0; content-swift 27 tests 0 failures. Module 8 figure-plan audits pending; AC3 FR not authorized.
 <!-- SECTION:NOTES:END -->
