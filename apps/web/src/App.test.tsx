@@ -3672,7 +3672,9 @@ describe("M1 lesson quiz rounds", { timeout: appFlowTestTimeoutMs }, () => {
         }
         const checkpoint = within(section).getByRole("heading", { name: t(language, "lessonQuizRoundCheckpoint", 1, quiz.rounds!.length + 1) });
         assert.equal(document.activeElement, checkpoint);
-        assert.ok(within(section).getByText(t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0)));
+        const expectedScore = t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0);
+        // Match exact textContent so French no-break spaces are checked rather than normalized away.
+        assert.ok(within(section).getByText((_, element) => element?.tagName === "P" && element.textContent === expectedScore));
         assert.equal(within(section).queryByTestId("answer-choice"), null);
         await expectNoAxeViolations(container);
         fireEvent.click(within(section).getByRole("button", { name: t(language, "previous") }));
