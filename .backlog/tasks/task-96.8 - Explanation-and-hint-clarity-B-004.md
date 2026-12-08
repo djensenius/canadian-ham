@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:31Z'
-updated_date: '2026-12-08T21:57:22Z'
+updated_date: '2026-12-08T22:01:29Z'
 labels:
   - content
 dependencies:
@@ -50,4 +50,10 @@ Per-subsection review:
 Checks (all pass): check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63 files; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 pass, 0 fail); pnpm check:schemas 61 pass; pnpm check:hints 984 files; check:hints:self-test passed; check:links verified; pnpm import:check verified incl. check-reference-sheet 34 entries; lesson-originality:all 0 issues; coverage 100/100; check:explanations 984/984, 2952 notes. FR typography scan: 0 missing NBSP before ':'/'%'.
 Not run: Apple tests/xbuild/macOS swift test (coordinator's iOS suite active; coordinator to arrange swift test).
 Follow-up (out of scope): the study-aid resistor colour-code section in content/reference-sheet/basic.md is not on the official ISED sheet and contains the band-order sentence; owner may want to review its pointer use.
+
+Review round 1 fixes, commit d6561998adebb891607b92689d9a17561043b143:
+(1) b-004-006-005/010: the earlier ladders asked learners to build all four bands, but the nominal value does not determine the tolerance band. New EN/FR ladder: H1 write each nominal resistance as two significant digits plus a power-of-ten multiplier; H2 do this for the two given values, match each part to the band that encodes it, then compare part by part. It names no band position and no choice, and it does not state band roles (which would answer 006-001/002/003).
+(2) Restored referenceSheetSection resistor-colour-code for 006-001/002/003 (identical to main). Behaviour checked: web HintTool.tsx:87-88 and Apple HintToolRules.showsReferencePointer / ExamToolViews.swift:491 show only the neutral label 'Four-band resistor colour code' / 'Code de couleurs des résistances à quatre bandes' once a hint level is visible. The sheet content shows only when the learner opens the sheet, which is available anyway. README line 22 allows Hint 1 to nudge toward a reference-sheet area, and line 36 says pointers belong in metadata. The linked lesson sections teach the same band jobs, so my earlier removal was over-strict.
+(3) b-004-003-009 mapping, NOT resolved. Evidence: in official content/sources/ised/basic-2025-07-15/questions/amat_basic_quest_delim.txt line 528, the EN order is Base;Emitter;Collector;Source and the FR order is La base;L'émetteur;La source;Le collecteur. generated questions.json keeps this order (sourceIndex 2 = Collector/La source, sourceIndex 3 = Source/Le collecteur). Web App.tsx:2160-2162 and Apple LearnViews.swift:1516-1527 label each note by the displayed position of its sourceIndex, then show the English note. In French, the note quoting "Collector" therefore sits on the letter for 'La source', and vice versa. check-explanations requires the quote to match the EN text. Local mitigation applied: each of notes 2 and 3 now also teaches the other term in a parenthetical, so both distinctions appear whichever French letter a note lands on. EN teaching stays accurate, if a little redundant. The quoted English label still mismatches the French displayed choice, so a per-language mapping fix (coordinator investigating) is still needed.
+Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:hints 984; check:hints:self-test passed; check:schemas pass 61 fail 0; check:explanations 984/984, 2952 notes; check:links verified; check:reference-sheet 34 entries; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed); FR typography scan 0 issues. No Apple/xbuild/swift test (iOS train active).
 <!-- SECTION:NOTES:END -->
