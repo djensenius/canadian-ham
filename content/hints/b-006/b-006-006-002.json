@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review what a tuner changes from the transceiver’s point of view.",
-      "fr": "Revoyez ce qu’un bloc d’accord change du point de vue de l’émetteur-récepteur."
+      "en": "Review matching networks and tuners.",
+      "fr": "Revoyez les réseaux d’adaptation et les blocs d’accord."
     }
   ],
   "lessonLink": {

@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the polarization section.",
-      "fr": "Revoyez la section sur la polarisation."
+      "en": "Review antenna polarization.",
+      "fr": "Revoyez la polarisation des antennes."
     }
   ],
   "lessonLink": {
     "lessonId": "L-006-03",
-    "sectionAnchor": "in-the-real-world-matching-a-mobile-whip"
+    "sectionAnchor": "polarization"
   },
   "referenceSheetSection": null,
   "licenseClass": "original",

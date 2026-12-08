@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the directivity section’s contrast among antenna property names.",
-      "fr": "Revoyez le contraste entre les noms de propriétés d’antenne dans la section sur la directivité."
+      "en": "Review the antenna property names in the directivity section.",
+      "fr": "Revoyez les noms des propriétés d’antenne dans la section sur la directivité."
     }
   ],
   "lessonLink": {
