@@ -1,11 +1,11 @@
 ---
 id: TASK-96.5
 title: 'Lesson clarity and structure: M3 station practice and safety'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T19:38:51Z'
+updated_date: '2026-12-08T21:02:42Z'
 labels:
   - content
 dependencies: []
@@ -71,10 +71,12 @@ Reopened before merge: final-head Copilot overview requested technical assessmen
 Final Copilot technical qualifications fixed in commit 3c1c204e4442bc5861e578ba193be4bb6f3c2f7a. L-003-03: voltage-drop-times-current heating is now limited to the linear series regulator. Motors and lamps also drop voltage but turn much of that power into motion or light; the pass element does no such work, so nearly all of its (Vin - Vout) x I_load becomes heat (standard linear/LDO dissipation relation). L-003-08: a long ground wire 'can present' high RF impedance depending on frequency, length and routing, and its terminations; this matches transmission-line behaviour, where a wire near an odd quarter-wavelength is high-impedance at the far end. The electrical-code (CSA C22.1/AHJ) cautions are unchanged. The quiz EN/FR regulator and voltage-drop text was already regulator- or cable-specific, so it is unchanged. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. No Apple app tests run; the coordinator runs the targeted quiet figure plan (L-003-03 and L-003-08 figure specs affected by prose only). Task stays In Progress.
 
 Commit 17870c1d7bf0479a8d583bf75ef45da0142aa0e3: L-003-03 now says a motor or lamp 'converts some of that power into motion or light as well as heat', with no efficiency claim (incandescent lamps dissipate most of their power as heat). The linear series regulator near-all-heat statement is unchanged. Focused checks passed on the first run: coverage (Duplicate subsection coverage: none); check-quizzes M3 24; originality 0 issues; node --test 172/172; check:links and check:figures exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. No app suites run. Task stays In Progress.
+
+Final corrected M3 head 5674cb3712e1fc41bb9ecacc0cc07ab97225966d internal review APPROVE. Targeted iPhone 17 Pro quiet figure plan passed: testModule3LessonFiguresLightPart2 189.987s and testModule3LessonFiguresLightPart4NextLesson 210.005s, exit 0. Load at launch 7.27/6.35/6.37, peak 124.67/53.04/30.58; artifacts /var/folders/vn/hq32qlg16_5fnfnkl35k6x0r0000gn/T/canadian-ham-figures-20261208T194200Z/summary.txt and figures.xcresult. No other Apple app platforms run for this content-only task; macOS content-swift 27 tests passed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Improved clarity and teaching flow across all M3 lessons and concept checks, including station safety and Canadian operating rules, preserved official question text and anchors, and translated original French quiz text. Required content and macOS renderer checks and nine targeted iOS figure audits passed; details are recorded in PR #1284.
+Reviewed and clarified all M3 lessons and bilingual original quiz text, qualified linear-regulator heat and RF grounding impedance, preserved official text and anchors. Content checks and macOS renderer tests passed; all initial M3 figure audits and both targeted correction audits passed.
 <!-- SECTION:FINAL_SUMMARY:END -->
