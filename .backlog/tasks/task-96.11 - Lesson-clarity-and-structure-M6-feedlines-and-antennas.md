@@ -1,11 +1,11 @@
 ---
 id: TASK-96.11
 title: 'Lesson clarity and structure: M6 feedlines and antennas'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:38Z'
-updated_date: '2026-12-08T13:29:54Z'
+updated_date: '2026-12-08T18:40:26Z'
 labels:
   - content
 dependencies: []
@@ -21,12 +21,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every lesson in content/lessons/m6-feedlines-antennas is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
-- [ ] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
-- [ ] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
-- [ ] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
-- [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
-- [ ] #6 Notes list the main changes per lesson
+- [x] #1 Every lesson in content/lessons/m6-feedlines-antennas is reviewed; unclear wording, weak flow, missing steps or gaps are fixed, and sections are restructured where that helps learners
+- [x] #2 Lesson coverage of official questions is unchanged or improved, and every fact stays accurate for Canada
+- [x] #3 Original quiz text (round titles, conceptChecks) for these lessons is reviewed and clear in EN and FR, following docs/french-style.md
+- [x] #4 Any changed section anchors are updated everywhere they are referenced (quizzes, hints, explanations, apps)
+- [x] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
+- [x] #6 Notes list the main changes per lesson
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -52,4 +52,12 @@ Blocked: M6 lesson figure audits (CanadianHamLessonFiguresUITests testModule6Les
 Review fixes (commit after 526f918e): L-006-05 harmonic text now says no antenna is a harmonic filter, a dipole can radiate its third harmonic (~1.5 wavelengths), harmonic control belongs to transmitter filtering; L-006-03 traps described as idealized model, real traps finite impedance and often tuned off-band so outer wire can carry current; L-006-02 catalogue loss defined as matched-line loss, matched assumption added to worked example, both faded practices, check-your-work, Try-it 1, summary, and QZ-L-006-02-A-C1 prompt; LC tuner reactance both cancels load reactance and transforms resistance (L/pi network), so purely resistive high loads can be matched. Headings unchanged. Originality first flagged 3 number-word blocks (1:1, two jobs, one and a half); reworded, rerun 0 issues. Checks: coverage 100/100; quizzes 37/521/92; focused node tests 87/87; pnpm typecheck pass; pnpm test 250/23/127/283 pass; check:schemas 61/61; import:check, check:hints 984, check:links, check:figures 39 pass; content-swift 27 tests 0 failures; git diff --check clean. Still blocked: M6 figure audits pending (task remains In Progress).
 
 Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
+
+Owner-approved French translations completed and reviewed for all M6 original concept checks. On head 444efa83bdb1096d8d5e399c3a7698da214c2790, pnpm typecheck/test (283 web tests), check:schemas, import:check, check:links, check:hints and check:figures passed; content-swift macOS 27 tests passed. Six quiet iOS figure audits and four L-006-03 reader/navigation audits passed; per-test results in PR #1287. Real bundled French concept-check rendering was independently exercised by M5 French quiz accessibility tests. No full Apple suite is required for this content-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved clarity and teaching flow across all M6 lessons and concept checks, including feedline safety, matched loss and antenna models; preserved official question text and anchors and translated original French quiz text. Required content and macOS renderer checks plus targeted iOS figure and reader audits passed; per-test details are recorded in PR #1287.
+<!-- SECTION:FINAL_SUMMARY:END -->
