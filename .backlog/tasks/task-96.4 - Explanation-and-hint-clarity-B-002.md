@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T19:37:46Z'
+updated_date: '2026-12-08T19:41:25Z'
 labels:
   - content
 dependencies:
@@ -53,4 +53,6 @@ Checks (all pass): check-explanations --category B-002 (99 files, 297 per-choice
 Follow-ups (out of scope): French hints in other categories still use ASCII spaces before colons and inside guillemets (about 58 colons and 6 guillemet pairs), so the B-002 NBSP use is now inconsistent with them; B-002 explanation French translation stays deferred.
 
 Internal review requested changes on f42ea82976e03743c669779b3720f180da954e31: retained hints B-002-006-004 and B-002-009-010 may eliminate options; explanation B-002-001-009 incorrectly says a distractor skips a gap it actually waits for. Preserve progressive hints where a useful non-eliminating second level is possible; validate semantic leakage and targeted regression coverage.
+
+Review fixes (worker, follow-up commit): explanation 001-009 idx1 now says the option waits for the transmission to end but then calls the wanted station straight away, so it skips announcing yourself and being acknowledged. Hint 006-004 is now a single-level pointer ('Review how to read voice signal reports.'), because its old L1 ruled out the latitude and serial-number options. Hint 009-010: L1 is a neutral conversion pointer; L2 is a method (the zone label gives the gap; work out whether local time is earlier or later, apply it, check the date) without saying behind/subtract. Restoring second levels for 003-007, 006-003, 006-005 and 006-011 was re-evaluated against the official options and content/hints/README.md self-test: every candidate L2 (digit/scale structure, what the dB figure measures, which signal or frequency must be heard) eliminates at least one option, so they stay single-level, with reasons rewritten per option. Checks: check-explanations B-002 99/99 (297 notes); check-hints B-002 --require-complete 99 files; check:hints 984; hints self-test passed; check:schemas pass 61 fail 0; check:links verified; originality issues 0; coverage 100/100; pnpm test exit 0 (250/250, 23, 127/127, 304); content-swift swift test 27 tests 0 failures.
 <!-- SECTION:NOTES:END -->
