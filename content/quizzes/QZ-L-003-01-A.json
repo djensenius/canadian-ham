@@ -16,171 +16,171 @@
       "id": "QZ-L-003-01-A-C1",
       "prompt": {
         "en": "A dummy load is rated for 90 W for 30 seconds, or 35 W continuously. A 70 W test will last two minutes. Which plan respects the stated ratings?",
-        "fr": null
+        "fr": "Une charge fictive est spécifiée pour 90 W pendant 30 secondes, ou 35 W en continu. Un essai à 70 W durera deux minutes. Quel plan respecte les caractéristiques indiquées?"
       },
       "choices": [
         {
           "text": {
             "en": "Run the full test because 70 W is below the 90 W rating.",
-            "fr": null
+            "fr": "Effectuer l’essai complet, puisque 70 W est inférieur à la valeur nominale de 90 W."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The 90 W rating has a 30-second limit. It does not cover a two-minute run.",
-            "fr": null
+            "fr": "La valeur de 90 W est limitée à 30 secondes. Elle ne couvre pas un essai de deux minutes."
           }
         },
         {
           "text": {
             "en": "Run the test while the case feels cool; the short-term rating applies until it feels hot.",
-            "fr": null
+            "fr": "Effectuer l’essai tant que le boîtier semble froid; la valeur de courte durée s’applique jusqu’à ce qu’il semble chaud."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Case temperature can lag internal heating. Touch does not replace the power and time ratings.",
-            "fr": null
+            "fr": "La température du boîtier peut tarder à refléter l’échauffement interne. Le toucher ne remplace pas les valeurs nominales de puissance et de durée."
           }
         },
         {
           "text": {
             "en": "Lower power to at most the continuous rating, or use a load rated for the full test.",
-            "fr": null
+            "fr": "Ramener la puissance à la valeur nominale continue ou moins, ou utiliser une charge spécifiée pour l’essai complet."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The planned time exceeds the short-term limit. Use the continuous rating or a load specified for that power and duration.",
-            "fr": null
+            "fr": "La durée prévue dépasse la limite de courte durée. Utilisez la valeur nominale continue ou une charge spécifiée pour cette puissance et cette durée."
           }
         },
         {
           "text": {
             "en": "Run for two minutes, then allow two minutes off to meet a 50 % duty cycle.",
-            "fr": null
+            "fr": "Émettre pendant deux minutes, puis faire une pause de deux minutes pour respecter un cycle de service de 50 %."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An assumed rest period does not authorize exceeding the stated single-run limit. Follow the actual cooling and duty-cycle instructions.",
-            "fr": null
+            "fr": "Une période de repos supposée n’autorise pas à dépasser la limite indiquée pour une seule émission. Suivez les instructions réelles de refroidissement et de cycle de service."
           }
         }
       ],
       "explanation": {
         "en": "A dummy load turns RF into heat. Match the test power and duration to its actual continuous, short-run, and cooling specifications.",
-        "fr": null
+        "fr": "Une charge fictive transforme l’énergie RF en chaleur. Adaptez la puissance et la durée de l’essai à ses spécifications réelles de fonctionnement continu, de courte durée et de refroidissement."
       }
     },
     {
       "id": "QZ-L-003-01-A-C2",
       "prompt": {
-        "en": "A block diagram connects microphone audio directly to a frequency multiplier in an FM transmitter. Which correction follows the signal types?",
-        "fr": null
+        "en": "A block diagram connects microphone audio directly to a frequency multiplier in an FM transmitter. Which correction puts each signal type in the right block?",
+        "fr": "Un schéma fonctionnel relie directement le signal audio du microphone à un multiplicateur de fréquence dans un émetteur FM. Quelle correction place chaque type de signal dans le bon bloc?"
       },
       "choices": [
         {
           "text": {
             "en": "Feed the multiplier from the oscillator path; route speech through the speech amplifier and modulator.",
-            "fr": null
+            "fr": "Alimenter le multiplicateur à partir de la chaîne de l’oscillateur; acheminer la voix par l’amplificateur microphonique et le modulateur."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The multiplier handles oscillator-path RF. The speech path controls the modulator, which varies oscillator frequency in this simplified chain.",
-            "fr": null
+            "fr": "Le multiplicateur traite le signal RF provenant de la chaîne de l’oscillateur. La chaîne de la voix commande le modulateur, qui fait varier la fréquence de l’oscillateur dans cette chaîne simplifiée."
           }
         },
         {
           "text": {
             "en": "Feed the multiplier from the microphone path; the final amplifier can turn that audio into RF.",
-            "fr": null
+            "fr": "Alimenter le multiplicateur à partir de la chaîne du microphone; l’amplificateur final peut transformer ce signal audio en RF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An RF power amplifier raises RF power. It does not create the missing modulated carrier from microphone audio.",
-            "fr": null
+            "fr": "Un amplificateur de puissance RF augmente la puissance RF. Il ne crée pas, à partir du signal audio du microphone, la porteuse modulée qui manque."
           }
         },
         {
           "text": {
             "en": "Use the multiplier to set audio loudness; feed the oscillator straight to the antenna.",
-            "fr": null
+            "fr": "Utiliser le multiplicateur pour régler le volume audio; relier l’oscillateur directement à l’antenne."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Multiplication changes RF frequency, not microphone loudness. The transmitter still needs modulation and RF power amplification.",
-            "fr": null
+            "fr": "La multiplication change la fréquence RF, pas le volume du microphone. L’émetteur a toujours besoin de la modulation et de l’amplification de puissance RF."
           }
         },
         {
           "text": {
             "en": "Put speech after the RF power amplifier; keep the oscillator frequency fixed during voice.",
-            "fr": null
+            "fr": "Placer la voix après l’amplificateur de puissance RF; garder la fréquence de l’oscillateur fixe pendant la phonie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "In this FM chain, speech controls frequency before multiplication and power amplification. Adding it after the final amplifier bypasses that job.",
-            "fr": null
+            "fr": "Dans cette chaîne FM, la voix commande la fréquence avant la multiplication et l’amplification de puissance. L’ajouter après l’amplificateur final contourne ce rôle."
           }
         }
       ],
       "explanation": {
         "en": "Signal type determines block placement. Speech controls modulation; the frequency multiplier and power amplifier handle the resulting RF.",
-        "fr": null
+        "fr": "Le type de signal détermine la position du bloc. La voix commande la modulation; le multiplicateur de fréquence et l’amplificateur de puissance traitent le signal RF qui en résulte."
       }
     },
     {
       "id": "QZ-L-003-01-A-C3",
       "prompt": {
-        "en": "A receiver uses a 10.700 MHz IF and a high-side oscillator for a 144.390 MHz signal. Its injection filter passes 154 to 156 MHz. Which oscillator setting fits?",
-        "fr": null
+        "en": "A receiver uses a 10.700 MHz IF and a high-side oscillator for a 144.390 MHz signal. A filter between the oscillator and the mixer passes only 154 to 156 MHz. Which oscillator setting fits?",
+        "fr": "Un récepteur utilise une fréquence intermédiaire (FI) de 10,700 MHz et un oscillateur local placé au-dessus du signal (injection supérieure) pour un signal de 144,390 MHz. Un filtre placé entre l’oscillateur et le mélangeur ne laisse passer que de 154 à 156 MHz. Quel réglage de l’oscillateur convient?"
       },
       "choices": [
         {
           "text": {
             "en": "133.690 MHz, below the filter range.",
-            "fr": null
+            "fr": "133,690 MHz, sous la plage du filtre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Subtracting the IF gives low-side injection. The stated design uses an oscillator above the signal.",
-            "fr": null
+            "fr": "Soustraire la FI donne une injection inférieure. La conception indiquée utilise un oscillateur au-dessus du signal."
           }
         },
         {
           "text": {
             "en": "144.390 MHz, below the filter range.",
-            "fr": null
+            "fr": "144,390 MHz, sous la plage du filtre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This leaves no frequency difference to produce the stated IF. Add the IF for high-side injection.",
-            "fr": null
+            "fr": "Il ne reste alors aucune différence de fréquence pour produire la FI indiquée. Ajoutez la FI pour une injection supérieure."
           }
         },
         {
           "text": {
             "en": "165.790 MHz, above the filter range.",
-            "fr": null
+            "fr": "165,790 MHz, au-dessus de la plage du filtre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This adds the IF twice. One IF separates the desired signal and its local oscillator.",
-            "fr": null
+            "fr": "Cette valeur ajoute la FI deux fois. Une seule FI sépare le signal voulu de son oscillateur local."
           }
         },
         {
           "text": {
             "en": "155.090 MHz, inside the filter range.",
-            "fr": null
+            "fr": "155,090 MHz, dans la plage du filtre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "144.390 + 10.700 = 155.090 MHz. It is above the signal and inside the stated pass range.",
-            "fr": null
+            "fr": "144,390 + 10,700 = 155,090 MHz. Cette fréquence est au-dessus du signal et dans la bande passante indiquée."
           }
         }
       ],
       "explanation": {
-        "en": "For high-side injection, the oscillator is one IF above the wanted signal. Check the result against the injection filter range.",
-        "fr": null
+        "en": "For high-side injection, the oscillator is one IF above the wanted signal. Check the result against that oscillator filter's range.",
+        "fr": "En injection supérieure, l’oscillateur se trouve une FI au-dessus du signal voulu. Vérifiez le résultat par rapport à la plage du filtre de cet oscillateur."
       }
     }
   ]

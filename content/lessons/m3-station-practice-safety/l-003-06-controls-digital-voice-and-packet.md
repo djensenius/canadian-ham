@@ -23,9 +23,9 @@ status: draft
 ---
 # Controls, digital voice, and packet relays
 
-Modern amateur stations have many controls. Most serve a few simple goals. Make the transmitted signal readable. Manage receiver noise. Move information reliably.
+Modern amateur stations have many controls, but most of them serve one of three simple goals: make the transmitted signal readable, manage receiver noise, or move information reliably.
 
-This lesson links controls to signal quality. It then introduces digital voice, sound-card modes, and packet relay concepts.
+This lesson first links the main controls to those goals. It then introduces digital voice, sound-card modes, and packet relays.
 
 ## Learning objectives
 
@@ -84,7 +84,7 @@ A transceiver's transmit/receive switching lets one antenna serve both jobs. In 
 
 Speech processing changes audio so quiet parts are lifted and loud peaks are controlled. On SSB, careful processing can improve readability in noise. Too much processing makes a signal compressed, harsh, and wider than needed.
 
-Do not confuse average power with peak envelope power. A processor can raise average RF output without raising the allowed peak. If the transmitter is already at its clean peak limit, reduce processing or drive.
+Do not confuse average power with peak envelope power (PEP). PEP is the power at the highest voice peaks. Average power is lower, because speech has many quiet moments between peaks. A processor lifts those quiet parts, so it can raise average RF output without raising the peaks. That makes processing useful, but it cannot create clean power beyond the transmitter's peak limit. If the transmitter is already at its clean peak limit, reduce processing or drive rather than pushing harder.
 
 ## Receiver noise controls
 
@@ -104,9 +104,13 @@ If a noise control makes speech harder to understand, reduce it. Then try filter
 
 Analog information varies smoothly. A microphone voltage rising and falling with speech is an analog signal. Digital information uses agreed discrete values, such as bits, symbols, or code words.
 
+Voice, pictures, and other analog signals can all be turned into digital data. The signal is measured (sampled) many times a second, and each measurement is stored as a number. That is why a digital radio system can carry voice and images, not just text.
+
 Digital voice is not analog FM with a new label. A vocoder samples and encodes speech. The transmitter sends digital symbols. The receiver decodes those symbols and rebuilds audio. If the link becomes too weak, digital voice may sound broken or disappear instead of fading smoothly.
 
-Narrow digital modes can share spectrum efficiently. An FT8 transmission is roughly 50 Hz wide, so many FT8 contacts can fit in the space of one SSB voice signal. FT8 can decode signals at a very low signal-to-noise ratio, well below what you could copy by ear. RTTY is wider than very narrow weak-signal modes. A typical mark-space shift plus keying sidebands takes a few hundred hertz of real spectrum, so practical centre-to-centre spacing is about 250 Hz to 500 Hz rather than a single tone width.
+Narrow digital modes can share spectrum efficiently. An FT8 transmission is roughly 50 Hz wide, so many FT8 contacts can fit in the space of one SSB voice signal. FT8 can decode signals at a very low signal-to-noise ratio, well below what you could copy by ear.
+
+RTTY (radioteletype) is wider than very narrow weak-signal modes. It shifts between two tones, called mark and space; a 170 Hz shift is common on the amateur bands. The two tones plus the extra spectrum created by switching between them take a few hundred hertz of real spectrum. So when you pick a frequency near an RTTY contact in progress, leave about 250 Hz to 500 Hz between the centres of the two signals, not just one tone width.
 
 ### In the real world: choosing a weak-path mode
 
@@ -145,11 +149,11 @@ The slice is 2 200 Hz. After the guard allowance, 2 100 Hz remains. Dividing by 
 
 ## Packet, digipeaters, and reliability
 
-Packet radio sends data in framed chunks. A digipeater receives digital packets and retransmits packets marked for forwarding. That is different from a voice repeater that retransmits analog FM audio. Linked together, packet stations and digipeaters form a network that can carry messages well beyond one direct radio path.
+Packet radio sends data in frames: short chunks, each with addresses and a check value so the receiver can tell whether it arrived intact. A digipeater receives digital packets and retransmits packets marked for forwarding. That is different from a voice repeater that retransmits analog FM audio. Linked together, packet stations and digipeaters form a network that can carry messages well beyond one direct radio path.
 
 Some digital protocols use automatic repeat request, or ARQ. The receiver can detect a missing or damaged frame and request a repeat. That retransmission process provides error correction. Instead of showing corrupted data silently, the link gets a clean copy within its retry limit or reports failure. That reliable delivery, or clear notice of failure, is why packet messaging can be useful in emergency communications.
 
-Sound-card digital modes use audio from a computer or interface to drive the transmitter. Excessive audio has the same bad result as excessive SSB microphone gain. It can make splatter and out-of-channel emissions.
+Whatever the protocol, every sound-card digital mode depends on clean transmit audio. These modes use audio from a computer or interface to drive the transmitter. Excessive audio has the same bad result as excessive SSB microphone gain. It can make splatter and out-of-channel emissions.
 
 ### In the real world: sound-card audio check
 

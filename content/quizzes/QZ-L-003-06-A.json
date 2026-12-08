@@ -16,171 +16,171 @@
       "id": "QZ-L-003-06-A-C1",
       "prompt": {
         "en": "An SSB processor raises average output while the transmitter is already at its clean peak limit. Which operating decision follows?",
-        "fr": null
+        "fr": "Un processeur de voix BLU augmente la puissance de sortie moyenne alors que l’émetteur est déjà à sa limite de crête propre. Quelle décision d’exploitation s’impose?"
       },
       "choices": [
         {
           "text": {
             "en": "Increase drive until the peak reading rises as much as the average reading.",
-            "fr": null
+            "fr": "Augmenter l’excitation jusqu’à ce que la lecture de crête augmente autant que la lecture moyenne."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The clean peak limit is already reached. More drive can cause clipping and unwanted bandwidth.",
-            "fr": null
+            "fr": "La limite de crête propre est déjà atteinte. Plus d’excitation peut causer de l’écrêtage et une largeur de bande indésirable."
           }
         },
         {
           "text": {
             "en": "Reduce processing or drive as needed to keep peaks within the clean limit.",
-            "fr": null
+            "fr": "Réduire le traitement ou l’excitation au besoin pour garder les crêtes dans la limite propre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A higher average reading does not justify exceeding the peak limit or losing clean operation.",
-            "fr": null
+            "fr": "Une lecture moyenne plus élevée ne justifie pas de dépasser la limite de crête ni de perdre un fonctionnement propre."
           }
         },
         {
           "text": {
             "en": "Treat a higher average reading as proof that the peak limit has increased.",
-            "fr": null
+            "fr": "Considérer une lecture moyenne plus élevée comme la preuve que la limite de crête a augmenté."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Processing changes the distribution of signal levels, not the transmitter's allowed clean peak.",
-            "fr": null
+            "fr": "Le traitement modifie la répartition des niveaux du signal, pas la crête propre admissible de l’émetteur."
           }
         },
         {
           "text": {
             "en": "Judge the setting by the average meter alone because processed speech has no separate peak limit.",
-            "fr": null
+            "fr": "Juger le réglage d’après le seul indicateur de puissance moyenne, car la voix traitée n’a pas de limite de crête distincte."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Processing does not remove peak limits. Both the envelope peaks and the transmitted quality still matter.",
-            "fr": null
+            "fr": "Le traitement n’élimine pas les limites de crête. Les crêtes de l’enveloppe et la qualité du signal émis comptent toujours."
           }
         }
       ],
       "explanation": {
         "en": "Average power and peak envelope power are different. Processing cannot create extra clean peak headroom.",
-        "fr": null
+        "fr": "La puissance moyenne et la puissance en crête de modulation (PEP) sont différentes. Le traitement ne peut pas créer de marge de crête propre supplémentaire."
       }
     },
     {
       "id": "QZ-L-003-06-A-C2",
       "prompt": {
         "en": "Two packet links detect damaged frames. Link A records an error and moves on. Link B requests a repeat until a check passes or retries run out. Which suits a form that must arrive intact or be reported as failed?",
-        "fr": null
+        "fr": "Deux liaisons par paquets détectent des trames endommagées. La liaison A enregistre une erreur et poursuit. La liaison B demande une répétition jusqu’à ce qu’une vérification réussisse ou que les tentatives soient épuisées. Laquelle convient à un formulaire qui doit arriver intact ou être signalé comme un échec?"
       },
       "choices": [
         {
           "text": {
             "en": "Link A, because detecting the error makes a damaged frame usable without a repeat.",
-            "fr": null
+            "fr": "La liaison A, car la détection de l’erreur rend une trame endommagée utilisable sans répétition."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Detecting damage identifies a problem. It does not supply the missing or corrupted information.",
-            "fr": null
+            "fr": "Détecter un dommage permet de repérer un problème. Cela ne fournit pas l’information manquante ou corrompue."
           }
         },
         {
           "text": {
             "en": "Link B, because it can replace damaged data with a checked copy or report failure.",
-            "fr": null
+            "fr": "La liaison B, car elle peut remplacer les données endommagées par une copie vérifiée ou signaler l’échec."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Repeat requests can obtain a clean copy within a retry limit. Failure can be reported rather than silently keeping damaged data.",
-            "fr": null
+            "fr": "Les demandes de répétition peuvent obtenir une copie propre dans la limite de tentatives. L’échec peut être signalé au lieu de conserver silencieusement des données endommagées."
           }
         },
         {
           "text": {
             "en": "Either link, because both have already corrected the frame by checking it.",
-            "fr": null
+            "fr": "L’une ou l’autre, car les deux ont déjà corrigé la trame en la vérifiant."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An error check alone is detection, not reconstruction of the original content. The repeat supplies a new copy.",
-            "fr": null
+            "fr": "Une vérification d’erreur seule est une détection, pas une reconstruction du contenu d’origine. La répétition fournit une nouvelle copie."
           }
         },
         {
           "text": {
             "en": "Link A, because fewer transmissions give stronger evidence that every field arrived.",
-            "fr": null
+            "fr": "La liaison A, car moins de transmissions prouvent mieux que chaque champ est arrivé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Fewer transmissions may be faster, but speed does not verify delivery of each field.",
-            "fr": null
+            "fr": "Moins de transmissions peuvent être plus rapides, mais la rapidité ne vérifie pas la livraison de chaque champ."
           }
         }
       ],
       "explanation": {
         "en": "ARQ adds a repeat-request exchange to error detection. It can obtain a verified copy or report that delivery failed within the retry limit.",
-        "fr": null
+        "fr": "La demande automatique de répétition (ARQ) ajoute un échange de demandes de répétition à la détection d’erreurs. Elle peut obtenir une copie vérifiée ou signaler l’échec de la livraison dans la limite de tentatives."
       }
     },
     {
       "id": "QZ-L-003-06-A-C3",
       "prompt": {
         "en": "A receiver shows a 2.5 kHz slice. Each trace is about 50 Hz wide, with 200 Hz total reserved for guard space. What is the closest count before practical spacing limits?",
-        "fr": null
+        "fr": "Un récepteur affiche une tranche de 2,5 kHz. Chaque trace a une largeur d’environ 50 Hz, et 200 Hz au total sont réservés comme espace de garde. Quel est le nombre le plus proche, avant les limites pratiques d’espacement?"
       },
       "choices": [
         {
           "text": {
             "en": "About 23 traces.",
-            "fr": null
+            "fr": "Environ 23 traces."
           },
           "isCorrect": false,
           "feedback": {
             "en": "After the guard space, 2 300 Hz remains. Dividing by 100 Hz would give 23, but each stated trace is only 50 Hz wide.",
-            "fr": null
+            "fr": "Après l’espace de garde, il reste 2 300 Hz. Diviser par 100 Hz donnerait 23, mais chaque trace indiquée ne fait que 50 Hz de largeur."
           }
         },
         {
           "text": {
             "en": "About 50 traces.",
-            "fr": null
+            "fr": "Environ 50 traces."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This divides the full 2 500 Hz by 50 Hz without reserving the 200 Hz guard space.",
-            "fr": null
+            "fr": "Ce calcul divise les 2 500 Hz complets par 50 Hz sans réserver les 200 Hz d’espace de garde."
           }
         },
         {
           "text": {
             "en": "About 46 traces.",
-            "fr": null
+            "fr": "Environ 46 traces."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Convert first: 2.5 kHz = 2 500 Hz. Then (2 500 - 200) / 50 = 46. Real operation also needs practical spacing.",
-            "fr": null
+            "fr": "Convertissez d’abord : 2,5 kHz = 2 500 Hz. Ensuite, (2 500 - 200) / 50 = 46. En exploitation réelle, il faut aussi un espacement pratique."
           }
         },
         {
           "text": {
             "en": "About 42 traces.",
-            "fr": null
+            "fr": "Environ 42 traces."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This subtracts 200 Hz at each edge. The prompt reserves 200 Hz in total, so subtract it once.",
-            "fr": null
+            "fr": "Ce calcul soustrait 200 Hz à chaque bord. L’énoncé réserve 200 Hz au total; soustrayez-les donc une seule fois."
           }
         }
       ],
       "explanation": {
         "en": "Convert widths to the same unit, subtract the total reserved space, then divide. The result is a simple planning count, not a real channel allocation.",
-        "fr": null
+        "fr": "Convertissez les largeurs dans la même unité, soustrayez l’espace réservé total, puis divisez. Le résultat est un simple décompte de planification, pas une véritable attribution de canaux."
       }
     }
   ]
