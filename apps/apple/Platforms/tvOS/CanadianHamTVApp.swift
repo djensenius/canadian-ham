@@ -1473,7 +1473,7 @@ private struct PlatformContentLoadSimulationError: LocalizedError {
 }
 
 private struct PlatformLessonUnavailableError: LocalizedError {
-    var errorDescription: String? { "Lesson content is unavailable." }
+    var errorDescription: String? { String(localized: "Lesson content is unavailable.") }
 }
 
 private let localizedErrorDetailSeparator = "\u{1E}"

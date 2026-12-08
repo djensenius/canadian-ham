@@ -5348,7 +5348,7 @@
         }
       }
     },
-    "Exam rule: fail at %lld%% because more than 5 errors scores below the required 100%%." : {
+    "Exam rule: fail at %lld%% because more than 5 errors result in a score below the required 100%%." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -13299,6 +13299,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choix de réponse disponibles."
+          }
+        }
+      }
+    },
+    "Lesson content is unavailable." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le contenu de la leçon est indisponible."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le contenu de la leçon est indisponible."
           }
         }
       }
