@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T05:18:06Z'
+updated_date: '2026-12-08T05:25:03Z'
 labels:
   - content
 dependencies: []
@@ -52,4 +52,6 @@ Checks: pnpm typecheck exit 0; pnpm check:schemas 61/61; pnpm import:check exit 
 Pending (not run by worker): figure plan CanadianHamLessonFiguresUITests testModule8LessonFiguresLightPart1, testModule8LessonFiguresLightPart2, testModule8LessonFigureDarkSample via scripts/run-figure-plan-quiet.sh under coordinator control.
 
 Review round 1 fixes (commit 6cc1535948f64a75751008290a9659794120558f): (P1) QZ-L-008-02-A C2 now keys refit cover + solve cooling safely + recheck covered setup; uncovered operation is a distractor whose feedback says an emissions pass is not electrical-safety proof. Pinned answer regex updated in lesson-faded-practice.test.ts and a new test asserts uncovered operation is never correct (verified to fail on the old content: 2 failures). (P2) L-008-02 intermod products classified by where they land, per ITU RR 1.144-1.146 (in necessary bandwidth / out-of-band splatter / spurious). (P2) Low-pass wording now requires cut-off above operating band, stopband covering harmonics, impedance and power ratings, with 3.6->7.2 MHz in-passband example; summary and L-008-01 low-pass bullet aligned. (P2) L-008-01 overload band-dependence softened in table, prose, triage and L-008-02 harmonics paragraph; dummy load 'usually in a shielded case'. Checks: headings unchanged; coverage 100/100; quizzes 37 files/521 refs/92 checks; module 20/6; originality 0; explanations 984/984; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test all exit 0; faded-practice 62/62; swift test content-swift 27 tests 0 failures. Figure-plan audits for Module 8 still pending; AC3 FR not authorized.
+
+Review round 2 fixes (commit 49a70e7850d0b14123007ff180fbf54f7f7e0e6f): L-008-02 intermod now classified by producing process as well as position (ITU RR 1.144/1.145, RSS-Gen definitions; official B-008-003-002 shows spurious emissions near your frequency); spurious products may be near the signal, no fixed gap. Low-pass: transition band added; 14.1 MHz example (28.2 MHz 2nd harmonic in passband, 42.3 MHz 3rd only if in published stopband); external amplifier 3.6->7.2 MHz harmonic needs amplifier output filtering or a suitably rated filter after it. L-008-01 low-pass bullet says stopband. Checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test exit 0; content-swift swift test 27 tests 0 failures. Module 8 figure-plan audits still pending; AC3 FR not authorized.
 <!-- SECTION:NOTES:END -->
