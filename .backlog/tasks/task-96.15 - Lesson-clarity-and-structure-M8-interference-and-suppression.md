@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T05:12:53Z'
+updated_date: '2026-12-08T05:18:06Z'
 labels:
   - content
 dependencies: []
@@ -50,4 +50,6 @@ Anchors: every #/##/### heading line identical before/after (diff of heading lis
 Sources checked: content/generated/basic-2025-07-15/questions.json B-008 and B-003-001-001/002, B-005-010-007 (paraphrased, originality 0 issues); L-007-01 band table (RBR-4 values: 80 m 3.5-4.0 MHz, 17 m 18.068-18.168 MHz; 20 m 14.000-14.350 MHz per RBR-4); ITU Radio Regulations Article 1 Nos. 1.144-1.146 for out-of-band, spurious and unwanted emissions (from reference knowledge, consistent with EXP-B-008-004-004 test). All arithmetic recomputed.
 Checks: pnpm typecheck exit 0; pnpm check:schemas 61/61; pnpm import:check exit 0; pnpm check:links pass; pnpm check:hints 984 files pass; pnpm check:figures pass (39 SVG, 39 refs); pnpm test exit 0 (content-tools 250/250, 127/127, vitest 23/23 and 283/283); lesson coverage 100/100; check:quizzes (module 2 files and full 37) pass; lesson-originality:all 0 issues, 0 stale; check:explanations pass; DEVELOPER_DIR=... swift test --package-path packages/content-swift 27 XCTest 0 failures. No initial failures.
 Pending (not run by worker): figure plan CanadianHamLessonFiguresUITests testModule8LessonFiguresLightPart1, testModule8LessonFiguresLightPart2, testModule8LessonFigureDarkSample via scripts/run-figure-plan-quiet.sh under coordinator control.
+
+Review round 1 fixes (commit 6cc1535948f64a75751008290a9659794120558f): (P1) QZ-L-008-02-A C2 now keys refit cover + solve cooling safely + recheck covered setup; uncovered operation is a distractor whose feedback says an emissions pass is not electrical-safety proof. Pinned answer regex updated in lesson-faded-practice.test.ts and a new test asserts uncovered operation is never correct (verified to fail on the old content: 2 failures). (P2) L-008-02 intermod products classified by where they land, per ITU RR 1.144-1.146 (in necessary bandwidth / out-of-band splatter / spurious). (P2) Low-pass wording now requires cut-off above operating band, stopband covering harmonics, impedance and power ratings, with 3.6->7.2 MHz in-passband example; summary and L-008-01 low-pass bullet aligned. (P2) L-008-01 overload band-dependence softened in table, prose, triage and L-008-02 harmonics paragraph; dummy load 'usually in a shielded case'. Checks: headings unchanged; coverage 100/100; quizzes 37 files/521 refs/92 checks; module 20/6; originality 0; explanations 984/984; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test all exit 0; faded-practice 62/62; swift test content-swift 27 tests 0 failures. Figure-plan audits for Module 8 still pending; AC3 FR not authorized.
 <!-- SECTION:NOTES:END -->
