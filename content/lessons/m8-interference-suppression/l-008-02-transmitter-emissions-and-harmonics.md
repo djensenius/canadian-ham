@@ -26,7 +26,7 @@ status: draft
 
 A transmitter is intended to put most of its RF energy on the selected operating frequency and within the needed bandwidth. Real circuits need filtering, shielding, clean drive, and proper keying shape because non-linear stages can create energy at other frequencies.
 
-The previous lesson covered receiver-side and device-side cures. This lesson covers transmitter-side faults. If your station is producing unwanted transmitted outputs, stop using that setup until the cause is found and corrected.
+The previous lesson covered receiver-side and device-side cures. This lesson covers transmitter-side faults: first the names for unwanted outputs, then harmonics, overdrive, key clicks, and parasitic oscillation, and finally a troubleshooting sequence. If your station is producing unwanted transmitted outputs, stop using that setup until the cause is found and corrected.
 
 ## Learning objectives
 
@@ -34,20 +34,27 @@ By the end of this lesson, you can:
 
 - define harmonic emissions as multiples of a fundamental frequency;
 - trace simple harmonic frequencies using multiplication;
-- distinguish out-of-band emissions from other spurious emissions;
+- distinguish out-of-band emissions from spurious emissions;
 - explain how overdrive and overmodulation create unwanted transmitted energy;
 - recognize key clicks and parasitic oscillation as transmitter problems; and
 - connect transmitter emission symptoms to filtering, shielding, drive, and repair.
 
 ## Spurious emissions and intermodulation
 
-Intermodulation happens when RF signals pass through a non-linear stage and the stage makes extra sum-and-difference signals. The non-linear stage may be in a receiver, in external metalwork, or in transmitting equipment.
+Every transmission needs some bandwidth to carry its information. The necessary bandwidth is the width the mode really needs, such as roughly 3 kHz for an SSB voice signal. Unwanted emissions are any transmitted energy outside that width. They come in two groups, named by where they come from.
 
-Out-of-band emission is unwanted energy just outside the necessary bandwidth that comes from the modulation process, such as splatter or key clicks. Spurious emissions are other unwanted transmitter outputs outside the necessary bandwidth. They can appear near or far from the signal, and include harmonics, parasitic oscillations, and mixing products.
+| Group | Where it comes from | Where it appears | Examples |
+|---|---|---|---|
+| Out-of-band emission | The modulation or keying process itself | Just outside the necessary bandwidth | Splatter from overmodulation, key clicks from harsh keying |
+| Spurious emission | Other unwanted processes in the transmitter | Outside the necessary bandwidth, near or far from the signal | Harmonics, parasitic oscillations, mixing products |
+
+Intermodulation happens when RF signals pass through a non-linear stage and the stage makes extra sum-and-difference signals. The previous lesson showed it in receivers and in external metalwork. When it happens inside your transmitting equipment, the new products leave with your signal as spurious emissions.
 
 A spurious emission may come from poor shielding, faulty stages, unwanted mixing, overdriven circuits, or oscillation inside equipment. Unlike receiver overload, this is a transmitter or transmitter-accessory problem and must be corrected.
 
-A clean transmitter has filtering, shielding, and stages adjusted so the wanted signal dominates and unwanted outputs are suppressed. Operating equipment with covers or shields removed can change grounding and shielding enough to let unwanted energy radiate.
+A clean transmitter has filtering, shielding, and stages adjusted so the wanted signal dominates and unwanted outputs are suppressed. Its metal covers are part of that shielding. Operating with covers or shields removed can change grounding and shielding enough to let unwanted energy radiate. Covers also keep hands away from dangerous voltages, so a clean emissions check on an uncovered unit does not make it safe to use that way.
+
+The map below puts the transmitter faults from this lesson beside the two receiver-side problems from the previous lesson.
 
 ::figure interference-troubleshooting-map
 Alt text: A troubleshooting map that separates receiver overload, audio rectification, and transmitter spurious emissions.
@@ -59,7 +66,7 @@ Text equivalent:
 
 ## Harmonics
 
-A harmonic is a signal at an integer multiple of a fundamental frequency. The fundamental frequency is the operating frequency or source frequency you start from. The second harmonic is the fundamental x 2. The third harmonic is the fundamental x 3.
+A harmonic is a signal at an integer multiple of a fundamental frequency. An integer is a whole number, such as 2, 3, or 4. The fundamental frequency is the operating frequency or source frequency you start from. The second harmonic is the fundamental x 2. The third harmonic is the fundamental x 3.
 
 Accessible text formula:
 
@@ -67,40 +74,42 @@ harmonic frequency = fundamental frequency x harmonic number
 
 Harmonics from a transmitter are unwanted because they can fall in other services or other amateur bands. A harmonic problem often affects only devices or receivers whose frequency range lines up with a multiple. That differs from broad receiver overload, which tends to be less selective.
 
-If a problem gives a band name instead of a frequency, use the compact band-name table from L-007-01. Band names are only rough wavelength labels. For example, a 17 m signal near 18.1 MHz has a second harmonic near 36.2 MHz.
+A harmonic also moves when you retune. If you shift the fundamental, the second harmonic shifts twice as far and the third harmonic three times as far. Checking for that movement is a stronger test than one matching calculation.
 
-Switching supplies can also make harmonics of their switching rate. For example, if a charger switches at 100 kHz, its 70th harmonic is 70 x 100 kHz = 7 000 kHz = 7.0 MHz.
+If a problem gives a band name instead of a frequency, use the compact band-name table from L-007-01. Band names are only rough wavelength labels. Multiply the band's real frequency limits, not a value worked out from the band name. For example, a 17 m signal near 18.1 MHz has a second harmonic near 36.2 MHz.
 
-Filtering and shielding reduce the strength of that harmonic, not its frequency. This power-supply example shows why small supplies can matter to HF reception.
+Filtering and shielding reduce the strength of a harmonic, not its frequency.
+
+Harmonics are not only a transmitter issue. Switching power supplies can make harmonics of their switching rate. If a charger switches at 100 kHz, its 70th harmonic is 70 x 100 kHz = 7 000 kHz = 7.0 MHz. That is why a small supply can disturb HF reception, as the previous lesson described.
 
 ### Worked example: finding a harmonic
 
-A transmitter is operating on 4.6 MHz in a workshop test. A measuring receiver hears an unwanted signal at 13.8 MHz.
+A transmitter is operating on 3.6 MHz in the 80 m band. A club member with a measuring receiver hears an unwanted signal from it at 10.8 MHz.
 
-- Given: operating frequency = 4.6 MHz; unwanted frequency = 13.8 MHz.
+- Given: operating frequency = 3.6 MHz; unwanted frequency = 10.8 MHz.
 - Find: harmonic number.
 - Formula: harmonic number = unwanted frequency / operating frequency.
-- Substitute: harmonic number = 13.8 / 4.6.
-- Answer: harmonic number = 3, so the unwanted signal is the third harmonic.
-- Sanity check: 4.6 MHz x 3 = 13.8 MHz.
+- Substitute: harmonic number = 10.8 / 3.6.
+- Answer: harmonic number = 3, so the unwanted signal is probably the third harmonic.
+- Sanity check: 3.6 MHz x 3 = 10.8 MHz.
 
-The cure is not to retune the measuring receiver. The transmitter output filtering, drive level, and amplifier operation need attention.
+The whole-number result supports the harmonic idea. A retuning check, as in the next practice, makes it stronger. The cure is not to retune the measuring receiver. The transmitter output filtering, drive level, and amplifier operation need attention.
 
 ### Faded practice: finish a harmonic comparison
 
-A controlled bench measurement finds an unwanted output above a test carrier.
+A low-power test into a dummy load finds an unwanted output above an 80 m carrier.
 
-- Given: carrier = 6.3 MHz; unwanted output = 25.2 MHz.
-- Find: harmonic number and the corresponding frequency after retuning the carrier to 6.7 MHz.
+- Given: carrier = 3.55 MHz; unwanted output = 14.2 MHz.
+- Find: harmonic number and the corresponding frequency after retuning the carrier to 3.75 MHz.
 - Formula: harmonic number = unwanted / carrier; new harmonic frequency = new carrier x harmonic number.
-- Complete: number = 25.2 / ___ = ___; new frequency = 6.7 x ___ = ___ MHz.
+- Complete: number = 14.2 / ___ = ___; new frequency = 3.75 x ___ = ___ MHz.
 - Sanity check: Does the frequency ratio stay an integer multiple under the harmonic hypothesis?
 
 Fill the gaps before checking below.
 
 ### Check your work: finish a harmonic comparison
 
-25.2 / 6.3 = 4. The corresponding fourth harmonic at a 6.7 MHz carrier is 26.8 MHz. Frequency tracking supports the hypothesis; fix the unwanted output before on-air use.
+14.2 / 3.55 = 4. The corresponding fourth harmonic at a 3.75 MHz carrier is 15.0 MHz. If the unwanted output moves to 15.0 MHz, frequency tracking supports the hypothesis. Note that 14.2 MHz is inside the 20 m amateur band, so this harmonic would interfere with other amateurs. Fix the unwanted output before on-air use.
 
 ### In the real world: 60 Hz hum is a different problem
 
@@ -131,29 +140,36 @@ Period = 0.004 s = 4 ms. An audio tone by itself does not prove that a transmitt
 
 ## Overdrive, overmodulation, flat topping, and splatter
 
-Amplifiers and modulators must operate in their intended linear range. If an SSB transmitter is driven too hard, the peaks can be clipped or flattened. This non-linear operation creates extra side energy and distortion.
+Amplifiers and modulators must operate in their intended linear range. A linear stage gives an output that is a scaled copy of its input. Drive is the signal fed into a stage: audio into the modulator, or RF into an amplifier. Too much drive pushes a stage past its linear range.
 
-Overmodulation means the audio drive or modulation level is too high for the transmitter to reproduce cleanly. On the air, other stations may describe the result as splatter because the signal spreads beyond its necessary bandwidth. When extra RF from the modulation process appears just beyond the bandwidth the transmission needs, that case is out-of-band emission. Spurious emissions are other unwanted outputs outside the necessary bandwidth, and can include harmonics, parasitic oscillations, or mixing products.
+If an SSB transmitter is driven too hard, its voice peaks are clipped flat because the stage cannot go any higher. This flattening of the peaks is called flat topping. The non-linear operation creates extra side energy and distortion.
 
-Excessive microphone gain is a common cause of SSB overdrive and overmodulation. More audio gain does not make the signal more readable once the transmitter is clipping. It usually makes the signal wider and less pleasant.
+Overmodulation means the audio drive or modulation level is too high for the transmitter to reproduce cleanly. The extra energy spreads the signal beyond its necessary bandwidth, and other stations hear it as splatter on nearby frequencies. Splatter is an out-of-band emission, because it comes from the modulation process.
 
-RF power amplifier stages can also generate excessive harmonics if they are overdriven. Proper drive level, correct loading, intact output filtering, and manufacturer-recommended adjustments all matter.
+Excessive microphone gain is a common cause of SSB flat topping and overmodulation. More audio gain does not make the signal more readable once the transmitter is clipping. It usually makes the signal wider and less pleasant.
 
-A low-pass filter at a transmitter output can reduce harmonics above the operating range. It must have the correct impedance and power rating, and it belongs before the antenna system radiates the unwanted energy.
+The same rule applies to RF power amplifier stages. An overdriven RF stage distorts the RF waveform, and a distorted waveform contains extra harmonics. Proper drive level, correct loading, intact output filtering, and the manufacturer's recommended adjustments all matter.
+
+A low-pass filter at a transmitter output reduces harmonics above the operating frequency. Put it in the coax right after the last stage that makes RF power: the transceiver, or an external amplifier if you use one. It must match the line impedance and handle the transmitter's power. It cannot remove splatter, because splatter sits just beside the signal, inside the frequencies the filter passes. Splatter is mainly fixed by correcting the audio drive.
 
 ### In the real world: microphone gain
 
-An operator increases microphone gain past the point where voice peaks produce much extra RF output, but reports from nearby channels get worse. Reducing the gain makes the average reading slightly lower, yet the audio becomes clearer and reports improve.
+An operator keeps raising microphone gain to make the power meter swing higher. Past a certain point the meter barely rises, but stations on nearby frequencies start reporting splatter. Turning the gain back down lowers the meter reading slightly, yet the voice becomes clearer and the reports stop.
 
-The original setting was likely pushing stages into non-linear operation. The better setting trades a misleading meter impression for a cleaner signal.
+The high setting was pushing stages into non-linear operation. A slightly lower meter reading is a fair trade for a clean signal.
 
 ## Key clicks and waveform shape
 
-In Morse transmission, the carrier should rise and fall smoothly enough that the signal occupies a reasonable bandwidth. If the carrier turns on and off too abruptly, the sharp edges contain extra side energy. Distant receivers hear this as clicks near the signal.
+In Morse transmission, the carrier switches on and off to form dots and dashes. The rise time is how long the carrier takes to build up at the start of each element. The decay time is how long it takes to die away at the end. Together they set the shape of the keyed waveform.
 
-There are two related clues. Local RF interference from key clicks can come from the making and breaking of the key circuit itself. Key clicks heard at a distant receiver usually point to rise and decay times of the transmitted carrier that are too sharp.
+Smooth, unhurried edges keep the signal in a reasonable bandwidth. If the carrier turns on and off too abruptly, the sharp edges contain extra side energy. Receivers on nearby frequencies hear this as clicks either side of the signal. These key clicks are an out-of-band emission.
 
-Key clicks are not fixed by sending slower with the same harsh waveform. The transmitter's keying waveform, keying filter, and later RF stages need attention. The goal is to shape the rise and decay times, not to hide the problem.
+There are two kinds of click, and they point to different places:
+
+- Clicks heard only nearby, such as in your own house, can come from the key contacts themselves. Making and breaking the key circuit can create a small spark and a burst of broadband RF.
+- Clicks heard at a distant receiver travel out with your signal. They usually point to rise and decay times of the transmitted carrier that are too sharp.
+
+Key clicks are not fixed by sending slower with the same harsh waveform. Each element would still start and stop too sharply. A keying filter is a small network that slows the rise and decay. Check that filter, and check the later RF stages, which can sharpen a well-shaped waveform again. The goal is to shape the rise and decay times, not to hide the problem.
 
 ### In the real world: sharp keying
 
@@ -163,31 +179,31 @@ The monitor tone only proves that the operator can hear keying locally. The wide
 
 ## Parasitic oscillation
 
-A parasitic problem occurs when a stage starts generating extra RF on its own instead of doing only its intended job. The usual trigger is unintended positive feedback through stray capacitance, lead inductance, layout, or poor neutralization. Neutralization means cancelling unwanted feedback in an amplifier stage. The extra frequency may sit above or below the intended operating frequency and does not have to be an exact harmonic.
+A parasitic problem occurs when a stage starts generating extra RF on its own instead of doing only its intended job. This is called parasitic oscillation. The usual trigger is unintended positive feedback, where some of a stage's output leaks back to its input in step with it. The leak can come through stray capacitance, lead inductance, layout, or poor neutralization. Neutralization means cancelling unwanted feedback in an amplifier stage. The extra frequency may sit above or below the intended operating frequency and does not have to be an exact harmonic.
 
-Symptoms can include unstable output, unusual current, reports of interference away from the operating frequency, or trouble that appears only with a particular load or power level. Because parasitics can damage equipment and radiate unwanted energy, stop transmitting until the cause is found.
+Symptoms can include unstable output, unusual current, reports of interference away from the operating frequency, or trouble that appears only with a particular load or power level. These symptoms are clues; measurement with suitable test equipment confirms the cause. Because parasitics can damage equipment and radiate unwanted energy, stop transmitting until the cause is found. Amplifiers can hold dangerous voltages, so internal repair belongs to someone qualified to do it safely.
 
 ## A transmitter-side troubleshooting sequence
 
-When a symptom points back to your transmitted signal, move from broad observations to the transmitter chain.
+When a symptom points back to your transmitted signal, move from broad observations to the transmitter chain. Do tests at low power, briefly, and into a dummy load where you can. Remember that a dummy load reduces radiation but does not remove it completely.
 
-1. Confirm whether the problem has a harmonic relationship to the operating frequency.
-2. Reduce power or drive for a brief test and see whether the unwanted output changes smoothly.
+1. Check whether the problem has a harmonic relationship to the operating frequency, and whether it moves when you retune.
+2. Reduce power or drive briefly. Unwanted outputs from overdrive usually drop faster than the wanted signal; one that starts or stops suddenly at a certain level suggests a parasitic.
 3. Confirm that audio or RF drive is not excessive.
-4. Check covers, shields, grounding, and output filtering.
+4. Check covers, shields, grounding, and output filtering, with the equipment switched off before you touch anything.
 5. Inspect keying-shape circuits if the symptom is clicking near a CW signal.
 6. Stop using any setup that shows parasitic oscillation, strong harmonics, or other spurious emissions until it is repaired.
 
-Keep notes. A written log prevents circular troubleshooting and makes it easier to ask another amateur or technician for help.
+Each step gives evidence, not final proof. A clean result on one check does not clear the others. Keep notes. A written log prevents circular troubleshooting and makes it easier to ask another amateur or technician for help.
 
 ## Try it
 
 Try these before reading the feedback below.
 
-1. A test carrier is 5.1 MHz and an unwanted output is 20.4 MHz. Which harmonic relationship fits?
+1. A test carrier is 3.52 MHz and an unwanted output is 17.6 MHz. Which harmonic relationship fits?
 
 :::answer
-20.4 / 5.1 = 4, so the fourth harmonic fits.
+17.6 / 3.52 = 5, so the fifth harmonic fits. Retuning the carrier would confirm it if the output moves five times as far.
 :::
 
 2. A CW change reduces RF-envelope rise time from about 6 ms to below 1 ms, and a nearby-frequency monitor hears ticks. Why is slower sending insufficient?
@@ -196,7 +212,7 @@ Try these before reading the feedback below.
 Each carrier element still has abrupt edges. Correct the keying-shape network and following stages before on-air use.
 :::
 
-3. An amplifier's current and carrier multiples rise sharply as drive is advanced. Which adjustment should be checked before blaming the antenna?
+3. An amplifier's current and harmonic levels rise sharply as drive is advanced. Which adjustment should be checked before blaming the antenna?
 
 :::answer
 Reduce RF drive and follow the manufacturer's tuning guidance for clean operation.
@@ -229,6 +245,8 @@ The same station can have both receiver-side and transmitter-side work to do. Re
 - Ignoring key clicks because the local sidetone sounds normal.
 - Continuing to transmit after credible evidence of spurious emissions from your station.
 - Operating equipment with covers or shields removed and assuming the RF output is unchanged.
+- Treating a clean emissions check as proof that uncovered equipment is electrically safe.
+- Expecting a transmitter low-pass filter to remove splatter close to the signal.
 
 ## Illustration brief
 
@@ -239,9 +257,10 @@ Description: Draw three columns. The first column shows a receiver input with a 
 ## Summary
 
 - Intermodulation creates new frequency components in non-linear devices.
-- Spurious emissions are transmitter outputs outside the necessary bandwidth and include harmonics, parasitics, and some mixing products.
-- Harmonics are unwanted signals at integer multiples of the operating frequency.
+- Out-of-band emissions, such as splatter and key clicks, come from the modulation or keying process and sit just outside the necessary bandwidth.
+- Spurious emissions are other unwanted transmitter outputs outside the necessary bandwidth and include harmonics, parasitics, and some mixing products.
+- Harmonics are unwanted signals at integer multiples of the operating frequency, and they move when the operating frequency moves.
 - A 60 Hz hum is a low-frequency power or audio problem, not proof of transmitter RF harmonics.
-- Overdriven RF stages and excessive audio drive can create harmonics, flat topping, splatter, and out-of-band emission.
+- Overdriven RF stages and excessive audio drive can create harmonics, flat topping, and splatter. A low-pass filter reduces harmonics but not splatter.
 - Key clicks come from abrupt CW keying edges or key-circuit interference paths.
 - Parasitic oscillation means a stage is generating unwanted RF and should be fixed before transmitting.

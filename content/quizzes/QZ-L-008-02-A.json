@@ -17,7 +17,7 @@
     {
       "id": "QZ-L-008-02-A-C1",
       "prompt": {
-        "en": "An unwanted output is at 14.4 MHz with a 4.8 MHz test carrier. After retuning the carrier to 5.0 MHz, the unwanted output stays at 14.4 MHz. What does this do to the third-harmonic hypothesis?",
+        "en": "An unwanted output is at 10.95 MHz with a 3.65 MHz test carrier. After retuning the carrier to 3.8 MHz, the unwanted output stays at 10.95 MHz. What does this do to the third-harmonic hypothesis?",
         "fr": null
       },
       "choices": [
@@ -39,13 +39,13 @@
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A harmonic follows an integer multiple of the carrier. The third harmonic would move to 15.0 MHz.",
+            "en": "A harmonic follows an integer multiple of the carrier. The third harmonic would move to 11.4 MHz.",
             "fr": null
           }
         },
         {
           "text": {
-            "en": "It weakens the hypothesis; a third harmonic should have moved to 15.0 MHz.",
+            "en": "It weakens the hypothesis; a third harmonic should have moved to 11.4 MHz.",
             "fr": null
           },
           "isCorrect": true,
@@ -61,7 +61,7 @@
           },
           "isCorrect": false,
           "feedback": {
-            "en": "The new carrier's second harmonic is 10.0 MHz, not 14.4 MHz.",
+            "en": "The new carrier's second harmonic is 7.6 MHz, not 10.95 MHz.",
             "fr": null
           }
         }
@@ -85,7 +85,7 @@
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The cover forms part of the shielding and coupling environment. Validate the configuration that will actually be used, rather than carrying over an earlier result.",
+            "en": "The cover forms part of the shielding and coupling environment. Validate the configuration that will actually be used, rather than carrying over an earlier result. An emissions check says nothing about electrical safety: covers also guard against dangerous voltages, so refitting the cover is the normal choice.",
             "fr": null
           }
         },
@@ -124,7 +124,7 @@
         }
       ],
       "explanation": {
-        "en": "A test result applies to the configuration tested. A shielding change needs validation before the transmitter is used on air.",
+        "en": "A test result applies to the configuration tested. A shielding change needs validation before the transmitter is used on air, and a clean emissions result does not show that an uncovered unit is electrically safe.",
         "fr": null
       }
     },
