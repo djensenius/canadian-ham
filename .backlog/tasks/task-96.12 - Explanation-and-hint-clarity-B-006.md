@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-08T21:14:28Z'
+updated_date: '2026-12-08T21:19:26Z'
 labels:
   - content
 dependencies:
@@ -61,4 +61,12 @@ Per-subsection review:
 - 013: 013-002/007 hints; 013-005/006/007 notes; NBSP before ':' in FR hints (006-011, 008-003, 008-011, 010-003, 011-002, 012-001, 012-009, 013-003/004/005/009).
 Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; pnpm check:hints 984 files pass (first run flagged 2 question-fragment copies in 002-009 FR and 005-004 EN, reworded); check:hints:self-test passed; check:schemas 61/61; check:links pass; import:check pass; typecheck pass; pnpm test pass (251, 23, 127, 304); lesson-originality:all 0 issues. swift test not run (coordinator's figure audit active).
 Risks: subtle leakage, bilingual equivalence and pedagogy are manual judgements; FR straight vs typographic apostrophes remain mixed (pre-existing, not normalized).
+
+Review fix round on 98fedf99 (content commit 65d6bab967ac8b01c43fe075d0e0fcd8741c22b9):
+1. HINT b-006-006-002 now 'Review antenna tuners.' / 'Revoyez les blocs d’accord.' (stem topic only; no function named; checked against all four options EN/FR).
+2. EXP b-006-005-009 uses |Γ|: SWR = (1 + |Γ|) / (1 - |Γ|); worked example 25-ohm load on 50-ohm line, Γ = (25 - 50)/(25 + 50) = -1/3, |Γ| = 1/3, SWR = (4/3)/(2/3) = 2:1. Matches L-006-02 unsigned coefficient = (SWR - 1)/(SWR + 1).
+3. EXP b-006-001-004 correct paragraph and sourceIndex 1 now say equal diameter ratio gives equal impedance with the same dielectric (Z0 ∝ ln(D/d)/√εr); a different dielectric needs a different ratio.
+4. EXP b-006-004-009 states the exam assumption: same coax and frequency, matched load; matched-line dB loss proportional to length (matches L-006-02 worked example and its high-SWR caveat).
+5. EXP b-006-001-009 verified and corrected: lossless line |Γin| = |ΓL| for any length, so input equals Z0 only with a matched load; lossy line Γin = ΓL·e^(-2αl), so a very long or very lossy line approaches Z0 without exactly reaching it. Quarter/half-wave notes now say 'on an ideal line' (real lines give very high/low, not infinite/zero).
+Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; check:hints 984 files pass; check:hints:self-test passed; check:schemas 61/61; import:check exit 0; check:links pass; pnpm test pass (251, 23, 127, 304). No Apple lanes or swift test (iOS reference train running).
 <!-- SECTION:NOTES:END -->
