@@ -52,7 +52,7 @@ Intermodulation happens when RF signals pass through a non-linear stage and the 
 
 - products inside the necessary bandwidth distort your own signal, but they are not unwanted emissions;
 - distortion of your own modulated signal, such as an overdriven SSB stage, spreads energy immediately outside the necessary bandwidth as splatter, which is treated as an out-of-band emission; and
-- products made by mixing separate signals, such as two transmit signals in one stage or a strong outside signal reaching your amplifier, are spurious emissions. They can land close to your signal or far from it.
+- products made by mixing separate signals, such as two transmit signals in one stage or a strong outside signal reaching your amplifier, are spurious emissions when they fall outside the necessary bandwidth, whether close to your signal or far from it.
 
 The definitions set no fixed frequency gap between the two groups. A spurious product can sit right beside your signal, so ask what process made it, not only how far away it is.
 
