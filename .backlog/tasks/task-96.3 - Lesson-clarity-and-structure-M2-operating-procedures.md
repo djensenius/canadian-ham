@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:19Z'
-updated_date: '2026-12-08T03:36:05Z'
+updated_date: '2026-12-08T13:11:27Z'
 labels:
   - content
 dependencies: []
@@ -38,6 +38,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. Review QZ-L-002-01..04-A concept checks (EN; FR is null throughout M2 and adding translations is out of scope) and fix unclear prompts/feedback, keeping official IDs and correct answers.
 5. Run focused content checks (coverage, quizzes, originality, explanations, links, hints, figures, schemas, import, watch alphabet, faded-practice and try-it tests), swift test in packages/content-swift, pnpm typecheck and pnpm test.
 6. Record per-lesson notes and the figure-plan selections triggered (lesson Markdown with figure directives changed); leave In Progress until the coordinator runs the figure plan.
+
+Owner decision 2026-12-08 supersedes step 4: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-002-01..04-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -58,4 +60,6 @@ Blocked: figure plan not run. All four M2 lessons contain figure directives, so 
 Figure selections triggered (not run; gate blocked): CanadianHamUITests/CanadianHamLessonFiguresUITests/testModule2LessonFiguresLightPart1, testModule2LessonFiguresLightPart1NextLesson, testModule2LessonFiguresLightPart2, testModule2LessonFiguresLightPart2NextLesson, testModule2LessonFigureDarkSample, via scripts/run-figure-plan-quiet.sh on iOS. Ohm's-law figure audits are not affected (no M5 change).
 
 Review fix (P2): L-002-03 'Match the priority to the danger' no longer treats emergency as universally equal to urgency. Table row is now 'Urgent'; text scopes the distress > emergency > safety ranking to the Basic exam (B-002-008-010 answer 'an emergency message'; B-002-008-002 'Urgent'; FR bank 'message d'urgence'; official text unchanged) and notes that other systems use emergency differently. Source checked: ARRL FSD-218 (1/04) defines NTS EMERGENCY precedence as 'any message having life and death urgency'. ITU Radio Regulations order distress > urgency > safety (from reference knowledge; not fetched). Life-threatening calls still come first; MAYDAY/SOS guidance and figure/text equivalent unchanged and consistent. Content commit made after this check run: originality --all 0 issues/0 stale; coverage 100/100; quizzes 37/521/92; faded+try-it 78/78; check:figures 39/39 in sync; check:hints 984; check:links pass; explanations 984/984; swift test content-swift 27 pass incl. MarkdownLessonContentTests. Figure plan still pending (same Module2 selections).
+
+Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. The M2 figure plan passed all five selected audits on 2026-12-08; full per-test evidence is recorded on PR #1283. French translations and their validation remain pending.
 <!-- SECTION:NOTES:END -->
