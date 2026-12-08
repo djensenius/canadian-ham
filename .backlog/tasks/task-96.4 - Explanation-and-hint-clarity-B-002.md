@@ -1,11 +1,11 @@
 ---
 id: TASK-96.4
 title: 'Explanation and hint clarity: B-002'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T19:41:25Z'
+updated_date: '2026-12-08T19:42:44Z'
 labels:
   - content
 dependencies:
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-002 is reviewed and clarified where needed without changing quoted official answer text
-- [ ] #2 Every hint in content/hints/b-002 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
-- [ ] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #1 Every explanation in content/explanations/b-002 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #2 Every hint in content/hints/b-002 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
+- [x] #3 Explanation and hint lesson links match the current lesson anchors
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -55,4 +55,12 @@ Follow-ups (out of scope): French hints in other categories still use ASCII spac
 Internal review requested changes on f42ea82976e03743c669779b3720f180da954e31: retained hints B-002-006-004 and B-002-009-010 may eliminate options; explanation B-002-001-009 incorrectly says a distractor skips a gap it actually waits for. Preserve progressive hints where a useful non-eliminating second level is possible; validate semantic leakage and targeted regression coverage.
 
 Review fixes (worker, follow-up commit): explanation 001-009 idx1 now says the option waits for the transmission to end but then calls the wanted station straight away, so it skips announcing yourself and being acknowledged. Hint 006-004 is now a single-level pointer ('Review how to read voice signal reports.'), because its old L1 ruled out the latitude and serial-number options. Hint 009-010: L1 is a neutral conversion pointer; L2 is a method (the zone label gives the gap; work out whether local time is earlier or later, apply it, check the date) without saying behind/subtract. Restoring second levels for 003-007, 006-003, 006-005 and 006-011 was re-evaluated against the official options and content/hints/README.md self-test: every candidate L2 (digit/scale structure, what the dB figure measures, which signal or frequency must be heard) eliminates at least one option, so they stay single-level, with reasons rewritten per option. Checks: check-explanations B-002 99/99 (297 notes); check-hints B-002 --require-complete 99 files; check:hints 984; hints self-test passed; check:schemas pass 61 fail 0; check:links verified; originality issues 0; coverage 100/100; pnpm test exit 0 (250/250, 23, 127/127, 304); content-swift swift test 27 tests 0 failures.
+
+Internal re-review APPROVE on 0a8057a37bd0013660e5ec577da4a7b53e6142d5: corrected distractor and UTC and signal-report hints; five single-level hints justified under the non-elimination rule. All 99 explanations and 99 EN/FR hints reviewed. B-002 explanation French remains the owner-approved existing fallback.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed and clarified all B-002 explanations and bilingual hints while preserving official text, correct lesson links and English-only explanation fallback. Required checks, B-002-specific checks and 27 macOS content-swift tests passed; the internal re-review approved the final source.
+<!-- SECTION:FINAL_SUMMARY:END -->
