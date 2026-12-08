@@ -187,6 +187,47 @@ final class LocalizationCatalogTests: XCTestCase {
         XCTAssertEqual(localizedAnsweredOutOfTotal(answered: 3, total: 100), "Answered 3 of 100")
     }
 
+    func testClarifiedPluralAndReferenceSheetCopyInEnglishAndFrench() throws {
+        func formatted(_ key: String, _ count: Int, bundle: Bundle, locale: Locale) -> String {
+            String(format: String(localized: String.LocalizationValue(key), bundle: bundle, locale: locale), locale: locale, Int64(count))
+        }
+        let copyChecked = "Copy checked: %lld errors."
+        let reviewTime = "Review time remaining: %lld seconds."
+        let quizSummary = "%lld questions: official bank questions update practice progress; concept checks do not."
+        let english = Locale(identifier: "en_CA")
+        XCTAssertEqual(formatted(copyChecked, 1, bundle: .main, locale: english), "Copy checked: 1 error.")
+        XCTAssertEqual(formatted(copyChecked, 2, bundle: .main, locale: english), "Copy checked: 2 errors.")
+        XCTAssertEqual(formatted(reviewTime, 1, bundle: .main, locale: english), "Review time remaining: 1 second.")
+        XCTAssertEqual(formatted(reviewTime, 0, bundle: .main, locale: english), "Review time remaining: 0 seconds.")
+        XCTAssertEqual(
+            formatted(quizSummary, 1, bundle: .main, locale: english),
+            "1 question: official bank questions update your practice progress; concept checks do not."
+        )
+
+        for localeIdentifier in ["fr", "fr-CA"] {
+            let bundle = try localizationBundle(for: localeIdentifier)
+            let locale = Locale(identifier: localeIdentifier)
+            XCTAssertEqual(formatted(copyChecked, 0, bundle: bundle, locale: locale), "Copie vérifiée\u{00A0}: 0 erreur.")
+            XCTAssertEqual(formatted(copyChecked, 1, bundle: bundle, locale: locale), "Copie vérifiée\u{00A0}: 1 erreur.")
+            XCTAssertEqual(formatted(copyChecked, 2, bundle: bundle, locale: locale), "Copie vérifiée\u{00A0}: 2 erreurs.")
+            XCTAssertEqual(formatted(reviewTime, 1, bundle: bundle, locale: locale), "Temps de révision restant\u{00A0}: 1 seconde.")
+            XCTAssertEqual(formatted(reviewTime, 2, bundle: bundle, locale: locale), "Temps de révision restant\u{00A0}: 2 secondes.")
+            XCTAssertEqual(
+                formatted(quizSummary, 1, bundle: bundle, locale: locale),
+                "1 question\u{00A0}: les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+            )
+            XCTAssertEqual(
+                bundle.localizedString(
+                    forKey: "ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it.",
+                    value: nil,
+                    table: nil
+                ),
+                "Les règles d’ISDE vous permettent d’utiliser sa feuille de référence approuvée, avec les formules et les schémas fonctionnels, pendant l’examen de compétence de base. Les leçons expliquent tout ce qu’elle contient.",
+                localeIdentifier
+            )
+        }
+    }
+
     func testFrenchMorseCopyUsesPointsAndTraitsInBothLocales() throws {
         let translations = [
             ("Dot", "Point"),
@@ -201,7 +242,7 @@ final class LocalizationCatalogTests: XCTestCase {
             ("Send a character to see dot/dash ratio and timing consistency.", "Envoyez un caractère pour voir le ratio point/trait et la constance du minutage."),
             ("%@, dot/dash ratio %@, timing consistency %lld%%.", "%@, ratio point/trait %@, constance du minutage %lld\u{00A0}%%."),
             ("Straight key. Hold to send tone, release to classify dot or dash.", "Clé droite. Maintenez pour envoyer la tonalité, puis relâchez pour classer le point ou le trait."),
-            ("Practise tap timing with a straight key or iambic-style paddles. With a hardware keyboard, focus this screen first, then hold Space for the straight key; use J for dots and K for dashes. Otherwise, use the large touch targets. Aim for steady dot/dash ratio and timing consistency.", "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, placez d’abord le foyer sur cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un rapport points/traits et un minutage constants."),
+            ("Practise tap timing with a straight key or iambic-style paddles. With a hardware keyboard, focus this screen first, then hold Space for the straight key; use J for dots and K for dashes. Otherwise, use the large touch targets. Aim for steady dot/dash ratio and timing consistency.", "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, sélectionnez d’abord cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un ratio point/trait et un minutage constants."),
             ("Light dot, rising dash", "Point léger, trait ascendant"),
             ("Light dot, firm dash", "Point léger, trait ferme"),
             ("Stronger dot, firm dash", "Point plus fort, trait ferme")

@@ -249,7 +249,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         XCTAssertTrue(isFullyVisible(checkpoint, in: app, requiresHittable: true))
         try auditM1RoundsIgnoringOccludedOrMeasuredContrast(app: app)
         let score = app.staticTexts["lesson-quiz-round-score"].firstMatch
-        XCTAssertEqual(score.label, french ? "Score actuel : 0 / 5. Réponses : 0 / 5." : "Score so far: 0 / 5. Answered: 0 / 5.")
+        XCTAssertEqual(score.label, french ? "Résultat actuel\u{00A0}: 0 / 5. Réponses\u{00A0}: 0 / 5." : "Score so far: 0 / 5. Answered: 0 / 5.")
         positionConceptFeedback([score], in: app)
         XCTAssertTrue(isFullyVisible(score, in: app, requiresHittable: true))
         let continueButton = app.buttons["lesson-quiz-round-continue"].firstMatch
@@ -531,7 +531,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         XCTAssertEqual(marker.label, "Réponse avec aide")
         submitLessonQuiz(in: app)
         XCTAssertTrue(app.staticTexts["lesson-quiz-help-summary"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["lesson-quiz-help-summary"].firstMatch.label, "Réponses avec aide : 1.")
+        XCTAssertEqual(app.staticTexts["lesson-quiz-help-summary"].firstMatch.label, "Réponses avec aide\u{00A0}: 1.")
     }
 
     func testLessonQuizOneLevelHintAndHelpCountPersistsAfterRelaunch() throws {

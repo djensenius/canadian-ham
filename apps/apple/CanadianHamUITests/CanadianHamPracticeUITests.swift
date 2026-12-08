@@ -1467,7 +1467,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
         tapCompactBack(in: app)
         tap("Home", in: app)
         tap("Mock exam", in: app)
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Generate 50 Advanced questions"), "Advanced mock start should explain the 50-question exam")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Each Advanced mock exam has 50 questions"), "Advanced mock start should explain the 50-question exam")
         openMockExamStart(in: app)
         XCTAssertTrue(app.staticTexts["Question 1 of 50"].firstMatch.waitForExistence(timeout: 10), "Advanced mock should start as a 50-question exam")
         scrollAndTap("Submit exam", in: app)
@@ -2248,7 +2248,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
             "-CanadianHamCourseBankId", "advanced-2025-02-04",
             "-CanadianHamMockExamSeed", "ui-a11y-advanced-mock"
         ])
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Generate 50 Advanced questions"), "\(appearance.rawValue) Advanced course audit should reach the Advanced mock start screen")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Each Advanced mock exam has 50 questions"), "\(appearance.rawValue) Advanced course audit should reach the Advanced mock start screen")
         try performAudit(on: app, context: "\(appearance.rawValue) Advanced mock start")
         openMockExamStart(in: app)
         XCTAssertTrue(app.staticTexts["Question 1 of 50"].firstMatch.waitForExistence(timeout: 10), "\(appearance.rawValue) Advanced course audit should start a 50-question mock")

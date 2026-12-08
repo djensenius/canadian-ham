@@ -1043,7 +1043,7 @@ private struct VisionAboutView: View {
                         Text("ISED Amateur Radio Operator Certificate Basic Qualification question bank, effective \(bank.manifest.effectiveDate).")
                         Text("Question bank source URL: \(verbatimVisionText(bank.manifest.source.url))")
                         Text("RBR-4, Standards for the Operation of Radio Stations in the Amateur Radio Service: \(verbatimVisionText(visionAboutRBR4CitationURL))")
-                        Text("ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam; the reference PDFs are source artifacts and are not shipped in the apps.")
+                        Text("RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. The reference PDFs are kept as source files and are not included in the apps.")
                     }
                     VisionPaperSection(title: "Attribution") {
                         // TODO(task-1.1): Replace this draft attribution with the exact wording from the recorded ISED permission before public release. Permission remains pending: requested 2026-10-02; granted pending.

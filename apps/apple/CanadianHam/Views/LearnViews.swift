@@ -91,7 +91,7 @@ struct LearnView: View {
                     Text("Study the eight modules in order. Lessons are currently authored in English; official practice questions follow your Language setting.")
                         .font(DesignTokens.FontScale.body)
                         .foregroundStyle(DesignTokens.Colors.ink)
-                    Text("In the real exam you are given ISED's reference sheet of formulas and block diagrams. The lessons teach everything on it.")
+                    Text("ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it.")
                         .font(DesignTokens.FontScale.body)
                         .foregroundStyle(DesignTokens.Colors.ink)
                     VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
@@ -99,7 +99,7 @@ struct LearnView: View {
                             .font(DesignTokens.FontScale.title.weight(.bold))
                             .foregroundStyle(DesignTokens.Colors.ink)
                             .accessibilityAddTraits(.isHeader)
-                        Text("Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download ISED's English unlabelled Basic reference sheet for practice.") // l10n: localized
+                        Text("Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download the unlabelled English version of ISED's Basic reference sheet to practise with.") // l10n: localized
                             .font(DesignTokens.FontScale.body)
                             .foregroundStyle(DesignTokens.Colors.ink)
                         NavigationLink("Read exam-day guidance", value: RootNavigationRoute.learn(.lesson("L-001-01")))
@@ -573,7 +573,7 @@ private struct OutlineLessonView: View {
                 .font(DesignTokens.FontScale.title.weight(.bold))
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text("This outline is bundled so module order and objectives remain visible offline while the full lesson is authored.")
+            Text("This outline is included so you can see the module order and objectives offline while the full lesson is being written.")
                 .font(DesignTokens.FontScale.body)
                 .foregroundStyle(DesignTokens.Colors.ink)
             Text("Objectives")
@@ -1507,7 +1507,7 @@ struct ExplanationPanelView: View {
             .background(DesignTokens.Colors.paperElevated, in: RoundedRectangle(cornerRadius: DesignTokens.Radius.md, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: DesignTokens.Radius.md, style: .continuous).strokeBorder(DesignTokens.Colors.border, lineWidth: 1))
         } else {
-            Text("No Canadian Ham explanation is bundled for this question yet.")
+            Text("No explanation is available for this question yet.")
                 .font(DesignTokens.FontScale.caption)
                 .foregroundStyle(DesignTokens.Colors.inkMuted)
         }
