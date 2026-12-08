@@ -16,171 +16,171 @@
       "id": "QZ-L-006-01-A-C1",
       "prompt": {
         "en": "A tuner with a balanced output is replaced by one with only an unbalanced (coax-style) output. The window line and dipole are unchanged. Where does the system now need an unbalanced-to-balanced transition, such as a balun?",
-        "fr": null
+        "fr": "Un bloc d’accord d’antenne à sortie symétrique est remplacé par un modèle qui n’offre qu’une sortie asymétrique (de type coaxial). La ligne bifilaire ajourée et le dipôle ne changent pas. À quel endroit le système a-t-il maintenant besoin d’une transition asymétrique-symétrique, par exemple un symétriseur (balun)?"
       },
       "choices": [
         {
           "text": {
             "en": "The coax-to-tuner input, because the tuner's matching network balances the line on its output side.",
-            "fr": null
+            "fr": "À l’entrée du bloc d’accord, côté câble coaxial, parce que le réseau d’adaptation du bloc d’accord symétrise la ligne du côté de sa sortie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A matching network can transform impedance without providing a balanced output. The replacement's unbalanced output still meets the balanced window line at its output connector.",
-            "fr": null
+            "fr": "Un réseau d’adaptation peut transformer l’impédance sans fournir de sortie symétrique. La sortie asymétrique du nouveau bloc d’accord rejoint toujours la ligne bifilaire ajourée symétrique à son connecteur de sortie."
           }
         },
         {
           "text": {
             "en": "The dipole feed point, because the window line carries the tuner's unbalanced current up to the antenna.",
-            "fr": null
+            "fr": "Au point d’alimentation du dipôle, parce que la ligne bifilaire ajourée transporte jusqu’à l’antenne le courant asymétrique du bloc d’accord."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Window line is balanced. The balance transition needs attention before that run, not after it.",
-            "fr": null
+            "fr": "La ligne bifilaire ajourée est symétrique. C’est avant ce tronçon, et non après, que la transition de symétrie doit être traitée."
           }
         },
         {
           "text": {
             "en": "The new tuner output feeding the existing balanced line.",
-            "fr": null
+            "fr": "À la sortie du nouveau bloc d’accord, là où elle alimente la ligne symétrique existante."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The replacement creates an unbalanced-to-balanced transition before the window line begins.",
-            "fr": null
+            "fr": "Le remplacement crée une transition asymétrique-symétrique avant le début de la ligne bifilaire ajourée."
           }
         },
         {
           "text": {
             "en": "The midpoint of the window line, to equalize losses in its two halves.",
-            "fr": null
+            "fr": "Au milieu de la ligne bifilaire ajourée, pour égaliser les pertes dans ses deux moitiés."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal cable halves do not define a balance transition. Look for the point where an unbalanced connection meets the balanced line.",
-            "fr": null
+            "fr": "Des moitiés de câble égales ne définissent pas une transition de symétrie. Cherchez le point où une connexion asymétrique rejoint la ligne symétrique."
           }
         }
       ],
       "explanation": {
         "en": "A replacement component can create a new interface requirement even if the antenna itself stays unchanged.",
-        "fr": null
+        "fr": "Un composant de remplacement peut créer une nouvelle exigence d’interface, même si l’antenne elle-même ne change pas."
       }
     },
     {
       "id": "QZ-L-006-01-A-C2",
       "prompt": {
         "en": "A coax jumper will be wound tightly on a ferrite toroid for common-mode control. Which dielectric choice follows the construction guidance?",
-        "fr": null
+        "fr": "Un cordon coaxial sera enroulé serré sur un tore de ferrite pour maîtriser le courant en mode commun. Quel choix de diélectrique respecte les consignes de construction?"
       },
       "choices": [
         {
           "text": {
             "en": "Choose foam because its lower loss also makes it more resistant to compression during winding.",
-            "fr": null
+            "fr": "Choisir un diélectrique en mousse, parce que ses pertes plus faibles le rendent aussi plus résistant à l’écrasement pendant l’enroulement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Lower dielectric loss does not mean better resistance to compression. Solid dielectric better supports the centre conductor during tight winding.",
-            "fr": null
+            "fr": "Des pertes diélectriques plus faibles ne signifient pas une meilleure résistance à l’écrasement. Un diélectrique plein soutient mieux le conducteur central lors d’un enroulement serré."
           }
         },
         {
           "text": {
             "en": "Prefer solid dielectric to help keep the centre conductor from shifting toward the shield.",
-            "fr": null
+            "fr": "Privilégier un diélectrique plein pour aider à empêcher le conducteur central de se déplacer vers le blindage."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Solid dielectric supports the conductor during tight winding, reducing the risk of a short.",
-            "fr": null
+            "fr": "Le diélectrique plein soutient le conducteur pendant un enroulement serré, ce qui réduit le risque de court-circuit."
           }
         },
         {
           "text": {
             "en": "Choose the thinnest insulation because the shield alone keeps the conductor centred.",
-            "fr": null
+            "fr": "Choisir l’isolant le plus mince, parce que le blindage suffit à lui seul à garder le conducteur centré."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The dielectric separates and supports the conductors. Thinner insulation is not automatically safer.",
-            "fr": null
+            "fr": "Le diélectrique sépare et soutient les conducteurs. Un isolant plus mince n’est pas automatiquement plus sûr."
           }
         },
         {
           "text": {
             "en": "Treat foam and solid dielectric as mechanically identical if both cables have the same Z0.",
-            "fr": null
+            "fr": "Considérer les diélectriques en mousse et plein comme mécaniquement identiques si les deux câbles ont la même Z0."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal characteristic impedance does not establish identical mechanical behaviour under tight winding.",
-            "fr": null
+            "fr": "Une impédance caractéristique égale ne démontre pas un comportement mécanique identique lors d’un enroulement serré."
           }
         }
       ],
       "explanation": {
         "en": "Choose cable for its mechanical job as well as attenuation and characteristic impedance.",
-        "fr": null
+        "fr": "Choisissez un câble en fonction de son rôle mécanique autant que de son affaiblissement et de son impédance caractéristique."
       }
     },
     {
       "id": "QZ-L-006-01-A-C3",
       "prompt": {
         "en": "An older coax jumper passes a low-current continuity check. During a brief transmit test its connector becomes warm and RF readings turn intermittent. Which explanation best fits both observations?",
-        "fr": null
+        "fr": "Un vieux cordon coaxial réussit un test de continuité à faible courant. Lors d’un bref essai en émission, son connecteur se réchauffe et les mesures RF deviennent intermittentes. Quelle explication correspond le mieux aux deux observations?"
       },
       "choices": [
         {
           "text": {
             "en": "The continuity pass rules out a resistive contact; reflections from the antenna explain the heating instead.",
-            "fr": null
+            "fr": "La réussite du test de continuité exclut un contact résistif; les réflexions provenant de l’antenne expliquent plutôt l’échauffement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A contact can pass a small test current yet heat under load. The continuity result does not rule out contact resistance, and reflections do not explain away the intermittent connector symptom.",
-            "fr": null
+            "fr": "Un contact peut laisser passer un faible courant d’essai tout en chauffant sous charge. Le résultat de continuité n’exclut pas une résistance de contact, et les réflexions ne permettent pas d’écarter le symptôme intermittent du connecteur."
           }
         },
         {
           "text": {
             "en": "The heating is ordinary distributed cable loss, with the connector simply showing the temperature change first.",
-            "fr": null
+            "fr": "L’échauffement correspond à la perte normale répartie le long du câble, le connecteur étant simplement le premier à montrer le changement de température."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Ordinary distributed loss does not explain intermittent behaviour at a warming connector. The local symptom points to the connection rather than normal attenuation along the cable.",
-            "fr": null
+            "fr": "Une perte répartie ordinaire n’explique pas un comportement intermittent à un connecteur qui se réchauffe. Ce symptôme localisé pointe vers la connexion plutôt que vers l’affaiblissement normal le long du câble."
           }
         },
         {
           "text": {
             "en": "The cable's nominal impedance rises as it warms, so intermittent RF readings are expected from an intact connector.",
-            "fr": null
+            "fr": "L’impédance nominale du câble augmente à mesure qu’il se réchauffe; des mesures RF intermittentes sont donc normales avec un connecteur intact."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Normal warming does not make an intact connector intermittent. A cable's nominal impedance is not an explanation for this localized heating and loss of reliable contact.",
-            "fr": null
+            "fr": "Un réchauffement normal ne rend pas intermittent un connecteur intact. L’impédance nominale d’un câble n’explique pas cet échauffement localisé ni cette perte de contact fiable."
           }
         },
         {
           "text": {
             "en": "A resistive contact can pass the small test current yet heat and become intermittent under transmit load.",
-            "fr": null
+            "fr": "Un contact résistif peut laisser passer le faible courant d’essai, puis chauffer et devenir intermittent sous la charge d’émission."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The test current can pass through a poor contact. Greater current produces more heating at that resistance. Stop transmitting and let the connector cool, then inspect and restore or replace the faulty connection before reuse.",
-            "fr": null
+            "fr": "Le courant d’essai peut traverser un mauvais contact. Un courant plus élevé produit davantage d’échauffement dans cette résistance. Cessez d’émettre et laissez refroidir le connecteur, puis inspectez-le et remettez en état ou remplacez la connexion défectueuse avant de le réutiliser."
           }
         }
       ],
       "explanation": {
         "en": "A low-current continuity pass can coexist with a contact fault under transmit load. Localized heating and intermittent readings are different evidence from an unbroken path at small current.",
-        "fr": null
+        "fr": "Un test de continuité réussi à faible courant peut coexister avec un défaut de contact sous la charge d’émission. Un échauffement localisé et des mesures intermittentes constituent une preuve différente d’un chemin continu à faible courant."
       }
     }
   ]
