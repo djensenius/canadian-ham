@@ -5088,18 +5088,34 @@
         }
       }
     },
-    "Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer." : {
+    "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Immediate feedback mode, each answer is saved on this device right away." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Rétroaction immédiate, chaque réponse est enregistrée sur cet appareil tout de suite."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Rétroaction immédiate, chaque réponse est enregistrée sur cet appareil tout de suite."
+          }
+        }
+      }
+    },
+    "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Review later mode, answers are saved on this device when you submit for review." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Réviser plus tard, les réponses sont enregistrées sur cet appareil lorsque vous soumettez pour révision."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Réviser plus tard, les réponses sont enregistrées sur cet appareil lorsque vous soumettez pour révision."
           }
         }
       }
@@ -8166,18 +8182,18 @@
         }
       }
     },
-    "No questions are due for review yet. Due review includes only questions with saved progress from practice or mock exams." : {
+    "No questions are due for review yet. Due review uses saved progress from practice, mock exams, and lesson quizzes." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon."
           }
         }
       }

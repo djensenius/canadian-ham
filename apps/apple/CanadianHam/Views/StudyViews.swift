@@ -511,7 +511,7 @@ struct PracticeSessionView: View {
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .accessibilityIdentifier("practice-session-tally")
                 .accessibilityHidden(true)
-            Text("Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer.")
+            Text(practiceSaveSummary) // l10n: localized
                 .font(DesignTokens.FontScale.caption)
                 .foregroundStyle(DesignTokens.Colors.inkMuted)
                 .accessibilityIdentifier("practice-category-summary")
@@ -562,16 +562,25 @@ struct PracticeSessionView: View {
         }
     }
 
+    private var practiceSaveSummary: String {
+        switch progressStore.preferences.practiceMode {
+        case .immediate:
+            String(localized: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Immediate feedback mode, each answer is saved on this device right away.")
+        case .reviewLater:
+            String(localized: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Review later mode, answers are saved on this device when you submit for review.")
+        }
+    }
+
     private var headerAccessibilityLabel: Text {
         var label = scopeTitleAttributed
         label += AttributedString(". \(sessionProgressText). ")
-        label += AttributedString(String(localized: "Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer."))
+        label += AttributedString(practiceSaveSummary)
         return Text(label) // l10n: localized
     }
 
     private var emptyMessage: String {
         switch scope {
-        case .due: String(localized: "No questions are due for review yet. Due review includes only questions with saved progress from practice or mock exams.")
+        case .due: String(localized: "No questions are due for review yet. Due review uses saved progress from practice, mock exams, and lesson quizzes.")
         case .weak: String(localized: "No weak subsections are available yet. Complete practice or a mock exam first.")
         default: String(localized: "No bundled questions match this selection.")
         }

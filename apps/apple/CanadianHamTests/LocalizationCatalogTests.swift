@@ -238,6 +238,24 @@ final class LocalizationCatalogTests: XCTestCase {
                 "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés.",
                 localeIdentifier
             )
+            XCTAssertEqual(
+                bundle.localizedString(
+                    forKey: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Review later mode, answers are saved on this device when you submit for review.",
+                    value: nil,
+                    table: nil
+                ),
+                "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Réviser plus tard, les réponses sont enregistrées sur cet appareil lorsque vous soumettez pour révision.",
+                localeIdentifier
+            )
+            XCTAssertEqual(
+                bundle.localizedString(
+                    forKey: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Immediate feedback mode, each answer is saved on this device right away.",
+                    value: nil,
+                    table: nil
+                ),
+                "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Rétroaction immédiate, chaque réponse est enregistrée sur cet appareil tout de suite.",
+                localeIdentifier
+            )
         }
         XCTAssertEqual(
             formatted("%lld questions due for review from your saved progress", 1, bundle: .main, locale: english),
