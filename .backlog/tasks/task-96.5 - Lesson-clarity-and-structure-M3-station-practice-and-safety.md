@@ -1,9 +1,11 @@
 ---
 id: TASK-96.5
 title: 'Lesson clarity and structure: M3 station practice and safety'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
+updated_date: '2026-12-08T03:38:12Z'
 labels:
   - content
 dependencies: []
@@ -26,3 +28,14 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 - [ ] #5 pnpm typecheck, pnpm test, pnpm check:schemas, pnpm import:check, pnpm check:links, pnpm check:hints and pnpm check:figures pass, and swift test in packages/content-swift passes on macOS
 - [ ] #6 Notes list the main changes per lesson
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read the M3 index, eight L-003 lessons and QZ-L-003-01-A..08-A concept checks against the teaching guide and review rubric.
+2. Fix confusing sentences, compressed rules, unexplained jargon, ordering and missing steps lesson by lesson; keep all heading anchors, IDs, coverage, figures, Try-its and faded practice.
+3. Verify substantive safety/regulatory wording (dummy load, shock/storm, RF exposure, bandwidth, final-stage DC input) against the ISED bank, docs/exam-facts.md and official sources.
+4. Revise concept-check EN text only where clarity improves (fr stays null).
+5. Run coverage, quiz, originality, focused content tests, typecheck/test/schemas/import/hints/links/figures and macOS swift test; record results.
+6. Commit; leave In Progress pending the figure-plan audit.
+<!-- SECTION:PLAN:END -->
