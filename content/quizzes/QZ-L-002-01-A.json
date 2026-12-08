@@ -91,7 +91,7 @@
         {
           "text": {
             "en": "Swap transmit and receive in both memories, keeping a split between them.",
-            "fr": "Intervertir l’émission et la réception dans les deux mémoires, en gardant un écart entre elles."
+            "fr": "Intervertir l’émission et la réception dans les deux mémoires, en gardant un écart entre les fréquences d’émission et de réception."
           },
           "isCorrect": false,
           "feedback": {
