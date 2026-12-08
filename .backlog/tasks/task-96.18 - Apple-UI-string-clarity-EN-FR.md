@@ -1,9 +1,11 @@
 ---
 id: TASK-96.18
 title: Apple UI string clarity (EN/FR)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
+updated_date: '2026-12-08T06:05:49Z'
 labels:
   - apple
   - content
