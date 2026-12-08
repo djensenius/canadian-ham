@@ -107,9 +107,9 @@ Positive feedback returns the signal in step with the input, so it adds to the i
 A stage starts to oscillate when both of these are true at some frequency:
 
 - the returned signal arrives in step, or in phase, with the input; and
-- after one trip around the loop, it is at least as large as the signal that started it.
+- after one trip around the loop, it is larger than the signal that started it.
 
-The stage then keeps feeding itself. The signal grows until the stage's limits stop it, and the output keeps going with no input signal at all. That is oscillation.
+Even tiny electrical noise is then enough to start the process. The stage keeps feeding itself, and the signal grows each trip. As it grows, the stage nears its limits and its gain falls. The signal stops growing when one trip around the loop returns exactly as much as it started with. The output then holds steady with no input signal at all. That is oscillation.
 
 An oscillator is designed to meet these conditions on purpose, at one chosen frequency. In an amplifier, excessive positive feedback meets them by accident. The stage oscillates when it was supposed to amplify. That can cause squeals, false signals in a receiver, or unwanted transmitted signals that interfere with other stations.
 
@@ -124,7 +124,7 @@ A squealing public-address system is an everyday analogy. Sound from the speaker
 
 A semiconductor diode has two electrodes: an anode and a cathode.
 
-A diode conducts when it is forward biased. That means the anode is more positive than the cathode by at least a small threshold voltage, about 0.6 to 0.7 V for a common silicon diode. When the cathode is the more positive end, the diode is reverse biased. It then blocks current, apart from a tiny leakage current or special breakdown behaviour.
+A diode conducts when it is forward biased. That means the anode is more positive than the cathode. There is no sharp switch-on point: the current is tiny at first and then rises steeply as the forward voltage increases. A common small silicon diode carrying a few milliamperes has a forward drop of roughly 0.6 to 0.7 V. Datasheets state the forward drop at a stated current. When the cathode is the more positive end, the diode is reverse biased. It then blocks current, apart from a tiny leakage current or special breakdown behaviour.
 
 Conventional current is described as flowing from anode to cathode when a diode conducts. Electron flow is opposite: electrons move from cathode toward anode. Both descriptions appear in electronics, so always notice which convention is being used.
 
@@ -181,7 +181,9 @@ An LED needs a series resistor. Suppose a red LED drops about 2.1 V and should r
 - Answer: R = 145 ohms ideal.
 - Sanity check: the resistor drops the extra voltage that the LED does not use.
 
-Real resistors come in standard values. The common E12 series has 12 standard values in each factor-of-ten range. Pick the next standard value above the ideal one, so the current lands at or a little below the target. The next E12 value above 145 ohms is 150 ohms. With 150 ohms, current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
+Real resistors come in standard values. The common E12 series has 12 standard values in each factor-of-ten range. Pick the next standard value above the ideal one, so the nominal current lands at or a little below the target. The next E12 value above 145 ohms is 150 ohms. With 150 ohms, nominal current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
+
+Nominal is not worst case. A ± 5 % resistor marked 150 ohms may measure as low as 142.5 ohms, and then the current is about 20.4 mA. The source voltage and LED drop also vary from part to part. Here, 20 mA is a design target, not a strict limit. If a current must never be exceeded, aim lower and check the result with the lowest resistance and highest source voltage you expect.
 
 ### In the real world: 9 V battery LED indicator
 

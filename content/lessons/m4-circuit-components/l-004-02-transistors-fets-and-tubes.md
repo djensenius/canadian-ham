@@ -205,9 +205,11 @@ That does not make tubes automatically better. It means the device family has st
 
 A tube RF amplifier runs from a high-voltage supply, often hundreds or thousands of volts. Its filter capacitors can stay charged after the power is turned off, and that stored energy can cause a dangerous or fatal shock.
 
-Many such supplies include a bleeder resistor: a high-value resistor across the capacitors that drains the charge slowly. Do not count on it. A bleeder can fail, and draining takes time.
+Work inside a tube amplifier is only for people trained and equipped for high voltage. If that is not you, leave the cover on and have a qualified person do the work.
 
-Before anyone reaches inside, the amplifier must be switched off and unplugged. The capacitors must then be discharged by the service procedure, using a proper insulated discharge tool, and checked with a meter. Leave high-voltage work to people trained and equipped for it.
+Many such supplies include a bleeder resistor: a high-value resistor across the capacitors that drains the charge slowly. Do not count on it. A bleeder can fail, and draining takes time, so waiting is no proof that the capacitors are empty.
+
+A qualified technician first isolates every power source. The technician then discharges the capacitors as the service procedure directs, using a tool with an inline current-limiting resistor rather than a screwdriver, and confirms with a meter that the voltage is gone.
 
 For Basic study, the key point is simpler: cathode, grid, and plate identify a triode, and the grid is the control element.
 

@@ -110,7 +110,9 @@ Read the colour bands first. Then confirm critical values with an ohmmeter. This
 
 Measure a loose part before it goes into the board. Hold it by the body or use clip leads, because your fingers across the probe tips add a parallel path and lower the reading.
 
-If the part is already soldered in place, switch the equipment off, unplug it, and let any capacitors discharge first. An ohmmeter must never be used on a powered circuit. Other parts connected across the resistor can also lower the reading, so lift one lead before you trust the result.
+An ohmmeter must never be used on a powered circuit. If the part is already soldered in place, every power source must first be disconnected, including any battery, not just the mains plug. Capacitors can hold charge after that, and waiting does not prove they are empty. Their discharge must be verified with a meter before anyone works on the board. Inside mains-powered or high-voltage equipment, leave that isolation and checking to a qualified person.
+
+Other parts connected across the resistor can also lower the reading, so lift one lead before you trust the result.
 
 ### Misconception: tolerance is a setting
 
