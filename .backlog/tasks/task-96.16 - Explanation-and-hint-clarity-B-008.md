@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:51Z'
-updated_date: '2026-12-08T21:44:08Z'
+updated_date: '2026-12-08T21:48:59Z'
 labels:
   - content
 dependencies:
@@ -45,4 +45,6 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 Owner decision (relayed by coordinator 2026-12-08): B-001 and B-003 to B-008 explanations remain English-only with the existing fallback (body.fr null) for now; hints must stay equivalent in EN and FR.
 
 Content commit 99b3999662d84f643cc84b8685d0f32a03991e8e: 54 explanations revised (B-008-004-004 unchanged; wording pinned by lesson-faded-practice.test.ts; all body.fr stay null per owner decision) and 12 hints revised (001-010, 002-005, 002-007, 003-004, 003-011, 004-005, 004-006, 004-008 FR typography, 004-007, 004-010, 005-009 adds ref wavelength-dipole-length; 004-004 anchor -> spurious-emissions-and-intermodulation). Checks: check:explanations --category B-008 55/55, 165 notes; check:hints --category B-008 --require-complete 55 files pass; check:hints 984 pass; hints self-test passed; check:schemas pass 61 fail 0; check:links ok; import:check exit 0; lesson-originality:all issues 0; coverage 100/100; typecheck pass (after pnpm install --frozen-lockfile in fresh worktree); pnpm test exit 0 (251+23+127+306 pass, 0 fail); git diff --check clean; FR NBSP scan clean. Not run: Apple/xbuild/swift test (coordinator suite active). Human review still needed for subtle leakage and bilingual equivalence. Note: some lesson-link headings name answers (003-009, 002-001/008/010/011, 005-005/006), left unchanged as out of scope.
+
+Review round 1 (internal reviewer on 3732a50f): fixed in 0337470dc177e7752dc2914e4083ccf55237b7ef. (1) 004-005/004-007 hints now single-level neutral pointers with singleLevelReason; removed whole-number multiplier/ratio method that identified harmonic option. (2) 004-004 explanation no longer infers modulation origin from proximity; states stem gives only the location, spurious products can be close, out-of-band is the term for that region; pinned test in lesson-faded-practice.test.ts updated (fallback fr null kept, still guards umbrella/spurious-excludes-OOB wording, now also rejects the removed claim). (3) 001-006 spurious note acknowledges transmitters can mix separate signals; 003-001 distinguishes single-signal harmonics from intermodulation and notes both are spurious emissions when transmitted outside necessary bandwidth. (4) 005-007 band-reject note qualified: notch is a narrow band-reject response. (5) 004-010 crystal note: not physically impossible, but frequency unspecified; band harmonic is the calculable intended answer. Checks: lesson-faded-practice test 62/62 pass; check-explanations B-008 55/55, 165 notes; all 984; check-hints B-008 --require-complete pass; self-test pass; check:hints, check:schemas (61 pass 0 fail), check:links, import:check, typecheck, pnpm test (251+23+127+306 pass) all exit 0; originality issues 0; git diff --check clean. No Apple/xbuild/swift test run (iOS train active).
 <!-- SECTION:NOTES:END -->
