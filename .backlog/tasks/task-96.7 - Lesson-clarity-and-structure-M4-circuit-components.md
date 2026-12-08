@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T03:57:29Z'
+updated_date: '2026-12-08T03:57:30Z'
 labels:
   - content
 dependencies: []
@@ -40,3 +40,9 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 6. Concept checks: QZ-L-004-02-A-C2 states the JFET stays in its conducting range; review others with minimal change.
 7. Keep every hint anchor, figure ID/alt/text equivalent and official mapping. Run focused content tests, typecheck, test, schemas, import, hints, links, figures and content-swift swift test; record results. Leave In Progress pending figure audits.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Baseline before edits (worktree at 027edfd5): check-lesson-originality --all 0 issues; coverage 100/100; quizzes 37 files/92 concept checks OK; check-hints 984 OK.
+<!-- SECTION:NOTES:END -->
