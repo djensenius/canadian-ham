@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-08T21:28:53Z'
+updated_date: '2026-12-08T21:31:53Z'
 labels:
   - content
 dependencies:
@@ -52,4 +52,12 @@ Per subsection:
 All lesson links were checked against L-007-01/02/03 anchors.
 Checks (post-edit): check-explanations --category B-007 87/87 and 261 notes; check-hints --category B-007 --require-complete 87 files OK; pnpm typecheck exit 0; pnpm check:schemas 61/61 pass; pnpm check:hints 984 files OK; check:hints:self-test passed; check:links verified; pnpm import:check exit 0; lesson originality 0 issues; coverage 100/100; all explanations 984/984 and 2952 notes; pnpm test exit 0 (251, 23, 127, 306 pass).
 Not run: Apple, xbuild and swift test, per the coordinator; swift test to follow.
+
+Review round 1 fixes, commit 479ed73826631ad6312da48423eb56930b4c9d0b:
+- Hint b-007-004-005: 'fading example' pointed at varying strength. Checked all four EN/FR options (variations, consistently weaker, consistently stronger, frequency shift). The new neutral pointer covers what happens at the receiver when one signal arrives over more than one ionospheric path; the link moves to L-007-02#absorption-and-fading, which covers absorption, multipath and polarization; singleLevelReason updated.
+- Explanation b-007-004-010: idx1 and idx3 qualified. Wavelength depends on the phase speed in the medium and on frequency. The ionosphere (refractive index below 1) changes the local crest spacing, but no effect changes the transmitted frequency, and the wavelength is the original again back in air. The signal (group) speed in the ionosphere is below c, so it does not increase.
+- Explanation b-007-007-011: now acknowledges that sporadic E is ionospheric refraction and that one Es patch can carry low VHF about 800-2200 km. Explains the exam model (ducting extends the tropospheric path; ordinary ionospheric refraction is the HF mechanism VHF passes through) without calling the key wrong. Official quotes unchanged.
+- Kept the removal of the b-007-006-005 reference-sheet pointer, as the reviewer agreed.
+Sources: Wikipedia Sporadic E propagation (single Es cloud 800-2200 km), Tropospheric propagation (ducting beyond 1600 km), Ionosphere (plasma refractive index < 1, frequency-dependent), plus standard plasma physics (v_group = c*n < c).
+Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; check:schemas 61/61; check:hints 984 OK; self-test passed; all explanations 984/984; content-tools test 251/251. No Apple lanes or swift test run.
 <!-- SECTION:NOTES:END -->
