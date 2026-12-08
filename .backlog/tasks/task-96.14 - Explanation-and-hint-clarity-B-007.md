@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-08T21:45:19Z'
+updated_date: '2026-12-08T21:46:37Z'
 labels:
   - content
 dependencies:
@@ -62,4 +62,6 @@ Sources: Wikipedia Sporadic E propagation (single Es cloud 800-2200 km), Troposp
 Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; check:schemas 61/61; check:hints 984 OK; self-test passed; all explanations 984/984; content-tools test 251/251. No Apple lanes or swift test run.
 
 Review round 2, commit ff4c508f5fdea1a3669f4f4caece082f21fac798: b-007-004-010 idx1 and idx3 no longer say 'slight'. The phase (crest) speed in the ionosphere exceeds c and sets a longer local wavelength, which can become much longer near the turning height. The group (energy and information) speed is below c and drops sharply near the turning height. Transmitted frequency is unchanged, and the wavelength returns to the original in air; the lasting shared change is polarization. Basis: cold-plasma relation n^2 = 1 - fN^2/f^2 (n < 1), v_phase = c/n, v_group = c*n, v_phase*v_group = c^2 (standard ionospheric radio texts, for example Davies, Ionospheric Radio; Wikipedia Ionosphere confirms n < 1 and frequency dependence). Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; all explanations 984/984; check:schemas 61/61; content-tools test 251/251. No Apple or swift lanes run.
+
+Review round 3, commit 76fb70452f108c2ba1b1df6ce4958b6232236af7: removed the universal phase, group and wavelength relations from b-007-004-010. idx1 now says refraction involves the medium (that is why the path bends), but a faster signal is not the shared effect; polarization is. idx3 says frequency is fixed by the transmitter, wavelength in a medium depends on frequency and phase speed and need not stay the same inside the ionosphere, and polarization is the shared effect. No claims about signal speed or the size or direction of the change. Consistent with L-007-02 (refraction, reflection and Faraday rotation change polarization); official choices and quotes unchanged. Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; all explanations 984/984; check:schemas 61/61; content-tools test 251/251. No Apple or swift lanes run.
 <!-- SECTION:NOTES:END -->
