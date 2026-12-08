@@ -52,7 +52,7 @@ Each device family in this lesson has one control terminal and one main current 
 | Field-effect transistor (FET) | gate | drain and source, through a channel | gate voltage widens or narrows the channel |
 | Triode vacuum tube | grid | plate and cathode, through a vacuum | grid voltage controls the electron stream |
 
-The table names the two terminals at the ends of each path, not a direction of current. The direction depends on the device type. In an NPN transistor or an N-channel FET, conventional current enters at the collector or drain and leaves at the emitter or source. A PNP transistor or a P-channel FET uses the opposite polarities, so its current flows the other way. In a triode, electrons always travel from the heated cathode to the plate.
+The table names the two terminals at the ends of each path, not a direction of current. The direction depends on the device type and how the circuit biases it. In typical amplifier and switch circuits, conventional current in an NPN transistor or an N-channel FET enters at the collector or drain and leaves at the emitter or source. PNP transistors and P-channel FETs are usually biased with the opposite polarities, so their current flows the other way. This is the usual arrangement, not a fixed rule: a FET channel can conduct in either direction under suitable bias. In normal triode operation, electrons travel from the heated cathode toward the plate; at cut-off, almost no current flows.
 
 The figure shows simplified symbols for all three, with each control terminal circled. In the NPN transistor symbol, notice the small arrow on the emitter lead. The next section explains what it means.
 
