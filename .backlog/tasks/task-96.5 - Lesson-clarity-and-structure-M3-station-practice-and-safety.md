@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T03:49:34Z'
+updated_date: '2026-12-08T03:53:28Z'
 labels:
   - content
 dependencies: []
@@ -47,4 +47,6 @@ Worker 2026 pass committed in ceb38f6d (branch task-96.5-m3-lesson-clarity). Cha
 Fact/safety sources: official bank B-001-016-001..007 (6 kHz 7-25 MHz except 10.1 MHz under 6 kHz; 20 kHz 28-29.7 MHz; 30 kHz 6 m/2 m), B-003-013-009, B-003-012-007/011, B-003-015-001/007, B-003-016/017, B-003-018/019/020/021 keyed answers; ECCC lightning safety overview (canada.ca/en/environment-climate-change/services/lightning/safety/overview.html: disconnect electrical equipment before the storm hits; do not handle electrical equipment during lightning; current follows wires); Health Canada Safety Code 6 wording kept.
 Checks (all first-run pass, no reruns): check-lesson-coverage 100/100; check-quizzes 37 files/92 concept checks; module M3 8 files/24 checks; check-explanations 984; originality --all 0 issues, 0 stale; node --test lesson-faded-practice+try-it-answers+check-hints 87/87; check-quizzes+originality+coverage+quiz-rounds tests 91/91; pnpm typecheck/check:schemas/import:check/check:hints/check:links/check:figures exit 0; pnpm test exit 0 (250+23+127+283 pass); swift test content-swift 27 tests 0 failures.
 Blocked: figure plan (CanadianHamLessonFiguresUITests M3 L-003-01..08 specs, triggered because lesson Markdown with figure directives changed) not run: missing iPhone 17 Pro simulator and host load; coordinator to run via scripts/run-figure-plan-quiet.sh. Task stays In Progress.
+
+Review fixes (commit 1d6c2e0b): P1 L-003-08 grounding paragraph now separates electrical-safety grounding (material, size, length, routing per adopted CSA C22.1 Canadian Electrical Code / authority having jurisdiction; long or undersized conductors raise fault voltage) from RF impedance; states RF and safety are separate checks. P2 L-003-07 now gives both RBR-4 s.10.2 Basic limit forms (DC input to final RF stage or RF output into matched load) and cross-references L-001-04; whole-radio draw is neither. P2 L-003-05 now cites RBR-4 Schedule I limits below 28 MHz (6 kHz most bands, 60 m 2.8 kHz, 30 m 1 kHz; 10 m 20 kHz) and says the rules limit bandwidth, not FM as such. Source: https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/regulations-reference-rbr/rbr-4-standards-operation-radio-stations-amateur-radio-service. QZ-L-003-05-A explanations unchanged (accurate: all limits below 28 MHz are 6 kHz or narrower). Checks all first-run pass: coverage, check-quizzes 92 (M3 24), explanations, originality 0 issues, node --test 172/172, typecheck, check:schemas, check:hints, check:links, check:figures, import:check, pnpm test (250+23+127+283), content-swift swift test 27/0 failures. AC#3 limitation: French concept-check strings remain null by design; translations not authorized, so AC#3 left unchecked. Figure plan (CanadianHamLessonFiguresUITests M3 specs via scripts/run-figure-plan-quiet.sh) still blocked; task stays In Progress.
 <!-- SECTION:NOTES:END -->
