@@ -16,171 +16,171 @@
       "id": "QZ-L-003-08-A-C1",
       "prompt": {
         "en": "A trainee wants to tape a high-voltage cabinet interlock closed for an open-cover test. Which plan preserves the protections taught in this lesson?",
-        "fr": null
+        "fr": "Un stagiaire veut maintenir fermé avec du ruban adhésif le verrouillage de sécurité d’une armoire haute tension pour un essai avec le couvercle ouvert. Quel plan préserve les protections enseignées dans cette leçon?"
       },
       "choices": [
         {
           "text": {
             "en": "Keep the bypass and rely on the original fuse to prevent a shock.",
-            "fr": null
+            "fr": "Garder le contournement et compter sur le fusible d’origine pour prévenir un choc électrique."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A fuse protects wiring from overcurrent. A dangerous body current can be far below the fuse rating.",
-            "fr": null
+            "fr": "Un fusible protège le câblage contre les surintensités. Un courant dangereux dans le corps peut être bien inférieur au calibre du fusible."
           }
         },
         {
           "text": {
             "en": "Keep the interlock working; have a qualified person do the work de-energized, with controlled discharge and meter verification.",
-            "fr": null
+            "fr": "Garder le verrouillage fonctionnel; confier le travail à une personne qualifiée, hors tension, avec décharge contrôlée et vérification à l’aide d’un appareil de mesure."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Do not defeat the interlock. Removing input power and verifying stored-charge discharge address different hazards.",
-            "fr": null
+            "fr": "Ne neutralisez pas le verrouillage de sécurité. Couper l’alimentation d’entrée et vérifier la décharge de l’énergie emmagasinée répondent à des dangers différents."
           }
         },
         {
           "text": {
             "en": "Remove the bypass and begin internal work as soon as the cover switch opens.",
-            "fr": null
+            "fr": "Retirer le contournement et commencer le travail interne dès que l’interrupteur du couvercle s’ouvre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The interlock may remove input power, but it does not prove capacitors are discharged. Verification is still required.",
-            "fr": null
+            "fr": "Le verrouillage peut couper l’alimentation d’entrée, mais il ne prouve pas que les condensateurs sont déchargés. Une vérification reste nécessaire."
           }
         },
         {
           "text": {
             "en": "Keep the bypass and use a smaller fuse as the main personal shock protection.",
-            "fr": null
+            "fr": "Garder le contournement et utiliser un fusible de plus faible calibre comme principale protection contre les chocs électriques."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A fuse is not a replacement for an enclosure interlock or safe service procedures. Changing its rating does not establish shock safety.",
-            "fr": null
+            "fr": "Un fusible ne remplace pas le verrouillage de sécurité d’un boîtier ni des procédures d’entretien sécuritaires. Changer son calibre n’assure pas la protection contre les chocs électriques."
           }
         }
       ],
       "explanation": {
         "en": "Interlocks, fuses, de-energizing, and stored-energy control serve different safety functions. Preserve each protection rather than substituting one for another.",
-        "fr": null
+        "fr": "Les verrouillages de sécurité, les fusibles, la mise hors tension et le contrôle de l’énergie emmagasinée remplissent des fonctions de sécurité différentes. Préservez chaque protection au lieu d’en remplacer une par une autre."
       }
     },
     {
       "id": "QZ-L-003-08-A-C2",
       "prompt": {
         "en": "A test point moves from 1.5 m to 3.0 m from an unchanged antenna. In the simple free-space point-source model, how does power density compare?",
-        "fr": null
+        "fr": "Un point de mesure passe de 1,5 m à 3,0 m d’une antenne inchangée. Dans le modèle simple d’une source ponctuelle en espace libre, comment la densité de puissance se compare-t-elle?"
       },
       "choices": [
         {
           "text": {
             "en": "About one quarter of the original value.",
-            "fr": null
+            "fr": "Environ le quart de la valeur d’origine."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Distance doubled. Squaring the distance ratio gives four, so power density becomes a quarter. This is a model, not a site exposure assessment.",
-            "fr": null
+            "fr": "La distance a doublé. Le carré du rapport des distances donne quatre; la densité de puissance devient donc le quart. Il s’agit d’un modèle, pas d’une évaluation de l’exposition sur le site."
           }
         },
         {
           "text": {
             "en": "About one half of the original value.",
-            "fr": null
+            "fr": "Environ la moitié de la valeur d’origine."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A half corresponds to the field-strength ratio in this model. Power density follows the square of that ratio.",
-            "fr": null
+            "fr": "La moitié correspond au rapport des intensités de champ dans ce modèle. La densité de puissance suit le carré de ce rapport."
           }
         },
         {
           "text": {
             "en": "About the same as the original value.",
-            "fr": null
+            "fr": "Environ la même que la valeur d’origine."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Fixed transmitter power does not mean fixed density at every distance. The energy spreads over more area.",
-            "fr": null
+            "fr": "Une puissance d’émission fixe ne signifie pas une densité fixe à toute distance. L’énergie se répartit sur une plus grande surface."
           }
         },
         {
           "text": {
             "en": "About twice the original value.",
-            "fr": null
+            "fr": "Environ le double de la valeur d’origine."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Moving farther away reduces power density in this model. It does not concentrate the same power into the farther point.",
-            "fr": null
+            "fr": "S’éloigner réduit la densité de puissance dans ce modèle. Cela ne concentre pas la même puissance au point plus éloigné."
           }
         }
       ],
       "explanation": {
         "en": "In the stated free-space model, field strength varies with inverse distance and power density with inverse distance squared. Real exposure assessment needs more than this ratio.",
-        "fr": null
+        "fr": "Dans le modèle en espace libre indiqué, l’intensité du champ varie selon l’inverse de la distance et la densité de puissance selon l’inverse du carré de la distance. Une véritable évaluation de l’exposition exige plus que ce rapport."
       }
     },
     {
       "id": "QZ-L-003-08-A-C3",
       "prompt": {
         "en": "A free-space point-source calculation predicts a large exposure reduction at a new operating position beside metal structures. What can that calculation establish by itself?",
-        "fr": null
+        "fr": "Un calcul de source ponctuelle en espace libre prédit une forte réduction de l’exposition à une nouvelle position d’exploitation près de structures métalliques. Que ce calcul peut-il établir à lui seul?"
       },
       "choices": [
         {
           "text": {
             "en": "The nearby metal can be treated as a minor correction to the calculated reduction.",
-            "fr": null
+            "fr": "Le métal à proximité peut être traité comme une correction mineure de la réduction calculée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That assumption has not been tested. Nearby structures and reflections can change the actual field relative to the simple model.",
-            "fr": null
+            "fr": "Cette hypothèse n’a pas été vérifiée. Les structures voisines et les réflexions peuvent modifier le champ réel par rapport au modèle simple."
           }
         },
         {
           "text": {
             "en": "Low SWR would make the calculated reduction a suitable site assessment.",
-            "fr": null
+            "fr": "Un ROS faible ferait de la réduction calculée une évaluation adéquate du site."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Low SWR addresses match, not whether the actual field near the occupied position follows the assumed pattern.",
-            "fr": null
+            "fr": "Un ROS faible concerne l’adaptation, pas la question de savoir si le champ réel près de la position occupée suit le diagramme supposé."
           }
         },
         {
           "text": {
             "en": "A model-based comparison, but not approval of the real occupied position.",
-            "fr": null
+            "fr": "Une comparaison fondée sur un modèle, mais pas l’approbation de la position réelle occupée."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The simple ratio helps explain distance effects. A real assessment must account for the installation and actual operating conditions.",
-            "fr": null
+            "fr": "Le rapport simple aide à expliquer les effets de la distance. Une évaluation réelle doit tenir compte de l’installation et des conditions d’exploitation réelles."
           }
         },
         {
           "text": {
             "en": "A relative reduction sufficient to assess the position without the old absolute exposure.",
-            "fr": null
+            "fr": "Une réduction relative suffisante pour évaluer la position sans connaître l’ancienne exposition absolue."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A relative reduction cannot establish a safe absolute exposure without a baseline, even if the simple model applied exactly.",
-            "fr": null
+            "fr": "Une réduction relative ne peut pas établir une exposition absolue sécuritaire sans valeur de référence, même si le modèle simple s’appliquait exactement."
           }
         }
       ],
       "explanation": {
         "en": "An estimate can guide planning without proving compliance or safety at a real location.",
-        "fr": null
+        "fr": "Une estimation peut guider la planification sans prouver la conformité ni la sécurité à un emplacement réel."
       }
     }
   ]
