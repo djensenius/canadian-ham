@@ -52,171 +52,171 @@
       "id": "QZ-L-002-01-A-C1",
       "prompt": {
         "en": "The repeater is off, so two nearby operators try a direct contact. Both radios still use the same repeater memory: each transmits on the repeater input and listens on the output. Neither hears the other. Which setting change fixes this?",
-        "fr": null
+        "fr": "Le répéteur est hors service, alors deux opérateurs à proximité tentent un contact direct. Les deux radios utilisent toujours la même mémoire de répéteur : chacune émet sur la fréquence d’entrée du répéteur et écoute sur sa fréquence de sortie. Aucun des deux n’entend l’autre. Quel changement de réglage corrige ce problème?"
       },
       "choices": [
         {
           "text": {
             "en": "Keep the split frequencies and change only the access tone.",
-            "fr": null
+            "fr": "Conserver l’écart entre les fréquences et changer seulement la tonalité d’accès."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An access tone can open a tone-controlled squelch, but it cannot move speech between different frequencies.",
-            "fr": null
+            "fr": "Une tonalité d’accès peut ouvrir un silencieux commandé par tonalité, mais elle ne peut pas faire passer la voix d’une fréquence à une autre."
           }
         },
         {
           "text": {
             "en": "Set both radios to transmit and receive on the same suitable simplex channel.",
-            "fr": null
+            "fr": "Régler les deux radios pour émettre et recevoir sur le même canal simplex approprié."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A shared simplex channel aligns each transmitter with the other receiver. Check reliable copy in both directions.",
-            "fr": null
+            "fr": "Un canal simplex commun fait correspondre chaque émetteur au récepteur de l’autre. Vérifiez que la réception est fiable dans les deux sens."
           }
         },
         {
           "text": {
             "en": "Reverse both offsets but keep their receive frequencies unchanged.",
-            "fr": null
+            "fr": "Inverser l’écart dans les deux radios, mais garder leurs fréquences de réception inchangées."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Both radios would still listen away from where the other transmits. Reversing identical offsets preserves a mismatch.",
-            "fr": null
+            "fr": "Les deux radios écouteraient encore ailleurs que là où l’autre émet. Inverser des écarts identiques maintient la discordance."
           }
         },
         {
           "text": {
             "en": "Swap transmit and receive in both memories, keeping a split between them.",
-            "fr": null
+            "fr": "Intervertir l’émission et la réception dans les deux mémoires, en gardant un écart entre elles."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Both radios would again share a transmit frequency different from their shared receive frequency. Swapping both split memories leaves a mismatch.",
-            "fr": null
+            "fr": "Les deux radios partageraient de nouveau une fréquence d’émission différente de leur fréquence de réception commune. Intervertir les deux mémoires à écart maintient la discordance."
           }
         }
       ],
       "explanation": {
         "en": "A repeater moves speech between its input and output frequencies. Without it, both radios need a suitable shared simplex channel and reliable copy in both directions.",
-        "fr": null
+        "fr": "Un répéteur transfère la voix entre ses fréquences d’entrée et de sortie. Sans lui, les deux radios ont besoin d’un canal simplex commun approprié et d’une réception fiable dans les deux sens."
       }
     },
     {
       "id": "QZ-L-002-01-A-C2",
       "prompt": {
         "en": "An illustrative repeater output is 146.880 MHz with a negative 600 kHz offset. Which transmit frequency belongs in the radio memory?",
-        "fr": null
+        "fr": "La fréquence de sortie d’un répéteur, donnée à titre d’exemple, est 146,880 MHz, avec un écart négatif de 600 kHz. Quelle fréquence d’émission faut-il enregistrer dans la mémoire de la radio?"
       },
       "choices": [
         {
           "text": {
             "en": "147.480 MHz",
-            "fr": null
+            "fr": "147,480 MHz"
           },
           "isCorrect": false,
           "feedback": {
             "en": "Adding 0.600 MHz gives a positive offset. The stated offset is negative, so subtract.",
-            "fr": null
+            "fr": "Ajouter 0,600 MHz donne un écart positif. L’écart indiqué est négatif, il faut donc soustraire."
           }
         },
         {
           "text": {
             "en": "146.880 MHz",
-            "fr": null
+            "fr": "146,880 MHz"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This is the output you listen to. Transmitting there would ignore the split.",
-            "fr": null
+            "fr": "C’est la fréquence de sortie que vous écoutez. Émettre sur celle-ci ne tiendrait pas compte de l’écart."
           }
         },
         {
           "text": {
             "en": "146.280 MHz",
-            "fr": null
+            "fr": "146,280 MHz"
           },
           "isCorrect": true,
           "feedback": {
             "en": "600 kHz = 0.600 MHz. Subtracting gives 146.280 MHz, below the output.",
-            "fr": null
+            "fr": "600 kHz = 0,600 MHz. La soustraction donne 146,280 MHz, sous la fréquence de sortie."
           }
         },
         {
           "text": {
             "en": "146.820 MHz",
-            "fr": null
+            "fr": "146,820 MHz"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This subtracts 0.060 MHz, or 60 kHz. Convert 600 kHz to 0.600 MHz first.",
-            "fr": null
+            "fr": "Ce calcul soustrait 0,060 MHz, soit 60 kHz. Convertissez d’abord 600 kHz en 0,600 MHz."
           }
         }
       ],
       "explanation": {
         "en": "Convert 600 kHz to 0.600 MHz before subtracting. A negative offset puts transmit below the repeater output.",
-        "fr": null
+        "fr": "Convertissez 600 kHz en 0,600 MHz avant de soustraire. Un écart négatif place la fréquence d’émission sous la fréquence de sortie du répéteur."
       }
     },
     {
       "id": "QZ-L-002-01-A-C3",
       "prompt": {
         "en": "A long transmitter test into a dummy load caused no reported interference. You now want to test with the antenna at the same dial setting. Which next step uses the earlier result appropriately?",
-        "fr": null
+        "fr": "Un long essai d’émetteur sur une charge fictive n’a causé aucun brouillage signalé. Vous voulez maintenant faire un essai avec l’antenne, au même réglage du cadran. Quelle étape suivante utilise correctement le résultat précédent?"
       },
       "choices": [
         {
           "text": {
             "en": "Check the channel and make a brief on-air test; the earlier load test did not test sharing the airwaves.",
-            "fr": null
+            "fr": "Vérifier le canal et faire un bref essai en ondes; l’essai précédent sur la charge ne vérifiait pas le partage des ondes."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The dummy load absorbed RF locally. An antenna sends it into a shared channel, so listen and keep the radiated test brief.",
-            "fr": null
+            "fr": "La charge fictive absorbait l’énergie RF sur place. Une antenne l’envoie dans un canal partagé, alors écoutez et gardez l’essai rayonné bref."
           }
         },
         {
           "text": {
             "en": "Repeat the full-length test on the antenna; the unchanged dial setting makes the earlier result applicable.",
-            "fr": null
+            "fr": "Refaire l’essai complet sur l’antenne; le réglage inchangé du cadran rend le résultat précédent applicable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The dial setting stayed fixed, but the RF path changed from a load to an antenna. Other users can now receive the test.",
-            "fr": null
+            "fr": "Le réglage du cadran n’a pas changé, mais le trajet de l’énergie RF est passé d’une charge à une antenne. D’autres utilisateurs peuvent maintenant capter l’essai."
           }
         },
         {
           "text": {
             "en": "Lower microphone gain and repeat the long test; reduced audio makes another channel check unnecessary.",
-            "fr": null
+            "fr": "Baisser le gain du microphone et refaire le long essai; un audio plus faible rend inutile une nouvelle vérification du canal."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Audio drive affects modulation, not whether RF reaches other users. A quiet carrier can still interfere.",
-            "fr": null
+            "fr": "Le niveau audio influe sur la modulation, pas sur le fait que l’énergie RF atteigne d’autres utilisateurs. Une porteuse silencieuse peut quand même causer du brouillage."
           }
         },
         {
           "text": {
             "en": "Match the antenna with the tuner and repeat the long test; the new match gives the same RF containment as the load.",
-            "fr": null
+            "fr": "Adapter l’antenne avec le bloc d’accord et refaire le long essai; la nouvelle adaptation retient l’énergie RF aussi bien que la charge."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A tuner changes the impedance seen by the radio. It does not absorb the signal instead of radiating it.",
-            "fr": null
+            "fr": "Un bloc d’accord modifie l’impédance que voit la radio. Il ne fait pas en sorte que le signal soit absorbé plutôt que rayonné."
           }
         }
       ],
       "explanation": {
         "en": "A dummy load absorbs RF locally. An antenna radiates into shared spectrum, so the on-air test still needs a channel check and a brief transmission.",
-        "fr": null
+        "fr": "Une charge fictive absorbe l’énergie RF sur place. Une antenne la rayonne dans un spectre partagé; l’essai en ondes exige donc quand même une vérification du canal et une émission brève."
       }
     }
   ]

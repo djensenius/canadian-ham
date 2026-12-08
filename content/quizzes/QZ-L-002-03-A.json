@@ -19,171 +19,171 @@
       "id": "QZ-L-002-03-A-C1",
       "prompt": {
         "en": "During an exercise, two relay stations pass on different locations for the same person who needs help. What should the next station in the relay chain do?",
-        "fr": null
+        "fr": "Pendant un exercice, deux stations relais transmettent des emplacements différents pour la même personne qui a besoin d’aide. Que devrait faire la station suivante dans la chaîne de relais?"
       },
       "choices": [
         {
           "text": {
             "en": "Use the most recent location as confirmed and leave the earlier one out.",
-            "fr": null
+            "fr": "Considérer l’emplacement le plus récent comme confirmé et omettre le précédent."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A newer report is not automatically a correction. Confirm which location is intended before presenting it as certain.",
-            "fr": null
+            "fr": "Un rapport plus récent n’est pas automatiquement une correction. Confirmez l’emplacement voulu avant de le présenter comme certain."
           }
         },
         {
           "text": {
             "en": "Merge both reports into a nearby location between them.",
-            "fr": null
+            "fr": "Fusionner les deux rapports en un emplacement proche, situé entre les deux."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An invented midpoint is neither reported location. Relaying accurately means preserving facts, not averaging guesses.",
-            "fr": null
+            "fr": "Un point milieu inventé ne correspond à aucun des emplacements signalés. Relayer avec exactitude, c’est préserver les faits, pas faire la moyenne de suppositions."
           }
         },
         {
           "text": {
             "en": "Ask the original reporting station to confirm the location, and record the correction.",
-            "fr": null
+            "fr": "Demander à la station qui a fait le rapport initial de confirmer l’emplacement, et consigner la correction."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Checking with the source treats both locations as unconfirmed until the source settles which is right. Record the confirmed detail for the next relay.",
-            "fr": null
+            "fr": "Vérifier auprès de la source revient à traiter les deux emplacements comme non confirmés jusqu’à ce que la source précise lequel est exact. Consignez le détail confirmé pour le prochain relais."
           }
         },
         {
           "text": {
             "en": "Keep the first location as confirmed until the exercise ends.",
-            "fr": null
+            "fr": "Garder le premier emplacement comme confirmé jusqu’à la fin de l’exercice."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The first report may be wrong too. Waiting preserves an unresolved error in information others may need.",
-            "fr": null
+            "fr": "Le premier rapport peut aussi être erroné. Attendre maintient une erreur non résolue dans une information dont d’autres peuvent avoir besoin."
           }
         }
       ],
       "explanation": {
         "en": "Resolve conflicting details with the reporting source. Preserve what was reported and identify uncertainty rather than guessing.",
-        "fr": null
+        "fr": "Réglez les détails contradictoires auprès de la source du rapport. Préservez ce qui a été signalé et indiquez l’incertitude au lieu de deviner."
       }
     },
     {
       "id": "QZ-L-002-03-A-C2",
       "prompt": {
         "en": "A portable kit passed an indoor runtime test. Outdoors it will be colder, with longer transmissions. Which planning approach fits those changes?",
-        "fr": null
+        "fr": "Une trousse portative a réussi un essai d’autonomie à l’intérieur. À l’extérieur, il fera plus froid et les émissions seront plus longues. Quelle façon de planifier tient compte de ces changements?"
       },
       "choices": [
         {
           "text": {
             "en": "Use the indoor time unchanged because the same rated battery is installed.",
-            "fr": null
+            "fr": "Utiliser sans la modifier la durée mesurée à l’intérieur, puisqu’une batterie de même capacité nominale est installée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The label did not change, but usable capacity and average current can change. The indoor result is not a guarantee.",
-            "fr": null
+            "fr": "L’étiquette n’a pas changé, mais la capacité utilisable et le courant moyen peuvent changer. Le résultat obtenu à l’intérieur n’est pas une garantie."
           }
         },
         {
           "text": {
             "en": "Use a shorter budget with reserve and charged spare power.",
-            "fr": null
+            "fr": "Prévoir une durée plus courte, avec une réserve et une alimentation de rechange chargée."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Cold can reduce usable capacity and longer transmissions can raise average current. A cautious budget and spare power cover those uncertainties.",
-            "fr": null
+            "fr": "Le froid peut réduire la capacité utilisable, et des émissions plus longues peuvent augmenter le courant moyen. Une prévision prudente et une alimentation de rechange couvrent ces incertitudes."
           }
         },
         {
           "text": {
             "en": "Use a longer budget because transmit heat compensates for the cold battery.",
-            "fr": null
+            "fr": "Prévoir une durée plus longue, puisque la chaleur produite à l’émission compense le froid pour la batterie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Warming the radio does not establish the battery temperature or restore the indoor runtime. Transmitting also consumes more energy.",
-            "fr": null
+            "fr": "Réchauffer la radio n’établit pas la température de la batterie et ne rétablit pas l’autonomie mesurée à l’intérieur. Émettre consomme aussi plus d’énergie."
           }
         },
         {
           "text": {
             "en": "Recalculate using receive current alone because most of the exercise is spent listening.",
-            "fr": null
+            "fr": "Refaire le calcul avec le seul courant de réception, puisque l’exercice se passe surtout à l’écoute."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Average current must include transmit periods. Receive current alone overestimates runtime when transmission uses more current.",
-            "fr": null
+            "fr": "Le courant moyen doit inclure les périodes d’émission. Le courant de réception seul surestime l’autonomie lorsque l’émission consomme plus de courant."
           }
         }
       ],
       "explanation": {
         "en": "Runtime depends on usable capacity and average current. Cold and heavier transmitting call for a cautious budget and spare power.",
-        "fr": null
+        "fr": "L’autonomie dépend de la capacité utilisable et du courant moyen. Le froid et un usage plus intensif de l’émetteur exigent une prévision prudente et une alimentation de rechange."
       }
     },
     {
       "id": "QZ-L-002-03-A-C3",
       "prompt": {
         "en": "A go-kit exercise worked through a repeater. In the next exercise that repeater loses power. Both handhelds remain charged. Which readiness claim is supported?",
-        "fr": null
+        "fr": "Lors d’un exercice avec une trousse prête à partir, les communications sont passées par un répéteur. Au prochain exercice, ce répéteur perd son alimentation. Les deux émetteurs-récepteurs portatifs restent chargés. Quelle affirmation sur l’état de préparation est justifiée?"
       },
       "choices": [
         {
           "text": {
             "en": "The first exercise confirms direct handheld coverage over that same route.",
-            "fr": null
+            "fr": "Le premier exercice confirme la couverture directe entre les portatifs sur ce même trajet."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The first path used a better-sited relay. It did not test the direct path between the handhelds.",
-            "fr": null
+            "fr": "Le premier trajet passait par un relais mieux situé. Il ne vérifiait pas le trajet direct entre les portatifs."
           }
         },
         {
           "text": {
             "en": "A saved repeater memory can still relay speech if both handhelds use it.",
-            "fr": null
+            "fr": "Une mémoire de répéteur enregistrée peut encore relayer la voix si les deux portatifs l’utilisent."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A memory stores settings. It cannot receive and retransmit speech from an unpowered repeater site.",
-            "fr": null
+            "fr": "Une mémoire enregistre des réglages. Elle ne peut pas recevoir et retransmettre la voix à partir d’un site de répéteur sans alimentation."
           }
         },
         {
           "text": {
             "en": "Extra handheld transmit power supplies the missing relay function on the split channel.",
-            "fr": null
+            "fr": "Une puissance d’émission accrue des portatifs remplace la fonction de relais manquante sur le canal à écart."
           },
           "isCorrect": false,
           "feedback": {
             "en": "More handheld power does not move speech from the repeater input to its output. The missing relay remains missing.",
-            "fr": null
+            "fr": "Plus de puissance dans les portatifs ne fait pas passer la voix de l’entrée du répéteur à sa sortie. Le relais manque toujours."
           }
         },
         {
           "text": {
             "en": "A suitable repeater-independent path still needs a separate coverage test.",
-            "fr": null
+            "fr": "Un trajet approprié, indépendant du répéteur, doit encore faire l’objet d’un essai de couverture distinct."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The endpoints have power, but the tested middle link is gone. Test an appropriate alternative, including a suitable simplex path where possible.",
-            "fr": null
+            "fr": "Les extrémités sont alimentées, mais le lien intermédiaire qui avait été vérifié n’existe plus. Vérifiez une solution de rechange appropriée, y compris un trajet simplex convenable si possible."
           }
         }
       ],
       "explanation": {
         "en": "A working relay was part of the first tested path. Charged handhelds do not establish coverage without it.",
-        "fr": null
+        "fr": "Un relais fonctionnel faisait partie du premier trajet vérifié. Des portatifs chargés n’établissent pas la couverture sans lui."
       }
     }
   ]

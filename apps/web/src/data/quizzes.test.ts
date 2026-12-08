@@ -101,6 +101,21 @@ it("adds two deterministic taught-pool reviews after the first lesson, excluding
   }
 });
 
+it("provides French text for every M2 concept check prompt, choice, feedback and explanation", () => {
+  const m2Quizzes = lessonQuizzes.filter((quiz) => quiz.id.startsWith("QZ-L-002-"));
+  assert.deepEqual(m2Quizzes.map((quiz) => quiz.id), ["QZ-L-002-01-A", "QZ-L-002-02-A", "QZ-L-002-03-A", "QZ-L-002-04-A"]);
+  let translated = 0;
+  for (const conceptCheck of m2Quizzes.flatMap((quiz) => quiz.conceptChecks)) {
+    const texts = [conceptCheck.prompt, conceptCheck.explanation, ...conceptCheck.choices.flatMap((choice) => [choice.text, choice.feedback!])];
+    for (const text of texts) {
+      assert.ok(typeof text.fr === "string" && text.fr.trim().length > 0, `${conceptCheck.id}: missing French for "${text.en}"`);
+      assert.notEqual(text.fr, text.en, `${conceptCheck.id}: French copies English "${text.en}"`);
+      translated += 1;
+    }
+  }
+  assert.equal(translated, 120);
+});
+
 it("keeps the canonical hint anchor when a shared question is credited to a nearer review lesson", () => {
   const questionId = "B-002-007-003";
   // Simulate overlapping taught pools: attribution follows proximity, but the hint owns its section link.
