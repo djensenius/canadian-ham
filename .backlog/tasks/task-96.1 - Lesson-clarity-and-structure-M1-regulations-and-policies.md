@@ -1,11 +1,11 @@
 ---
 id: TASK-96.1
 title: 'Lesson clarity and structure: M1 regulations and policies'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T03:23:00Z'
+updated_date: '2026-12-08T19:32:27Z'
 labels:
   - content
 dependencies: []
@@ -69,6 +69,8 @@ Blocked: M1 figure plan (CanadianHamLessonFiguresUITests testModule1LessonFigure
 Review round 2 fixes (eb5be760c0135fc61d183e43b812c3c766165b4d): (1) Verified Radiocommunication Act s. 5(2) on laws-lois.justice.gc.ca: (b) written notice plus a reasonable opportunity to make representations for contravention/misrepresentation; (c) written notice only for unpaid fees or interest; consent route in (a). L-001-01 enforcement row now states this; taught-facts doc updated. B-001-003-005 keyed answer unaffected. (2) Web: LessonPage section-focus effect now also depends on the raw route hash (targetFocusKey), so history moves between the legacy L-001-04 alias and its current anchor refocus the section after route focus moves to main. New App tests cover back/forward between old and current hashes and a same-lesson hint jump from the old link; both fail without the fix and pass with it. Checks: pnpm typecheck, check:schemas (2071 targets), import:check, check:links, check:hints (984), check:figures, lesson coverage 100/100, originality 0 issues, check:quizzes 37 files, build:web + audit:urls passed, content-swift swift test 27 tests 0 failures. pnpm test: first run had 1 failure in the unrelated 'keeps helped state across the lesson link in review-later mode' (1097 ms waitFor timeout at load avg ~170); it passed alone 3/3 and on full reruns (web 289/289, pnpm test exit 0). Treated as flaky under load, not clean evidence. Figure-plan audit still blocked; status stays In Progress.
 
 Review round 3 fix (45c353bdcfdd9d42cbcb09614741851e8017468d): re-verified Radiocommunication Act s. 5(2)(c) on laws-lois.justice.gc.ca (written notice without representations 'where the holder has failed to comply with a request to pay fees or interest due under paragraph 6(1)(l)'). L-001-01 suspension row now says written notice alone suffices if the holder has not paid fees or interest after a request to pay; consent exception kept; taught-facts doc matched. Checks: lesson coverage 100/100, originality 0 issues, check:quizzes 37 files, check:links verified, check:schemas 2071 targets, m1-principles test 10 pass 0 fail, content-swift swift test 27 tests 0 failures. Figure audit still blocked; status stays In Progress.
+
+M1 quiet figure plan: dark sample 222.995s, light part 1 209.992s, part 2 189.096s, part 3 200.911s, part 4 192.071s and next lesson 188.990s passed. Part 1 next lesson failed with accessibilityAudit Code=-56 after 207.002s and passed isolated in 226.006s; cause unproven, tracked #1257. First run peak load 319.27/151.56/85.45; artifacts canadian-ham-figures-20261208T051957Z/ and 20261208T054636Z/. Earlier web timer and lesson-link tests failed then passed and are tracked in task issue #1263, not clean first-pass evidence. Full iOS suite remains required in the Apple merge batch.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
