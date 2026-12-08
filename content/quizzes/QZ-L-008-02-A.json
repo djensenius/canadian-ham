@@ -80,12 +80,12 @@
       "choices": [
         {
           "text": {
-            "en": "If it will run uncovered, recheck it that way; otherwise refit the cover for the check.",
+            "en": "Refit the cover, meet the cooling need another safe way, and recheck unwanted output in that covered setup.",
             "fr": null
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The cover forms part of the shielding and coupling environment. Validate the configuration that will actually be used, rather than carrying over an earlier result. An emissions check says nothing about electrical safety: covers also guard against dangerous voltages, so refitting the cover is the normal choice.",
+            "en": "The cover is part of the shielding and also guards against dangerous voltages, so the covered setup is the one to operate. Solve cooling with airflow or a lower duty cycle, then validate that configuration rather than carrying over an earlier result.",
             "fr": null
           }
         },
@@ -113,18 +113,18 @@
         },
         {
           "text": {
-            "en": "Use a good antenna SWR reading to extend the earlier bench result to the uncovered setup.",
+            "en": "Recheck unwanted output with the cover off, and operate uncovered if that check passes.",
             "fr": null
           },
           "isCorrect": false,
           "feedback": {
-            "en": "The antenna match does not measure the effect of a missing shield. It cannot validate the altered transmitter configuration.",
+            "en": "That check describes the uncovered emissions, but it says nothing about electrical safety. The cover also guards against dangerous voltages, so it belongs on before on-air use.",
             "fr": null
           }
         }
       ],
       "explanation": {
-        "en": "A test result applies to the configuration tested. A shielding change needs validation before the transmitter is used on air, and a clean emissions result does not show that an uncovered unit is electrically safe.",
+        "en": "A test result applies to the configuration tested. Operate in the safe, covered configuration, solve cooling another way, and validate that configuration before on-air use. A clean emissions result does not show that an uncovered unit is electrically safe.",
         "fr": null
       }
     },

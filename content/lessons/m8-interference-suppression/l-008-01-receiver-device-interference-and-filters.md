@@ -51,14 +51,15 @@ Each observation below is a clue, not proof. It tells you which test to run next
 
 | Observation | What it suggests | What it does not prove |
 |---|---|---|
-| Similar trouble on whichever amateur band you use | A strong signal is overloading the affected receiver | That your transmitter is clean on every band |
-| Trouble on only one or two channels, and only on one amateur band | A frequency relationship, such as a harmonic (next lesson) | Which harmonic it is, until you do the arithmetic |
+| Similar trouble on several amateur bands you use | A strong signal is probably overloading the affected receiver | Overload for certain, or that your transmitter is clean on every band |
+| Trouble on only one or two channels, and only on one amateur band | Check for a frequency relationship, such as a harmonic (next lesson) | A harmonic: overload can also be worse on one band |
+| A high-pass or band-pass filter at the affected receiver's input clears the trouble | Unwanted energy from outside the receiver's band was the cause, as in overload | That no other path exists |
 | The device's volume control does not change the interference | RF is detected outside the normal audio path | Which lead or junction is doing the detecting |
 | Distorted speech during SSB, or clicks or hum during CW | Audio rectification in the affected device | That your transmitted audio is dirty |
 | The symptom fades smoothly as you reduce power | The strength of your signal at the device matters | Whether the receiver or your transmitter needs the cure |
 | Moving, shortening, or adding ferrite to a lead changes the symptom | That lead is part of the pickup path | That it is the only path |
 
-A dummy-load test is also useful. A dummy load is a shielded resistor that absorbs transmitter power instead of an antenna. If the symptom disappears when you transmit into it, the trouble was probably caused by the field your antenna radiates. If the symptom remains, look for a closer path, such as power wiring or the radio itself. A dummy load greatly reduces radiation, but it does not guarantee zero: the radio, its cables, and the load can still leak a little RF.
+A dummy-load test is also useful. A dummy load is a resistor, usually in a shielded case, that absorbs transmitter power in place of an antenna. If the symptom disappears when you transmit into it, the trouble was probably caused by the field your antenna radiates. If the symptom remains, look for a closer path, such as power wiring or the radio itself. A dummy load greatly reduces radiation, but it does not guarantee zero: the radio, its cables, and the load can still leak a little RF.
 
 Use low power and short transmissions for every test. Do not make tests that create new interference.
 
@@ -82,7 +83,9 @@ An overloaded front end can show three main effects:
 
 Desensitization means the receiver becomes less sensitive because a strong signal uses up the front end's headroom, or margin before overload. Intermodulation means signals mix in a non-linear stage and create new sum-and-difference products. A non-linear stage is one whose output is not a scaled copy of its input. The mixing can happen inside the receiver. It can also happen at an external junction such as corroded metalwork, a poor connection, or equipment near a transmitter site.
 
-Overload does not depend much on which amateur band the strong signal uses. Changing your transmitting band usually leaves the nature of the interference about the same. That is a useful contrast with harmonics, which affect only frequencies that line up with a multiple.
+Overload often looks similar whichever amateur band the strong signal uses, because the cause is signal strength rather than an exact frequency. That is a useful contrast with harmonics, which affect only frequencies that line up with a multiple. It is not a reliable test on its own, though. How much RF reaches the device, and how well its own input filtering rejects it, both change with frequency, so overload can be much worse on one band than another.
+
+Use band switching as one clue among several. A matching harmonic calculation, a symptom that moves when you retune, or a receiver-input filter that clears the trouble give stronger evidence.
 
 A small handheld receiver can behave differently after it is connected to a rooftop or mast antenna. The better antenna may deliver several strong off-channel signals to a broad front end, so the receiver creates a false mix on the channel you wanted to hear.
 
@@ -230,7 +233,7 @@ A low-pass filter passes frequencies below its cut-off and attenuates frequencie
 
 - at a receiver input, it keeps strong higher-frequency signals out of a receiver meant for lower frequencies;
 - in an AC line filter for station equipment, it passes the very low power-line frequency while attenuating RF noise; and
-- at a transmitter output, it reduces harmonics above the operating frequency, as the next lesson explains.
+- at a transmitter output, a filter chosen to pass the whole operating band reduces harmonics that fall above its cut-off, as the next lesson explains.
 
 ### In the real world: low-pass choice
 
@@ -294,7 +297,7 @@ Use this table as a starting point. Each likely cause is a hypothesis to test, n
 | Speaker, telephone, or intercom hears your audio without being tuned | Audio rectification in the affected device or lead | Shorten leads and add ferrites or a plug-in RFI filter at the device |
 | One narrow steady carrier is close to the desired signal | A single-frequency interferer near the receiver passband | Consider a notch filter before the affected receiver stage |
 | A buzz across several HF bands stops when a nearby charger, lamp, or inverter is off | Switching noise from that device | Ferrites on its leads, a mains-rated line filter, or repair or replacement of the device |
-| Only one or two channels are hit, and the trouble lines up with a multiple of your frequency | A transmitter harmonic | Stop using that setup and follow the next lesson's transmitter checks |
+| Only one or two channels are hit, the trouble lines up with a multiple of your frequency, and a high-pass filter at the device does not clear it | A transmitter harmonic | Stop using that setup and follow the next lesson's transmitter checks |
 
 ## Neighbourly troubleshooting etiquette
 
