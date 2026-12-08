@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-08T21:06:04Z'
+updated_date: '2026-12-08T21:14:28Z'
 labels:
   - content
 dependencies:
@@ -40,3 +40,25 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 Owner decision 2026-12-08: B-001 and B-003-B-008 explanations remain English-only (body.fr null) with the existing app fallback for now; hints must stay equivalent in EN/FR.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit 02584315ebb4064c8af52ebab79132fb375f52a9: 37 explanation files and 39 hint files in content/{explanations,hints}/b-006 changed; official quotes, headers, sourceIndex format and citations unchanged (script check: 0 quote mismatches). Owner decision 2026-12-08 applied: explanations remain English-only (body.fr null), hints kept EN/FR equivalent.
+Per-subsection review:
+- 001: fixed 001-004 diameter note, 001-005 why coax tolerates burial, 001-008 direction of impedance change, 001-009 three distractor notes (wrong 'special line-length' claim; concrete quarter-wave cases). Hints 001-005/001-007 neutralized; NBSP in guillemets 001-008/010.
+- 002: hints 002-002/003/011/009 no longer say 'balanced' (eliminated coax/waveguide/twisted pair); stub notes 002-008/010 clarified.
+- 003: hints 003-001/003-010 neutral, 003-010 EN/FR now equivalent (was 'difficult weather' vs 'givrage'); 003-007 no table label; BNC/SMA/Type N notes concrete.
+- 004: removed 'being tested'/'simply incorrect' wording (004-001, 004-009); 004-005 sqrt(f)/f loss trend; 004-010 SWR note.
+- 005: hints 005-001/003/004 neutral; 005-009 (scout risk) verified accurate, clarified that reflected/forward gives reflection coefficient converted to SWR, matching L-006-02; 005-005/008 notes.
+- 006: hints 006-001 (FR mistranslation 'raccordement radio') and 006-002 (leaked 'transceiver'); 006-011 H2 now a self-check instead of numeric setup; tuner/transformer notes accurate.
+- 007: polarization hints neutral (007-003/004/005/011); 007-011 link moved from mobile-whip subsection to #polarization; 007-001/002 magnetic-field notes now teach E-H relationship; 007-010 explains ground shorting horizontal E.
+- 008: 008-011 '360 m' note now teaches; 008-007 hint simplified.
+- 009: hints 009-003/004 no longer imply one-sided direction; 009-005/008 neutral; 009-011 '3.0 dB' note.
+- 010: 010-003 150/f vs 143/f explanation clarified; 010-006 two near-duplicate radiation-angle notes; 010-011 eighth-wave note.
+- 011: 011-006/011-009 meta wording removed; 011-005 hint simplified.
+- 012: 012-007 correct note aligned with L-006-05 harmonic discussion; 012-002/012-004 notes.
+- 013: 013-002/007 hints; 013-005/006/007 notes; NBSP before ':' in FR hints (006-011, 008-003, 008-011, 010-003, 011-002, 012-001, 012-009, 013-003/004/005/009).
+Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; pnpm check:hints 984 files pass (first run flagged 2 question-fragment copies in 002-009 FR and 005-004 EN, reworded); check:hints:self-test passed; check:schemas 61/61; check:links pass; import:check pass; typecheck pass; pnpm test pass (251, 23, 127, 304); lesson-originality:all 0 issues. swift test not run (coordinator's figure audit active).
+Risks: subtle leakage, bilingual equivalence and pedagogy are manual judgements; FR straight vs typographic apostrophes remain mixed (pre-existing, not normalized).
+<!-- SECTION:NOTES:END -->
