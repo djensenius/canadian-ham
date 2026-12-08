@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:51Z'
-updated_date: '2026-12-08T21:34:06Z'
+updated_date: '2026-12-08T21:44:08Z'
 labels:
   - content
 dependencies:
@@ -43,4 +43,6 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner decision (relayed by coordinator 2026-12-08): B-001 and B-003 to B-008 explanations remain English-only with the existing fallback (body.fr null) for now; hints must stay equivalent in EN and FR.
+
+Content commit 99b3999662d84f643cc84b8685d0f32a03991e8e: 54 explanations revised (B-008-004-004 unchanged; wording pinned by lesson-faded-practice.test.ts; all body.fr stay null per owner decision) and 12 hints revised (001-010, 002-005, 002-007, 003-004, 003-011, 004-005, 004-006, 004-008 FR typography, 004-007, 004-010, 005-009 adds ref wavelength-dipole-length; 004-004 anchor -> spurious-emissions-and-intermodulation). Checks: check:explanations --category B-008 55/55, 165 notes; check:hints --category B-008 --require-complete 55 files pass; check:hints 984 pass; hints self-test passed; check:schemas pass 61 fail 0; check:links ok; import:check exit 0; lesson-originality:all issues 0; coverage 100/100; typecheck pass (after pnpm install --frozen-lockfile in fresh worktree); pnpm test exit 0 (251+23+127+306 pass, 0 fail); git diff --check clean; FR NBSP scan clean. Not run: Apple/xbuild/swift test (coordinator suite active). Human review still needed for subtle leakage and bilingual equivalence. Note: some lesson-link headings name answers (003-009, 002-001/008/010/011, 005-005/006), left unchanged as out of scope.
 <!-- SECTION:NOTES:END -->
