@@ -97,7 +97,7 @@
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A reciprocal reverses a path from the same starting point. It does not move the map centre to your station.",
+            "en": "A reciprocal turns a heading half a circle around from the same centre, as when finding long path. It does not move the starting point to your station.",
             "fr": null
           }
         },

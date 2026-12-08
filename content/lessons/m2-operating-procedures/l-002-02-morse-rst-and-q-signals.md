@@ -27,7 +27,7 @@ status: draft
 
 You call a station in Morse and receive an answer too fast to copy. Sending faster will not solve that problem. A useful contact needs a shared pace, clear identification, and an honest report of what each operator hears.
 
-Morse code sends characters as short and long elements, often called dots and dashes. CW, or continuous-wave operation, commonly carries those characters by keying an RF carrier on and off.
+Morse code sends each character as a pattern of short and long elements, often called dots and dashes. On the air, Morse is usually sent as CW, short for continuous wave: the transmitter switches a steady RF signal on and off to form the elements.
 
 ## Learning objectives
 
@@ -41,16 +41,16 @@ By the end of this lesson, you can:
 
 ## Build a contact from small pieces
 
-Listen first, just as you would on voice. Send QRL? and listen for a response before starting a Morse contact. That group asks whether the frequency is occupied. A pause matters: sending the question without listening defeats its purpose.
+Listen first, just as you would on voice. Then, before calling, send QRL?, a short group that asks whether the frequency is in use. Pause and listen after sending it. If someone answers, or you hear a contact in progress, find another frequency. Sending the question without listening for the answer defeats its purpose.
 
-CQ invites any station to answer. DE identifies the source of the message; think of it as the divider before the sender's call sign. A routine Morse call and reply use different repetition patterns:
+Two more groups build every call. CQ invites any station to answer. DE means “from”: it separates the call sign of the station being called from the sender's own call sign. A routine Morse call and its reply use different repetition patterns:
 
 | Purpose | Opening | Sender identification |
 |---|---|---|
 | General call | Repeat CQ three times, then DE. | Repeat your own call three times. |
 | Reply to that call | Repeat the caller's identification twice, then DE. | Repeat your own call twice. |
 
-Send only as fast as you can reliably receive. The answering operator may match your calling speed. Repeated identification helps with fading, but endlessly repeating a call wastes listening time.
+The station that answers will often reply at the speed you called. So send only as fast as you can reliably receive. Repeating the call signs helps a listener copy them through fading, but repeating a call endlessly wastes time you could spend listening.
 
 ### Worked example: follow the direction of a reply
 
@@ -64,7 +64,7 @@ The destination-before-source order matches a directed voice call. The Morse rep
 
 ## Use short groups for clear jobs
 
-Short groups save keying time. Learn the job of each group rather than treating them as interchangeable ways to end a transmission.
+Short groups save keying time. Each group has its own job, so learn them separately rather than treating them as interchangeable. For example, K and R are both single letters sent around a handover, but they do different jobs.
 
 | Group | Operating job |
 |---|---|
@@ -76,15 +76,19 @@ Short groups save keying time. Learn the job of each group rather than treating 
 | 73 | Close with good wishes. |
 | QSK | Full break-in: the receiver works in the gaps between keyed elements. |
 
-Full break-in lets you hear incoming signals between your own dots and dashes. It is a station capability, not permission to cover someone else's transmission.
+With full break-in, your receiver switches on in the short gaps between your own dots and dashes. If another station starts sending, you hear it while you are still keying. It is a station feature, not permission to cover someone else's transmission.
 
-A CW signal is narrow, but it still needs room. Allow 150 Hz to 500 Hz separation from a CW contact already in progress. Voice spacing is much wider because voice carries a wider range of frequencies.
+A CW signal is narrow, but it still needs room. Leave 150 Hz to 500 Hz between your signal and a CW contact already in progress. Voice needs much wider spacing because a voice signal covers a wider range of frequencies.
 
 ## Report what reaches your receiver
 
-A signal report describes reception at your station, not the other operator's equipment rating. Readability asks whether you can understand the message. Strength describes received signal level. Tone describes the quality of the keyed note in Morse.
+A signal report describes how the other station arrives at your receiver. It is not a rating of the other operator's equipment. The report has three parts:
 
-The letters RST fix the order: readability, signal strength, then tone. Voice reports normally use only R and S. A loud signal can still be hard to understand, so strength alone does not tell the whole story.
+- Readability: how easily you can understand the message.
+- Strength: how strong the received signal is.
+- Tone: how clean the keyed note sounds, for Morse only.
+
+The letters RST fix the order: readability, signal strength, then tone. Voice reports normally use only R and S. Judge each part separately: a loud signal can still be hard to understand.
 
 | Part | Digit | What the digit describes |
 |---|---:|---|
@@ -110,15 +114,15 @@ A Morse signal is quite readable, with practically no difficulty. Its strength i
 
 ### Voice reports use readability and strength
 
-For a voice signal, leave off the tone digit. Voice does not get a Morse-tone score merely because the speaker sounds pleasant.
+For a voice signal, give only the readability and strength digits. The tone digit describes a keyed Morse note, so it has no meaning for speech, however pleasant the voice sounds.
 
 ### Read strength above S9
 
-An S9 report with an added decibel value means the meter indicates that many decibels above S9. The added value describes strength, not an extension to the readability scale.
+Strength meters, called S-meters, usually stop counting S-units at S9. Above that, a report adds a decibel value: “S9 plus” a number of decibels means the meter reads that many decibels above S9. The added value describes strength only; it does not extend the readability scale.
 
 ### Reports through a repeater
 
-On a repeater, describe the relayed station's audio and intelligibility as you hear them from the repeater. You cannot infer every detail of its signal into the repeater from that output alone.
+When you listen through a repeater, you receive the repeater's transmitter, not the other station directly. Report the signal and audio as they reach you from the repeater. That output cannot tell you exactly how the other station's own signal arrives at the repeater's input.
 
 ### In the real world: useful reports beat flattering reports
 
@@ -133,9 +137,13 @@ Text equivalent:
 
 ## Connect meter steps to power ratios
 
-An S-unit is a marked step on a receiver's strength meter. For the Basic model, assume a calibrated meter with 6 dB per S-unit. A rise of that size means about two power doublings: 3 dB + 3 dB, or 2 x 2. A fall reverses both doublings, leaving a quarter of the power.
+An S-unit is a marked step on a receiver's S-meter. For the Basic model, assume a meter calibrated at 6 dB per S-unit. Link that to power in three steps:
 
-This model needs a steady path, unchanged antennas, and comparable receiver settings. Real S-meters may not follow the calibration closely. A change in fading or antenna direction can move the meter without any transmitter-power change.
+1. A 3 dB rise is about a doubling of power.
+2. So 6 dB is two doublings: 3 dB + 3 dB in decibels, or 2 x 2 in power.
+3. One S-unit up therefore needs about a fourfold power increase. One S-unit down leaves about a quarter of the power.
+
+The model only works when power is the only thing that changes. It needs a steady path, unchanged antennas, and the same receiver settings. Real S-meters may not follow the calibration closely. Fading or a turn of the antenna can move the meter without any change in transmitter power.
 
 ### Worked example: predicting a rise
 
@@ -178,7 +186,7 @@ The ratio is 0.25. Halving gives 36 W -> 18 W -> 9 W. Two halvings mean about on
 
 ## Choose Q signals by the task
 
-Q signals are compact three-letter groups. A question mark can turn a statement into a request for information. For example, QRL? checks whether a frequency is busy; QRL can state that a station is busy.
+Q signals are three-letter groups that each start with Q and stand for a whole phrase. Adding a question mark turns a statement into a question. For example, QRL? asks whether a frequency is busy, while QRL without the question mark states that it is busy.
 
 | Task | Q signal | Meaning in use |
 |---|---|---|
@@ -204,11 +212,11 @@ Q signals are compact three-letter groups. A question mark can turn a statement 
 - Trick: M suggests man-made signals; N suggests natural noise. Pair QTH with “there” for location, QSY with “shift” for a frequency move, and QRZ? with “who is calling?”
 - Limit: these cues cover only the listed groups. Use the table for their exact meanings.
 
-On voice, use plain language when it is clearer. Abbreviations help only when both operators understand them.
+Q signals were designed for Morse. On voice, use plain language when it is clearer; an abbreviation helps only when both operators understand it.
 
 ## Try it
 
-Try these independently before reading the feedback.
+Try these independently before you reveal each answer.
 
 1. Under the calibrated, stable-path model, a transmitter drops from 48 W to 12 W. Predict the S-meter change and explain your reasoning.
 

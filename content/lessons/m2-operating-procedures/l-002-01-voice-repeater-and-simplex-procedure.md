@@ -42,13 +42,17 @@ By the end of this lesson, you can:
 
 ## Choose a relay or a direct path
 
-A repeater receives your signal and retransmits it from a better site. Its antenna height helps extend the range of portable and mobile stations. It listens on its input frequency while transmitting on a different output frequency. That separation keeps its strong transmitter from blocking its own receiver.
+A repeater is a relay station, usually on a hill or tall building. It receives your signal and retransmits it from that high site. The extra antenna height helps extend the range of portable and mobile stations.
 
-Your radio listens to the repeater output and transmits on the repeater input. The difference is called the offset. For two-metre FM repeaters, the standard offset is 600 kHz. Match the output channel, offset direction, input channel, and access tone before calling.
+A repeater listens on its input frequency and transmits on a different frequency, its output. Keeping them apart stops its strong transmitter from blocking its own receiver.
 
-CTCSS means continuous tone-coded squelch system. It sends a low-frequency, sub-audible tone alongside your speech. The repeater opens its receiver audio when the expected tone is present. The tone controls access; it does not make a conversation private.
+Your radio does the reverse: it listens to the repeater output and transmits on the repeater input. The difference between the two frequencies is called the offset. For two-metre FM repeaters, the standard offset is 600 kHz. The offset direction tells you whether the input is above the output (positive) or below it (negative).
 
-Frequency coordination recommends VHF and UHF repeater channels that reduce conflicts with nearby systems. A quiet-sounding frequency is not enough evidence that it is a suitable new channel.
+Many repeaters also expect an access tone. CTCSS, short for continuous tone-coded squelch system, is the common type. Your radio adds a steady low-pitched tone to your speech. The tone sits below the normal voice range, so it is often called sub-audible. The repeater passes your audio only when it detects the expected tone. The tone controls access; it does not make a conversation private.
+
+Before calling, set three things: the output frequency, the offset and its direction, and any access tone. Together they put your radio on the right input with the right tone.
+
+Nearby repeaters need channels that do not interfere with each other. Frequency coordination is the process that recommends VHF and UHF repeater channels to reduce conflicts with nearby systems. A frequency that sounds quiet to you is not enough evidence that it is a suitable new repeater channel.
 
 ### Worked example: setting a negative offset
 
@@ -79,9 +83,13 @@ Pause and fill the gaps before checking below.
 
 ### Use simplex for a direct path
 
-Simplex is the direct alternative: both stations use a single frequency for sending and receiving. While on a repeater, listen for the other station on its input channel. If you hear that station clearly, a direct path may work. Both operators should check reliable copy before moving to a suitable simplex channel.
+Simplex is the direct alternative: both stations send and receive on one shared frequency, with no relay in between.
 
-A repeater input can sound quiet because you cannot hear distant users. Avoid local repeater channels when choosing simplex; move if your direct contact is using one. For local work that VHF or UHF can handle, use those bands and leave HF less crowded for longer paths.
+To find out whether a direct path might work, listen on the repeater's input frequency while the other station talks. Many FM radios have a reverse function that switches to the input for this check. If you hear that station clearly on the input, you are receiving it directly. Both operators should confirm reliable copy before moving to a simplex channel.
+
+Choose that simplex channel with care. A repeater's input can sound quiet to you because its users are too far away for you to hear directly. The repeater still hears them, so a simplex conversation there would interfere with them. Avoid local repeater frequencies when you choose a simplex channel. If you find your direct contact is on one, move to another frequency.
+
+For local contacts that VHF or UHF can handle, use those bands. That leaves HF less crowded for the longer paths it is better suited to.
 
 ::figure voice-repeater-simplex
 Alt text: A portable radio reaches another portable through a hilltop repeater, then both move to a direct simplex path.
@@ -93,28 +101,30 @@ Text equivalent:
 
 ## Leave room on the repeater
 
-Listen before your first transmission and pause between later transmissions. Those gaps let another operator join or ask for help. Short turns, often called overs, keep the shared repeater available for emergency traffic too.
+Listen before your first transmission. Then leave a short pause before each later transmission. Those gaps let another operator join or ask for help.
 
-A time-out timer cuts off a transmission that lasts too long. It can protect against a stuck microphone, but waiting for the timer is not a good way to pace a conversation.
+Each turn at the microphone is called an over. Keep overs short. A long over can block someone who needs the repeater for an emergency.
 
-To join an ordinary conversation, give your call sign in a gap and let the speakers acknowledge you. For distress, give your call sign and describe the situation in the break. The next lesson on priority traffic develops that procedure.
+A time-out timer is a repeater feature that cuts off a transmission that lasts too long. It protects against problems such as a stuck microphone. Do not use the timer to pace a conversation; end each over well before it would trip.
+
+To join an ordinary conversation, give your call sign in a gap and wait for the speakers to acknowledge you. Distress is different: give your call sign and describe the situation in the gap, without waiting to be invited. The lesson on distress, urgency, and safety traffic later in this module develops that procedure.
 
 ### Worked example: joining without talking over someone
 
 A club member hears two stations discussing an antenna. The member has a short question.
 
 1. Listen until a transmission ends, then allow a clear gap.
-2. Send your call sign, for example “VA3PQR”.
+2. Say your call sign, for example “VA3PQR”.
 3. Wait for an invitation rather than launching into the question.
 4. Ask briefly, then release the microphone so others can reply.
 
 ### Use plain language for location
 
-When asking where someone is, use ordinary words. Plain language is clearer than 10-codes on a shared amateur channel.
+When asking where someone is, use ordinary words. Plain language is clearer than 10-codes, the numbered phrases used by some other radio services. Not every listener on a shared amateur channel knows them.
 
 ## Make the call sign easy to copy
 
-Noise can make B, D, E, G, P, and V sound alike. Standard International Telecommunication Union, or ITU, phonetic words give each letter a distinct spoken label. They help with identification and with repairing a missed part of a call sign.
+Noise can make B, D, E, G, P, and V sound alike. The International Telecommunication Union, or ITU, sets a standard phonetic alphabet that gives each letter a distinct spoken word. Use these words to spell your call sign when you identify, and to repeat any part of a call sign that someone missed.
 
 | Letter | ITU word | Letter | ITU word |
 |---|---|---|---|
@@ -132,13 +142,15 @@ Noise can make B, D, E, G, P, and V sound alike. Standard International Telecomm
 | L | Lima | Y | Yankee |
 | M | Mike | Z | Zulu |
 
-Practise your own call sign first. Then practise letters you tend to confuse. Use the fixed words rather than inventing a new spelling system when someone is struggling to copy.
+Practise your own call sign first. Then practise letters you tend to confuse. When someone is struggling to copy, keep using the standard words. Invented words are harder to recognize because the listener is not expecting them.
 
 ## Tell listeners who you want
 
-A directed call names a particular station. Put that destination first, then “this is”, then your own identification. On a repeater, a brief call or a short announcement that you are listening usually does the job.
+A directed call names a particular station. Say that station's call sign first, then “this is”, then your own call sign. Putting the destination first tells everyone listening who should answer.
 
-CQ is an open invitation rather than a call to one person. Repetition gives a listener time to notice the invitation and copy the sender. Keep these voice patterns distinct:
+CQ is different: it is an open invitation for any station to answer. A CQ call repeats both the invitation and your call sign, which gives a listener time to notice the call and copy who is calling. On a repeater, a long CQ is rarely needed; a directed call, or your call sign and a note that you are listening, usually does the job.
+
+Keep these three voice patterns distinct:
 
 | Purpose | Opening | Identification |
 |---|---|---|
@@ -148,29 +160,36 @@ CQ is an open invitation rather than a call to one person. Repetition gives a li
 
 ### In the real world: directing a reply
 
-VA3PQR hears VE2LMN calling CQ. VA3PQR replies, “VE2LMN, this is VA3PQR.” The destination comes first, so other listeners know who should answer. This same order works for a directed repeater call.
+VA3PQR hears VE2LMN calling CQ. VA3PQR replies, “VE2LMN, this is VA3PQR.” The destination comes first, so other listeners know the reply is for VE2LMN. The same order works for a directed call on a repeater.
 
 ## Give a voice signal enough space
 
-Single-sideband voice, or SSB, occupies a few kilohertz, not just the displayed dial frequency. Allow about 3 kHz from an SSB contact already under way.
+A single-sideband (SSB) voice signal is a few kilohertz wide; it is not a single point at the frequency shown on the dial. Leave about 3 kHz between your signal and an SSB contact already under way.
 
-A tuner adjustment radiates a test signal too. Before joining an HF SSB net, keep that brief test in clear spectrum 3 kHz to 5 kHz away. Listen before testing so the adjustment does not cover another contact. Return to the net ready to wait for net control.
+Adjusting an antenna tuner usually needs a short transmitted signal, and that signal goes out over the air. Before joining an HF SSB net, follow these steps:
 
-Sideband choice is also a shared convention. As a practical rule for ordinary amateur HF voice, operators generally use lower sideband below 10 MHz and upper sideband from 10 MHz upward. This is not a universal rule for every mode or service. It explains the usual choices: lower sideband at 3 755 kHz and upper sideband on twenty metres, around 14 MHz.
+1. Pick a spot 3 kHz to 5 kHz from the frequency the net is using.
+2. Listen there first, so your test does not cover another contact.
+3. Make the tuner adjustment briefly.
+4. Return to the net frequency and wait for net control.
 
-For lengthy tests, replace the antenna with a suitable dummy load. It absorbs RF as heat instead of sending repeated test signals over the air. Use a load rated for the test power and duration.
+Which sideband to use is also a shared convention. For ordinary amateur HF voice, operators generally use lower sideband below 10 MHz and upper sideband from 10 MHz upward. This practical rule is not universal for every mode or service. It explains the usual choices: lower sideband at 3 755 kHz, and upper sideband on twenty metres, around 14 MHz.
+
+For lengthy tests, replace the antenna with a dummy load. A dummy load is a resistive load that absorbs RF as heat instead of sending repeated test signals over the air. Use a load rated for the test power and duration.
 
 ## Share the frequency, not just the microphone
 
 A band plan voluntarily groups compatible modes and activities within a band. Following it reduces avoidable interference, but a schedule does not reserve a frequency.
 
-If a net's usual channel is busy, net control should politely ask whether the current users can move. If they cannot, the net finds a clear channel. If you are already talking when a scheduled net is about to start, accommodate it by moving where possible.
+A net is a scheduled on-air meeting run by a net control station. If the net's usual channel is busy, net control should politely ask whether the current users can move. If they cannot, the net finds a clear channel. If you are already talking when a scheduled net is about to start, move as a courtesy where possible.
 
-Changing propagation can bring new interference into an ongoing contact. Agree on another clear frequency rather than trying to overpower the other stations. If your signal is much stronger than needed, reduce power while checking that the other operator can still copy reliably. Lower power saves battery energy and reduces unnecessary RF exposure and interference potential.
+Propagation can change during a contact and bring in interference from other stations. Agree with the other operator on another clear frequency rather than trying to overpower the interference.
+
+If your signal is much stronger than needed, reduce power. Check that the other operator can still copy reliably as you do. Lower power saves battery energy and reduces unnecessary RF exposure and interference.
 
 ## Try it
 
-Pause here. Work through each prompt before reading the feedback below.
+Pause here. Work through each prompt before you reveal its answer.
 
 1. An illustrative two-metre repeater output is 147.180 MHz with a positive standard offset. Find the radio's transmit frequency.
 

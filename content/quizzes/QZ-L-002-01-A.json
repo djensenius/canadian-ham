@@ -51,7 +51,7 @@
     {
       "id": "QZ-L-002-01-A-C1",
       "prompt": {
-        "en": "Two nearby radios still use identical repeater memories for a direct test. Each transmits below its receive frequency. The repeater is off, and neither hears the other. Which setting change addresses this mismatch?",
+        "en": "The repeater is off, so two nearby operators try a direct contact. Both radios still use the same repeater memory: each transmits on the repeater input and listens on the output. Neither hears the other. Which setting change fixes this?",
         "fr": null
       },
       "choices": [
@@ -165,7 +165,7 @@
     {
       "id": "QZ-L-002-01-A-C3",
       "prompt": {
-        "en": "A transmitter passes a long dummy-load test without reported interference. For a later antenna test at the same dial setting, which next step uses that result appropriately?",
+        "en": "A long transmitter test into a dummy load caused no reported interference. You now want to test with the antenna at the same dial setting. Which next step uses the earlier result appropriately?",
         "fr": null
       },
       "choices": [

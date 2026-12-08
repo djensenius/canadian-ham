@@ -18,7 +18,7 @@
     {
       "id": "QZ-L-002-03-A-C1",
       "prompt": {
-        "en": "During an exercise, two relays report different locations for the same person needing help. What should the next relay do?",
+        "en": "During an exercise, two relay stations pass on different locations for the same person who needs help. What should the next station in the relay chain do?",
         "fr": null
       },
       "choices": [
@@ -46,12 +46,12 @@
         },
         {
           "text": {
-            "en": "Ask the reporting station to resolve the conflict and record the correction.",
+            "en": "Ask the original reporting station to confirm the location, and record the correction.",
             "fr": null
           },
           "isCorrect": true,
           "feedback": {
-            "en": "Clarifying with the source preserves the uncertainty until it can be resolved. Record the corrected detail for the next relay.",
+            "en": "Checking with the source treats both locations as unconfirmed until the source settles which is right. Record the confirmed detail for the next relay.",
             "fr": null
           }
         },
