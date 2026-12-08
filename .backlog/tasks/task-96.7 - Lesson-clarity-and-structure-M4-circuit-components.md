@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T04:08:36Z'
+updated_date: '2026-12-08T04:21:54Z'
 labels:
   - content
 dependencies: []
@@ -64,4 +64,6 @@ P2 L-004-01 diode: no sharp threshold; current rises steeply; ~0.6-0.7 V at a fe
 P2 L-004-01 E12: nominal vs worst case; 150 ohm -5 % = 142.5 ohm gives ~20.4 mA; 20 mA is a target; check with lowest R and highest source voltage for strict limits.
 Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused node tests 149/149 pass; pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures all exit 0; content-swift swift test (DEVELOPER_DIR=Xcode) 27 tests 0 failures. No failures this round.
 Outstanding gates unchanged: figure plan Module4 selections, and CanadianHamPracticeUITests.testLessonTryItRevealFrenchLabelsAndState (L-004-03 body changed); L-004-02 figure moved earlier and new table need renderer coverage via the figure plan.
+
+Review round 2 (P2 on e02dfbf5) fix: L-004-01 LED worst case now adds low LED drop example (1.8 V with 142.5 ohms: 3.2 V / 142.5 ohms = 0.02246 A, about 22.5 mA; checked with python) and states strict check uses highest source voltage, lowest in-tolerance resistance, lowest datasheet LED forward drop, within LED and resistor ratings. Nominal 2.1 V / 150 ohm example unchanged. Source: Wikipedia Light-emitting diode (red LED forward voltage 1.63-2.03 V; forward-voltage manufacturing tolerances). Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused node tests 149/149; content-tools test 250/250; check:figures, check:hints, check:links pass; content-swift swift test (Xcode DEVELOPER_DIR) 27 tests 0 failures. No failures. Figure plan and testLessonTryItRevealFrenchLabelsAndState still outstanding.
 <!-- SECTION:NOTES:END -->
