@@ -1128,10 +1128,13 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
         it(`shows only the chosen concept option feedback with focus and axe in ${language} ${theme} (${correct ? "correct" : "incorrect"})`, async () => {
           const original = lessonQuizzesById.get("QZ-L-004-01-A")!;
           const source = original.conceptChecks[0]!;
+          // Keep one unselected choice untranslated so French fallback to English stays covered.
+          const fallbackIndex = source.choices.findIndex((choice) => choice.isCorrect !== correct);
           const concept = {
             ...source,
             choices: source.choices.map((choice, index) => ({
               ...choice,
+              text: index === fallbackIndex ? { en: choice.text.en, fr: null } : choice.text,
               feedback: { en: `Feedback for source option ${index}.`, fr: choice.isCorrect ? `Rétroaction du choix source ${index}.` : null },
             })),
           };
@@ -1154,9 +1157,24 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
             await screen.findByRole("heading", { name: original.id });
             const section = getLessonQuizSection();
             const choice = concept.choices[sourceIndex]!;
+            const expectedTag = language === "fr" ? "fr-CA" : "en";
+            // French copy uses no-break spaces, which the default text normalizer would collapse.
+            const exactText = { normalizer: (text: string) => text };
+            const prompt = concept.prompt[language];
+            const choiceText = choice.text[language];
+            const explanation = concept.explanation[language];
+            assert.ok(prompt && choiceText && explanation, "M4 concept check must be translated for the displayed language");
+            assert.equal(within(section).getByText(prompt, exactText).getAttribute("lang"), expectedTag);
             const buttons = within(section).getAllByTestId("lesson-quiz-choice");
-            const button = buttons.find((item) => item.textContent?.includes(choice.text.en))!;
+            const button = buttons.find((item) => item.textContent?.includes(choiceText))!;
             assert.ok(button);
+            assert.equal(within(button).getByText(choiceText, exactText).getAttribute("lang"), expectedTag);
+            if (language === "fr") {
+              assert.equal(section.textContent?.includes(concept.prompt.en), false);
+              assert.equal(button.textContent?.includes(choice.text.en), false);
+            }
+            const fallbackText = concept.choices[fallbackIndex]!.text.en;
+            assert.equal(within(section).getByText(fallbackText).getAttribute("lang"), "en");
             assert.notEqual(buttons.indexOf(button), sourceIndex, "feedback must follow source identity, not displayed letter");
             assert.equal(within(section).queryByRole("status"), null);
             assert.equal(section.textContent?.includes("Feedback for source option"), false);
@@ -1169,7 +1187,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
             assert.ok(status.textContent?.includes(expected));
             const feedback = status.querySelector("span[lang]");
             assert.equal(feedback?.getAttribute("lang"), language === "fr" && correct ? "fr-CA" : "en");
-            assert.ok(within(section).getByText(concept.explanation.en));
+            assert.equal(within(section).getByText(explanation, exactText).getAttribute("lang"), expectedTag);
             for (const other of concept.choices.filter((item) => item !== choice)) {
               assert.equal(section.textContent?.includes(other.feedback.en), false);
               if (other.feedback.fr !== null) assert.equal(section.textContent?.includes(other.feedback.fr), false);

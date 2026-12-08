@@ -16,171 +16,171 @@
       "id": "QZ-L-004-02-A-C1",
       "prompt": {
         "en": "A control pin cannot safely supply a fan's current. In a suitable transistor driver, what provides the energy that runs the fan?",
-        "fr": null
+        "fr": "Une broche de commande ne peut pas fournir sans danger le courant d’un ventilateur. Dans un étage de commande à transistor adapté, qu’est-ce qui fournit l’énergie qui fait tourner le ventilateur?"
       },
       "choices": [
         {
           "text": {
             "en": "The pin supplies all fan power; the transistor only changes its voltage.",
-            "fr": null
+            "fr": "La broche fournit toute la puissance du ventilateur; le transistor ne fait que changer sa tension."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The driver controls a larger current path from the fan supply. It does not make the pin deliver all the fan energy.",
-            "fr": null
+            "fr": "L’étage de commande contrôle un trajet de courant plus important qui provient de l’alimentation du ventilateur. Il n’oblige pas la broche à fournir toute l’énergie du ventilateur."
           }
         },
         {
           "text": {
             "en": "The transistor supplies stored energy continuously without drawing from the fan supply.",
-            "fr": null
+            "fr": "Le transistor fournit en continu de l’énergie stockée sans puiser dans l’alimentation du ventilateur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A transistor is not a continuous energy source. The supply still powers the load.",
-            "fr": null
+            "fr": "Un transistor n’est pas une source d’énergie continue. C’est toujours l’alimentation qui alimente la charge."
           }
         },
         {
           "text": {
             "en": "The fan supply provides the load energy while the small pin signal controls that current path.",
-            "fr": null
+            "fr": "L’alimentation du ventilateur fournit l’énergie de la charge, tandis que le faible signal de la broche commande ce trajet de courant."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The control and power paths have different jobs. Device and pin ratings must still suit the circuit.",
-            "fr": null
+            "fr": "Le trajet de commande et le trajet de puissance ont des rôles différents. Les caractéristiques nominales du composant et de la broche doivent quand même convenir au circuit."
           }
         },
         {
           "text": {
             "en": "The base resistor converts the pin's small power into a larger amount of fan power.",
-            "fr": null
+            "fr": "La résistance de base convertit la faible puissance de la broche en une puissance plus grande pour le ventilateur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A resistor cannot multiply energy. It limits control current; the fan supply provides the load power.",
-            "fr": null
+            "fr": "Une résistance ne peut pas multiplier l’énergie. Elle limite le courant de commande; l’alimentation du ventilateur fournit la puissance de la charge."
           }
         }
       ],
       "explanation": {
         "en": "A small signal can control a larger supply current without providing the load's energy itself.",
-        "fr": null
+        "fr": "Un faible signal peut commander un courant d’alimentation plus important sans fournir lui-même l’énergie de la charge."
       }
     },
     {
       "id": "QZ-L-004-02-A-C2",
       "prompt": {
         "en": "An N-channel JFET gate changes from -1 V to -3 V relative to its source. The JFET keeps conducting at both settings, short of cut-off. In the lesson's reverse-bias channel model, what happens?",
-        "fr": null
+        "fr": "La porte d’un JFET à canal N passe de -1 V à -3 V par rapport à sa source. Le JFET continue de conduire aux deux réglages, sans atteindre le blocage. Selon le modèle de canal en polarisation inverse présenté dans la leçon, que se passe-t-il?"
       },
       "choices": [
         {
           "text": {
             "en": "The channel narrows and drain current decreases.",
-            "fr": null
+            "fr": "Le canal se rétrécit et le courant de drain diminue."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The gate becomes more reverse biased. Its electric field narrows the conducting channel and reduces drain current.",
-            "fr": null
+            "fr": "La porte est polarisée plus fortement en inverse. Son champ électrique rétrécit le canal conducteur et réduit le courant de drain."
           }
         },
         {
           "text": {
             "en": "The channel widens and drain current increases.",
-            "fr": null
+            "fr": "Le canal s’élargit et le courant de drain augmente."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That is the direction expected from reducing reverse bias in this model, not increasing it.",
-            "fr": null
+            "fr": "Dans ce modèle, c’est le sens attendu quand on réduit la polarisation inverse, pas quand on l’augmente."
           }
         },
         {
           "text": {
             "en": "Drain current stays fixed because the gate draws little steady current.",
-            "fr": null
+            "fr": "Le courant de drain reste constant, car la porte consomme peu de courant en régime permanent."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Small gate current does not mean weak control. Gate voltage controls channel conduction through an electric field.",
-            "fr": null
+            "fr": "Un faible courant de porte ne signifie pas une commande faible. La tension de porte commande la conduction du canal au moyen d’un champ électrique."
           }
         },
         {
           "text": {
             "en": "The channel narrows and drain current increases.",
-            "fr": null
+            "fr": "Le canal se rétrécit et le courant de drain augmente."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A narrower channel opposes the drain current more. It does not squeeze a larger current through the device.",
-            "fr": null
+            "fr": "Un canal plus étroit s’oppose davantage au courant de drain. Il ne fait pas passer un courant plus grand dans le composant."
           }
         }
       ],
       "explanation": {
         "en": "A high-impedance control terminal can strongly affect another current path while drawing little current itself. Keep the specified FET family and bias model in view.",
-        "fr": null
+        "fr": "Une borne de commande à haute impédance peut influer fortement sur un autre trajet de courant tout en consommant elle-même peu de courant. Gardez à l’esprit la famille de FET et le modèle de polarisation précisés."
       }
     },
     {
       "id": "QZ-L-004-02-A-C3",
       "prompt": {
         "en": "A learner compares a FET with a vacuum triode. Which similarity is useful without treating them as interchangeable parts?",
-        "fr": null
+        "fr": "Vous comparez un transistor à effet de champ (FET) à une triode à vide. Quelle ressemblance est utile, sans traiter ces composants comme interchangeables?"
       },
       "choices": [
         {
           "text": {
             "en": "Both use the same solid semiconductor channel, so the same bias and ratings apply.",
-            "fr": null
+            "fr": "Les deux utilisent le même canal semi-conducteur solide; la même polarisation et les mêmes caractéristiques nominales s’appliquent donc."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A FET uses semiconductor material, while a triode has an electron path through a vacuum.",
-            "fr": null
+            "fr": "Un FET utilise un matériau semi-conducteur, tandis que dans une triode, les électrons circulent dans le vide."
           }
         },
         {
           "text": {
             "en": "Both use an electric field at a control terminal to influence a separate current path.",
-            "fr": null
+            "fr": "Les deux utilisent un champ électrique à une borne de commande pour influer sur un trajet de courant distinct."
           },
           "isCorrect": true,
           "feedback": {
             "en": "That is the useful analogy. Their construction, bias requirements, and ratings are still different.",
-            "fr": null
+            "fr": "C’est l’analogie utile. Leur construction, leurs exigences de polarisation et leurs caractéristiques nominales demeurent différentes."
           }
         },
         {
           "text": {
             "en": "Both need the same heated cathode before their channel conducts.",
-            "fr": null
+            "fr": "Les deux ont besoin de la même cathode chauffée avant que leur canal conduise."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A triode uses a heated electron-emitting cathode. A FET is not a heated-cathode vacuum device.",
-            "fr": null
+            "fr": "Une triode utilise une cathode chauffée qui émet des électrons. Un FET n’est pas un tube à vide à cathode chauffée."
           }
         },
         {
           "text": {
             "en": "Both can replace a bipolar transistor without checking terminal functions.",
-            "fr": null
+            "fr": "Les deux peuvent remplacer un transistor bipolaire sans vérifier le rôle des bornes."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Similar control roles do not establish pin compatibility or suitable bias and ratings.",
-            "fr": null
+            "fr": "Des rôles de commande semblables n’établissent ni la compatibilité des broches ni une polarisation et des caractéristiques nominales adaptées."
           }
         }
       ],
       "explanation": {
         "en": "Use analogies to connect control ideas, not to approve component substitutions.",
-        "fr": null
+        "fr": "Servez-vous des analogies pour relier des idées de commande, pas pour approuver le remplacement d’un composant par un autre."
       }
     }
   ]
