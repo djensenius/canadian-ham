@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T03:14:17Z'
+updated_date: '2026-12-08T03:21:18Z'
 labels:
   - content
 dependencies: []
@@ -65,6 +65,8 @@ Review fixes (commit b100cf01):
 4. App.test.tsx adds a QZ-L-001-02 walk: checks round 1 = six B-001-005 items and round 2 = six B-001-006 items with headings/checkpoints, leaves mid-round 2 to L-001-01 and resumes at the same question, completes any review round and submits exactly one attempt covering all 40 official IDs.
 Checks: pnpm typecheck pass; pnpm test first run had 1 failure in an unchanged timing test (App accessibility and flows > announces timer start, pause, and resume) under host load average ~208; it passed alone and the full web suite rerun passed 287/287 (flaky, unrelated); other pnpm test packages 250/250, 23/23, 127/127. Targeted new web tests 4/4. pnpm build:web pass; web audit:urls 'dist URL and CSP audit passed'; check:schemas 61/0; import:check exit 0; check:links OK; check:hints 984; check:figures pass; coverage 100/100; quizzes 521 refs; originality 0 issues/0 stale; swift test content-swift 27 tests 0 failures.
 Blocked: M1 figure plan (CanadianHamLessonFiguresUITests testModule1LessonFiguresLightPart1/Part1NextLesson/Part2/Part3/Part4/Part4NextLesson and testModule1LessonFigureDarkSample) is triggered because all six M1 lesson Markdown files with figure directives changed (directive blocks unchanged). scripts/run-figure-plan-quiet.sh hard-codes 'iPhone 17 Pro', which is not installed on this host (only 'iPhone 17' exists), and host load averages were 208-311 so the quiet gate would not start anyway. Not run; did not create simulators or edit the script.
+
+Review round 2 fixes (eb5be760c0135fc61d183e43b812c3c766165b4d): (1) Verified Radiocommunication Act s. 5(2) on laws-lois.justice.gc.ca: (b) written notice plus a reasonable opportunity to make representations for contravention/misrepresentation; (c) written notice only for unpaid fees or interest; consent route in (a). L-001-01 enforcement row now states this; taught-facts doc updated. B-001-003-005 keyed answer unaffected. (2) Web: LessonPage section-focus effect now also depends on the raw route hash (targetFocusKey), so history moves between the legacy L-001-04 alias and its current anchor refocus the section after route focus moves to main. New App tests cover back/forward between old and current hashes and a same-lesson hint jump from the old link; both fail without the fix and pass with it. Checks: pnpm typecheck, check:schemas (2071 targets), import:check, check:links, check:hints (984), check:figures, lesson coverage 100/100, originality 0 issues, check:quizzes 37 files, build:web + audit:urls passed, content-swift swift test 27 tests 0 failures. pnpm test: first run had 1 failure in the unrelated 'keeps helped state across the lesson link in review-later mode' (1097 ms waitFor timeout at load avg ~170); it passed alone 3/3 and on full reruns (web 289/289, pnpm test exit 0). Treated as flaky under load, not clean evidence. Figure-plan audit still blocked; status stays In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
