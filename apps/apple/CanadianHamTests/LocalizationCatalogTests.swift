@@ -225,7 +225,24 @@ final class LocalizationCatalogTests: XCTestCase {
                 "Les règles d’ISDE vous permettent d’utiliser sa feuille de référence approuvée, avec les formules et les schémas fonctionnels, pendant l’examen de compétence de base. Les leçons expliquent tout ce qu’elle contient.",
                 localeIdentifier
             )
+            XCTAssertEqual(
+                formatted("Start due review. %lld questions due for review from your saved progress", 1, bundle: bundle, locale: locale),
+                "Commencer les questions à réviser. 1 question à réviser selon votre progression enregistrée"
+            )
+            XCTAssertEqual(
+                bundle.localizedString(
+                    forKey: "You can reset saved progress and app preferences to clear damaged progress files. Morse settings and bundled questions are not deleted.",
+                    value: nil,
+                    table: nil
+                ),
+                "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés.",
+                localeIdentifier
+            )
         }
+        XCTAssertEqual(
+            formatted("%lld questions due for review from your saved progress", 1, bundle: .main, locale: english),
+            "1 question due for review from your saved progress"
+        )
     }
 
     func testFrenchMorseCopyUsesPointsAndTraitsInBothLocales() throws {

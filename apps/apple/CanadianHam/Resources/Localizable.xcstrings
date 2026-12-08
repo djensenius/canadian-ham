@@ -2024,7 +2024,7 @@
         }
       }
     },
-    "%lld questions due for review; new questions not included" : {
+    "%lld questions due for review from your saved progress" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -2032,13 +2032,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question due for review; new questions not included"
+                  "value" : "%lld question due for review from your saved progress"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld questions due for review; new questions not included"
+                  "value" : "%lld questions due for review from your saved progress"
                 }
               }
             }
@@ -2050,19 +2050,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; nouvelles questions non incluses"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld questions à réviser; nouvelles questions non incluses"
+                  "value" : "%lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; nouvelles questions non incluses"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -2074,19 +2074,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; nouvelles questions non incluses"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld questions à réviser; nouvelles questions non incluses"
+                  "value" : "%lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; nouvelles questions non incluses"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -4642,18 +4642,18 @@
         }
       }
     },
-    "Deletes local progress and preferences, then tries to open local storage again" : {
+    "Deletes saved progress and app preferences, but not Morse settings, then tries to open local storage again" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprime la progression et les préférences locales, puis tente de rouvrir le stockage local"
+            "value" : "Supprime la progression enregistrée et les préférences de l’application, sauf les réglages Morse, puis tente de rouvrir le stockage local"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprime la progression et les préférences locales, puis tente de rouvrir le stockage local"
+            "value" : "Supprime la progression enregistrée et les préférences de l’application, sauf les réglages Morse, puis tente de rouvrir le stockage local"
           }
         }
       }
@@ -5088,18 +5088,18 @@
         }
       }
     },
-    "Due review includes only questions you have answered before. Progress is saved on this device after each answer." : {
+    "Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser comprennent seulement les questions auxquelles vous avez déjà répondu. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés. La progression est enregistrée sur cet appareil après chaque réponse."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser comprennent seulement les questions auxquelles vous avez déjà répondu. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés. La progression est enregistrée sur cet appareil après chaque réponse."
           }
         }
       }
@@ -8166,18 +8166,18 @@
         }
       }
     },
-    "No questions are due for review yet. Due review includes only questions you have answered before." : {
+    "No questions are due for review yet. Due review includes only questions with saved progress from practice or mock exams." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions auxquelles vous avez déjà répondu."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions auxquelles vous avez déjà répondu."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser comprennent seulement les questions qui ont une progression enregistrée dans les exercices ou les examens simulés."
           }
         }
       }
@@ -9714,18 +9714,18 @@
         }
       }
     },
-    "You can still reset all local data to clear damaged progress files. Bundled questions are not deleted." : {
+    "You can reset saved progress and app preferences to clear damaged progress files. Morse settings and bundled questions are not deleted." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez quand même réinitialiser toutes les données locales pour supprimer les fichiers de progression endommagés. Les questions intégrées ne sont pas supprimées."
+            "value" : "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous pouvez quand même réinitialiser toutes les données locales pour supprimer les fichiers de progression endommagés. Les questions intégrées ne sont pas supprimées."
+            "value" : "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés."
           }
         }
       }
@@ -10646,7 +10646,7 @@
         }
       }
     },
-    "Start due review. %lld questions due for review; new questions not included" : {
+    "Start due review. %lld questions due for review from your saved progress" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -10654,13 +10654,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Start due review. %lld question due for review; new questions not included"
+                  "value" : "Start due review. %lld question due for review from your saved progress"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Start due review. %lld questions due for review; new questions not included"
+                  "value" : "Start due review. %lld questions due for review from your saved progress"
                 }
               }
             }
@@ -10672,19 +10672,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld questions à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -10696,19 +10696,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld questions à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; nouvelles questions non incluses"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               }
             }

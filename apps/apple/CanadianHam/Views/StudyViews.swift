@@ -234,8 +234,8 @@ struct PracticeHubView: View {
                     )
                     practiceButton(
                         "Due review",
-                        detail: String(localized: "\(due) questions due for review; new questions not included"),
-                        accessibilityLabel: String(localized: "Start due review. \(due) questions due for review; new questions not included"),
+                        detail: String(localized: "\(due) questions due for review from your saved progress"),
+                        accessibilityLabel: String(localized: "Start due review. \(due) questions due for review from your saved progress"),
                         systemImage: "calendar.badge.clock",
                         scope: .due
                     )
@@ -511,7 +511,7 @@ struct PracticeSessionView: View {
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .accessibilityIdentifier("practice-session-tally")
                 .accessibilityHidden(true)
-            Text("Due review includes only questions you have answered before. Progress is saved on this device after each answer.")
+            Text("Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer.")
                 .font(DesignTokens.FontScale.caption)
                 .foregroundStyle(DesignTokens.Colors.inkMuted)
                 .accessibilityIdentifier("practice-category-summary")
@@ -565,13 +565,13 @@ struct PracticeSessionView: View {
     private var headerAccessibilityLabel: Text {
         var label = scopeTitleAttributed
         label += AttributedString(". \(sessionProgressText). ")
-        label += AttributedString(String(localized: "Due review includes only questions you have answered before. Progress is saved on this device after each answer."))
+        label += AttributedString(String(localized: "Due review includes only questions with saved progress from practice or mock exams. Progress is saved on this device after each answer."))
         return Text(label) // l10n: localized
     }
 
     private var emptyMessage: String {
         switch scope {
-        case .due: String(localized: "No questions are due for review yet. Due review includes only questions you have answered before.")
+        case .due: String(localized: "No questions are due for review yet. Due review includes only questions with saved progress from practice or mock exams.")
         case .weak: String(localized: "No weak subsections are available yet. Complete practice or a mock exam first.")
         default: String(localized: "No bundled questions match this selection.")
         }

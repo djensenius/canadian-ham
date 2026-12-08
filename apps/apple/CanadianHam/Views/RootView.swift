@@ -1094,7 +1094,7 @@ private struct StoreRecoveryView: View {
                 .font(DesignTokens.FontScale.body)
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("You can still reset all local data to clear damaged progress files. Bundled questions are not deleted.")
+            Text("You can reset saved progress and app preferences to clear damaged progress files. Morse settings and bundled questions are not deleted.")
                 .font(DesignTokens.FontScale.body)
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .fixedSize(horizontal: false, vertical: true)
@@ -1112,7 +1112,7 @@ private struct StoreRecoveryView: View {
                     .overlay(Capsule().strokeBorder(DesignTokens.Colors.ink, lineWidth: 1))
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Deletes local progress and preferences, then tries to open local storage again")
+            .accessibilityHint("Deletes saved progress and app preferences, but not Morse settings, then tries to open local storage again")
         }
         .padding(DesignTokens.Spacing.xl)
         .frame(maxWidth: 720, alignment: .leading)
