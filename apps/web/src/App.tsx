@@ -35,7 +35,7 @@ import {
 } from "./data/bank";
 import { explanationForQuestion, mainExplanationText, parseChoiceNotes, type Explanation } from "./data/explanations";
 import { hintForQuestion, type QuestionHint } from "./data/hints";
-import { lessonNeighbors, lessonsById, lessonsByModuleId, modules, modulesById, type LessonMeta } from "./data/lessons";
+import { lessonNeighbors, lessonsById, lessonsByModuleId, modules, modulesById, resolveLessonSectionAnchor, type LessonMeta } from "./data/lessons";
 import { buildLessonQuizItems, lessonQuizRoundProgress, lessonQuizzesById, type ConceptCheck, type LessonQuiz, type LessonQuizItem } from "./data/quizzes";
 import { ReferenceSheetTool } from "./components/ReferenceSheetTool";
 import {
@@ -447,7 +447,7 @@ function AppContent({
   const routeSegments = hashSegments(locationHash);
   const currentModuleId = route === "module" || route === "lesson" ? routeSegments[1] : undefined;
   const currentLessonId = route === "lesson" ? routeSegments[2] : undefined;
-  const currentLessonAnchor = route === "lesson" ? routeSegments[3] : undefined;
+  const currentLessonAnchor = route === "lesson" ? resolveLessonSectionAnchor(currentLessonId, routeSegments[3]) : undefined;
 
   function updateRouteForHash(nextHash: string): void {
     setLocationHash(nextHash);

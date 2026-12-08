@@ -62,6 +62,20 @@ export const modulesById = new Map(modules.map((module) => [module.id, module]))
 export const lessonsById = new Map(lessons.map((lesson) => [lesson.id, lesson]));
 export const lessonsByModuleId = new Map(modules.map((module) => [module.id, module.lessonIds.map((lessonId) => lessonsById.get(lessonId)).filter(isLesson)]));
 
+// Section anchors renamed after lesson revisions. Old #/learn/<module>/<lesson>/<anchor> links
+// (bookmarks, history) focus the renamed heading instead of silently losing the section.
+// Each target must remain a current heading anchor; data/lessons.test.ts checks this.
+export const legacyLessonSectionAnchors: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "L-001-04": {
+    "reference-facts-automatic-signals-still-need-clean-control": "reference-facts-repeaters-and-signal-quality",
+  },
+};
+
+export function resolveLessonSectionAnchor(lessonId: string | undefined, anchor: string | undefined): string | undefined {
+  if (lessonId === undefined || anchor === undefined) return anchor;
+  return legacyLessonSectionAnchors[lessonId]?.[anchor] ?? anchor;
+}
+
 export function orderedLessons(): readonly LessonMeta[] {
   return modules.flatMap((module) => lessonsByModuleId.get(module.id) ?? []);
 }

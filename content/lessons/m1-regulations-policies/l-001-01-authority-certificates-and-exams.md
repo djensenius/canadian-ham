@@ -42,7 +42,7 @@ By the end of this lesson, you can:
 
 ## Reference facts: Authority comes from named sources
 
-The Radiocommunication Act is the starting point. It gives the power to make the Regulations and, separately, the power to issue technical standards such as RBR-4. Picture one trunk with two branches, not a chain in which each document creates the next.
+The rules come in layers, from the top down. The Radiocommunication Act sets the legal powers and penalties. The Radiocommunication Regulations, made under the Act, define the amateur service and require you to follow ISED's operating standards. RBR-4 is the standard that gives those technical operating rules. Your certificate and call sign apply this framework to you and your station. These are layers of authority, not steps in a ladder of qualifications.
 
 | Source | Rule | Why |
 |---|---|---|

@@ -3613,6 +3613,81 @@ describe("M1 lesson quiz rounds", { timeout: appFlowTestTimeoutMs }, () => {
     assert.ok(within(getLessonQuizSection()).getByText("Answers with help: 1."));
   });
 
+  it("focuses the renamed L-001-04 section when an old section link is opened", async () => {
+    window.location.hash = "#/learn/M1/L-001-04/reference-facts-automatic-signals-still-need-clean-control";
+    render(<App store={createStore("m1-legacy-anchor")} now={() => fixedNow} />);
+    await screen.findByRole("heading", { name: "QZ-L-001-04-A" });
+    await waitFor(() => assert.equal(document.activeElement?.id, "reference-facts-repeaters-and-signal-quality"));
+    assert.equal(document.activeElement?.textContent, "Reference facts: Repeaters and signal quality");
+  });
+
+  it("walks QZ-L-001-02 across its split authority and service-scope rounds, resumes mid-round and submits once", async () => {
+    window.location.hash = "#/learn/M1/L-001-02";
+    const store = createStore("m1-l00102-rounds");
+    const quiz = lessonQuizzesById.get("QZ-L-001-02-A")!;
+    assert.deepEqual(quiz.rounds!.slice(0, 2).map((round) => [round.sectionAnchor, round.officialQuestionIds.map((id) => id.slice(0, 9))]), [
+      ["reference-facts-both-sides-need-authority", Array(6).fill("B-001-005")],
+      ["reference-facts-amateur-permission-covers-only-the-amateur-service", Array(6).fill("B-001-006")],
+    ]);
+    render(<App store={store} now={() => fixedNow} />);
+    await screen.findByRole("heading", { name: quiz.id });
+    let section = getLessonQuizSection();
+    const firstHeading = within(section).getByRole("heading", { name: /^Round 1 of \d+: / });
+    const roundCount = Number(/^Round 1 of (\d+):/u.exec(firstHeading.textContent ?? "")![1]);
+    assert.ok(roundCount === quiz.rounds!.length || roundCount === quiz.rounds!.length + 1, `unexpected round count ${roundCount}`);
+    const seen: string[] = [];
+    for (const [roundIndex, round] of quiz.rounds!.entries()) {
+      for (let position = 0; position < round.officialQuestionIds.length; position++) {
+        assert.ok(within(section).getByRole("heading", { name: t("en", "lessonQuizRound", roundIndex + 1, roundCount, round.title.en) }));
+        assert.ok(within(section).getByText(t("en", "questionProgress", position + 1, round.officialQuestionIds.length)));
+        const id = currentPracticeQuestionId();
+        assert.ok(round.officialQuestionIds.includes(id), `${id} belongs to round ${roundIndex + 1}`);
+        seen.push(id);
+        fireEvent.click(correctAnswerChoiceForCurrentQuestion());
+        if (roundIndex === 1 && position === 2) {
+          await setAppHash("#/learn/M1/L-001-01");
+          await screen.findByRole("heading", { name: "QZ-L-001-01-A" });
+          await setAppHash("#/learn/M1/L-001-02");
+          await screen.findByRole("heading", { name: quiz.id });
+          section = getLessonQuizSection();
+          assert.equal(currentPracticeQuestionId(), id, "The split service-scope round resumes at the same question");
+          assert.ok(within(section).getByRole("heading", { name: t("en", "lessonQuizRound", 2, roundCount, round.title.en) }));
+        }
+        if (position + 1 < round.officialQuestionIds.length || roundIndex + 1 < roundCount) {
+          fireEvent.click(within(section).getByRole("button", { name: "Next" }));
+        }
+      }
+      if (roundIndex + 1 < roundCount) {
+        const checkpoint = within(section).getByRole("heading", { name: t("en", "lessonQuizRoundCheckpoint", roundIndex + 1, roundCount) });
+        assert.equal(document.activeElement, checkpoint);
+        assert.ok(within(section).getByText(t("en", "lessonQuizRoundScore", round.officialQuestionIds.length, round.officialQuestionIds.length, round.officialQuestionIds.length)));
+        assert.equal((await store.getLessonQuizAttempts()).length, 0, "A checkpoint is not a submitted attempt");
+        fireEvent.click(within(section).getByRole("button", { name: "Continue to next round" }));
+        assert.equal(document.activeElement, within(section).getByRole("heading", { name: /^Round/ }));
+      }
+    }
+    assert.deepEqual(new Set(seen), new Set(quiz.officialQuestionIds));
+    const reviewIds: string[] = [];
+    if (roundCount > quiz.rounds!.length) {
+      for (;;) {
+        assert.ok(within(section).getByRole("heading", { name: t("en", "lessonQuizRound", roundCount, roundCount, "Review") }));
+        reviewIds.push(currentPracticeQuestionId());
+        fireEvent.click(correctAnswerChoiceForCurrentQuestion());
+        const next = within(section).getByRole("button", { name: "Next" }) as HTMLButtonElement;
+        if (next.disabled) break;
+        fireEvent.click(next);
+      }
+    }
+    fireEvent.click(within(section).getByRole("button", { name: "Submit lesson quiz" }));
+    await waitFor(async () => assert.equal((await store.getLessonQuizAttempts()).length, 1));
+    const attempt = (await store.getLessonQuizAttempts())[0]!;
+    const total = quiz.officialQuestionIds.length + reviewIds.length;
+    assert.equal(attempt.correct, total);
+    assert.equal(attempt.total, total);
+    assert.deepEqual(new Set(attempt.officialQuestionIds), new Set(quiz.officialQuestionIds));
+    assert.deepEqual(attempt.reviewQuestionIds, [...reviewIds].sort());
+  });
+
   for (const language of ["en", "fr"] as const) {
     for (const theme of ["light", "dark"] as const) {
       it(`has accessible localized round headers, unanswered boundaries and checkpoints in ${language} ${theme}`, async () => {
