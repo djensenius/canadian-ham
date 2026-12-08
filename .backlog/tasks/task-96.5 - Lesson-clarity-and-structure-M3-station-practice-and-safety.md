@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T04:05:43Z'
+updated_date: '2026-12-08T04:23:39Z'
 labels:
   - content
 dependencies: []
@@ -53,4 +53,6 @@ Review fixes (commit 1d6c2e0b): P1 L-003-08 grounding paragraph now separates el
 Correction: the review-fix content commit is f7fee3aa6c55fbfc3d92f16d15da2f21b0cae21d (not 1d6c2e0b as written in the previous note).
 
 Re-review P2 fix (commit 8b8bb3febb6f4897ef419e562956aee81f76c88d): L-003-05 line 184 no longer says the rules limit bandwidth 'not FM as such'. It now explains that bands can also restrict emission types: RBR-4 Schedule I condition C21 limits the 60 m channels to 2K80J3E telephony, 2K80J2D data, 60H0J2B RTTY and 150HA1A CW, so FM is not allowed there at any width. It also says to check both bandwidth and emission restrictions, without implying a universal FM ban below 28 MHz. Verified the other notes on bands below 28 MHz (5.67A, 5.80A, 5.142, C6) restrict power or interference, not emission type. QZ-L-003-05-A C3 prose is unchanged: it concerns 80 m, where only the 6 kHz bandwidth limit applies. Source: https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/regulations-reference-rbr/rbr-4-standards-operation-radio-stations-amateur-radio-service#sA. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. Figure plan is still blocked; AC#3 (French) is still unchecked by design. Task stays In Progress.
+
+Copilot PR #1284 finding (thread PRRT_kwDOUxZq_M7BAFHf) fixed in commit ad9028d1fbfd47b05c76039afca7c73549df486f. L-003-01 line 55 now says an SWR meter reports the match at the point where it is inserted. In this chain it sits before the tuner, so it shows the load the tuner presents to the transmitter. A 1:1 reading there does not prove the antenna is matched to its feedline, because high SWR can remain between the tuner and the antenna (see L-006-02). The summary bullet now says the meter measures the match where it is inserted. Checks all passed on the first run: coverage; check-quizzes 92 (M3 24); explanations 984/984; originality 0 issues; node --test 172/172; typecheck, check:schemas, check:hints, check:links, check:figures, import:check and pnpm test (250+23+127+283) all exit 0; content-swift swift test 27 tests, 0 failures; git diff --check clean. Figure plan is still blocked; AC#3 is still unchecked; task stays In Progress.
 <!-- SECTION:NOTES:END -->
