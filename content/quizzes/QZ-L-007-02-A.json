@@ -16,171 +16,171 @@
       "id": "QZ-L-007-02-A-C1",
       "prompt": {
         "en": "The LUF rises from 4 MHz to 7 MHz while the path MUF stays near 18 MHz. How do plans at 5.3 MHz and 14.2 MHz compare now?",
-        "fr": null
+        "fr": "La fréquence minimale utilisable (LUF) passe de 4 MHz à 7 MHz, tandis que la FMU du trajet reste près de 18 MHz. Comment se comparent maintenant des plans à 5,3 MHz et à 14,2 MHz?"
       },
       "choices": [
         {
           "text": {
             "en": "Both plans improve because raising the lower edge indicates stronger support throughout HF.",
-            "fr": null
+            "fr": "Les deux plans s’améliorent, car la hausse de la limite inférieure indique un meilleur soutien dans toute la gamme HF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A higher lower edge excludes more low-frequency choices. It is not evidence that the whole HF range has improved.",
-            "fr": null
+            "fr": "Une limite inférieure plus élevée exclut davantage de fréquences basses. Elle ne prouve pas que toute la gamme HF s’est améliorée."
           }
         },
         {
           "text": {
             "en": "5.3 MHz moves below the usable window; 14.2 MHz stays inside it.",
-            "fr": null
+            "fr": "5,3 MHz passe sous la fenêtre utilisable; 14,2 MHz y reste."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The changed window runs from 7 to 18 MHz. Only the higher example remains inside.",
-            "fr": null
+            "fr": "La nouvelle fenêtre va de 7 à 18 MHz. Seul l’exemple le plus élevé y reste."
           }
         },
         {
           "text": {
             "en": "14.2 MHz is the riskier choice because absorption should be greater at the higher frequency.",
-            "fr": null
+            "fr": "14,2 MHz est le choix le plus risqué, car l’absorption devrait être plus forte à la fréquence plus élevée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That reverses the lower-HF absorption trend. In the stated forecast, 14.2 MHz remains inside the usable window.",
-            "fr": null
+            "fr": "Cela inverse la tendance de l’absorption dans le bas de la gamme HF. Selon la prévision donnée, 14,2 MHz reste dans la fenêtre utilisable."
           }
         },
         {
           "text": {
             "en": "Prefer the 18 MHz boundary for both plans because the upper limit is also the best working point.",
-            "fr": null
+            "fr": "Privilégiez la limite de 18 MHz pour les deux plans, car la limite supérieure est aussi le meilleur point de fonctionnement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The upper limit is a boundary, not a required working point. Planning should allow margin and consider the whole usable window.",
-            "fr": null
+            "fr": "La limite supérieure est une borne, pas un point de fonctionnement obligatoire. La planification doit prévoir une marge et tenir compte de toute la fenêtre utilisable."
           }
         }
       ],
       "explanation": {
         "en": "Recheck both edges of a forecast when conditions change; a fixed MUF does not mean every earlier choice remains useful.",
-        "fr": null
+        "fr": "Revérifiez les deux limites d’une prévision quand les conditions changent; une FMU stable ne signifie pas que chaque choix antérieur reste utile."
       }
     },
     {
       "id": "QZ-L-007-02-A-C2",
       "prompt": {
         "en": "A forecast gives MUF 11.4 MHz and LUF 10.5 MHz. A learner applies 85 % and proposes 9.69 MHz. How should that proposal be judged?",
-        "fr": null
+        "fr": "Une prévision donne une FMU de 11,4 MHz et une fréquence minimale utilisable (LUF) de 10,5 MHz. Un apprenant applique 85 % et propose 9,69 MHz. Comment faut-il juger cette proposition?"
       },
       "choices": [
         {
           "text": {
             "en": "It is suitable on the strength of the correct planning-factor calculation.",
-            "fr": null
+            "fr": "Elle convient, puisque le calcul du facteur de planification est correct."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The multiplication is correct, but the result is below the forecast lower edge. Both boundaries still need checking.",
-            "fr": null
+            "fr": "La multiplication est correcte, mais le résultat est sous la limite inférieure prévue. Il faut quand même vérifier les deux limites."
           }
         },
         {
           "text": {
             "en": "It is above the MUF because 85 % raises the starting frequency.",
-            "fr": null
+            "fr": "Elle dépasse la FMU, car 85 % fait augmenter la fréquence de départ."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Multiplying by 0.85 lowers the value. The problem is the lower, not upper, boundary.",
-            "fr": null
+            "fr": "Multiplier par 0,85 diminue la valeur. Le problème concerne la limite inférieure, pas la limite supérieure."
           }
         },
         {
           "text": {
             "en": "It fails the LUF check; the usual planning factor cannot replace checking the whole window.",
-            "fr": null
+            "fr": "Elle échoue à la vérification de la LUF; le facteur de planification habituel ne remplace pas la vérification de toute la fenêtre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "9.69 MHz is below 10.5 MHz. A practical factor does not guarantee a usable choice in a narrow window.",
-            "fr": null
+            "fr": "9,69 MHz est inférieur à 10,5 MHz. Un facteur pratique ne garantit pas un choix utilisable dans une fenêtre étroite."
           }
         },
         {
           "text": {
             "en": "Prefer it to 10.8 MHz because the lower choice should suffer less absorption.",
-            "fr": null
+            "fr": "Préférez-la à 10,8 MHz, car la fréquence plus basse devrait subir moins d’absorption."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Lower HF can suffer greater absorption. The forecast excludes 9.69 MHz, while 10.8 MHz lies inside the window.",
-            "fr": null
+            "fr": "Le bas de la gamme HF peut subir une absorption plus forte. La prévision exclut 9,69 MHz, alors que 10,8 MHz se trouve dans la fenêtre."
           }
         }
       ],
       "explanation": {
         "en": "A useful planning shortcut still has conditions. Check its output against the complete path forecast.",
-        "fr": null
+        "fr": "Un raccourci de planification utile comporte quand même des conditions. Comparez son résultat à la prévision complète pour le trajet."
       }
     },
     {
       "id": "QZ-L-007-02-A-C3",
       "prompt": {
         "en": "A forecast supports an oblique long-distance path at a frequency above the local vertical critical frequency. Does that alone support a near-vertical regional path at the same frequency?",
-        "fr": null
+        "fr": "Une prévision appuie un trajet oblique à longue distance sur une fréquence supérieure à la fréquence critique verticale locale. Cela suffit-il à appuyer un trajet régional à incidence quasi verticale sur la même fréquence?"
       },
       "choices": [
         {
           "text": {
             "en": "Yes, using the oblique forecast as a common frequency limit for the whole region.",
-            "fr": null
+            "fr": "Oui, en utilisant la prévision oblique comme limite de fréquence commune pour toute la région."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A slant path and a near-vertical path have different geometry. A frequency returned obliquely may pass through on the near-vertical route.",
-            "fr": null
+            "fr": "Un trajet oblique et un trajet quasi vertical n’ont pas la même géométrie. Une fréquence renvoyée sur un trajet oblique peut traverser l’ionosphère sur le trajet quasi vertical."
           }
         },
         {
           "text": {
             "en": "Yes, if transmitter power is raised until it changes the critical frequency.",
-            "fr": null
+            "fr": "Oui, si la puissance de l’émetteur est augmentée jusqu’à modifier la fréquence critique."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Ordinary transmitter power does not set the ionospheric critical frequency.",
-            "fr": null
+            "fr": "La puissance d’un émetteur ordinaire ne détermine pas la fréquence critique de l’ionosphère."
           }
         },
         {
           "text": {
             "en": "Yes, because a high-angle path should require less bending than the oblique path.",
-            "fr": null
+            "fr": "Oui, car un trajet à angle élevé devrait exiger moins de courbure que le trajet oblique."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The nearly vertical path needs a greater bend to return to the nearby region. The oblique forecast cannot simply be reused.",
-            "fr": null
+            "fr": "Le trajet presque vertical exige une courbure plus forte pour revenir vers la région voisine. On ne peut pas simplement réutiliser la prévision oblique."
           }
         },
         {
           "text": {
             "en": "No; the near-vertical path has a different geometry, so plan it below the critical frequency.",
-            "fr": null
+            "fr": "Non; le trajet quasi vertical a une géométrie différente, donc il faut le planifier sous la fréquence critique."
           },
           "isCorrect": true,
           "feedback": {
             "en": "An oblique path MUF cannot be applied unchanged to NVIS. Steep paths can return only slightly above the critical frequency, so planning below it is the dependable choice.",
-            "fr": null
+            "fr": "On ne peut pas appliquer telle quelle la FMU d’un trajet oblique à la propagation NVIS. Les trajets à angle élevé ne peuvent revenir que légèrement au-dessus de la fréquence critique; planifier sous celle-ci est donc le choix fiable."
           }
         }
       ],
       "explanation": {
         "en": "A path-specific forecast is not a blanket approval for every route and launch angle through the region.",
-        "fr": null
+        "fr": "Une prévision propre à un trajet n’approuve pas d’emblée tous les parcours et tous les angles de rayonnement dans la région."
       }
     }
   ]
