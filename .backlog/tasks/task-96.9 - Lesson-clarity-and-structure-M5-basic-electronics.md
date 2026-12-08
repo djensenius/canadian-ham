@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T14:46:12Z'
+updated_date: '2026-12-08T14:52:02Z'
 labels:
   - content
 dependencies: []
@@ -58,4 +58,6 @@ Re-review low fix commit be51ebdc5548478bc9e5d9ad32f869ea7b8e9d17: L-005-03 dumm
 Review fix (commit 7b05283b611adfcfac1a18f63f8e988f3cce97bf): restored L-005-01 headings 'Faded practice/Check your work: finish a label power check' (8.0 V x 2 200 mA = 17.6 W) as a signposted optional lesson 2 preview so legacy #faded-practice-finish-a-label-power-check and #check-your-work-finish-a-label-power-check links resolve; no web alias added, avoiding conflict with TASK-96.1's unmerged alias code. New MarkdownContent.test.tsx test pins both anchors (failed against prior lesson text, passes now). L-005-02 now says the Basic limit applies to final-stage DC input when expressed as DC input, noting SSB PEP and non-SSB carrier-power alternatives (docs/exam-facts.md, RBR-4 s.10). Checks: web MarkdownContent 40/40; content-tools focused 172/172; originality 0 issues; coverage 100/100; check-quizzes 521 refs/92 checks; check:hints/links/figures/schemas pass; typecheck pass; pnpm test pass (250, 23, 127, 284; 0 fail); import:check pass; content-swift 27 tests 0 failures. Figure plan and Ohm's-law audits still not run (blocked); task stays In Progress.
 
 Owner decision: translate missing French original lesson quiz fields. M5 figure run: 8/9 passed; testModule5LessonFiguresLightPart4 timed out with accessibilityAudit Code=-56 after 236.981s; isolated quiet rerun passed in 226.017s. Peak loads 122.99/58.63/47.38 and 101.06/47.40/27.86. Cause unproven; linked to #1257. Details and artifact locations in #1286. Outstanding: text-equivalent figure audit and L-005-04 Try-it audit.
+
+French concept checks commit e295c2eb4e7ed6bff043a0221730a8ea2fce133a: translated all 170 null FR fields (17 checks: prompt, 4 choices, 4 feedback, explanation) in QZ-L-005-01..06-A per docs/french-style.md and official ISED French terms (exactitude, fidélité de mesure (précision), résolution, condensateur de filtrage, unités S, CC); IDs/answers/EN unchanged. CanadianHamExamToolsUITests French concept-option light/dark tests now assert real French prompt, choice A, feedback and explanation (audits, handlers, method names unchanged); LocalizationCatalogTests fallback fixture untouched. Checks (first run, no failures): check-quizzes 37 files/521 refs/92 checks; originality --all 0 issues/0 stale; coverage 100/100; check-quizzes+faded-practice tests 84/84; content-tools 250/250; web 284/284; check:schemas 61/61; typecheck, import:check, check:hints exit 0; test guard passed; swiftc -parse OK. Not run (coordinator Apple lane): the two French UI tests, content-swift swift test.
 <!-- SECTION:NOTES:END -->
