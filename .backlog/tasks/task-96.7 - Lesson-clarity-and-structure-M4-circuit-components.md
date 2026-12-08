@@ -1,9 +1,11 @@
 ---
 id: TASK-96.7
 title: 'Lesson clarity and structure: M4 circuit components'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-08T02:40:28Z'
+updated_date: '2026-12-08T03:54:25Z'
 labels:
   - content
 dependencies: []
