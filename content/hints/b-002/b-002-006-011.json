@@ -16,5 +16,5 @@
   },
   "referenceSheetSection": null,
   "licenseClass": "original",
-  "singleLevelReason": "Report-scale recall: saying that each digit of a voice report is read on its own scale eliminates an option that reads the digits as one decibel figure; topic pointer and lesson link only."
+  "singleLevelReason": "Report-scale recall: saying the digits are read separately on their own scales rules out the decibel option, and giving where 1 falls on each scale identifies the answer; topic pointer and lesson link only."
 }

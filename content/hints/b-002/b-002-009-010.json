@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "A UTC-minus zone is behind UTC by the stated number of hours.",
-      "fr": "Un fuseau UTC moins est en retard sur l’UTC du nombre d’heures indiqué."
+      "en": "Review how to convert a time given in UTC to local time.",
+      "fr": "Revoyez comment convertir en heure locale une heure donnée en UTC."
     },
     {
       "level": 2,
-      "en": "Subtract the offset from the scheduled UTC time, then check whether the result changes the local date.",
-      "fr": "Soustrayez le décalage de l’heure UTC prévue, puis vérifiez si le résultat change la date locale."
+      "en": "A zone label such as UTC minus N or UTC plus N gives the gap between local clocks and UTC. Work out from the label whether local time is earlier or later than UTC, apply the gap, and check whether the date changes.",
+      "fr": "Une désignation de fuseau comme « UTC moins N » ou « UTC plus N » donne l’écart entre l’heure locale et l’UTC. Déterminez à partir de la désignation si l’heure locale est en avance ou en retard sur l’UTC, appliquez l’écart, puis vérifiez si la date change."
     }
   ],
   "lessonLink": {

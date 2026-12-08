@@ -16,5 +16,5 @@
   },
   "referenceSheetSection": null,
   "licenseClass": "original",
-  "singleLevelReason": "Report-scale recall: saying what each digit of a voice report measures eliminates options that omit a part or describe tone; topic pointer and lesson link only."
+  "singleLevelReason": "Report-scale recall: saying what the second digit measures rules out the tone and readability-only options, and giving its scale steps separates the remaining strength descriptions; topic pointer and lesson link only."
 }
