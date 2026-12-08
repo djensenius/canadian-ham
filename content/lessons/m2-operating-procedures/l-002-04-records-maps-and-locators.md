@@ -23,9 +23,9 @@ status: draft
 ---
 # Records, maps, and locators
 
-Two operators can log the same contact under different local dates. One may be finishing an evening while the other has started a new day. A shared time standard and clear location notes let them match the contact later.
+Two operators can log the same contact under different local dates. For one it is still evening; for the other, a new day has already started. A shared time standard and clear location notes let them match the contact later.
 
-Maps answer another operating question: where should a directional antenna point? Records and maps turn a brief exchange into information you can use again.
+Maps answer a different operating question: which way should a directional antenna point? Together, records and maps turn a brief exchange into information you can use again.
 
 ## Learning objectives
 
@@ -39,11 +39,17 @@ By the end of this lesson, you can:
 
 ## Make a contact easy to match
 
-A QSL card confirms that two amateur stations completed a contact. Entries in web-based logging systems can provide a confirming role too. Matching details let the operators distinguish that contact from another one on the same band.
+A QSL card is a card that two amateur stations exchange to confirm that they completed a contact. Matching entries in web-based logging systems can confirm a contact too. Either way, the details on both sides must match, so the contact can be told apart from others on the same band.
 
-Canadian amateur station logs are optional, not a regulatory requirement. They are still useful for awards, memories, matching confirmations, and checking later interference enquiries.
+In Canada, keeping a station log is optional; it is not a regulatory requirement. A log is still useful for awards, memories, matching confirmations, and answering later questions about interference.
 
-Record enough information to identify what happened: UTC date and time, the other call sign, band or frequency, mode, signal report, location, and useful station notes. A power or antenna change can matter when you compare results later.
+Record enough to identify what happened:
+
+- UTC date and time;
+- the other station's call sign;
+- band or frequency, and mode;
+- the signal report and location exchanged; and
+- useful station notes, such as a power or antenna change, which can matter when you compare results later.
 
 ### In the real world: a log narrows an interference enquiry
 
@@ -53,17 +59,24 @@ That record gives the investigation a starting point. It does not prove that you
 
 ## Use a compact location label
 
-A Maidenhead locator divides geography into labelled areas, often called grid squares. Its four- or six-character code gives operators a compact, shared way to describe location. VHF contests use these labels to exchange locations quickly.
+The Maidenhead locator system divides the world into labelled areas, often called grid squares. Each area has a four- or six-character code; the longer code names a smaller area inside the larger one. The code gives operators a compact, shared way to describe where a station is.
 
-A locator identifies a geographic area; it is not a signal report or a compass bearing. It gives contest and weak-signal operators location information that is quick to send. At VHF and UHF, location matters because terrain and line-of-sight paths can change over short distances.
+VHF contests use these codes to exchange locations quickly, and weak-signal operators use them too. At VHF and UHF, location matters because terrain and line-of-sight paths can change over short distances.
+
+A locator identifies an area on the map. It is not a signal report, and it is not a compass bearing; you still need a map to turn a location into an antenna direction.
 
 ## Take bearings from your own station
 
-An azimuthal map is drawn around a chosen centre. When your station is that centre, lines radiating outward show bearings from you to other places. A map centred elsewhere does not give your station's bearings directly.
+A bearing is a compass direction measured clockwise from north, from 0 to 360 degrees. An azimuthal map is drawn around a chosen centre. When your station is that centre, a straight line from the centre to any place shows your bearing to it. A map centred somewhere else gives bearings from that other place, not from your station.
 
-For a distant contact, the shorter great-circle route is called short path. Long path goes the other way around the globe. Its initial heading is the reciprocal: 180 degrees away from the short-path heading.
+On a globe, the shortest route between two places follows a great circle: a circle around the globe whose centre is the centre of Earth. Radio signals between distant stations tend to follow that circle, and it can be travelled in either direction:
 
-If short path gives poor reception, try the opposite direction. Propagation may favour that longer route at the time. The map gives a direction to try, not a promise that either path will work.
+- Short path is the shorter way around the great circle.
+- Long path is the longer way around the same circle, starting off in the opposite direction.
+
+So the long-path heading is the reciprocal of the short-path heading: 180 degrees away from it.
+
+If short path gives poor reception, try the long-path heading. Propagation may favour that longer route at the time. The map gives a direction to try, not a promise that either path will work.
 
 ### Worked example: aim the other way
 
@@ -108,11 +121,15 @@ Text equivalent:
 
 ## Keep one clock for the contact
 
-UTC means Coordinated Universal Time. Amateur schedules, logs, and contact confirmations use it to describe the same moment across time zones. The reference meridian runs through Greenwich in the United Kingdom.
+UTC means Coordinated Universal Time. Amateur schedules, logs, and contact confirmations use it so that everyone describes the same moment the same way, whatever their time zone. UTC is measured from the reference meridian through Greenwich in the United Kingdom.
 
-A zone described as UTC minus an offset is behind UTC. Subtract that offset to find local time from UTC. If the subtraction crosses midnight, the local date is the previous day. Keep the UTC date attached to UTC time in the log, even when you also write a local-time reminder.
+Canadian time zones are behind UTC, so they are described as UTC minus an offset. To convert from UTC to local time:
 
-Use the offset that applies on the contact date, including any seasonal clock change. The examples below give an offset explicitly; they are not year-round rules for a named Canadian city.
+1. Find the offset that applies on that date, including any seasonal clock change.
+2. Subtract the offset from the UTC time.
+3. If the result goes back past midnight, the local date is the previous day.
+
+In the log, keep the UTC date with the UTC time, even when you also write a local-time reminder. The examples below state their offsets; they are not year-round rules for a named Canadian city.
 
 ### Worked example: a schedule in local evening time
 
@@ -154,11 +171,11 @@ The local reminder is 2325 on 17 June, or 11:25 PM. Adding 4 hours reaches 0325 
 
 ### Check time and frequency against a standard
 
-Standard time and frequency stations CHU, WWV, and WWVH provide accurate reference signals. Operators can use them to check time or frequency, supporting careful logging and receiver checks.
+CHU, WWV, and WWVH are standard time and frequency stations. They broadcast accurate time signals on precisely controlled frequencies. Operators use them to set station clocks for careful logging and to check a receiver's frequency readout.
 
 ## Try it
 
-Work these out before reading the feedback. Keep dates beside your times.
+Work these out before you reveal each answer. Keep dates beside your times.
 
 1. An event is at 0145 UTC on 20 May. Your stated zone is UTC minus 5 hours. Find the local date and time, including an AM/PM version.
 
