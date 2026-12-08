@@ -7,12 +7,12 @@
     {
       "level": 1,
       "en": "Compare the reported frequency with your operating frequency: work out their ratio.",
-      "fr": "Comparez la fréquence rapportée à votre fréquence d'exploitation : calculez leur rapport."
+      "fr": "Comparez la fréquence rapportée à votre fréquence d'exploitation : calculez leur rapport."
     },
     {
       "level": 2,
-      "en": "Recall what the lesson calls an unwanted output at that many times the operating frequency.",
-      "fr": "Rappelez-vous comment la leçon nomme une sortie indésirable à ce nombre de fois la fréquence d'exploitation."
+      "en": "Check that the ratio is a whole number, then multiply your operating frequency by it to confirm, as in the lesson's worked example.",
+      "fr": "Vérifiez que le rapport est un nombre entier, puis multipliez votre fréquence d'exploitation par ce nombre pour confirmer, comme dans l'exemple de calcul de la leçon."
     }
   ],
   "lessonLink": {

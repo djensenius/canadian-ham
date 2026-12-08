@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Convert each band in the options to its real amateur frequency limits from the band table, not the 300 / λ estimate.",
-      "fr": "Convertissez chaque bande des choix en ses limites de fréquences amateur réelles à partir du tableau des bandes, et non avec l'estimation 300 / λ."
+      "en": "For each choice, work out the frequency its source would produce. Use the band table for real band frequencies, not 300 / λ from the band name.",
+      "fr": "Pour chaque choix, déterminez la fréquence que sa source produirait. Utilisez le tableau des bandes pour les fréquences réelles, et non 300 / λ à partir du nom de la bande."
     },
     {
       "level": 2,
-      "en": "Multiply each band's limits by the harmonic number in its option and check whether 56 MHz falls inside the result.",
-      "fr": "Multipliez les limites de chaque bande par le rang harmonique indiqué dans le choix et vérifiez si 56 MHz se trouve dans la plage obtenue."
+      "en": "Treat every choice the same way: find the frequency range its source would produce in an HF transmitter, multiplying both ends of a band wherever a multiplier is given. Then check which range can include 56 MHz.",
+      "fr": "Traitez chaque choix de la même façon : trouvez la plage de fréquences que sa source produirait dans un émetteur HF, en multipliant les deux extrémités d’une bande lorsqu’un multiplicateur est indiqué. Vérifiez ensuite quelle plage peut inclure 56 MHz."
     }
   ],
   "lessonLink": {
