@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:38Z'
-updated_date: '2026-12-08T04:26:03Z'
+updated_date: '2026-12-08T04:41:31Z'
 labels:
   - content
 dependencies: []
@@ -38,3 +38,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. Run focused content tests, coverage/quiz/originality, pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures, swift test in packages/content-swift; record failures.
 5. Commit; keep In Progress pending figure-plan run.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Readability pass (worker): L-006-01 Z0 defined in plain words, coax/open-wire geometry and mismatch steps split, dielectric/shield paragraph split, balanced-line bullets; L-006-02 loss causes, SWR reading bullets, stop-transmitting-before-handling cautions (warm cable check, faults, Try-it 3), tuner vs feed-point transformer placement and meter-position wording consistent with M3 PR #1284, impedance example restated on 75 ohm line; L-006-03 wavelength defined before formula with unit-cancelling step, polarization split into VHF/UHF, ground wave, HF skywave, end effect and why-length-sets-frequency explained, wavelength-dipole-example figure moved after the 143/f formula, Try-it 4 moved to 24.9 MHz (no figure answer leak), trap behaviour bullets; L-006-04 dBi/dBd bullets, main lobe defined before beamwidth, stacking 3 dB labelled ideal exam model with real-stack caveat, vertical omnidirectional labelled simple model with installation caveat; L-006-05 tree-support example made generic (no compass answer for quiz C1), random-wire counterpoise defined and stop-transmitting caution added (text and Try-it 2), harmonic defined for trap tradeoff, loop feed/polarization reasoning; index intro plain-language. Concept checks: QZ-L-006-01-A-C1 prompt jargon replaced, C1/C4 feedback clarified, C3 correct feedback adds stop-transmitting/cool-down; QZ-L-006-03-A-C2 correct choice reworded. Official EN/FR, IDs, mappings, anchors unchanged; fr null preserved.
+Checks: lesson coverage 100/100; check-quizzes 37 files/521 refs/92 concept checks; originality --all first reported 6 numeric-token findings from added number words (one/half/two/3 dB) in L-006-02/03/04/05; reworded, rerun 0 issues; focused node tests 87/87; pnpm typecheck pass; pnpm test pass (250, 23, 127, 283); check:schemas 61/61; import:check, check:hints (984), check:links, check:figures (39) pass; content-swift swift test 27 XCTest 0 failures; git diff --check clean.
+Safety sources: bank B-003-020-008, B-003-020-009, B-003-019-007 (RF burns); existing L-003-08 and L-008-02 stop-transmitting guidance.
+Blocked: M6 lesson figure audits (CanadianHamLessonFiguresUITests testModule6LessonFiguresLightPart1/Part1NextLesson/Part2/Part2NextLesson/Part3, testModule6LessonFigureDarkSample; plus L-006-03 CanadianHamPracticeUITests reader audits possibly affected) not run: iPhone 17 Pro simulator missing and host load; coordinator to schedule via scripts/run-figure-plan-quiet.sh.
+<!-- SECTION:NOTES:END -->
