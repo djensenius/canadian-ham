@@ -6,15 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the evening-net fading example.",
-      "fr": "Revoyez l’exemple d’évanouissement pendant un réseau du soir."
+      "en": "Review what happens at the receiver when one signal arrives over more than one ionospheric path.",
+      "fr": "Revoyez ce qui se passe au récepteur quand un même signal arrive par plus d’un trajet ionosphérique."
     }
   ],
   "lessonLink": {
     "lessonId": "L-007-02",
-    "sectionAnchor": "in-the-real-world-fading-in-an-evening-net"
+    "sectionAnchor": "absorption-and-fading"
   },
-  "singleLevelReason": "Effect recall: a second hint would identify or eliminate a received-signal change; topic pointer and lesson link only.",
+  "singleLevelReason": "Effect recall: any second hint would describe the change at the receiver and so identify or eliminate an option; topic pointer and lesson link only.",
   "referenceSheetSection": null,
   "licenseClass": "original"
 }
