@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:07Z'
-updated_date: '2026-12-08T05:50:16Z'
+updated_date: '2026-12-08T05:56:57Z'
 labels:
   - web
   - content
@@ -36,3 +36,9 @@ Owner request 2026-12-07 (TASK-96): review original web UI text (apps/web/src/li
 4. Localize the startup Suspense fallback via a small startup-language helper (stored override, else browser locales) and add a localized summary (with lang=en details in French) for import validation errors without changing validator semantics.
 5. Update affected tests and add focused i18n/startup tests; validation deferred until the coordinator says the quiet figure runner has finished.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Writing phase complete (validation NOT run: quiet M1 figure runner active; coordinator will authorize checks). Audited all EN/FR i18n catalogue strings screen by screen (Home/readiness, Learn/modules/lessons/lesson quizzes, Practice, Mock exam/results/timer, Advanced, Reference sheet, Exam day, Morse, Settings/import/reset, About, PWA status, error boundary, startup fallback). Changes: corrected the reference-sheet claim (RIC-1 s.7.2 permits, does not guarantee provision) in referenceSheetNote and aboutReferenceSheetSource, EN/FR, licensing sentence unchanged; EN/FR plural helpers for 0/1/many counts; FR NBSP fixes; Apple-aligned FR terms; Advanced-specific pass-ready readiness copy; localized invalid-import summary with English validator details marked lang=en in French; localized startup loading fallback (startupLanguage.ts); FR zoom percent NBSP; french-style.md plural rule and glossary rows. Legal attribution/footer English fallback and official ISED text untouched. Planned checks: pnpm typecheck; vitest for i18n.test.ts, startupLanguage.test.ts, ReferenceSheetTool.test.tsx, App.test.tsx; pnpm test; pnpm build:web plus URL/CSP audit. Follow-ups (out of scope): Apple Localizable.xcstrings repeats the 'ISED provides/you are given the reference sheet' claim; progressStore import validator messages remain English; morseAudio diagnostics are English inside FR messages; ExplanationPanel sourceIndex fallback label.
+<!-- SECTION:NOTES:END -->
