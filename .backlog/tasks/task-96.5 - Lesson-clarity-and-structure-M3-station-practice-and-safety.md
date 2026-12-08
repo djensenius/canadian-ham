@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:24Z'
-updated_date: '2026-12-08T03:38:12Z'
+updated_date: '2026-12-08T03:49:34Z'
 labels:
   - content
 dependencies: []
@@ -39,3 +39,12 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 5. Run coverage, quiz, originality, focused content tests, typecheck/test/schemas/import/hints/links/figures and macOS swift test; record results.
 6. Commit; leave In Progress pending the figure-plan audit.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Worker 2026 pass committed in ceb38f6d (branch task-96.5-m3-lesson-clarity). Changed: l-003-01..08 lessons and EN concept-check text in QZ-L-003-01/02/03/04/05/08-A (fr stays null per brief; AC#3 FR not addressed by design). index.md unchanged (already clear). No heading renamed; L-003-03 stored-charge callout and L-003-07 series example/practice moved within their lessons; one new ### callout in L-003-05 inside am-envelope-and-sidebands (hint anchor for B-003-011-010/011 kept). No ::figure blocks, alt text or text equivalents changed.
+Fact/safety sources: official bank B-001-016-001..007 (6 kHz 7-25 MHz except 10.1 MHz under 6 kHz; 20 kHz 28-29.7 MHz; 30 kHz 6 m/2 m), B-003-013-009, B-003-012-007/011, B-003-015-001/007, B-003-016/017, B-003-018/019/020/021 keyed answers; ECCC lightning safety overview (canada.ca/en/environment-climate-change/services/lightning/safety/overview.html: disconnect electrical equipment before the storm hits; do not handle electrical equipment during lightning; current follows wires); Health Canada Safety Code 6 wording kept.
+Checks (all first-run pass, no reruns): check-lesson-coverage 100/100; check-quizzes 37 files/92 concept checks; module M3 8 files/24 checks; check-explanations 984; originality --all 0 issues, 0 stale; node --test lesson-faded-practice+try-it-answers+check-hints 87/87; check-quizzes+originality+coverage+quiz-rounds tests 91/91; pnpm typecheck/check:schemas/import:check/check:hints/check:links/check:figures exit 0; pnpm test exit 0 (250+23+127+283 pass); swift test content-swift 27 tests 0 failures.
+Blocked: figure plan (CanadianHamLessonFiguresUITests M3 L-003-01..08 specs, triggered because lesson Markdown with figure directives changed) not run: missing iPhone 17 Pro simulator and host load; coordinator to run via scripts/run-figure-plan-quiet.sh. Task stays In Progress.
+<!-- SECTION:NOTES:END -->
