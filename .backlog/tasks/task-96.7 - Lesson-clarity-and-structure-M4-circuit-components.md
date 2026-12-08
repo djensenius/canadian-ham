@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:28Z'
-updated_date: '2026-12-08T04:03:12Z'
+updated_date: '2026-12-08T04:08:36Z'
 labels:
   - content
 dependencies: []
@@ -55,4 +55,13 @@ Quizzes: QZ-L-004-02-A-C2 prompt says the JFET keeps conducting at both settings
 Sources: Barkhausen criterion (TI Op Amps for Everyone via Wikipedia); flyback diode (Wikipedia citing Herrick/Wilcher); JFET V_GS(off) device spread (J308 -1 to -6.5 V); CCOHS lockout (CSA Z460-20) discharge and verify; Fluke resistance measurement guide; existing M3 bleeder guidance.
 Checks: originality --all 0 issues (15 allow-listed, 0 stale); coverage 100/100; quizzes 37 files/521 refs/92 checks; focused node tests 149 pass after one failure (first C2 wording 'not cut off' tripped the NOT-prompt rule in lesson-faded-practice.test.ts; reworded; this was a real content failure, not flakiness); pnpm typecheck pass (pnpm auto-installed deps); pnpm test exit 0; check:schemas, import:check, check:hints, check:links, check:figures all exit 0; swift test content-swift failed under CommandLineTools (no XCTest module, environment), passed with DEVELOPER_DIR=Xcode: 27 tests 0 failures incl MarkdownLessonContentTests.
 Blocked: figure plan not run (no iPhone 17 Pro simulator, host load). Triggered: CanadianHamLessonFiguresUITests testModule4LessonFiguresLightPart1, testModule4LessonFiguresLightPart1NextLesson, testModule4LessonFiguresLightPart2, testModule4LessonFigureDarkSample; also affected: CanadianHamPracticeUITests testLessonTryItRevealFrenchLabelsAndState (L-004-03 Try-it).
+
+Review round 1 (REQUEST CHANGES on fa050065) fixes:
+P1 L-004-03 ohmmeter: disconnect every source including batteries; waiting does not prove capacitors empty; verify discharge with a meter; mains/high-voltage isolation and checking left to a qualified person.
+P2 L-004-02 tube caution: qualified-only restriction stated first ('leave the cover on'); waiting on bleeder is no proof; qualified technician isolates sources, discharges per service procedure with an inline current-limiting resistor tool rather than a screwdriver (consistent with B-003-019-009 key and M3 l-003-03), meter verification.
+P2 L-004-01 oscillation: startup needs loop return larger than the start (gain > 1), noise starts it, gain falls near limits until one trip returns exactly as much (steady). Source: Wikipedia Barkhausen stability criterion ('poles slightly to the right, nonlinearity reduces loop gain').
+P2 L-004-01 diode: no sharp threshold; current rises steeply; ~0.6-0.7 V at a few mA for small silicon; datasheets state drop at a stated current. Source: Wikipedia Diode (exponential I-V, no clear threshold; Turner, Electronics Engineer's Reference Book).
+P2 L-004-01 E12: nominal vs worst case; 150 ohm -5 % = 142.5 ohm gives ~20.4 mA; 20 mA is a target; check with lowest R and highest source voltage for strict limits.
+Checks: originality --all 0 issues; coverage 100/100; quizzes 37/521/92; focused node tests 149/149 pass; pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures all exit 0; content-swift swift test (DEVELOPER_DIR=Xcode) 27 tests 0 failures. No failures this round.
+Outstanding gates unchanged: figure plan Module4 selections, and CanadianHamPracticeUITests.testLessonTryItRevealFrenchLabelsAndState (L-004-03 body changed); L-004-02 figure moved earlier and new table need renderer coverage via the figure plan.
 <!-- SECTION:NOTES:END -->
