@@ -183,7 +183,7 @@ An LED needs a series resistor. Suppose a red LED drops about 2.1 V and should r
 
 Real resistors come in standard values. The common E12 series has 12 standard values in each factor-of-ten range. Pick the next standard value above the ideal one, so the nominal current lands at or a little below the target. The next E12 value above 145 ohms is 150 ohms. With 150 ohms, nominal current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
 
-Nominal is not worst case. A ± 5 % resistor marked 150 ohms may measure as low as 142.5 ohms, and then the current is about 20.4 mA. The source voltage and LED drop also vary from part to part. Here, 20 mA is a design target, not a strict limit. If a current must never be exceeded, aim lower and check the result with the lowest resistance and highest source voltage you expect.
+Nominal is not worst case. A ± 5 % resistor marked 150 ohms may measure as low as 142.5 ohms, and then the current is about 20.4 mA. The source voltage and LED drop also vary from part to part. If this LED's drop were only 1.8 V with that same 142.5 ohms, the current would be I = 3.2 V / 142.5 ohms = about 22.5 mA. Here, 20 mA is a design target, not a strict limit. If a current must never be exceeded, aim lower. Then check the worst case: highest expected source voltage, lowest resistor value within tolerance, and lowest LED forward drop from the datasheet. Keep that worst-case current within the LED and resistor ratings.
 
 ### In the real world: 9 V battery LED indicator
 
