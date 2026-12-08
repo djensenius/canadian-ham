@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:21Z'
-updated_date: '2026-12-08T21:04:18Z'
+updated_date: '2026-12-08T21:04:33Z'
 labels:
   - content
 dependencies:
@@ -59,6 +59,8 @@ Review fixes (worker, follow-up commit): explanation 001-009 idx1 now says the o
 Internal re-review APPROVE on 0a8057a37bd0013660e5ec577da4a7b53e6142d5: corrected distractor and UTC and signal-report hints; five single-level hints justified under the non-elimination rule. All 99 explanations and 99 EN/FR hints reviewed. B-002 explanation French remains the owner-approved existing fallback.
 
 Reopened for PR #1425 Copilot finding. Plan: 1. Correct the B-002-009-010 sourceIndex 3 note, which mixed zones (7 AM local tomorrow at UTC-6 is 13:00 UTC tomorrow, 18 h after the 19:00 UTC net). 2. Recheck every calculation for this question in both zones. 3. Run focused B-002 explanation, hint and schema checks and the content-tools tests (no Apple lanes during the M4 figure run).
+
+Fixed (commit 834684bf): B-002-009-010 sourceIndex 3 now says that at UTC minus 6, 7 AM tomorrow local is 13:00 UTC tomorrow, 18 hours after the 19:00 UTC net, and that the correct conversion keeps the same moment with the local clock six hours earlier on the same date. Rechecked in both zones: correct answer 19:00 UTC - 6 h = 13:00 local (same moment); sourceIndex 1, 1 AM tomorrow, is 19:00 + 6 h (07:00 UTC tomorrow), so the existing 'wrong direction' note stands; sourceIndex 2, 7 PM, is the unconverted UTC time. Official text and English-only fallback unchanged. Checks: check-explanations --category B-002 99/99 (297 notes); check-hints --category B-002 --require-complete 99 files; check:schemas pass 61 fail 0; content-tools tests 250/250 pass. No Apple builds or swift test (M4 quiet figure run active). Left In Progress for the coordinator to finalize.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
