@@ -39,17 +39,19 @@ By the end of this lesson, you can:
 
 ## Match the priority to the danger
 
-Priority traffic has three levels. Sort a message by asking one question first: is someone's life in immediate danger?
+For the Basic exam, priority traffic has three levels. Sort a message by asking one question first: is someone's life in immediate danger?
 
 | Priority | Level | When it applies |
 |---|---|---|
 | First | Distress | Someone's life is in immediate danger. |
-| Second | Urgent (emergency) | Serious help is needed, but no life is in immediate danger. |
+| Second | Urgent | Serious help is needed, but no life is in immediate danger. |
 | Third | Safety | An important warning, such as a navigation or weather hazard. |
 
 Distress has its own signals. On voice, say MAYDAY three times. In Morse, send SOS. Reserve these signals for life-threatening situations, so listeners know to act at once.
 
-The second level goes by more than one name. You may see it called urgent, urgency, or emergency traffic. Whatever the label, it comes after distress and before safety. So in this ranking, an emergency message is not the top level; distress is.
+Labels for these levels vary between radio services and message-handling systems. In the Basic exam's ranking, distress outranks the level called emergency, and urgent requests for help belong at that emergency level, ahead of safety.
+
+Other systems can use the word differently. For example, some formal message-handling systems label a written message about life and death as emergency. So do not judge priority from the word alone. Whatever label you meet, a call about someone whose life is in immediate danger right now comes first on the air.
 
 A safety warning describes a hazard that could harm people later. It is different from a call from someone whose life is already at risk. Sort by the facts you hear, not by how anxious the speaker sounds.
 
