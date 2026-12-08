@@ -1152,6 +1152,34 @@ final class CanadianHamPracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Practice review"].waitForExistence(timeout: 10), "Fresh review-later session should submit through review mode")
     }
 
+    func testPracticeSaveSummaryMatchesModeInHeaderAnnouncement() throws {
+        // The visible save summary is hidden from accessibility and folded into the combined session header
+        // (identifier practice-category-title), so the header label is what VoiceOver announces for it.
+        let immediateSummary = "In Immediate feedback mode, each answer is saved on this device right away."
+        let reviewLaterSummary = "In Review later mode, answers are saved on this device when you submit for review."
+        for (mode, expected, unexpected) in [
+            ("immediate", immediateSummary, reviewLaterSummary),
+            ("review-later", reviewLaterSummary, immediateSummary)
+        ] {
+            XCUIDevice.shared.appearance = .light
+            let app = launchApp(arguments: [
+                "-CanadianHamInitialScreen", "practice",
+                "-CanadianHamSeedPracticeProgressFixture", "weak-due",
+                "-CanadianHamPracticeMode", mode,
+                "-CanadianHamPracticeLimit", "2",
+                "-CanadianHamPracticeSeed", "ui-save-summary-\(mode)"
+            ])
+
+            tapButton(containing: "Start due review", in: app)
+            let header = app.staticTexts["practice-category-title"].firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 10), "\(mode): practice session header should appear")
+            XCTAssertTrue(header.label.contains("Due review uses saved progress from practice, mock exams, and lesson quizzes."), "\(mode): header should announce the due-review source: \(header.label)")
+            XCTAssertTrue(header.label.contains(expected), "\(mode): header should announce this mode's save timing: \(header.label)")
+            XCTAssertFalse(header.label.contains(unexpected), "\(mode): header should not announce the other mode's save timing: \(header.label)")
+            app.terminate()
+        }
+    }
+
     func testWeakAreasImmediateSessionKeepsFeedbackPositionAndTallyAfterAnswers() throws {
         XCUIDevice.shared.appearance = .light
         let app = launchApp(arguments: [
