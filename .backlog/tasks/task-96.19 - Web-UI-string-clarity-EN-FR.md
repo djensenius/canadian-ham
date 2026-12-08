@@ -1,11 +1,11 @@
 ---
 id: TASK-96.19
 title: Web UI string clarity (EN/FR)
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:07Z'
-updated_date: '2026-12-08T06:44:09Z'
+updated_date: '2026-12-08T06:44:11Z'
 labels:
   - web
   - content
@@ -22,9 +22,9 @@ Owner request 2026-12-07 (TASK-96): review original web UI text (apps/web/src/li
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All English and French web UI strings are reviewed; unclear, inconsistent or awkward wording is fixed and terms match the Apple app
-- [ ] #2 French follows docs/french-style.md
-- [ ] #3 pnpm typecheck, pnpm test and pnpm build:web pass, and the URL/CSP audit passes
+- [x] #1 All English and French web UI strings are reviewed; unclear, inconsistent or awkward wording is fixed and terms match the Apple app
+- [x] #2 French follows docs/french-style.md
+- [x] #3 pnpm typecheck, pnpm test and pnpm build:web pass, and the URL/CSP audit passes
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -50,3 +50,9 @@ PR #1291 Copilot finding: morseDiffFailMark EN grammar fixed in 539030299941e4a4
 
 Finalization evidence (head 273e491d67c797f872dc8db30b4ca01ed977ab63). AC1: all EN/FR web strings audited screen by screen (see writing-phase note); web FR terms aligned to Apple Localizable.xcstrings terms; Apple-side terminology harmonization lives in the separate, internally reviewed branch task-96.18-apple-ui-clarity (coordinator-reported; not re-verified here, no Apple files changed on this branch). AC2: French style per docs/french-style.md verified by i18n.test.ts (NBSP before : and % across all static FR strings, 0/1 singular plurals, existing French Morse term checks, legal English fallback parity), passing in the runs below. AC3: on code commit 4f76d54025bf16ab80718c8c58d0bd388d2408de (task-record head 553a79827d6f81ba8167b7485c1182bc1ce892c5): pnpm typecheck exit 0; pnpm test exit 0 (250 pass/0 skipped; 23 passed; 127 pass/0 skipped; web 19 files 302 tests passed); pnpm build:web exit 0 (reference-sheet gate passed); pnpm --filter @canadian-ham/web audit:urls 'dist URL and CSP audit passed.' After that head, only 539030299941e4a4347eb9c6c1173d9a6b9fb578 changed code: one-line EN morseDiffFailMark wording plus a bilingual regression assertion; on it ran pnpm --filter @canadian-ham/web exec vitest run src/lib/i18n.test.ts src/morse/copyExam (1 file, 8 tests passed) and pnpm --filter @canadian-ham/web typecheck (exit 0). Full pnpm test, build:web and URL/CSP audit were not rerun on 5390302/273e491. GitHub current-head gates for PR #1291 (Copilot review on current head, CI) remain pending and were not verified here.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed all English and French web UI text (i18n catalogue, App/main/component literals, startup fallback) for clarity and consistency, aligning French terms with the Apple app. Corrected the reference-sheet claim (RIC-1 s.7.2 permits the Basic sheet; it is not promised to be supplied) without changing licensing text; added 0/1/many plurals, French no-break spacing and docs/french-style.md plural/glossary rules; gave Advanced its own readiness copy with no Honours promise; localized the startup loading message and invalid/unreadable import summaries while keeping diagnostics (validator details lang=en in French, browser details lang unknown) and import safety unchanged; fixed Morse fail-mark grammar. Official ISED text and the English legal fallback are unchanged. Verification: pnpm typecheck, pnpm test (web 302 tests), pnpm build:web and URL/CSP audit passed on code commit 4f76d540; the later one-line Morse wording commit 5390302 passed focused i18n tests and web typecheck only. PR #1291 current-head GitHub gates remain pending. Follow-ups (not created): Apple xcstrings reference-sheet claim if not covered by task-96.18; English progressStore validator and morseAudio diagnostics; sourceIndex fallback label.
+<!-- SECTION:FINAL_SUMMARY:END -->
