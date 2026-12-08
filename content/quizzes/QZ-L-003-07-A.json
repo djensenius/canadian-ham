@@ -22,12 +22,12 @@
         {
           "text": {
             "en": "Check its specified charger, protection, connection method, and suitability for the radio load.",
-            "fr": "Vérifier le chargeur spécifié, la protection, le mode de raccordement et l’aptitude à fournir le courant consommé par la radio."
+            "fr": "Vérifier son chargeur spécifié, sa protection, son mode de raccordement et son aptitude à alimenter la charge que représente la radio."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The pack design and chemistry govern charging and protection as well as the station connection. Follow the specified system and load ratings.",
-            "fr": "La conception et la chimie du bloc-batterie déterminent la recharge et la protection, ainsi que le raccordement à la station. Respectez le système spécifié et les valeurs nominales de débit."
+            "fr": "La conception et la chimie du bloc-batterie déterminent la recharge et la protection, ainsi que le raccordement à la station. Respectez le système spécifié et les valeurs nominales relatives à la charge alimentée."
           }
         },
         {
@@ -38,7 +38,7 @@
           "isCorrect": false,
           "feedback": {
             "en": "Those checks do not establish suitable charging, protection, or load behaviour for a lithium-based pack.",
-            "fr": "Ces vérifications n’établissent pas que la recharge, la protection et le comportement en débit conviennent à un bloc-batterie à base de lithium."
+            "fr": "Ces vérifications n’établissent pas que la recharge, la protection et le comportement sous la charge alimentée conviennent à un bloc-batterie à base de lithium."
           }
         },
         {
@@ -49,7 +49,7 @@
           "isCorrect": false,
           "feedback": {
             "en": "Load capability and charging compatibility are different checks. A charger must suit the pack's chemistry and specifications.",
-            "fr": "La capacité de débit et la compatibilité de recharge sont des vérifications différentes. Un chargeur doit convenir à la chimie et aux spécifications du bloc-batterie."
+            "fr": "La capacité à alimenter la charge et la compatibilité de recharge sont des vérifications différentes. Un chargeur doit convenir à la chimie et aux spécifications du bloc-batterie."
           }
         },
         {
@@ -66,7 +66,7 @@
       ],
       "explanation": {
         "en": "Battery compatibility includes chemistry, protection, load capability, polarity, and approved connection and charging methods. No single label or connector establishes all of them.",
-        "fr": "La compatibilité d’une batterie comprend la chimie, la protection, la capacité de débit, la polarité ainsi que les méthodes de raccordement et de recharge approuvées. Aucune étiquette ni aucun connecteur ne permet à lui seul de toutes les établir."
+        "fr": "La compatibilité d’une batterie comprend la chimie, la protection, la capacité à alimenter la charge, la polarité ainsi que les méthodes de raccordement et de recharge approuvées. Aucune étiquette ni aucun connecteur ne permet à lui seul de toutes les établir."
       }
     },
     {
