@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-08T06:14:35Z'
+updated_date: '2026-12-08T06:16:34Z'
 labels:
   - apple
   - content
@@ -42,4 +42,6 @@ Owner request 2026-12-07 (TASK-96): review original Apple UI text (apps/apple/Ca
 
 <!-- SECTION:NOTES:BEGIN -->
 Writing phase committed in 71f78682d8e9a4bf0baec092ea85b0fb4e4c974a. Reviewed all 671 Localizable.xcstrings keys in EN/FR and watchOS InfoPlist.xcstrings (no change). Fixed the reference-sheet wording in StudyViews/LearnViews/About/tvOS/visionOS: RIC-1 7.2 allows the approved Basic sheet; it is not promised. Merged the two Advanced reference-sheet keys into one. Clarified readiness, due review, mock intro, score thresholds, reset/export, outline, no-explanation and Morse fail-rule copy, and added EN/FR plurals for copy-check, review-time and quiz-summary strings. Fixed French NBSPs and terminology (Résultat actuel, Bonne réponse, Zoom avant/arrière, watch Morse and mots/min). Updated exact-string tests and added testClarifiedPluralAndReferenceSheetCopyInEnglishAndFrench. Lightweight checks passed: check-apple-text-sources (self-test and run), git diff --check, catalogue placeholder and fr/fr-CA parity script, and local check-test-guard. Pending (build lock): pnpm check:apple-l10n and targeted iOS, macOS, tvOS, visionOS and watchOS tests.
+
+Follow-up commit d65b8abd2858c35c67e15a30bff3249202bf0bc1. Audited every user-facing literal in CanadianHamTVApp.swift, TVAboutCardText.swift and CanadianHamVisionApp.swift (category grid, practice, hints, answer feedback and labels, lesson, Morse preview, About, and error/empty states) against the catalogue in EN/FR. Localized the tvOS/visionOS PlatformLessonUnavailableError detail (FR: Le contenu de la leçon est indisponible.) and reworded the Morse fail rule to 'more than 5 errors result in a score below the required 100%'. Reviewed the app's LocalizedError types (MorseOutputError, ProgressStoreError, QuestionBankLoadError) and all 25 import-related catalogue strings; left them unchanged so diagnostics stay stable. The French missing-resource string already uses NBSP in the catalogue and tests, so no change was needed (the earlier report was wrong). Not changed: DEBUG-only verbatim hooks, the 'Content library unavailable for testing.' simulation error, and English-only technical details from engine/content package errors (package scope). Checks: text-source self-test and run, git diff --check, catalogue parity (671 keys, bad 0), and local test guard passed. Apple builds and tests still pending.
 <!-- SECTION:NOTES:END -->
