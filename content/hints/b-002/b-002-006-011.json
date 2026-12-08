@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Read a two-number voice report left to right: copy quality first, then meter strength.",
-      "fr": "Lisez un rapport vocal à deux chiffres de gauche à droite : lisibilité d’abord, puis intensité au S-mètre."
-    },
-    {
-      "level": 2,
-      "en": "Look up each digit on its own scale, then combine the two descriptions.",
-      "fr": "Repérez chaque chiffre sur sa propre échelle, puis combinez les deux descriptions."
+      "en": "Review how to read voice signal reports.",
+      "fr": "Revoyez comment lire les rapports de signal en phonie."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "report-what-reaches-your-receiver"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Report-scale recall: saying the digits are read separately on their own scales rules out the decibel option, and giving where 1 falls on each scale identifies the answer; topic pointer and lesson link only."
 }

@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "A repeater listens on one frequency and retransmits on another.",
-      "fr": "Un répéteur écoute sur une fréquence et retransmet sur une autre."
-    },
-    {
-      "level": 2,
-      "en": "Direct contact depends on hearing the other station's own transmitter. Work out which of the repeater's two frequencies carries that signal.",
-      "fr": "Le contact direct dépend de la réception de l’émetteur de l’autre station. Déterminez laquelle des deux fréquences du répéteur transporte ce signal."
+      "en": "Review how to check whether a direct path will work before leaving a repeater.",
+      "fr": "Revoyez comment vérifier si un trajet direct fonctionnera avant de quitter un répéteur."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "use-simplex-for-a-direct-path"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Procedure recall: any second hint that says what must be heard directly (the other station rather than a relay) rules out the third-station and distant-repeater options, and naming which repeater frequency carries that signal identifies the answer; topic pointer and lesson link only."
 }

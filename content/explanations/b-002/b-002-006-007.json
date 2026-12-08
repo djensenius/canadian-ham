@@ -4,7 +4,7 @@
   "bankId": "basic-2025-07-15",
   "status": "draft",
   "body": {
-    "en": "Question B-002-006-007.\n\nWhy the correct answer is right: One S-unit is 6 decibels (dB) in the stated convention. A 6 dB power reduction is a four-to-one drop, and one quarter of 100 W is 25 W.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"75 watts\": 75 W is only a small reduction and would not drop one full 6 dB S-unit.\n- sourceIndex 2: \"50 watts\": 50 W is a 3 dB reduction, about half of the 6 dB step.\n- sourceIndex 3: \"33 watts\": 33 W is roughly a three-to-one drop, not the four-to-one ratio for one S-unit.",
+    "en": "Question B-002-006-007.\n\nWhy the correct answer is right: One S-unit is 6 decibels (dB) in the stated convention. Each 3 dB is about a halving of power, so a 6 dB reduction is two halvings: about a four-to-one drop (the exact ratio for 6 dB is about 3.98). Two halvings take 100 W to 50 W and then to 25 W.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"75 watts\": 75 W is only about a 1.2 dB reduction, well short of one full 6 dB S-unit.\n- sourceIndex 2: \"50 watts\": 50 W is one halving, a 3 dB reduction, which is only half of the 6 dB step.\n- sourceIndex 3: \"33 watts\": 33 W is roughly a three-to-one drop, about 4.8 dB, not the four-to-one ratio for one S-unit.",
     "fr": null
   },
   "citations": [
