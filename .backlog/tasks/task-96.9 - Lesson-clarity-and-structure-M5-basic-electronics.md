@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T04:57:56Z'
+updated_date: '2026-12-08T14:46:12Z'
 labels:
   - content
 dependencies: []
@@ -38,6 +38,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. Review concept-check text in QZ-L-005-01..06-A (English, fr:null preserved).
 5. Run focused content tests, coverage/quiz/originality, pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures, swift test in packages/content-swift.
 6. Commit, record notes; keep In Progress while figure plan blocked.
+
+7. Owner chose to translate missing French original concept-check fields. Translate all M5 null French fields faithfully, update the two real-M5 French iOS quiz assertions while preserving accessibility audits and explicit fallback fixtures, then run focused checks and request review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -54,4 +56,6 @@ Review fixes commit dc116ab5f38745c300917c266b71db8002798bdc: L-005-06 VA vs rea
 Re-review low fix commit be51ebdc5548478bc9e5d9ad32f869ea7b8e9d17: L-005-03 dummy load now matches the transmitter's design impedance, usually 50 ohms. Checks all pass first run: coverage 100/100; originality 0 issues/0 stale; focused content tests 172/172; check-quizzes 37/92; check:hints, check:links, check:figures, check:schemas exit 0; content-swift 27 XCTests 0 failures. Figure gate still blocked.
 
 Review fix (commit 7b05283b611adfcfac1a18f63f8e988f3cce97bf): restored L-005-01 headings 'Faded practice/Check your work: finish a label power check' (8.0 V x 2 200 mA = 17.6 W) as a signposted optional lesson 2 preview so legacy #faded-practice-finish-a-label-power-check and #check-your-work-finish-a-label-power-check links resolve; no web alias added, avoiding conflict with TASK-96.1's unmerged alias code. New MarkdownContent.test.tsx test pins both anchors (failed against prior lesson text, passes now). L-005-02 now says the Basic limit applies to final-stage DC input when expressed as DC input, noting SSB PEP and non-SSB carrier-power alternatives (docs/exam-facts.md, RBR-4 s.10). Checks: web MarkdownContent 40/40; content-tools focused 172/172; originality 0 issues; coverage 100/100; check-quizzes 521 refs/92 checks; check:hints/links/figures/schemas pass; typecheck pass; pnpm test pass (250, 23, 127, 284; 0 fail); import:check pass; content-swift 27 tests 0 failures. Figure plan and Ohm's-law audits still not run (blocked); task stays In Progress.
+
+Owner decision: translate missing French original lesson quiz fields. M5 figure run: 8/9 passed; testModule5LessonFiguresLightPart4 timed out with accessibilityAudit Code=-56 after 236.981s; isolated quiet rerun passed in 226.017s. Peak loads 122.99/58.63/47.38 and 101.06/47.40/27.86. Cause unproven; linked to #1257. Details and artifact locations in #1286. Outstanding: text-equivalent figure audit and L-005-04 Try-it audit.
 <!-- SECTION:NOTES:END -->
