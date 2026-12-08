@@ -11,8 +11,8 @@
     },
     {
       "level": 2,
-      "en": "Subtract the offset from the UTC schedule, then convert the 24-hour result to local clock form.",
-      "fr": "Soustrayez le décalage de l'heure UTC prévue, puis vérifiez si le résultat change la date locale."
+      "en": "Subtract the offset from the scheduled UTC time, then check whether the result changes the local date.",
+      "fr": "Soustrayez le décalage de l’heure UTC prévue, puis vérifiez si le résultat change la date locale."
     }
   ],
   "lessonLink": {
