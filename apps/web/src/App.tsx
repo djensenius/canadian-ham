@@ -2958,7 +2958,8 @@ function Settings({ activeBank, interfaceLanguage, store, now, preferences, stat
       setPendingImport(result.data);
       setMessage(t(interfaceLanguage, "importValid", result.data.questionProgress.length, result.data.examAttempts.length, result.data.lessonProgress?.length ?? 0, result.data.lessonQuizAttempts?.length ?? 0));
     } catch (error) {
-      setErrors([t(interfaceLanguage, "errorImportJson", error instanceof Error ? error.message : String(error))]);
+      // Read and JSON parse diagnostics come from the browser in a language we cannot know, so they are marked lang="" (unknown).
+      setErrors([t(interfaceLanguage, "importUnreadable"), { label: t(interfaceLanguage, "importBrowserDetail"), text: error instanceof Error ? error.message : String(error), lang: "" }]);
     }
   }
 
@@ -3055,12 +3056,12 @@ function Settings({ activeBank, interfaceLanguage, store, now, preferences, stat
       <div role="status" aria-live="polite" ref={statusRef} tabIndex={-1}>
         {message ? <p>{message}</p> : null}
       </div>
-      {errors.length > 0 ? <div role="alert"><ul>{errors.map((error) => typeof error === "string" ? <li key={error}>{error}</li> : <li key={error.text} lang={error.lang}>{error.text}</li>)}</ul></div> : null}
+      {errors.length > 0 ? <div role="alert"><ul>{errors.map((error) => typeof error === "string" ? <li key={error}>{error}</li> : <li key={error.text}>{error.label === undefined ? null : <>{error.label} </>}<span lang={error.lang}>{error.text}</span></li>)}</ul></div> : null}
     </section>
   );
 }
 
-type SettingsError = string | { readonly text: string; readonly lang: "en" | undefined };
+type SettingsError = string | { readonly label?: string; readonly text: string; readonly lang: "en" | "" | undefined };
 
 function languagePreferenceLabel(interfaceLanguage: InterfaceLanguage, language: WebPreferences["language"]): string {
   switch (language) {
@@ -3232,7 +3233,7 @@ export function readinessCopy(interfaceLanguage: InterfaceLanguage, readiness: R
     return t(interfaceLanguage, course === "advanced" ? "advancedReadinessPassCopy" : "readinessPassCopy");
   }
   if (readiness.state === "not-enough-data") {
-    return t(interfaceLanguage, "readinessNotEnoughCopy");
+    return t(interfaceLanguage, course === "advanced" ? "advancedReadinessNotEnoughCopy" : "readinessNotEnoughCopy");
   }
   const reason = readiness.reasons[0];
   if (reason?.type === "due-review") {

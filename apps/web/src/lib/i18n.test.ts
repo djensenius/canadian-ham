@@ -93,6 +93,17 @@ describe("interface message catalogue", () => {
     assert.match(frMessages.aboutReferenceSheetSource, /Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle\.$/);
   });
 
+  it("does not promise an Advanced Honours estimate", () => {
+    assert.match(enMessages.readinessNotEnoughCopy, /or earn Honours/);
+    assert.match(frMessages.readinessNotEnoughCopy, /ou à la distinction/);
+    for (const message of [enMessages.advancedReadinessNotEnoughCopy, enMessages.advancedReadinessPassCopy]) {
+      assert.match(message, /There is no Advanced Honours result\./);
+    }
+    for (const message of [frMessages.advancedReadinessNotEnoughCopy, frMessages.advancedReadinessPassCopy]) {
+      assert.match(message, /Il n’y a pas de résultat avec distinction pour la compétence supérieure\./);
+    }
+  });
+
   it("keeps the legal attribution and footer copy as the English fallback in French", () => {
     assert.equal(frMessages.aboutLegalStatus, enMessages.aboutLegalStatus);
     assert.equal(frMessages.aboutAttributionText, enMessages.aboutAttributionText);

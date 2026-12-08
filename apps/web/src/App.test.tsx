@@ -3423,7 +3423,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     const fileInput = screen.getByLabelText("Import progress JSON");
     await user.upload(fileInput, new File(["{not json"], "bad.json", { type: "application/json" }));
     await screen.findByRole("alert");
-    assert.match(screen.getByRole("alert").textContent ?? "", /not valid JSON/);
+    assert.match(screen.getByRole("alert").textContent ?? "", /could not be read as valid JSON/);
 
     await user.upload(fileInput, new File([JSON.stringify(progressExport())], "progress.json", { type: "application/json" }));
     await screen.findByText(/Import file is valid/);
@@ -3457,12 +3457,59 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
       await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["[]"], "array.json", { type: "application/json" }));
       const alert = await screen.findByRole("alert");
       const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
       assert.equal(items[0]?.textContent, t(language, "importInvalid"));
       assert.equal(items[0]?.getAttribute("lang"), null);
       assert.equal(items[1]?.textContent, "Import file must be a JSON object.");
-      assert.equal(items[1]?.getAttribute("lang"), language === "fr" ? "en" : null);
+      assert.equal(items[1]?.querySelector("span")?.getAttribute("lang"), language === "fr" ? "en" : null);
       assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
     });
+
+    it(`summarizes malformed JSON imports in ${language} without guessing the browser diagnostic language or changing data`, async () => {
+      window.location.hash = "#/settings";
+      const store = createStore(`settings-malformed-json-${language}`);
+      await store.putPreferences({ ...defaultPreferences, language });
+      await store.putExamAttempt(allCorrectAttempt("kept-attempt", "2026-01-03T01:00:00.000Z"));
+      window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+      const user = userEvent.setup();
+      render(<App store={store} now={() => fixedNow} seedFactory={() => "settings-malformed-json-seed"} />);
+
+      await screen.findByRole("heading", { name: t(language, "settingsTitle") });
+      await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["{not json"], "bad.json", { type: "application/json" }));
+      const alert = await screen.findByRole("alert");
+      const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
+      assert.equal(items[0]?.textContent, t(language, "importUnreadable"));
+      assert.equal(items[0]?.getAttribute("lang"), null);
+      const detail = items[1]?.querySelector("span");
+      assert.ok(items[1]?.textContent?.startsWith(`${t(language, "importBrowserDetail")} `));
+      assert.ok((detail?.textContent ?? "").length > 0);
+      assert.equal(detail?.getAttribute("lang"), "");
+      assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
+      assert.deepEqual((await store.getExamAttempts()).map((attempt) => attempt.seed), ["kept-attempt"]);
+    });
+  }
+
+  for (const language of ["en", "fr"] as const) {
+    for (const course of ["basic", "advanced"] as const) {
+      it(`explains the not-enough-data readiness state for the ${course} course in ${language}`, async () => {
+        const store = createStore(`home-not-enough-${course}-${language}`);
+        await store.putPreferences({ ...defaultPreferences, language, ...(course === "advanced" ? { activeBankId: ADVANCED_BANK_ID } : {}) });
+        window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+        render(<App store={store} now={() => fixedNow} seedFactory={() => "home-not-enough-seed"} />);
+
+        await screen.findByText(t(language, "readinessNotEnoughData"));
+        const expected = t(language, course === "advanced" ? "advancedReadinessNotEnoughCopy" : "readinessNotEnoughCopy");
+        const panel = document.querySelector(".readiness-panel");
+        assert.ok(panel);
+        assert.ok(within(panel as HTMLElement).getByText(expected));
+        if (course === "advanced") {
+          assert.doesNotMatch(panel.textContent ?? "", language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        } else {
+          assert.match(expected, language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        }
+      });
+    }
   }
 
   it("announces timer start, pause, and resume without making the visible timer live", async () => {
