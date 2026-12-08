@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:38Z'
-updated_date: '2026-12-08T04:41:31Z'
+updated_date: '2026-12-08T05:00:45Z'
 labels:
   - content
 dependencies: []
@@ -46,4 +46,6 @@ Readability pass (worker): L-006-01 Z0 defined in plain words, coax/open-wire ge
 Checks: lesson coverage 100/100; check-quizzes 37 files/521 refs/92 concept checks; originality --all first reported 6 numeric-token findings from added number words (one/half/two/3 dB) in L-006-02/03/04/05; reworded, rerun 0 issues; focused node tests 87/87; pnpm typecheck pass; pnpm test pass (250, 23, 127, 283); check:schemas 61/61; import:check, check:hints (984), check:links, check:figures (39) pass; content-swift swift test 27 XCTest 0 failures; git diff --check clean.
 Safety sources: bank B-003-020-008, B-003-020-009, B-003-019-007 (RF burns); existing L-003-08 and L-008-02 stop-transmitting guidance.
 Blocked: M6 lesson figure audits (CanadianHamLessonFiguresUITests testModule6LessonFiguresLightPart1/Part1NextLesson/Part2/Part2NextLesson/Part3, testModule6LessonFigureDarkSample; plus L-006-03 CanadianHamPracticeUITests reader audits possibly affected) not run: iPhone 17 Pro simulator missing and host load; coordinator to schedule via scripts/run-figure-plan-quiet.sh.
+
+Review fixes (commit after 526f918e): L-006-05 harmonic text now says no antenna is a harmonic filter, a dipole can radiate its third harmonic (~1.5 wavelengths), harmonic control belongs to transmitter filtering; L-006-03 traps described as idealized model, real traps finite impedance and often tuned off-band so outer wire can carry current; L-006-02 catalogue loss defined as matched-line loss, matched assumption added to worked example, both faded practices, check-your-work, Try-it 1, summary, and QZ-L-006-02-A-C1 prompt; LC tuner reactance both cancels load reactance and transforms resistance (L/pi network), so purely resistive high loads can be matched. Headings unchanged. Originality first flagged 3 number-word blocks (1:1, two jobs, one and a half); reworded, rerun 0 issues. Checks: coverage 100/100; quizzes 37/521/92; focused node tests 87/87; pnpm typecheck pass; pnpm test 250/23/127/283 pass; check:schemas 61/61; import:check, check:hints 984, check:links, check:figures 39 pass; content-swift 27 tests 0 failures; git diff --check clean. Still blocked: M6 figure audits pending (task remains In Progress).
 <!-- SECTION:NOTES:END -->
