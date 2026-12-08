@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:48Z'
-updated_date: '2026-12-08T06:02:06Z'
+updated_date: '2026-12-08T13:39:20Z'
 labels:
   - content
 dependencies: []
@@ -37,6 +37,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 3. L-008-02: umbrella unwanted-emission definitions; fix objective wording; realistic in-band harmonic frequencies; define flat topping; low-pass placement and limits; clearer mic-gain story; key-click and troubleshooting sequence with safety (covers, HV, dummy load limits).
 4. Quizzes: review C1-C3; update 02-C1 frequencies and 02-C2 feedback (emissions pass is not electrical-safety proof). Keep IDs, official lists, regex-pinned answers.
 5. Preserve every ##/### slug, hint anchors, figures, Try-it/faded counts. Run content checks and macOS swift test; record per-lesson changes and sources.
+
+Owner decision 2026-12-08: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-008-01/02-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -58,4 +60,6 @@ Review round 2 fixes (commit 49a70e7850d0b14123007ff180fbf54f7f7e0e6f): L-008-02
 Review round 3 fix (commit c0825410c2eee810aedf130c3a30785841997cb7): L-008-02 separate-signal intermod bullet now says such products are spurious when they fall outside the necessary bandwidth, close or far; table and summary already say outside necessary bandwidth. Focused checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; check:links and check:hints exit 0; content-swift 27 tests 0 failures. Full pnpm test deferred while M1 figure runner is active. Module 8 figure-plan audits pending; AC3 FR not authorized.
 
 PR #1289 Copilot fix (commit c4469c2a731d5987e7b01741c694c6e5e3725391): L-008-01 observation table and audio-rectification clue now say volume-independent interference points to detection after the volume control or in a stage that bypasses it (amplifier input, speaker lead), not outside the audio path. Checks: headings unchanged; coverage 100/100; module quiz 20/6; originality 0; faded-practice 62/62; typecheck, check:schemas, import:check, check:links, check:hints, check:figures, pnpm test exit 0; content-swift 27 tests 0 failures. Module 8 figure-plan audits pending; AC3 FR not authorized.
+
+Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
 <!-- SECTION:NOTES:END -->
