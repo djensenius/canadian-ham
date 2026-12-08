@@ -14,7 +14,7 @@ status: draft
 ---
 # Circuit Components
 
-Introduce the parts used in transmitters, receivers, power supplies, and filters after the basic equations are familiar.
+This module introduces the parts found in transmitters, receivers, power supplies, and filters. You start by reading resistor values from their colour bands. Next you meet amplifiers and diodes, then the transistors, FETs, and tubes that do the amplifying and switching. It builds on the basic circuit equations from earlier study.
 
 ## Lessons
 

@@ -90,6 +90,33 @@ This table is a reference aid for this course. The current ISED Basic exam refer
 
 An offensive historical colour-code mnemonic exists. Never quote it or use it for teaching.
 
+## Tolerance ranges
+
+Tolerance is not an error you add on purpose. It is the allowed manufacturing variation around the nominal value. A smaller percentage means higher precision. For example, a ± 0.5 % resistor is more precise than a ± 10 % resistor, because its allowed spread is narrower.
+
+To find the range, first turn the percentage into a fraction by dividing by 100. For example, 5 % becomes 0.05. Then use three steps:
+
+allowed change = nominal value x tolerance fraction
+
+low end = nominal value - allowed change
+
+high end = nominal value + allowed change
+
+### In the real world: check a part before soldering
+
+Suppose a kit calls for 4.7 kilohms in an audio filter. Yellow-violet-red-gold is a likely match, but brown-black-red-gold would be 1.0 kilohm and would change the circuit.
+
+Read the colour bands first. Then confirm critical values with an ohmmeter. This matters when bands are faded or the body colour makes violet, blue, and grey hard to tell apart.
+
+Measure a loose part before it goes into the board. Hold it by the body or use clip leads, because your fingers across the probe tips add a parallel path and lower the reading.
+
+If the part is already soldered in place, switch the equipment off, unplug it, and let any capacitors discharge first. An ohmmeter must never be used on a powered circuit. Other parts connected across the resistor can also lower the reading, so lift one lead before you trust the result.
+
+### Misconception: tolerance is a setting
+
+- Mistaken idea: a 5 % tolerance means you should add 5 % to the value when installing the part.
+- Correction: tolerance is the allowed manufacturing range around the nominal value. You do not add it on purpose.
+
 ## Worked examples
 
 ### Worked example: yellow violet red gold
@@ -163,29 +190,6 @@ Fill the gaps before checking below.
 ### Check your work: decode value and range
 
 Nominal resistance is 7 500 ohms, or 7.5 kilohms. The allowed change is 750 ohms, giving 6 750 to 8 250 ohms. The multiplier sets the scale; tolerance sets the spread.
-
-## Tolerance ranges
-
-Tolerance is not an error you add on purpose. It is the allowed manufacturing variation around the nominal value. A smaller percentage means higher precision. For example, a ± 0.5 % resistor is more precise than a ± 10 % resistor, because its allowed spread is narrower.
-
-For a tolerance range:
-
-allowed change = nominal value x tolerance fraction
-
-low end = nominal value - allowed change
-
-high end = nominal value + allowed change
-
-### In the real world: check a part before soldering
-
-Suppose a kit calls for 4.7 kilohms in an audio filter. Yellow-violet-red-gold is a likely match, but brown-black-red-gold would be 1.0 kilohm and would change the circuit.
-
-Read the colour bands first. Then confirm critical values with an ohmmeter. This matters when bands are faded or the body colour makes violet, blue, and grey hard to tell apart.
-
-### Misconception: tolerance is a setting
-
-- Mistaken idea: a 5 % tolerance means you should add 5 % to the value when installing the part.
-- Correction: tolerance is the allowed manufacturing range around the nominal value. You do not add it on purpose.
 
 ## What the colour code does not tell you
 

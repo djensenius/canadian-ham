@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-004-02-A-C2",
       "prompt": {
-        "en": "An N-channel JFET gate changes from -1 V to -3 V relative to its source. In the lesson's reverse-bias channel model, what happens?",
+        "en": "An N-channel JFET gate changes from -1 V to -3 V relative to its source. The JFET keeps conducting at both settings, short of cut-off. In the lesson's reverse-bias channel model, what happens?",
         "fr": null
       },
       "choices": [

@@ -72,7 +72,7 @@
     {
       "id": "QZ-L-004-03-A-C2",
       "prompt": {
-        "en": "You measure a 1 kilohm resistor as 1 080 ohms. Which marked part could still be within its tolerance?",
+        "en": "You measure a 1 kilohm resistor out of circuit as 1 080 ohms. Which marked part could still be within its tolerance?",
         "fr": null
       },
       "choices": [
