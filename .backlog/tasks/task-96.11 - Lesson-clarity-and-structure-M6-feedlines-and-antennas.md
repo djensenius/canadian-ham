@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:38Z'
-updated_date: '2026-12-08T05:00:45Z'
+updated_date: '2026-12-08T13:29:54Z'
 labels:
   - content
 dependencies: []
@@ -37,6 +37,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 3. Review EN concept-check text (fr:null preserved), keep official text/IDs/mappings verbatim.
 4. Run focused content tests, coverage/quiz/originality, pnpm typecheck/test/check:schemas/import:check/check:hints/check:links/check:figures, swift test in packages/content-swift; record failures.
 5. Commit; keep In Progress pending figure-plan run.
+
+Owner decision 2026-12-08 supersedes step 3: translate all missing French original concept-check prompts, choices, feedback and explanations in QZ-L-006-01..05-A from this branch’s final English, preserving correctness and official text. Verify completeness and run focused quiz/schema and affected tests; preserve fallback coverage.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -48,4 +50,6 @@ Safety sources: bank B-003-020-008, B-003-020-009, B-003-019-007 (RF burns); exi
 Blocked: M6 lesson figure audits (CanadianHamLessonFiguresUITests testModule6LessonFiguresLightPart1/Part1NextLesson/Part2/Part2NextLesson/Part3, testModule6LessonFigureDarkSample; plus L-006-03 CanadianHamPracticeUITests reader audits possibly affected) not run: iPhone 17 Pro simulator missing and host load; coordinator to schedule via scripts/run-figure-plan-quiet.sh.
 
 Review fixes (commit after 526f918e): L-006-05 harmonic text now says no antenna is a harmonic filter, a dipole can radiate its third harmonic (~1.5 wavelengths), harmonic control belongs to transmitter filtering; L-006-03 traps described as idealized model, real traps finite impedance and often tuned off-band so outer wire can carry current; L-006-02 catalogue loss defined as matched-line loss, matched assumption added to worked example, both faded practices, check-your-work, Try-it 1, summary, and QZ-L-006-02-A-C1 prompt; LC tuner reactance both cancels load reactance and transforms resistance (L/pi network), so purely resistive high loads can be matched. Headings unchanged. Originality first flagged 3 number-word blocks (1:1, two jobs, one and a half); reworded, rerun 0 issues. Checks: coverage 100/100; quizzes 37/521/92; focused node tests 87/87; pnpm typecheck pass; pnpm test 250/23/127/283 pass; check:schemas 61/61; import:check, check:hints 984, check:links, check:figures 39 pass; content-swift 27 tests 0 failures; git diff --check clean. Still blocked: M6 figure audits pending (task remains In Progress).
+
+Owner explicitly chose to add the missing French original quiz translations; previous statements that translation was out of scope are superseded. French translations and their validation remain pending.
 <!-- SECTION:NOTES:END -->
