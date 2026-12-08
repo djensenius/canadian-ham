@@ -15,7 +15,7 @@
     {
       "id": "QZ-L-006-02-A-C1",
       "prompt": {
-        "en": "At the operating frequency, cable A loses 0.05 dB/m over a 30 m route. Cable B loses 0.08 dB/m over a 12 m route. Which has less total attenuation, ignoring connector loss?",
+        "en": "At the operating frequency, cable A has a matched-line loss of 0.05 dB/m over a 30 m route. Cable B has 0.08 dB/m over a 12 m route. Both runs are matched. Which has less total attenuation, ignoring connector loss?",
         "fr": null
       },
       "choices": [

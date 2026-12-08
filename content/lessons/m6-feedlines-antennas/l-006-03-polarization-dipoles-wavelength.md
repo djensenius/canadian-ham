@@ -177,12 +177,12 @@ Overall length ≈ 11.26 m; each leg ≈ 5.63 m. The free-space half wave is abo
 
 A short antenna can be made electrically longer by adding inductance in series. That is why a compact HF mobile antenna often uses a loading coil. The coil helps cancel capacitive reactance from an element that is physically short for the band. Added series inductance lowers the resonant frequency for a given physical length.
 
-A trap is a parallel coil-and-capacitor circuit placed in an antenna element. It is tuned to resonate on one band, where it acts like a very high impedance:
+A trap is a parallel coil-and-capacitor circuit placed in an antenna element. Near its resonant frequency, it has a high impedance. A simple model shows how that gives more than one band:
 
-- On the trap's own band, the trap blocks RF, so only the wire inside the traps radiates.
+- On the higher band, near the trap's resonance, the trap mostly blocks RF, so mainly the wire inside the traps radiates.
 - On a lower band, RF passes through the trap, so the wire beyond it joins in. The trap's coil also adds some loading.
 
-This lets one antenna work on more than one band, but traps add complexity and possible loss.
+Real traps are not perfect switches. Their impedance is high but not infinite, and designers often tune them a little away from the operating band. So some current can still flow in the outer wire, and the whole antenna is adjusted with the traps in place. Traps let one antenna work on more than one band, but they add complexity and possible loss.
 
 End insulators on a suspended wire mark where the antenna conductor ends electrically and where the support rope begins. They help keep a wet rope, tree, or support from changing the antenna's electrical length.
 

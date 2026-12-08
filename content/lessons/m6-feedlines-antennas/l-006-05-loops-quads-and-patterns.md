@@ -91,7 +91,7 @@ If equipment feels hot or tingles, stop transmitting before you touch or trouble
 
 An end-fed half-wave antenna can be convenient for portable or small-property work. It can often operate on related bands with a suitable matching transformer. The feed point impedance is high, so ordinary coax is not usually attached directly.
 
-Trap antennas cover several bands because their traps cut off parts of the wire on some bands. That convenience has a cost. A transmitter can produce weak harmonics, which are unwanted signals at whole-number multiples of the operating frequency. For example, the second harmonic of 7.1 MHz is 14.2 MHz. A single-band dipole radiates a harmonic poorly. A multiband antenna is built to radiate well on other bands, so it may radiate a harmonic that lands on another of its bands more readily. Trap antennas also add parts, possible loss, and limits on power or bandwidth.
+Trap antennas cover several bands because their traps largely cut off parts of the wire on some bands. That convenience has a cost. A transmitter can produce weak harmonics, which are unwanted signals at whole-number multiples of the operating frequency. For example, the second harmonic of 7.1 MHz is 14.2 MHz. No antenna is a harmonic filter. Even a single-band dipole can radiate some harmonics well; at its third harmonic, the same wire is about 1.5 wavelengths long. A multiband antenna is built to radiate well on its other bands, so a harmonic that lands on another of its bands may radiate more readily. Keeping harmonics low is the job of the transmitter and its filtering. Trap antennas also add parts, possible loss, and limits on power or bandwidth.
 
 ## Quad antennas
 

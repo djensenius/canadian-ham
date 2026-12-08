@@ -40,7 +40,7 @@ By the end of this lesson, you can:
 
 ## Feedline loss
 
-Feedline loss is commonly stated in decibels per unit length, such as dB per 100 m or dB per 30 m. A longer run has more total loss because the signal travels through more conductor and more dielectric, and both waste a little energy as heat.
+Feedline loss is commonly stated in decibels per unit length, such as dB per 100 m or dB per 30 m. That catalogue figure is the matched-line loss: the loss when the line is terminated in its own characteristic impedance, with no reflected wave. A longer run has more total loss because the signal travels through more conductor and more dielectric, and both waste a little energy as heat.
 
 The same cable usually loses more at higher frequencies, for two reasons:
 
@@ -53,20 +53,20 @@ Cable size matters too. RG-58 is thin, flexible coax with relatively high loss. 
 
 ### Worked example: doubling cable length
 
-A coax has 0.7 dB loss over a 14 m run at a chosen frequency. The same cable and frequency are used over 28 m.
+A coax has 0.7 dB matched-line loss over a 14 m run at a chosen frequency. The same cable and frequency are used over 28 m, still matched.
 
-- Given: 14 m loss = 0.7 dB; new length = 28 m.
-- Find: approximate new loss.
-- Formula: for the same cable and frequency, dB loss scales with length.
+- Given: 14 m matched loss = 0.7 dB; new length = 28 m.
+- Find: approximate new matched-line loss.
+- Formula: for the same cable and frequency on a matched line, dB loss scales with length.
 - Substitute: 28 m is 2 x 14 m, so loss is 2 x 0.7 dB.
 - Answer: loss is about 1.4 dB.
-- Sanity check: twice the cable gives twice the dB loss. The characteristic impedance did not change; only the total attenuation grew.
+- Sanity check: twice the cable gives twice the matched-line dB loss. The characteristic impedance did not change; only the total attenuation grew. With high SWR, the extra mismatch loss does not simply double, so this shortcut applies to matched lines.
 
 ### Faded practice: finish a cable-loss estimate
 
-Compare lengths of the same cable at the same frequency and match.
+Compare lengths of the same cable at the same frequency, with both runs matched (SWR near 1:1).
 
-- Given: loss = 0.9 dB over 15 m; new length = 45 m.
+- Given: matched-line loss = 0.9 dB over 15 m; new length = 45 m.
 - Find: new dB loss.
 - Formula: new loss = old loss x new length / old length.
 - Complete: new loss = 0.9 x (45 / ___) = ___ dB.
@@ -88,7 +88,7 @@ Replacing it with a 12 m run removes 21 m of unnecessary cable. Coiling the spar
 
 A portable station can replace an unnecessarily long coax run.
 
-- Given: installed length = 38 m; needed length = 19 m; same cable and frequency.
+- Given: installed length = 38 m; needed length = 19 m; same cable and frequency; line matched.
 - Find: length removed and remaining fraction of dB loss.
 - Formula: removed length = installed - needed; remaining loss fraction = needed / installed.
 - Complete: removed length = 38 - ___ = ___ m; remaining loss fraction = 19 / ___ = ___.
@@ -98,7 +98,7 @@ Fill the gaps before checking below.
 
 ### Check your work: finish an excess-cable comparison
 
-Remove 19 m. The remaining dB loss is half the original value. This does not mean half the watts are lost; dB is a ratio scale.
+Remove 19 m. The remaining matched-line dB loss is half the original value. This does not mean half the watts are lost; dB is a ratio scale.
 
 ## SWR in plain language
 
@@ -176,7 +176,12 @@ Text equivalent:
 - Bottom sketch: the rig feeds a long main line to a tuner placed at the antenna feed point.
 ::
 
-Matching can be done with inductors, capacitors, transmission-line sections, or transformers. A tuner made of coils and capacitors adds inductive or capacitive reactance to cancel the mismatch. Its settings usually need readjusting when you change frequency.
+Matching can be done with inductors, capacitors, transmission-line sections, or transformers. A tuner made of coils and capacitors adds inductive or capacitive reactance, and that reactance does both of these jobs:
+
+- It cancels any reactance in the load.
+- Arranged as a network, such as an L or pi network, it also transforms the load's resistance to the value the radio expects.
+
+So a tuner can match even a purely resistive load whose resistance is several times the line impedance. Its settings usually need readjusting when you change frequency.
 
 A transformer works differently. Its impedance ratio is set mainly by its turns, not by a tuned coil-and-capacitor resonance. That is why a well-designed RF transformer can cover a broad frequency range.
 
@@ -219,10 +224,10 @@ Fill the gaps before checking below.
 
 ## Try it
 
-1. What happens to dB loss when a 22 m feedline is replaced with 11 m of the same cable at the same frequency?
+1. What happens to matched-line dB loss when a 22 m feedline is replaced with 11 m of the same cable at the same frequency?
 
 :::answer
-It is roughly halved because dB loss accumulates with length.
+It is roughly halved because matched-line dB loss accumulates with length. With high SWR, total loss does not scale this simply.
 :::
 
 2. An SWR reading jumps when the feedline moves. What should you inspect first?
@@ -271,7 +276,7 @@ Description: Draw the transceiver, SWR meter, tuner, feedline, and antenna as se
 
 - Feedline loss grows with length and usually with frequency.
 - RG-58 is thin and higher-loss; RG-213 is thicker and usually lower-loss.
-- Loss is expressed in decibels per unit length and depends on cable type and installation.
+- Catalogue loss is matched-line loss in decibels per unit length; it depends on cable type and installation, and high SWR adds more.
 - SWR compares forward and reflected waves at the point where the meter is inserted, and standing waves create voltage and current peaks along a mismatched line.
 - A better match reflects less power, but low station-end SWR can be misleading when the feedline is lossy.
 - Tuners and transformers transform impedance; they do not make feedline loss vanish.
