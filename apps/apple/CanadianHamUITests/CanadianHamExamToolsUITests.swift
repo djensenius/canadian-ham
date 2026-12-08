@@ -1448,7 +1448,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         version.tap()
         XCTAssertEqual(app.staticTexts["reference-sheet-version-title"].firstMatch.label, "Study sheet")
         XCTAssertTrue(app.descendants(matching: .any)["reference-sheet-study-text"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet."].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts["Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing."].firstMatch.exists)
         XCTAssertTrue(app.staticTexts["Ohm's law"].firstMatch.exists)
         XCTAssertFalse(image.exists)
         try app.performAccessibilityAudit()

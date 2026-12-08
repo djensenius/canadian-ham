@@ -1,8 +1,6 @@
 # Original Basic formula and reference study aid
 
-Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet.
-
-Basic exams are closed book, so you cannot use this study aid while writing the exam. The ISED-approved reference sheet is the only reference material allowed.
+Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing.
 
 ## Ohm's law
 
@@ -14,7 +12,7 @@ Basic exams are closed book, so you cannot use this study aid while writing the 
 
 E is voltage in volts (V), I is current in amperes (A), and R is resistance in ohms. Use volts, amperes, and ohms together. Convert milliamperes to amperes, or kilohms to ohms, before calculating (see Metric prefixes): for example, 35 mA = 0.035 A and 4.7 kilohms = 4 700 ohms.
 
-Use these forms for resistance in DC circuits and in AC circuits that contain only resistance.
+Use these forms for resistance in DC circuits and in AC circuits that contain only resistance. For AC, use the same kind of value, such as RMS, for both E and I.
 
 ## Power
 
@@ -26,7 +24,7 @@ Use these forms for resistance in DC circuits and in AC circuits that contain on
 
 P is power in watts (W). Power is in watts when current is in amperes and voltage is in volts. Convert milliwatts or kilowatts to watts first.
 
-For AC, P = I x E gives the power used only when the load is purely resistive. A load with reactance, such as a coil or capacitor, needs more care.
+For AC with a purely resistive load, use RMS (root mean square) voltage and RMS current; P = I x E then gives the average power in watts. Do not use peak values: for a sine wave, peak voltage x peak current is twice the average power. A load with reactance, such as a coil or capacitor, needs more care.
 
 ## Series and parallel resistance
 
@@ -41,7 +39,7 @@ Rt is the total resistance. R1, R2, and so on are the individual resistors; in t
 
 The parallel formula gives 1 / Rt, not Rt. Add the reciprocals, then take the reciprocal of that sum to get Rt. The two-resistor shortcut works for exactly two resistors; for three or more, use the reciprocal formula or combine two at a time.
 
-Check your answer: series total resistance is greater than any one resistor. Parallel total resistance is less than the smallest branch resistance.
+Check your answer when there are two or more resistors and each has a resistance greater than zero: series total resistance is greater than any one resistor, and parallel total resistance is less than the smallest branch resistance. These checks need both conditions: one resistor alone gives Rt equal to that resistor, and a zero-ohm branch (a short) makes the parallel total zero.
 
 ## Decibel power shortcuts
 
@@ -52,9 +50,9 @@ Check your answer: series total resistance is greater than any one resistor. Par
 | +10 dB | roughly 10x |
 | -10 dB | roughly 1/10 |
 
-A dB value compares two power levels. A 10 dB change is exactly 10 times or 1/10 the power; a 3 dB change is close to, but not exactly, 2 times or 1/2.
+A dB value compares two power levels. A 10 dB change is exactly 10 times or 1/10 the power; a 3 dB change is about 2 times or 1/2 (more exactly 1.995 or 0.501).
 
-Add dB changes before converting to a power ratio. Repeated 3 dB steps double or halve power each time; repeated 10 dB steps multiply or divide power by 10 each time. For example, +6 dB = +3 dB + 3 dB, so the power is roughly 2 x 2 = 4 times.
+Add dB changes before converting to a power ratio. Each 10 dB step multiplies or divides power by exactly 10; each 3 dB step roughly doubles or halves it. Because 3 dB is not exactly 2 times, the small error grows with each added 3 dB step, so treat those results as estimates. For example, +6 dB = +3 dB + 3 dB, so the power is roughly 2 x 2 = 4 times (more exactly 3.98).
 
 This table is for power ratios only. Voltage follows a different rule: across the same resistance, doubling the voltage is about +6 dB.
 
