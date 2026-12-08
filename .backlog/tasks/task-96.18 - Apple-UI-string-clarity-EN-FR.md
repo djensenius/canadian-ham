@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-08T06:23:05Z'
+updated_date: '2026-12-08T06:24:42Z'
 labels:
   - apple
   - content
@@ -48,4 +48,6 @@ Follow-up commit d65b8abd2858c35c67e15a30bff3249202bf0bc1. Audited every user-fa
 Review fixes in 1d12bf67185dc6ed0f2eb8db40b1dd98778ec666. (1) Confirmed StudyViews mock submission applies applyPracticeAnswer with -1 for unanswered items: they are saved as incorrect and due immediately. Due card, accessibility label, summary and empty state now say due questions come from saved practice or mock exam progress (EN/FR, plurals kept). Added HintSessionStateTests.testUnansweredMockExamQuestionBecomesDueFromSavedProgress and catalogue assertions. Web PR #1291 has no equivalent 'new questions not included' wording, so nothing to flag there. (2) Confirmed resetPersistentStoreFiles clears the progress and preferences stores, Morse course progress, the active bank, the language preference and the iCloud opt-in, but not MorseTrainerSettings. The recovery text and hint now say saved progress and app preferences, with Morse settings kept. Reset behaviour is unchanged; the Settings reset (which also clears Morse settings) is already accurate. Checks: text-source self-test and run, git diff --check, catalogue parity (671, bad 0), swiftc -parse, and local test guard passed. Apple tests still pending.
 
 Review fixes: verified the progress save paths. Immediate practice saves after each answer (StudyViews ~1024). Review later saves answered questions when 'Submit for review' is pressed (~1040–1054). Mock exam submission saves all questions, with unanswered ones as incorrect (~1764). Lesson quiz submission saves only the official questions that were answered; concept checks are not saved (LearnViews ~1082). The practice summary and its spoken label now use mode-specific text, and the due empty state names lesson quizzes, in EN and FR. Added French catalogue assertions. Other save-related copy checked and still accurate: 'Review complete. Practice progress was saved.', the quiz summary on concept checks, and the course-switch note. Checks: text-source self-test and run, git diff --check, catalogue parity (672, bad 0), swiftc -parse, and test guard passed. Apple tests still pending.
+
+Added CanadianHamPracticeUITests.testPracticeSaveSummaryMatchesModeInHeaderAnnouncement (commit 460e6b6df0ac488fde7c522b18422dd7f38ea1da). For both Immediate feedback and Review later modes it checks that the combined practice-category-title header label (the VoiceOver announcement) contains the due-review source sentence and that mode's save timing, and not the other mode's text. The visible practice-category-summary Text is accessibilityHidden, so XCUITest cannot query it directly. It shares the practiceSaveSummary property with the header label, so it can't diverge. Checks: swiftc -parse, text-source self-test and run, git diff --check, and test guard passed. Not run yet (build lock).
 <!-- SECTION:NOTES:END -->
