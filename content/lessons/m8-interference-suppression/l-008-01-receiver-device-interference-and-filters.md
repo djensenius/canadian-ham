@@ -233,7 +233,7 @@ A low-pass filter passes frequencies below its cut-off and attenuates frequencie
 
 - at a receiver input, it keeps strong higher-frequency signals out of a receiver meant for lower frequencies;
 - in an AC line filter for station equipment, it passes the very low power-line frequency while attenuating RF noise; and
-- at a transmitter output, a filter chosen to pass the whole operating band reduces harmonics that fall above its cut-off, as the next lesson explains.
+- at a transmitter output, a filter chosen to pass the whole operating band reduces harmonics that fall in its stopband, well above its cut-off, as the next lesson explains.
 
 ### In the real world: low-pass choice
 

@@ -46,13 +46,15 @@ Every transmission needs some bandwidth to carry its information. The necessary 
 | Group | Where it comes from | Where it appears | Examples |
 |---|---|---|---|
 | Out-of-band emission | The modulation or keying process itself | Just outside the necessary bandwidth | Splatter from overmodulation, key clicks from harsh keying |
-| Spurious emission | Other unwanted processes in the transmitter | Outside the necessary bandwidth, near or far from the signal | Harmonics, parasitic oscillations, intermodulation and other mixing products away from the signal |
+| Spurious emission | Other unwanted processes in the transmitter | Outside the necessary bandwidth, near or far from the signal | Harmonics, parasitic oscillations, intermodulation and other mixing products |
 
-Intermodulation happens when RF signals pass through a non-linear stage and the stage makes extra sum-and-difference signals. The previous lesson showed it in receivers and in external metalwork. It can also happen inside your transmitting equipment, and where the products land decides what they are called:
+Intermodulation happens when RF signals pass through a non-linear stage and the stage makes extra sum-and-difference signals. The previous lesson showed it in receivers and in external metalwork. It can also happen inside your transmitting equipment. What the products are called depends on how they were made as well as where they land:
 
-- inside the necessary bandwidth, they distort your own signal but are not counted as an unwanted emission;
-- just outside it, products from distorting your modulated signal widen it into splatter, an out-of-band emission; and
-- farther away, such as when two signals mix in a stage or a strong outside signal enters your amplifier, they are spurious emissions.
+- products inside the necessary bandwidth distort your own signal, but they are not unwanted emissions;
+- distortion of your own modulated signal, such as an overdriven SSB stage, spreads energy immediately outside the necessary bandwidth as splatter, which is treated as an out-of-band emission; and
+- products made by mixing separate signals, such as two transmit signals in one stage or a strong outside signal reaching your amplifier, are spurious emissions. They can land close to your signal or far from it.
+
+The definitions set no fixed frequency gap between the two groups. A spurious product can sit right beside your signal, so ask what process made it, not only how far away it is.
 
 A spurious emission may come from poor shielding, faulty stages, unwanted mixing, overdriven circuits, or oscillation inside equipment. Unlike receiver overload, this is a transmitter or transmitter-accessory problem and must be corrected.
 
@@ -156,7 +158,11 @@ The same rule applies to RF power amplifier stages. An overdriven RF stage disto
 
 A low-pass filter at a transmitter output can reduce harmonics, but only if it is the right filter. Its cut-off must sit above every frequency you intend to transmit, so the wanted signal passes. Its stopband, the range it strongly attenuates, must cover the harmonics you need to reduce. It must also match the line impedance and be rated for the transmitter's power.
 
-For example, an HF low-pass filter that passes everything up to about 30 MHz helps with harmonics that land above 30 MHz. It does nothing for the second harmonic of a 3.6 MHz signal at 7.2 MHz, which is inside its passband. The transmitter's own band filters must handle that one.
+Real filters also have a transition band between the cut-off and the stopband, where attenuation is still building up. Read the filter's published response rather than assuming every frequency just above the cut-off is strongly reduced.
+
+For example, a typical HF low-pass filter passes everything up to about 30 MHz. With a 14.1 MHz signal, the second harmonic at 28.2 MHz is inside its passband and gets little help. The third harmonic at 42.3 MHz may be well reduced, but only if the published response shows that frequency in the stopband.
+
+Harmonics below the cut-off need filtering that suits the band in use. Suppose an external amplifier on 3.6 MHz makes a second harmonic at 7.2 MHz. The transceiver's filters cannot help, because the harmonic is made after them. The amplifier's own output filtering must handle it, or you need a filter after the amplifier that passes the 80 m band, strongly attenuates 7.2 MHz, and is rated for the amplifier's power.
 
 Put the filter in the coax right after the last stage that makes RF power: the transceiver, or an external amplifier if you use one. It cannot remove splatter, because splatter sits just beside the signal, inside the frequencies the filter passes. Splatter is mainly fixed by correcting the audio drive.
 
@@ -266,7 +272,7 @@ Description: Draw three columns. The first column shows a receiver input with a 
 
 - Intermodulation creates new frequency components in non-linear devices.
 - Out-of-band emissions, such as splatter and key clicks, come from the modulation or keying process and sit just outside the necessary bandwidth.
-- Spurious emissions are other unwanted transmitter outputs outside the necessary bandwidth and include harmonics, parasitics, and intermodulation or mixing products away from the signal.
+- Spurious emissions are other unwanted transmitter outputs outside the necessary bandwidth and include harmonics, parasitics, and intermodulation or mixing products, which can land near the signal or far from it.
 - Harmonics are unwanted signals at integer multiples of the operating frequency, and they move when the operating frequency moves.
 - A 60 Hz hum is a low-frequency power or audio problem, not proof of transmitter RF harmonics.
 - Overdriven RF stages and excessive audio drive can create harmonics, flat topping, and splatter. A low-pass filter whose cut-off passes the operating band and whose stopband covers the harmonics can reduce them, but it cannot remove splatter.
