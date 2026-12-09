@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T05:07:49Z'
+updated_date: '2026-12-09T05:08:58Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -219,4 +219,17 @@ Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 5
 NEW different-meaning wrong answers (2): A-007-001-005 idx2 (high confidence; heuristic tier D-weak): English joins two component options with "or" but French joins them with "and", a different component set. A-007-001-008 idx3 (medium confidence; heuristic tier C): the substitution runs in the opposite direction in each language; the choice is nonsensical in both. Both are wrong in both languages, the French choice matches no other English choice so neither is a swap, and the correct answers have the same meaning. Both recorded as unresolved official-text (ISED) translation issues.
 There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Five questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-007-004-007, -004-008, -004-009, -004-011, -005-008. A backup was taken first (ledger.pre-slice27.json); the diff confirms 0 existing entries changed or removed and 55 added.
 Cumulative: Basic 984/984 (unchanged). Advanced fully checked 505 (equivalent 405, minor 88, approximate 3: A-002-005-004, A-003-003-001, A-006-001-011; different-meaning wrong answers 9: A-002-004-002, -008-007, -010-007, -012-002, A-003-003-010, A-004-001-005, A-005-004-002, A-007-001-005, -001-008). Advanced still needing a full meaning check: 44 (40 not reviewed + 4 order-only), which is exactly A-007-006..009. Next slice: A-007-006..009, 44 questions (includes order-only A-007-007-001, -008-006, -008-009, -009-008), which would complete the Advanced audit.
+
+Audit slice 28, FINAL (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533; no Advanced activation or distribution). Full manual EN/FR comparison for Advanced A-007-006..009, 44 questions (four subsections of 11, count checked in the bank): A-007-006-001..011, A-007-007-001..011, A-007-008-001..011, A-007-009-001..011. Results: all mappings 0123; same meaning 33; minor wording 9 (A-007-007-003, -007-006, -007-011, -008-002, -008-006, -008-009, -009-002, -009-008, -009-011).
+NEW approximate correct answers: A-007-007-002 (medium confidence; French drops a qualifier, giving a narrower condition) and A-007-008-001 (medium confidence; in French one verb in the definition differs from both the English and the sibling question A-007-008-008). Both are still the only fit; no swap. Four questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-007-007-001, -008-006, -008-009, -009-008. A backup was taken first (ledger.pre-slice28.json); the diff confirms 0 existing entries changed or removed and 44 added.
+COMPLETE AUDIT TOTALS: all 1533 questions (Basic 984 + Advanced 549) were compared manually, every choice and the keyed answer, by one reviewer from the official TXT files; 0 remain, 0 are order-only. Ledger confidence: high 1495, medium 36, medium-high 2.
+- Basic: equivalent 762, minor 197, approximate 15, different-meaning wrong answers 7, positional mismatches 3.
+- Advanced: equivalent 438, minor 97, approximate 5, different-meaning wrong answers 9, positional mismatches 0.
+POSITIONAL (choice-identity) mismatches, all in the active Basic bank, wrong answers only, keyed idx0 aligned (permutations EN->FR): B-003-009-002 0312, B-003-009-003 0213, B-004-003-009 0132.
+CORRECT ANSWER APPROXIMATE (still corresponds; no question has a non-corresponding correct answer): Basic B-001-009-006, B-001-014-005, B-003-020-006, B-007-008-010; Advanced A-002-005-004, A-003-003-001, A-006-001-011, A-007-007-002, A-007-008-001.
+WRONG-ANSWER-ONLY approximate: Basic B-001-010-001, -012-004, -013-008, -014-011, -016-008, -023-003, B-002-001-009, B-003-014-001, -014-009, -021-011, B-005-003-004.
+DIFFERENT-MEANING WRONG ANSWERS (not swaps): Basic B-001-003-006, -006-004, -007-001, -011-006, B-002-001-006, B-003-004-005, B-007-006-007; Advanced A-002-004-002, -008-007, -010-007, -012-002, A-003-003-010, A-004-001-005, A-005-004-002, A-007-001-005, -001-008.
+UNRESOLVED (17): B-001-011-006 (the French wrong answer overlaps the keyed meaning), B-007-006-007, B-007-008-010, plus every Advanced approximate correct answer and different-meaning wrong answer above. These are official ISED text issues, not app identity defects; verbatim text is preserved.
+Limitations: a single non-native reviewer; TXT only, with no PDF or ISED cross-check; question wording read for context only; "minor" and "equivalent" are judgements; no second-reviewer sample; the heuristic missed real differences (D-weak/C tiers) and is not evidence of correctness.
+Historic saved answers: options are given in the worker report for an owner decision; none was chosen and nothing was implemented. Task left In Progress; acceptance criteria unchecked.
 <!-- SECTION:NOTES:END -->
