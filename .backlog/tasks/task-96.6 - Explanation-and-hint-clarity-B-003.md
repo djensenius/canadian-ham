@@ -1,9 +1,11 @@
 ---
 id: TASK-96.6
 title: 'Explanation and hint clarity: B-003'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot'
 created_date: '2026-12-08T02:40:26Z'
+updated_date: '2026-12-09T15:14:23Z'
 labels:
   - content
 dependencies:
@@ -25,3 +27,9 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 - [ ] #3 Explanation and hint lesson links match the current lesson anchors
 - [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Review every B-003 explanation and bilingual hint against questions, current lesson anchors, and content guidance; preserve official text. 2. Correct clarity, accuracy, equivalence and leakage issues without translating explanations. 3. Verify links, focused content checks, required suites and diff; record evidence and remaining mapping risk.
+<!-- SECTION:PLAN:END -->
