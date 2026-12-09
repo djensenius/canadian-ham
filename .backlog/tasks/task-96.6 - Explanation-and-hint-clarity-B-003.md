@@ -1,11 +1,11 @@
 ---
 id: TASK-96.6
 title: 'Explanation and hint clarity: B-003'
-status: Done
+status: In Progress
 assignee:
   - '@copilot'
 created_date: '2026-12-08T02:40:26Z'
-updated_date: '2026-12-09T15:23:12Z'
+updated_date: '2026-12-09T15:28:12Z'
 labels:
   - content
 dependencies:
@@ -32,6 +32,8 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Review every B-003 explanation and bilingual hint against questions, current lesson anchors, and content guidance; preserve official text. 2. Correct clarity, accuracy, equivalence and leakage issues without translating explanations. 3. Verify links, focused content checks, required suites and diff; record evidence and remaining mapping risk.
+
+Review follow-up: compare official EN/FR source-position choices and platform renderers; explain both counterparts in each affected note, preserve quoted choices, and run focused validation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -50,6 +52,8 @@ Continuation batch: reviewed all 55 pairs in B-003-013 through B-003-017 and all
 French distractor order for 009-002 and 009-003 still differs from English; the English fallback now warns that displayed distractor labels may not match. This does not fix per-choice label mapping, which remains TASK-96.20. The official French distractor 004-005-001 also says key clicks where English says chirps; official text remains unchanged. This supersedes the earlier incomplete-review note.
 
 Final evidence: pnpm check:hints checked 984 files (completeness requirement disabled); pnpm check:schemas validated 2,071 targets and passed 61 tests; pnpm check:links verified Markdown relative links; check:explanations verified 984 files, 984 references and 2,952 per-choice notes; pnpm test passed content-tools 251, Morse 23, calculator 127 and web 306 tests plus gate self-tests; Swift content package executed 27 tests with 0 failures including bundled hint-anchor resolution; pnpm typecheck passed; pnpm import:check verified both banks and 34 reference entries. After a final safety-wording clarification, explanation/schema checks were repeated successfully. Quoted choice headers and null French bodies matched baseline for all seven changed explanations; French punctuation scan found zero violations; git diff --check passed. No Apple app suites: content-only changes.
+
+Review follow-up: reviewer identified that the general warning does not prevent mismatched French note labels. Preparing position-qualified notes; TASK-96.20 remains the underlying mapping fix.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
