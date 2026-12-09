@@ -1513,7 +1513,34 @@ final class CanadianHamExamToolsUITests: XCTestCase {
     }
 
     func testMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    func testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference() throws {
+        let settings = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+            "-CanadianHamInitialScreen", "settings"
+        ])
+        defer { settings.terminate() }
+        let language = settings.segmentedControls["language-setting-picker"].firstMatch
+        XCTAssertTrue(language.waitForExistence(timeout: 10))
+        language.buttons["Français"].firstMatch.tap()
+        XCTAssertTrue(settings.staticTexts["Restart Canadian Ham to change the interface language."].firstMatch.waitForExistence(timeout: 10))
+        settings.terminate()
+
+        let frenchSettings = XCUIApplication()
+        frenchSettings.launchArguments = ["-CanadianHamInitialScreen", "settings"]
+        frenchSettings.launch()
+        defer { frenchSettings.terminate() }
+        XCTAssertTrue(frenchSettings.staticTexts["Réglages"].firstMatch.waitForExistence(timeout: 10), "The saved French preference must affect the next launch")
+        frenchSettings.terminate()
+
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    private func verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
         let app = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
             "-CanadianHamInitialScreen", "mock",
             "-CanadianHamMockExamSeed", "ui-exam-tools-timer",
             "-CanadianHamMockExamQuestionID", "B-001-002-002",
