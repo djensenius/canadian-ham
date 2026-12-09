@@ -1,11 +1,11 @@
 ---
 id: TASK-97
 title: Stabilize mock-exam timer UI test language
-status: In Progress
+status: Done
 assignee:
   - '@copilot'
 created_date: '2026-12-09T14:50:34Z'
-updated_date: '2026-12-09T15:10:35Z'
+updated_date: '2026-12-09T15:11:43Z'
 labels: []
 dependencies: []
 priority: high
@@ -21,9 +21,9 @@ The reference-sheet merge-train iOS default suite failed testMockExamCalculatorK
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The timer UI test verifies the running and advancing timer reliably without depending on an unintended inherited language setting.
-- [ ] #2 A focused reproduction or test demonstrates the relevant language-state isolation and verifies the fix without weakening timer assertions.
-- [ ] #3 Record actual validation and retain the original failed suite evidence; do not treat an isolated retry as a clean full-suite result.
+- [x] #1 The timer UI test verifies the running and advancing timer reliably without depending on an unintended inherited language setting.
+- [x] #2 A focused reproduction or test demonstrates the relevant language-state isolation and verifies the fix without weakening timer assertions.
+- [x] #3 Record actual validation and retain the original failed suite evidence; do not treat an isolated retry as a clean full-suite result.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -45,3 +45,9 @@ Review fix: registered a teardown block before French preference can be changed.
 
 Validation on fresh disposable iPhone 17 Pro 13636B5D-E7D7-4106-928E-6463AA7C31AF: XBUILD_KEEP_SIMS=1 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xbuild -project apps/apple/CanadianHam.xcodeproj -scheme CanadianHam -testPlan CanadianHamDefault -destination 'platform=iOS Simulator,id=13636B5D-E7D7-4106-928E-6463AA7C31AF' -parallel-testing-enabled NO -only-testing:CanadianHamUITests/CanadianHamExamToolsUITests/testMockExamCalculatorKeepsAnswersHittableAndTimerRuns -only-testing:CanadianHamUITests/CanadianHamExamToolsUITests/testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference test CODE_SIGNING_ALLOWED=NO. testMockExamCalculatorKeepsAnswersHittableAndTimerRuns passed (72.482 seconds); testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference passed (90.347 seconds); Executed 2 tests, with 0 failures (0 unexpected) in 162.830 seconds; ** TEST SUCCEEDED **. Test log shows Home wait during Tear Down. Post-run reading only the disposable app preference plist showed AppleLanguages absent: True. simctl get_app_container returned code 405 because simulator was shutdown; no boot was needed. Deleted and confirmed removal of the disposable simulator.\n\nnode scripts/check-test-guard.mjs --self-test: test-guard self-test passed. node scripts/check-test-guard.mjs --base origin/main --head HEAD: Test guard passed: no guarded changes found in be2de3890a034a41367c72963adf7d88946ec95b...HEAD. git diff --check origin/main...HEAD passed with no output. Review fix source commit e32ad258b979f001b5e4f58778c43877fa6da208. No full suites or other platforms run; original PR #1290 train remains failed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Pinned English for the timer scenario and added a French-preference-to-English regression with reset teardown. Both targeted iOS tests and test guard passed on a disposable simulator; ordinary failure-path teardown was not artificially exercised. The original reference-sheet full suite remains failed and its exact inherited-language cause is unproven; a new full merge-batch gate is required.
+<!-- SECTION:FINAL_SUMMARY:END -->
