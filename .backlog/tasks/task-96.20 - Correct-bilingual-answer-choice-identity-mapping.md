@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:37:09Z'
+updated_date: '2026-12-09T04:40:26Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -43,4 +43,24 @@ Investigation-only step (no source/bank/docs/fixture changes):
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner decision: audit both Basic and Advanced banks for bilingual option identity mismatches. Legacy saved attempts do not record answer language; investigate the evidence and propose a treatment to the owner before choosing one. Do not claim reconstruction of ambiguous historical choices.
+
+Investigation step 1 (worker, HEAD bfcf5aae base; no source/bank/docs/fixture changes):
+
+SOURCE MODEL: Basic+Advanced delimited TXT have separate correct_answer_{en,fr} and incorrect_answer_{1..3}_{en,fr} columns; basic-importer.ts and advanced-importer.ts questionFromRow pair EN field 2+i with FR field 7+i as sourceIndex i, isCorrect only for 0. Correct answers therefore cannot be positionally swapped; only distractors 1-3 can mis-pair. Verified generated questions.json == source fields for every answer (Basic 984/984 rows, Advanced 549/549, 0 field mismatches); pnpm import:check passes.
+
+VERIFIED POSITIONAL MISMATCHES (all Basic, all distractor-only, correct idx0 aligned in both languages):
+- B-004-003-009: EN idx2 = FR idx3, EN idx3 = FR idx2 (swap 2<->3).
+- B-003-009-003: EN idx1 = FR idx2, EN idx2 = FR idx1 (swap 1<->2).
+- B-003-009-002: EN idx1 = FR idx3, EN idx2 = FR idx1, EN idx3 = FR idx2 (3-cycle).
+Advanced: 0 positional mismatches found by the methods below.
+
+METHODS/CONFIDENCE (heuristic + targeted manual review; NOT an exhaustive semantic audit):
+(a) numeric signature: Basic 143, Advanced 62 questions have 4 distinct numeric signatures matching by position (high confidence aligned); no question had a non-identity numeric match.
+(b) translation-memory cross-pairing (same EN/FR answer strings reused across questions): flagged only B-003-009-001..004, B-004-003-009, B-004-004-003/005/010; manual check confirms only the 3 above are misaligned (others flagged via contamination).
+(c) accent/article-normalised char-trigram 4x4 assignment: best permutation non-identity for Basic 96 and Advanced 42 questions; ALL 138 manually reviewed: only the 3 above are real swaps. Identity best with margin>=0.5: Basic 101/Adv 80; margin 0.2-0.5: Basic 235/Adv 119; weak lexical evidence <0.2: Basic 409/Adv 246 -> these 409+246 (and the 235+119 medium tier) have NOT been human-reviewed bilingually.
+Non-swap translation nuances seen (not identity bugs, official text kept verbatim): e.g. A-004-001-005 idx3, B-001-014-005 idx0, B-005-003-004 idx2, B-002-006-010 idx1 - FR wording not equivalent to EN but no other choice corresponds.
+
+IMPACT: scoring/readiness/Leitner use selectedSourceIndex===0 (engine-ts scoring.ts:46, progress.ts:140; AppleStudyEngine isCorrect==0) so correctness and scores are unaffected in both languages. Wrong surfaces: all 984 explanations are EN-only (fr null) with distractor notes keyed by sourceIndex, so FR UI shows EN fallback note under the wrong FR choice for the 3 questions (web explanations.ts/App.tsx, Apple Practice/Study/Learn feedback, watch WatchExplanationText, tv/vision); EN<->FR switch in a session or in exam history moves an incorrect selection to a different meaning. Lesson quizzes QZ-L-003-04-A (B-003-009-002) and QZ-L-004-02-A (B-004-003-009) include affected questions. No existing tests reference the 3 IDs or check bilingual alignment.
+
+PERSISTENCE: only mock-exam attempt items store choicePermutation+selectedSourceIndex without answer language (web progressStore.ts ExamAttemptItem + export v1 + sync device rows; Apple StoredExamAttemptItem in ProgressStore SwiftData/export). Question progress and lesson-quiz attempts store correctness/IDs only. tvOS/visionOS/watchOS selections are session-only (no ProgressStore). Ambiguous stored values: B-004-003-009 {2,3}, B-003-009-003 {1,2}, B-003-009-002 {1,2,3} = 7 (question,index) pairs; idx0 and null unambiguous. Current language preference (or system) does not prove answer-time language.
 <!-- SECTION:NOTES:END -->
