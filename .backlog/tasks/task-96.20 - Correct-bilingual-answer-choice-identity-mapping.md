@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T05:09:08Z'
+updated_date: '2026-12-09T14:32:31Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -241,4 +241,6 @@ H4 Drop wrong-choice detail for affected legacy records (correctness only). Trad
 H5 Ask the user once (an import or migration prompt for which language they used). Tradeoff: most accurate; adds UI and localisation work for at most 3 questions.
 H6 Leave the history untouched in storage and treat the issue only in review/display surfaces. Tradeoff: reversible; each surface needs the rule.
 Related pending decisions: D1 identity model (per-question EN-to-FR permutation table vs per-language choice IDs), D3 recording answer language in new records, and whether to flag or report the 16 different-meaning wrong answers and 9 approximate correct answers to ISED or annotate them in-app (verbatim text must stay unchanged).
+
+Owner decision 2026-12-09 (D2, relayed by coordinator; verbatim): "The owner chose mark-ambiguous: for legacy saved wrong choices whose semantic identity genuinely cannot be reconstructed, preserve the original record and show that the specific choice is unrecoverable, retaining correct/incorrect result." Maps to option H2. Other decisions (D1 identity model, D3 recording answer language, handling of official-text translation issues) remain undecided. No source changes; criteria unchecked; task remains In Progress.
 <!-- SECTION:NOTES:END -->
