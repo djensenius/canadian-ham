@@ -1517,6 +1517,15 @@ final class CanadianHamExamToolsUITests: XCTestCase {
     }
 
     func testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference() throws {
+        addTeardownBlock { [weak self] in
+            guard let self else { return }
+            let resetApp = self.launchApp(arguments: [
+                "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+                "-CanadianHamInitialScreen", "home"
+            ])
+            defer { resetApp.terminate() }
+            XCTAssertTrue(resetApp.staticTexts["Ready for Basic with Honours?"].firstMatch.waitForExistence(timeout: 10), "Reset teardown should wait for Home before terminating")
+        }
         let settings = launchApp(arguments: [
             "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
             "-CanadianHamInitialScreen", "settings"
