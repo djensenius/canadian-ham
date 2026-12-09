@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-09T14:48:58Z'
+updated_date: '2026-12-09T14:49:35Z'
 labels:
   - content
 dependencies:
@@ -75,6 +75,8 @@ Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; c
 Final verification on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3: subsection-by-subsection review and quote preservation are recorded above; commit 02584315ebb4064c8af52ebab79132fb375f52a9 documents review of all 140 explanations and bilingual hints; review fixes are in 65d6bab967ac8b01c43fe075d0e0fcd8741c22b9. Coordinator reports internal reviewer APPROVE on this source head. Rechecked: package check:explanations B-006: 140 files, 140 references, 420 per-choice notes, 140/140 present; check:hints: 984 hint files for 984 active Basic questions; check:hints:self-test passed; check:schemas: 2071 validation targets, 61 tests passed, 0 failed; check:links: Markdown relative links verified; pnpm test: content-tools 251/251, morse 23/23, calculator 127/127, web 304/304, ancillary script checks passed; import:check and typecheck passed. Hint checker verifies lesson IDs, subsection coverage, and section anchors; explanation checker verifies lesson citations, supplementing the recorded topical review. Coordinator independently reports DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.12/packages/content-swift: 27 tests passed, including 10 Darwin MarkdownLessonContentTests renderer tests. No Apple app build or test run in this finalization. An initial pnpm check:explanations --category B-006 failed because the root has no such script; the correctly scoped package command passed as above.
 
 PR #1427 Copilot review on e6433c2b30571b200a344683c42e406346a3c477 identified a factual issue in EXP-B-006-003-006: BNC connectors can have interface gasket seals and weather-sealed SMA variants exist. Correct the overgeneralizations while retaining Type N as the exam-keyed answer. Await renewed review.
+
+PR #1427 fix committed as ade38e2a4ad1a1768353badabfbf33e399cf82ff: Type N remains the exam-keyed answer; BNC and SMA sealing variants and product-specific sealing ratings are acknowledged. Official question and choice quotations remain unchanged. Focused package check:explanations --category B-006 passed: 140 files, 140 question references, 420 per-choice notes, 140/140 explanations. node --test packages/content-tools/test/check-explanations.test.ts: 16 tests passed, 0 failed, 0 skipped. git diff --check passed. Await review; task remains In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
