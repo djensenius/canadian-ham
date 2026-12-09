@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T05:08:58Z'
+updated_date: '2026-12-09T05:09:08Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -232,4 +232,13 @@ DIFFERENT-MEANING WRONG ANSWERS (not swaps): Basic B-001-003-006, -006-004, -007
 UNRESOLVED (17): B-001-011-006 (the French wrong answer overlaps the keyed meaning), B-007-006-007, B-007-008-010, plus every Advanced approximate correct answer and different-meaning wrong answer above. These are official ISED text issues, not app identity defects; verbatim text is preserved.
 Limitations: a single non-native reviewer; TXT only, with no PDF or ISED cross-check; question wording read for context only; "minor" and "equivalent" are judgements; no second-reviewer sample; the heuristic missed real differences (D-weak/C tiers) and is not evidence of correctness.
 Historic saved answers: options are given in the worker report for an owner decision; none was chosen and nothing was implemented. Task left In Progress; acceptance criteria unchecked.
+
+Owner options for historical saved answers (proposed only; none chosen; no implementation). Scope: only the 3 Basic positional questions B-003-009-002, -003-009-003, B-004-003-009 can be misidentified, and only for wrong-answer selections at source idx 1-3 (the correct answer is idx0 in both languages, so correctness and scores are unaffected). Legacy records lack the answer language. Advanced is inactive, so it has no history.
+H1 Keep as-is: leave legacy indices interpreted as EN source positions. Tradeoff: zero migration and scores unchanged, but for French-mode users these 3 questions may show the wrong wrong-answer.
+H2 Mark ambiguous: keep correctness, but for legacy wrong answers on these 3 questions show "your answer: incorrect (choice not recoverable)" instead of naming a choice. Tradeoff: honest and small UI and migration impact; loses detail.
+H3 Infer the language from the app or device locale at migration time. Tradeoff: often right, but unverifiable, and it may silently show the wrong choice to bilingual users.
+H4 Drop wrong-choice detail for affected legacy records (correctness only). Tradeoff: simplest and safe; irreversible data loss.
+H5 Ask the user once (an import or migration prompt for which language they used). Tradeoff: most accurate; adds UI and localisation work for at most 3 questions.
+H6 Leave the history untouched in storage and treat the issue only in review/display surfaces. Tradeoff: reversible; each surface needs the rule.
+Related pending decisions: D1 identity model (per-question EN-to-FR permutation table vs per-language choice IDs), D3 recording answer language in new records, and whether to flag or report the 16 different-meaning wrong answers and 9 approximate correct answers to ISED or annotate them in-app (verbatim text must stay unchanged).
 <!-- SECTION:NOTES:END -->
