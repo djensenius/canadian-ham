@@ -1,11 +1,11 @@
 ---
 id: TASK-96.12
 title: 'Explanation and hint clarity: B-006'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-08T21:19:26Z'
+updated_date: '2026-12-09T14:37:05Z'
 labels:
   - content
 dependencies:
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
-- [ ] #2 Every hint in content/hints/b-006 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
-- [ ] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #2 Every hint in content/hints/b-006 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
+- [x] #3 Explanation and hint lesson links match the current lesson anchors
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -69,4 +69,12 @@ Review fix round on 98fedf99 (content commit 65d6bab967ac8b01c43fe075d0e0fcd8741
 4. EXP b-006-004-009 states the exam assumption: same coax and frequency, matched load; matched-line dB loss proportional to length (matches L-006-02 worked example and its high-SWR caveat).
 5. EXP b-006-001-009 verified and corrected: lossless line |Γin| = |ΓL| for any length, so input equals Z0 only with a matched load; lossy line Γin = ΓL·e^(-2αl), so a very long or very lossy line approaches Z0 without exactly reaching it. Quarter/half-wave notes now say 'on an ideal line' (real lines give very high/low, not infinite/zero).
 Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; check:hints 984 files pass; check:hints:self-test passed; check:schemas 61/61; import:check exit 0; check:links pass; pnpm test pass (251, 23, 127, 304). No Apple lanes or swift test (iOS reference train running).
+
+Final verification on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3: subsection-by-subsection review and quote preservation are recorded above; commit 02584315ebb4064c8af52ebab79132fb375f52a9 documents review of all 140 explanations and bilingual hints; review fixes are in 65d6bab967ac8b01c43fe075d0e0fcd8741c22b9. Coordinator reports internal reviewer APPROVE on this source head. Rechecked: package check:explanations B-006: 140 files, 140 references, 420 per-choice notes, 140/140 present; check:hints: 984 hint files for 984 active Basic questions; check:hints:self-test passed; check:schemas: 2071 validation targets, 61 tests passed, 0 failed; check:links: Markdown relative links verified; pnpm test: content-tools 251/251, morse 23/23, calculator 127/127, web 304/304, ancillary script checks passed; import:check and typecheck passed. Hint checker verifies lesson IDs, subsection coverage, and section anchors; explanation checker verifies lesson citations, supplementing the recorded topical review. Coordinator independently reports DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.12/packages/content-swift: 27 tests passed, including 10 Darwin MarkdownLessonContentTests renderer tests. No Apple app build or test run in this finalization. An initial pnpm check:explanations --category B-006 failed because the root has no such script; the correctly scoped package command passed as above.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed all B-006 explanations and bilingual hints; clarified teaching, neutralized option-revealing hints, aligned EN/FR and lesson links, and preserved official text. Explanations remain English-only with existing fallback per owner decision. All four acceptance criteria verified: B-006 explanation check 140/140 with 420 notes; hint, schema, links, import, typecheck and pnpm test passed. Coordinator reports Swift content package 27/27 passed including 10 Darwin renderer tests and internal reviewer APPROVE on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3. Manual pedagogy and bilingual equivalence remain judgment-based; existing mixed French apostrophe styles were not normalized.
+<!-- SECTION:FINAL_SUMMARY:END -->
