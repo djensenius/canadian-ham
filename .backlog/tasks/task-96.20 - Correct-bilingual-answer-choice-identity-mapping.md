@@ -1,10 +1,11 @@
 ---
 id: TASK-96.20
 title: Correct bilingual answer-choice identity mapping
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:35:59Z'
+updated_date: '2026-12-09T04:37:09Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -26,6 +27,17 @@ Owner authorized investigation and correction after B-004-003-009 exposed swappe
 - [ ] #4 Focused regression tests cover affected real questions on web and relevant Apple surfaces, including incorrect distractors and correct-answer scoring.
 - [ ] #5 All affected content, schema, web and Apple targeted checks pass, and required full platform suites are selected by target membership in the merge batch.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Investigation-only step (no source/bank/docs/fixture changes):
+1. Locate official Basic and Advanced source files and generated banks; confirm how importers pair EN/FR choices by source position and how correct answer is derived.
+2. Mechanically check correct-answer position agreement EN vs FR in official sources for both banks (provable swaps).
+3. Build safe local heuristic inventories of possibly mismatched distractors (numbers/units/formulas/symbols/cognates/lexicon pairs) with explicit confidence tiers; manually verify flagged candidates; record what is not checked.
+4. Trace scoring, shuffling, language switch, persisted/imported records (web IndexedDB/export, SwiftData, watch/tv/vision) and current tests to assess impact.
+5. Record findings, owner-facing options for ambiguous historical selections, and proposed small PR slices/tests in notes. Leave task In Progress, ACs unchecked.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
