@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot'
 created_date: '2026-12-08T02:40:26Z'
-updated_date: '2026-12-09T15:14:23Z'
+updated_date: '2026-12-09T15:16:25Z'
 labels:
   - content
 dependencies:
@@ -25,7 +25,7 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 - [ ] #1 Every explanation in content/explanations/b-003 is reviewed and clarified where needed without changing quoted official answer text
 - [ ] #2 Every hint in content/hints/b-003 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [ ] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -33,3 +33,13 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 <!-- SECTION:PLAN:BEGIN -->
 1. Review every B-003 explanation and bilingual hint against questions, current lesson anchors, and content guidance; preserve official text. 2. Correct clarity, accuracy, equivalence and leakage issues without translating explanations. 3. Verify links, focused content checks, required suites and diff; record evidence and remaining mapping risk.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Partial review only: inspected explanation and bilingual hints with official questions for B-003-009-002, B-003-009-003, B-003-017-009 and B-003-021-008. The wire calculation counts both leads and tests the thinnest acceptable gauge, consistent with L-003-07. Replaced the second 021-008 hint with a one-level topic pointer: the prior spreading-area cue risked identifying the relationship and described a larger sphere even when distance changes in the other direction. Official data and English explanation quotations remain untouched. English distractor sourceIndex labels for the two 009 items refer to English order; French distractor order differs. TASK-96.20 is pending to fix mapping; this branch does not fix that risk.
+
+Checks: pnpm check:hints: 984 hint files checked, completeness requirement disabled; pnpm check:schemas: 2,071 validation targets, 61 tests passed; pnpm check:links: Markdown relative links verified; pnpm test: content-tools 251, Morse 23, calculator 127, web 306 tests passed plus gate self-tests; check:explanations: 984 files and references, 2,952 per-choice notes verified; pnpm typecheck passed; pnpm import:check verified both banks and 34 reference entries; Swift content package: 27 tests, 0 failures; git diff --check passed. No Apple app suites: content-only change.
+
+Blocked/incomplete: the remaining 195 B-003 explanation and bilingual hint pairs have not been individually reviewed in this session, and semantic lesson-link suitability has not been established for all entries. Criteria 1–3 remain unchecked; do not mark Done until the full review is completed and evidenced.
+<!-- SECTION:NOTES:END -->
