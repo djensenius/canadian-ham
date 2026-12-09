@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:51Z'
-updated_date: '2026-12-09T14:46:56Z'
+updated_date: '2026-12-09T14:48:11Z'
 labels:
   - content
 dependencies:
@@ -57,4 +57,6 @@ Review round 3 (APPROVE WITH NOTES on 7bf7b1ce, low finding): restored test asse
 Final verification at source head cfc99a258adf91dc3922c67868f714b564e845b2: coordinator reports internal reviewer APPROVE on this head; owner chose English-only explanations with existing fallback and equivalent bilingual hints. B-008 explanation checker: 55 files, 55 references, 165 per-choice notes, 55/55 present; hint checker: 55 files/55 questions with completeness enabled. The checkers validate quoted choices, lesson citations and hint anchors; no official source, generated bank or fixture files changed. pnpm check:hints: 984 files/984 questions; pnpm check:schemas: 61 passed, 0 failed (2071 validation targets); pnpm check:links: Markdown relative links verified; pnpm test: content-tools 251 passed/0 failed, Morse 23 passed, calculator 127 passed/0 failed, web 306 passed, plus script self-tests passed. git diff --check passed. Coordinator independently ran DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.16/packages/content-swift: 27 passed, including 10 Darwin renderer tests. No Apple build or suite run by this worker. Previously noted answer-bearing lesson headings remain out of scope; the web hint link uses a generic label before opening the lesson.
 
 Reviewer d8f4368a-02ce-408f-a4f2-cdeb72a6a384 requests changes on b12ffde4f33511308216751c62d60fb852e713a6: qualify keying speed versus clicks, RF pickup versus lead length/routing/resonance, and nonlinear receiver mixing versus the effect of input filtering. Reopened pending fix and re-review.
+
+Review fixes committed as 9cef4970e068171a101ef860c294e6821c715990: qualified keying speed and clicks, lead pickup and resonance, and receiver intermodulation/filtering. B-008 explanation checker: 55 files, 55 references, 165 notes, 55/55 present. Focused explanation validator tests: 16 passed, 0 failed. Comparison against b12ffde4f33511308216751c62d60fb852e713a6 confirmed all choice quotations, French null fallback, and citations unchanged in the three files; git diff --check passed. No Apple suites run. Blocked on commit metadata: both requested trailer lines appear in the source commit message, but a blank line separates them, so git interpret-trailers --parse recognizes only Copilot-Session, not Co-authored-by. History was not rewritten. Leave In Progress for reviewer and coordinator to decide how to handle metadata.
 <!-- SECTION:NOTES:END -->
