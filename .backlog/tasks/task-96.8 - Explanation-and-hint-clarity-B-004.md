@@ -1,11 +1,11 @@
 ---
 id: TASK-96.8
 title: 'Explanation and hint clarity: B-004'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:31Z'
-updated_date: '2026-12-09T04:36:34Z'
+updated_date: '2026-12-09T15:23:36Z'
 labels:
   - content
 dependencies:
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-004 is reviewed and clarified where needed without changing quoted official answer text
-- [ ] #2 Every hint in content/hints/b-004 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
-- [ ] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #1 Every explanation in content/explanations/b-004 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #2 Every hint in content/hints/b-004 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
+- [x] #3 Explanation and hint lesson links match the current lesson anchors
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -60,4 +60,12 @@ Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-c
 Review round 2, commit 36d3e844eb21317a2d3bce294ab35ecfb33ca8d9: replaced the b-004-003-009 parenthetical mitigation with explicit temporary disclosures. Each English fallback note for sourceIndex 2/3 keeps its official English quote ('Collector' / 'Source'), sourceIndex and parser format. Each then says the official French bank lists the last two choices in the opposite order, so the note appears beside « La source » (sourceIndex 2) or « Le collecteur » (sourceIndex 3). It also says why that French choice is wrong: source is a FET terminal, not a bipolar electrode; the collector carries the controlled current but does not set it. Risk/dependency: this is a temporary content-only mitigation. The underlying per-language choice mapping (English notes keyed by sourceIndex, labelled at the French display position) is NOT fixed here and depends on owner-approved TASK-96.20. Remove these disclosures once TASK-96.20 delivers the mapping fix. Other bank items with reordered French choices are not covered here. Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:explanations 984/984, 2952 notes; check:hints 984; check:hints:self-test passed; check:schemas pass 61 fail 0; check:reference-sheet 34; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed). No Apple/xbuild/swift test (reference train active).
 
 Review round 3 (low finding), commit 84a18c5a4cc5755884b6967ca203567907120873: the b-004-003-009 French-order disclosures no longer claim which label is displayed; watchOS labels fallback notes in English. Each note now says it belongs to the same choice position as the French choice (sourceIndex 2 = « La source », sourceIndex 3 = « Le collecteur »). The swapped-order disclosure and the reason each French choice is wrong are unchanged. The mapping fix still depends on TASK-96.20. Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:explanations 984/984, 2952 notes; check:hints:self-test passed; check:schemas pass 61 fail 0; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed). No Apple/xbuild/swift test.
+
+Coordinator validation: macOS packages/content-swift swift test passed 27 tests, including 10 Darwin Markdown renderer tests. No Apple app suites: content-only changes.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed 63 B-004 explanations and bilingual hints for clarity, technical accuracy and answer leakage; corrected hints and links while preserving official text and the existing English fallback. All required pnpm checks and macOS content-swift tests passed. B-004-003-009 includes a temporary disclosure of French distractor order; remove it when TASK-96.20 implements answer mapping.
+<!-- SECTION:FINAL_SUMMARY:END -->
