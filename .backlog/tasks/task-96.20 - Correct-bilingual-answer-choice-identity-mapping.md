@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:53:57Z'
+updated_date: '2026-12-09T04:54:44Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -130,4 +130,9 @@ Audit slice 13 (investigation only; ledger at /Users/david/.copilot/session-stat
 Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 66/66; same meaning 62; minor wording 3 (B-005-005-005 idx1, B-005-006-001 keyed idx0, B-005-006-011 idx3); approximate 1: B-005-003-004 idx2, a wrong answer where the French names a narrower circuit type than the English; medium confidence; correct answer unaffected; different-meaning wrong answers 0; unresolved 0.
 Prior order-only entries: B-005-003-004, -003-005, -003-010, -003-011, -005-003 and -005-005 were counted as checked for choice order only, through the earlier X-tier rule (positionalOnlyReviewedTiers), not through individual ledger entries. Each now has its own new full-semantic ledger entry, which takes precedence in the queue. The tier rule and its evidence are unchanged, so upgrade_entry.py was not applicable. A backup was taken first (ledger.pre-slice13.json); the diff confirms 0 existing entries changed or removed and 66 added.
 Cumulative: Basic full-semantic 626 (all of B-001 to B-004, plus B-005-001..006). Basic still needing a full meaning check: 984 - 626 = 358 (325 not reviewed by hand + 33 checked for choice order only). Advanced still needing a full meaning check: 549 (507 not reviewed + 42 order-only). Cumulative Basic verdicts across 626: equivalent 480, minor wording 123, approximate 14, different-meaning wrong answers 6, positional mismatches 3; unresolved content ambiguity 1 (B-001-011-006). Next slice: B-005-007..B-005-013 (76 questions = 6x11 + 10; includes order-only B-005-010-010, -011-010, -012-002, -012-006, -012-007).
+
+Audit slice 14 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Basic B-005-007..B-005-013, 76 questions (count verified: 007..012 = 6x11, 013 = 10): B-005-007-001..011, B-005-008-001..011, B-005-009-001..011, B-005-010-001..011, B-005-011-001..011, B-005-012-001..011, B-005-013-001..010.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 76/76; same meaning 68; minor wording 8 (B-005-007-003 idx1, -007-011 idx1, -009-005 keyed idx0, -010-001 idx1/idx2, -010-002 idx2/idx3, -011-006 idx3, -012-009 keyed idx0, -013-010 idx1); approximate 0; different-meaning wrong answers 0; unresolved 0.
+There were no explicit prior ledger entries for these IDs, so upgrade_entry.py was not needed. Five questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: B-005-010-010, -011-010, -012-002, -012-006 and -012-007; the rule itself is unchanged. A backup was taken first (ledger.pre-slice14.json); the diff confirms 0 existing entries changed or removed and 76 added.
+B-005 is now fully reviewed by hand: 142/142. Cumulative: Basic full-semantic 702 (all of B-001 to B-005). Basic still needing a full meaning check: 984 - 702 = 282 (254 not reviewed by hand + 28 checked for choice order only). Advanced still needing a full meaning check: 549 (507 not reviewed + 42 order-only). Cumulative Basic verdicts across 702: equivalent 548, minor wording 131, approximate 14, different-meaning wrong answers 6, positional mismatches 3; unresolved content ambiguity 1 (B-001-011-006). Next slice: B-006-001..006 (65 = 11+11+11+10+11+11); B-006 has 140 in total.
 <!-- SECTION:NOTES:END -->
