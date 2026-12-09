@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-09T14:44:53Z'
+updated_date: '2026-12-09T14:45:28Z'
 labels:
   - content
 dependencies:
@@ -73,6 +73,8 @@ Final source-head checks: pnpm check:hints: checked 984 hint file(s) for 984 act
 Coordinator-reported Darwin renderer evidence: DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.14/packages/content-swift: 27 passed, including 10 Darwin MarkdownLessonContentTests. No Apple app build or test run here; content-only change.
 
 Review follow-up on 0886e31ce1b531b255e58bdd684345e72e701cbd: reviewer f719bce3-7628-4d05-a4ae-5937c4fa99cb REQUEST CHANGES. B-007-006-007 French official choices 1 and 2 omit the English only qualifier and describe valid subsets of the keyed any-point answer; the English fallback must acknowledge this and identify the more complete ISED-keyed answer without changing official quotations. Reopened pending fix and review.
+
+Review follow-up fix: B-007-006-007 English fallback now explains that French minimum and maximum choices omit only and are valid subsets, while ISED keys the more complete any-point answer; official choice quotations and fr:null remain unchanged. Focused validation: node packages/content-tools/src/check-explanations.ts --category B-007: 87 explanation files, 87 question references, 261 per-choice notes, 87/87 present. Focused tests: node --test packages/content-tools/test/check-explanations.test.ts: 16 tests, 16 pass, 0 fail, 0 skipped. git diff --check passed. Awaiting reviewer; no Apple suites run.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
