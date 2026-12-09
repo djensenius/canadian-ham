@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "For each choice, work out the frequency its source would produce. Use the band table for real band frequencies, not 300 / λ from the band name.",
-      "fr": "Pour chaque choix, déterminez la fréquence que sa source produirait. Utilisez le tableau des bandes pour les fréquences réelles, et non 300 / λ à partir du nom de la bande."
+      "en": "Review how transmitter frequencies relate to possible unwanted signals.",
+      "fr": "Révisez les liens entre les fréquences d’un émetteur et les signaux indésirables possibles."
     },
     {
       "level": 2,
-      "en": "Treat every choice the same way: find the frequency range its source would produce in an HF transmitter, multiplying both ends of a band wherever a multiplier is given. Then check which range can include 56 MHz.",
-      "fr": "Traitez chaque choix de la même façon : trouvez la plage de fréquences que sa source produirait dans un émetteur HF, en multipliant les deux extrémités d’une bande lorsqu’un multiplicateur est indiqué. Vérifiez ensuite quelle plage peut inclure 56 MHz."
+      "en": "Consider what frequency information is provided for each possible source and what can be inferred from it.",
+      "fr": "Examinez les renseignements sur la fréquence fournis pour chaque source possible et ce qu’ils permettent de déduire."
     }
   ],
   "lessonLink": {
