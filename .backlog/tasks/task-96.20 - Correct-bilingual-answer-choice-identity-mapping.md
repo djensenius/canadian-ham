@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:59:07Z'
+updated_date: '2026-12-09T04:59:57Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -159,4 +159,10 @@ In B-007-008-001, -002 and -006, English names the correct answer by the general
 There were no explicit prior ledger entries in this slice, so upgrade_entry.py was not needed. Nine questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: B-007-007-007, B-007-008-001, -008-002, B-008-001-010, -002-004, -002-010, -003-002, -003-004, -004-005; the rule itself is unchanged. A backup was taken first (ledger.pre-slice18.json); the diff confirms 0 existing entries changed or removed and 77 added.
 Basic final (984, one reviewer): same meaning 762, minor wording 197, approximate 15, different-meaning wrong answers 7, positional mismatches 3 (B-003-009-002, B-003-009-003, B-004-003-009, all wrong-answer swaps; the correct answer is never swapped). Unresolved content ambiguities: 3 (B-001-011-006, B-007-006-007, B-007-008-010). Basic still needing a full meaning check: 0 (0 not reviewed, 0 order-only).
 Advanced still needing a full meaning check: 549 (507 not reviewed + 42 order-only). Next slice: A-001, all 54 questions (A-001-001..005).
+
+Audit slice 19 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533). First Advanced slice (advanced-2025-02-04; read-only audit, no Advanced activation or distribution). Full manual EN/FR comparison of every choice and the keyed-answer meaning for A-001, 54 questions; the five subsection IDs were verified from the bank (A-001-001 has 10 questions, A-001-002..005 have 11 each): A-001-001-001..010, A-001-002-001..011, A-001-003-001..011, A-001-004-001..011, A-001-005-001..011.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 54/54; same meaning 51 (31 of them numeric answer sets identical apart from decimal-comma formatting: A-001-001-006..010, all of A-001-003 and A-001-004, A-001-005-001..010); minor wording 3; approximate 0; different-meaning wrong answers 0; unresolved 0.
+The 3 minor-wording questions: A-001-001-005 (French adds "applied to a circuit"; idx2 is a nonsense formula wrong answer in both languages); A-001-002-001 (the English comparative becomes "very thin" in French in both the correct answer and idx1; no change of answer); A-001-002-004 idx1 (French drops "much").
+A-001 has no questions previously checked for choice order only and no prior ledger entries, so no upgrades. A backup was taken first (ledger.pre-slice19.json); the diff confirms 0 existing entries changed or removed and 54 added.
+Cumulative: Basic 984/984 fully checked (unchanged). Advanced fully checked 54; Advanced still needing a full meaning check: 495 (453 not reviewed + 42 order-only). Next slice: A-002-001..006, 66 questions (includes order-only A-002-002-004, -002-011, -004-001, -004-002, -004-005); then A-002-007..012, 66 questions.
 <!-- SECTION:NOTES:END -->
