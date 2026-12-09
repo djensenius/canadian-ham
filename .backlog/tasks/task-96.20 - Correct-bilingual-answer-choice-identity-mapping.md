@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T15:26:06Z'
+updated_date: '2026-12-09T17:05:31Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -268,4 +268,11 @@ Open items:
 - O1: confirm canonical identity = EN source index (supersedes D1/D3: no per-answer language needed).
 - O2: for legacy attempts of the 3 questions, label explanation notes by choice text in the current language (existing watch pattern) vs omit distractor labels; the stored-permutation letter cannot be trusted.
 - O3: EN/FR wording of the web unrecoverable notice.
+
+Owner decisions 2026-12-09 (relayed by coordinator; verbatim): "Owner chose new progress export version 2: older apps must reject new exports instead of misdisplaying affected choices. Preserve ability of updated apps to import valid historical v1 exports, and preserve legacy saved records/correctness under owner's previous decision. Source choice IDs use English positions; current-language choice-text labels only when needed to prevent misleading legacy labels, retaining English fallback notice. Manually altered exports are not authenticated; enforce structural validation, do not claim cryptographic provenance."
+Verification evidence (read-only):
+(1) Every released code version rejects version!=1. Web validateProgressImport has raw.version!==1 -> error (progressStore.ts:755). It runs on file selection (App.tsx:2952) and again in importData (progressStore.ts:318-323). Apple validateProgressExport has data.version != 1 -> error (ProgressStore.swift:1682), checked before migration (1668-1672). Both Apple import UIs (StudyViews.swift:2158-2166, NativeSettingsView.swift:314-322) validate before confirming, and importData re-validates (1413-1417). git log -S shows the check present since the first web (331d21db) and Apple (f65bc39a) progress commits. tvOS, visionOS and watchOS have no import/export.
+(2) The JSON schema has version const 1 (progress-export-v1.schema.json:10), with strict additionalProperties.
+(3) Web is a PWA (vite.config.ts, src/lib/pwa.ts), so a stale cached build can open the same IndexedDB. Opening with a lower version than stored fails (open onerror, progressStore.ts:411-433), so a DB_VERSION bump fails closed for old builds.
+(4) Apple stores exams as JSON payloadData; old builds drop unknown keys, so markers decay to legacy. Old Apple builds show only just-submitted results and score with ==0, so there is no misdisplay.
 <!-- SECTION:NOTES:END -->
