@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot'
 created_date: '2026-12-08T02:40:26Z'
-updated_date: '2026-12-09T15:16:25Z'
+updated_date: '2026-12-09T15:17:54Z'
 labels:
   - content
 dependencies:
@@ -42,4 +42,6 @@ Partial review only: inspected explanation and bilingual hints with official que
 Checks: pnpm check:hints: 984 hint files checked, completeness requirement disabled; pnpm check:schemas: 2,071 validation targets, 61 tests passed; pnpm check:links: Markdown relative links verified; pnpm test: content-tools 251, Morse 23, calculator 127, web 306 tests passed plus gate self-tests; check:explanations: 984 files and references, 2,952 per-choice notes verified; pnpm typecheck passed; pnpm import:check verified both banks and 34 reference entries; Swift content package: 27 tests, 0 failures; git diff --check passed. No Apple app suites: content-only change.
 
 Blocked/incomplete: the remaining 195 B-003 explanation and bilingual hint pairs have not been individually reviewed in this session, and semantic lesson-link suitability has not been established for all entries. Criteria 1–3 remain unchecked; do not mark Done until the full review is completed and evidenced.
+
+Continuation batch: reviewed all 100 pairs in B-003-001 through B-003-012 against both language questions/options, explanation text, hint text and cited lesson topics. Findings to address: 011-003 hint suggests the variable-frequency advantage; 011-004/005 envelope hints echo the decisive modulation distinction; 002-006 explanation should explain harmonic generation as well as selection. French CW distractor 004-005-001 says key clicks where English says chirps; official wording remains unchanged. 009-002/003 remain subject to the known source-index mapping risk.
 <!-- SECTION:NOTES:END -->
