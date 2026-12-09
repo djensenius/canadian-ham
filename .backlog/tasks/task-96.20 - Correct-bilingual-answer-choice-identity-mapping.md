@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:40:26Z'
+updated_date: '2026-12-09T04:40:34Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -63,4 +63,11 @@ Non-swap translation nuances seen (not identity bugs, official text kept verbati
 IMPACT: scoring/readiness/Leitner use selectedSourceIndex===0 (engine-ts scoring.ts:46, progress.ts:140; AppleStudyEngine isCorrect==0) so correctness and scores are unaffected in both languages. Wrong surfaces: all 984 explanations are EN-only (fr null) with distractor notes keyed by sourceIndex, so FR UI shows EN fallback note under the wrong FR choice for the 3 questions (web explanations.ts/App.tsx, Apple Practice/Study/Learn feedback, watch WatchExplanationText, tv/vision); EN<->FR switch in a session or in exam history moves an incorrect selection to a different meaning. Lesson quizzes QZ-L-003-04-A (B-003-009-002) and QZ-L-004-02-A (B-004-003-009) include affected questions. No existing tests reference the 3 IDs or check bilingual alignment.
 
 PERSISTENCE: only mock-exam attempt items store choicePermutation+selectedSourceIndex without answer language (web progressStore.ts ExamAttemptItem + export v1 + sync device rows; Apple StoredExamAttemptItem in ProgressStore SwiftData/export). Question progress and lesson-quiz attempts store correctness/IDs only. tvOS/visionOS/watchOS selections are session-only (no ProgressStore). Ambiguous stored values: B-004-003-009 {2,3}, B-003-009-003 {1,2}, B-003-009-002 {1,2,3} = 7 (question,index) pairs; idx0 and null unambiguous. Current language preference (or system) does not prove answer-time language.
+
+OWNER DECISIONS NEEDED (none chosen):
+D1 identity model: (1) keep sourceIndex = EN/source column position as the canonical semantic identity and add a verified FR display re-pairing for the 3 questions (override table keyed by question ID + source SHA, official text verbatim, original FR column index retained); or (2) introduce explicit per-language source indexes/semantic answer IDs throughout schemas, engines and apps (larger change).
+D2 legacy ambiguous exam selections (7 pairs above; correctness never ambiguous): (A) interpret legacy index as EN/source identity (simple; FR-era picks may show the wrong FR meaning); (B) keep record unchanged but present these legacy incorrect picks as "incorrect, choice not recoverable" without naming a choice; (C) best-guess from current language preference (unreliable: system/switching, not recommended without disclosure); (D) migrate them to unknown/null selection (mutates user data and export round-trips; scoring kept).
+D3 whether new exam items should record answer language/semantic ID (schema/export version change) so future records are unambiguous.
+
+PROPOSED SMALL PR SLICES after approval: 1) content-tools: alignment override + importer validation + regression tests for the 3 IDs and a no-unexpected-mismatch heuristic check; 2) web rendering/notes/exam history + App tests (FR choice, notes, language switch, correct-answer scoring); 3) Apple iOS/macOS + watch + tv/vision rendering with targeted unit/UI tests; 4) persistence compatibility per D2/D3 with web+Apple import/export tests; 5) separate human bilingual review of unreviewed tiers (Basic 644, Advanced 365 questions in margin<0.5 tiers), by category.
 <!-- SECTION:NOTES:END -->
