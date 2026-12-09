@@ -57,3 +57,14 @@ export {
   type ReadinessState,
 } from "./readiness.ts";
 export { selectLessonReviewItems, type LessonReviewPool, type LessonReviewItem } from "./lesson-review.ts";
+export {
+  CHOICE_IDENTITY_PATTERN,
+  formatChoiceIdentity,
+  isSelectionUnrecoverable,
+  legacyUnrecoverableSourceIndices,
+  parseChoiceIdentity,
+  type BankChoiceAlignment,
+  type ChoiceAlignmentQuestion,
+  type ChoiceAlignmentRevision,
+  type ChoiceIdentity,
+} from "./choice-identity.ts";

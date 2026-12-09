@@ -44,7 +44,8 @@
             "subsections": { "type": "integer", "minimum": 0 }
           },
           "additionalProperties": false
-        }
+        },
+        "choiceIdentity": { "$ref": "common.schema.json#/$defs/choiceIdentity" }
       },
       "additionalProperties": false
     },
@@ -67,7 +68,8 @@
               }
             },
             "importer": { "type": "object", "properties": { "name": { "const": "packages/content-tools/src/import-basic.ts" } } },
-            "counts": { "type": "object", "properties": { "questions": { "const": 984 }, "categories": { "const": 8 }, "subsections": { "const": 100 } } }
+            "counts": { "type": "object", "properties": { "questions": { "const": 984 }, "categories": { "const": 8 }, "subsections": { "const": 100 } } },
+            "choiceIdentity": { "type": "string", "pattern": "^basic-2025-07-15:en-source:" }
           }
         }
       ]
@@ -91,7 +93,8 @@
               }
             },
             "importer": { "type": "object", "properties": { "name": { "const": "packages/content-tools/src/import-advanced.ts" } } },
-            "counts": { "type": "object", "properties": { "questions": { "const": 549 }, "categories": { "const": 7 }, "subsections": { "const": 50 } } }
+            "counts": { "type": "object", "properties": { "questions": { "const": 549 }, "categories": { "const": 7 }, "subsections": { "const": 50 } } },
+            "choiceIdentity": { "type": "string", "pattern": "^advanced-2025-02-04:en-source:" }
           }
         }
       ]

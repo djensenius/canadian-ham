@@ -36,6 +36,7 @@ final class ContentLibraryTests: XCTestCase {
         XCTAssertEqual(library.manifest.counts.questions, 984)
         XCTAssertEqual(library.manifest.counts.subsections, 100)
         XCTAssertEqual(library.manifest.counts.categories, 8)
+        XCTAssertNil(library.manifest.choiceIdentity, "TASK-96.20 S1 keeps the Basic bank on positional French pairing")
 
         let emptyConceptCheckQuizzes = library.quizzes.filter { $0.conceptChecks.isEmpty }
         XCTAssertFalse(emptyConceptCheckQuizzes.isEmpty)
@@ -224,6 +225,53 @@ final class ContentLibraryTests: XCTestCase {
             )
             XCTAssertThrowsError(try ContentLibrary.load(fromDirectory: root)) { error in
                 XCTAssertTrue(String(describing: error).contains("missing lesson coverage for subsectionIds B-008-002"), String(describing: error))
+            }
+        }
+    }
+
+    func testManifestChoiceIdentityIsOptionalAndMustNameThisBank() throws {
+        try withTemporaryContentFixture { root in
+            let manifestURL = root.appendingPathComponent("content/generated/basic-2025-07-15/manifest.json")
+            let original = try JSONDecoder().decode(BankManifest.self, from: Data(contentsOf: manifestURL))
+            XCTAssertNil(original.choiceIdentity)
+            XCTAssertNil(try ContentLibrary.load(fromDirectory: root).manifest.choiceIdentity)
+            XCTAssertFalse(try String(contentsOf: manifestURL, encoding: .utf8).contains("choiceIdentity"), "nil identity must not be encoded")
+
+            func writeManifest(choiceIdentity: String) throws {
+                try writeJSON(
+                    BankManifest(
+                        bankId: original.bankId,
+                        certificate: original.certificate,
+                        effectiveDate: original.effectiveDate,
+                        source: original.source,
+                        importer: original.importer,
+                        counts: original.counts,
+                        choiceIdentity: choiceIdentity
+                    ),
+                    to: manifestURL
+                )
+            }
+
+            for valid in ["basic-2025-07-15:en-source:1", "basic-2025-07-15:en-source:123456789"] {
+                try writeManifest(choiceIdentity: valid)
+                XCTAssertEqual(try ContentLibrary.load(fromDirectory: root).manifest.choiceIdentity, valid)
+            }
+            for invalid in [
+                "advanced-2025-02-04:en-source:1",
+                "basic-2025-07-15:en-source:0",
+                "basic-2025-07-15:en-source:01",
+                "basic-2025-07-15:en-source:",
+                "basic-2025-07-15:en-source:1234567890",
+                "basic-2025-07-15:en-source:1 ",
+                "basic-2025-07-15:en-source:\u{0661}",
+                "basic-2025-07-15:fr-source:1",
+                "basic-2025-07-15",
+                "",
+            ] {
+                try writeManifest(choiceIdentity: invalid)
+                XCTAssertThrowsError(try ContentLibrary.load(fromDirectory: root), invalid) { error in
+                    XCTAssertTrue(String(describing: error).contains("manifest choiceIdentity"), String(describing: error))
+                }
             }
         }
     }

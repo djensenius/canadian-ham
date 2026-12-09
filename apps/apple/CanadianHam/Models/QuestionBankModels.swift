@@ -203,6 +203,9 @@ struct BankManifest: Decodable, Hashable, Sendable {
     let source: Source
     let importer: Importer
     let counts: Counts
+    /// TASK-96.20: `<bankId>:en-source:<revision>` once the bank pairs French choices by English
+    /// source index. Absent in current banks; nothing reads it at runtime yet.
+    var choiceIdentity: String?
 }
 
 struct QuestionBank: Sendable {

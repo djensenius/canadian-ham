@@ -125,14 +125,18 @@ public struct BankManifest: Codable, Equatable, Sendable {
     public let source: BankManifestSource
     public let importer: BankManifestImporter
     public let counts: BankManifestCounts
+    /// TASK-96.20: `<bankId>:en-source:<revision>` once the bank pairs French choices by English
+    /// source index. Absent in current banks; nothing reads it at runtime yet.
+    public let choiceIdentity: String?
 
-    public init(bankId: String, certificate: String, effectiveDate: String, source: BankManifestSource, importer: BankManifestImporter, counts: BankManifestCounts) {
+    public init(bankId: String, certificate: String, effectiveDate: String, source: BankManifestSource, importer: BankManifestImporter, counts: BankManifestCounts, choiceIdentity: String? = nil) {
         self.bankId = bankId
         self.certificate = certificate
         self.effectiveDate = effectiveDate
         self.source = source
         self.importer = importer
         self.counts = counts
+        self.choiceIdentity = choiceIdentity
     }
 }
 

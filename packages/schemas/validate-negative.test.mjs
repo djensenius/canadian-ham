@@ -390,3 +390,30 @@ test("legacy missing/v1 attempts allow explicit empty review IDs at top level an
     assert.deepEqual(validateDataAgainstSchema(data, "progress-export-v1.schema.json"), []);
   }
 });
+
+test("generated manifests accept only an own-bank choiceIdentity and keep it optional (TASK-96.20)", () => {
+  for (const bankId of ["basic-2025-07-15", "advanced-2025-02-04"]) {
+    const manifest = readProjectJson(`content/generated/${bankId}/manifest.json`);
+    assert.equal(Object.hasOwn(manifest, "choiceIdentity"), false, `${bankId} stays inactive in S1`);
+    assert.deepEqual(validateDataAgainstSchema(manifest, "generated-bank-manifest.schema.json"), []);
+    assert.deepEqual(validateDataAgainstSchema({ ...manifest, choiceIdentity: `${bankId}:en-source:1` }, "generated-bank-manifest.schema.json"), []);
+    const otherBankId = bankId.startsWith("basic") ? "advanced-2025-02-04" : "basic-2025-07-15";
+    for (const choiceIdentity of [`${otherBankId}:en-source:1`, `${bankId}:en-source:0`, `${bankId}:en-source:01`, `${bankId}:en-source:`, `${bankId}:fr-source:1`, `${bankId}`, 1]) {
+      assert.notDeepEqual(validateDataAgainstSchema({ ...manifest, choiceIdentity }, "generated-bank-manifest.schema.json"), [], JSON.stringify(choiceIdentity));
+    }
+  }
+});
+
+test("choice alignment schema requires the keyed answer fixed and unique indices (TASK-96.20)", () => {
+  const valid = readProjectJson("content/choice-alignment.json");
+  assert.deepEqual(validateDataAgainstSchema(valid, "choice-alignment.schema.json"), []);
+  const withMap = (frenchSourceIndexByEnglishSourceIndex) => ({
+    schemaVersion: 1,
+    banks: [{ bankId: "basic-2025-07-15", revisions: [{ revision: 1, questions: [{ questionId: "B-004-003-009", frenchSourceIndexByEnglishSourceIndex }] }] }],
+  });
+  assertSchemaRejects(withMap([1, 0, 2, 3]), "choice-alignment.schema.json", "expected const 0");
+  assertSchemaRejects(withMap([0, 1, 1, 3]), "choice-alignment.schema.json", "expected uniqueItems");
+  assertSchemaRejects(withMap([0, -1, 2, 3]), "choice-alignment.schema.json", "expected number >= 0");
+  assertSchemaRejects({ ...valid, schemaVersion: 2 }, "choice-alignment.schema.json", "expected const 1");
+  assertSchemaRejects({ schemaVersion: 1, banks: [{ bankId: "basic-2025-07-15", revisions: [{ revision: 0, questions: [] }] }] }, "choice-alignment.schema.json", "expected number >= 1");
+});

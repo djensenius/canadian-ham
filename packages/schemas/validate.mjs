@@ -15,6 +15,7 @@ const schemaFiles = [
   "generated-bank-questions.schema.json",
   "generated-bank-subsections.schema.json",
   "subsection-titles.schema.json",
+  "choice-alignment.schema.json",
   "lesson-module-front-matter.schema.json",
   "lesson-front-matter.schema.json",
   "lesson-quiz.schema.json",
@@ -69,6 +70,7 @@ for (const bankId of ["basic-2025-07-15", "advanced-2025-02-04"]) {
   validateJsonFile(`content/generated/${bankId}/subsections.json`, "generated-bank-subsections.schema.json");
 }
 validateJsonFile("content/subsection-titles.json", "subsection-titles.schema.json");
+validateJsonFile("content/choice-alignment.json", "choice-alignment.schema.json");
 
 for (const file of walk(path.join(projectRoot, "content/lessons"), ".md")) {
   const relative = path.relative(projectRoot, file);
@@ -124,7 +126,7 @@ if (failures.length > 0) {
 }
 
 console.log(`Schema validation passed: ${validationCount} validation target(s).`);
-console.log("Validated generated bank JSON, subsection titles, lesson front matter, lesson quizzes, explanations, hints, engine fixtures, and progress export samples.");
+console.log("Validated generated bank JSON, subsection titles, choice alignment, lesson front matter, lesson quizzes, explanations, hints, engine fixtures, and progress export samples.");
 
 function validateJsonFile(relativePath, schemaFile) {
   const absolutePath = path.join(projectRoot, relativePath);
