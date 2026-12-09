@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T05:01:00Z'
+updated_date: '2026-12-09T05:02:09Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -173,4 +173,14 @@ NEW approximate: A-002-005-004 (medium confidence; heuristic tier D-weak). Frenc
 Conventions noted: the French bank uses a literal word for FET/transistor "gate", and for SCRs both the trigger and gate words. In A-002-004-007 the correct answer lists the channel types in the opposite order (same set).
 There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Five questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-002-002-004, -002-011, -004-001, -004-002, -004-005; the rule itself is unchanged. A backup was taken first (ledger.pre-slice20.json); the diff confirms 0 existing entries changed or removed and 66 added. Starting this slice, add_entries.py stamps the current date (2026-12-09) instead of a fixed date; existing entries are untouched.
 Cumulative: Basic 984/984 (unchanged). Advanced fully checked 120 (equivalent 108, minor 10, approximate 1, different-meaning wrong answers 1); Advanced still needing a full meaning check: 429 (392 not reviewed + 37 order-only). Next slice: A-002-007..012, 66 questions (includes order-only A-002-007-003, -008-004, -010-002, -010-004, -011-001, -011-005, -011-007, -012-005).
+
+Audit slice 21 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533; no Advanced activation or distribution). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Advanced A-002-007..A-002-012, 66 questions (count verified: 6x11): A-002-007-001..011, A-002-008-001..011, A-002-009-001..011, A-002-010-001..011, A-002-011-001..011, A-002-012-001..011. A-002 IS NOW COMPLETE (132/132).
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 66/66; same meaning 52; minor wording 11 (A-002-007-002, -007-005, -008-001, -008-008, -008-010 (medium-high confidence), -009-003, -010-002, -010-004, -011-005, -011-009, -012-004); approximate 0.
+NEW different-meaning wrong answers: 3. None is a swap; in each the correct answer has the same meaning, and each wrong answer stays wrong in both languages.
+- A-002-008-007 idx2 (high confidence; heuristic tier C): English compares with LC elements, French with RC elements.
+- A-002-010-007 idx2 (medium confidence; heuristic tier D-weak): the English condition is about one input; French says exactly one input (an XOR-like meaning). The French correct answer also drops "only" but remains the AND definition.
+- A-002-012-002 idx1 (high confidence; heuristic tier D-weak): English is about the product of the series and shunt-element impedances; French drops "product", which makes a different claim.
+All three are recorded as unresolved official-text (ISED) translation issues, not app identity defects. Two were scored as weak heuristic candidates, which again shows the heuristic does not establish equivalence.
+There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Eight questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-002-007-003, -008-004, -010-002, -010-004, -011-001, -011-005, -011-007, -012-005; the rule itself is unchanged. A backup was taken first (ledger.pre-slice21.json); the diff confirms 0 existing entries changed or removed and 66 added.
+Cumulative: Basic 984/984 (unchanged). Advanced fully checked 186 (equivalent 160, minor 21, approximate 1, different-meaning wrong answers 4: A-002-004-002, -008-007, -010-007, -012-002). Advanced still needing a full meaning check: 363 (334 not reviewed + 29 order-only). Next slice: A-003-001..006, 66 questions (all of A-003; includes order-only A-003-001-003, -002-001, -003-001, -003-006, -004-007, -005-003, -006-008).
 <!-- SECTION:NOTES:END -->
