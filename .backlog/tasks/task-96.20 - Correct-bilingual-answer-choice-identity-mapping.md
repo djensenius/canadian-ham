@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:44:16Z'
+updated_date: '2026-12-09T04:45:18Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -84,4 +84,8 @@ Full manual EN/FR comparison of every choice plus the meaning of the keyed answe
 Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 52/52 (B-001-009-006 only approximately: different wording, same intended answer, medium confidence); same meaning 37; minor wording 10 (B-001-007-002, -007-005, -007-006, -007-008, -009-004, -009-009, -010-002, -011-002, -011-005, -012-001); approximate 3 (B-001-009-006 idx0 keyed, B-001-010-001 idx1, B-001-012-004 idx1); different-meaning wrong answers, not swaps, 2 (B-001-007-001 idx3, with idx1/idx2 approximate; B-001-011-006 idx2).
 Unresolved: B-001-011-006 idx2, where the French wrong answer overlaps the keyed meaning and could be read as partly correct. This is ambiguity in the official content, not an app pairing defect; it needs an owner/expert note. 4 of the 5 non-identical cases sat in heuristic tier D and 1 in tier C.
 Cumulative: full-semantic 92 Basic; choice-order-only 3 + 87 Basic and 42 Advanced; none 802 Basic and 507 Advanced. Next slice: B-001-013..B-001-018 (58 questions).
+
+Audit slice 4 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Basic B-001-013..B-001-018, 58 questions: B-001-013-001..011, B-001-014-001..011, B-001-015-001..011, B-001-016-001..011, B-001-017-001..010, B-001-018-001..004.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 58/58 (B-001-014-005 only approximately, medium confidence: the EN key names one qualification and the FR key names that qualification together with the one it presupposes, so the same privilege level); same meaning 46; minor wording 8 (B-001-013-004, -013-007, -014-001, -014-003 keyed and idx3, -014-004, -014-007, -014-010, -015-002); approximate 4 (B-001-013-008 idx1/idx2, B-001-014-005 idx0 keyed, B-001-014-011 idx1, B-001-016-008 idx2); different-meaning wrong answers 0; unresolved 0.
+Cumulative ledger: full-semantic 150 Basic (B-001-001..018); choice-identity-only 3; positional-only 81 Basic + 42 Advanced; no manual review 750 Basic + 507 Advanced. Cumulative Basic verdicts: equivalent 119, minor wording 20, approximate 7, different-meaning wrong answers 4, positional mismatches 3; unresolved content ambiguity 1 (B-001-011-006). Next slice: B-001-019..B-001-025 (49 questions), which completes B-001.
 <!-- SECTION:NOTES:END -->
