@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T05:02:09Z'
+updated_date: '2026-12-09T05:03:15Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -183,4 +183,11 @@ NEW different-meaning wrong answers: 3. None is a swap; in each the correct answ
 All three are recorded as unresolved official-text (ISED) translation issues, not app identity defects. Two were scored as weak heuristic candidates, which again shows the heuristic does not establish equivalence.
 There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Eight questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-002-007-003, -008-004, -010-002, -010-004, -011-001, -011-005, -011-007, -012-005; the rule itself is unchanged. A backup was taken first (ledger.pre-slice21.json); the diff confirms 0 existing entries changed or removed and 66 added.
 Cumulative: Basic 984/984 (unchanged). Advanced fully checked 186 (equivalent 160, minor 21, approximate 1, different-meaning wrong answers 4: A-002-004-002, -008-007, -010-007, -012-002). Advanced still needing a full meaning check: 363 (334 not reviewed + 29 order-only). Next slice: A-003-001..006, 66 questions (all of A-003; includes order-only A-003-001-003, -002-001, -003-001, -003-006, -004-007, -005-003, -006-008).
+
+Audit slice 22 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533; no Advanced activation or distribution). Full manual EN/FR comparison of every choice and the keyed-answer meaning for ALL of Advanced A-003, 66 questions; the bank was checked and A-003 has exactly six subsections of 11 (A-003-001..006): A-003-001-001..011, A-003-002-001..011, A-003-003-001..011, A-003-004-001..011, A-003-005-001..011, A-003-006-001..011.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 66/66 (1 approximate); same meaning 52; minor wording 12 (A-003-002-002, -002-003 (medium confidence), -003-005, -003-006, -003-009, -003-011, -004-006, -004-009, -004-011, -005-003, -005-011, -006-008).
+NEW approximate: A-003-003-001, correct answer idx0 (medium confidence; previously checked for choice order only through the X-tier rule). French gives a looser description of the instrument, which can be read on an indicator, and does not mention the metered feedback current. It is still the only choice that matches; no swap.
+NEW different-meaning wrong answer: A-003-003-010 idx1 (high confidence; heuristic tier C). English names one circuit family; French names a different one (powered amplifier circuits). Wrong in both languages; the correct answer and the other choices have the same meaning; no swap. Recorded as an unresolved official-text (ISED) translation issue, not an app identity defect.
+There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Seven questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-003-001-003, -002-001, -003-001, -003-006, -004-007, -005-003, -006-008; the rule itself is unchanged. A backup was taken first (ledger.pre-slice22.json); the diff confirms 0 existing entries changed or removed and 66 added.
+Cumulative: Basic 984/984 (unchanged). Advanced fully checked 252 (equivalent 212, minor 33, approximate 2: A-002-005-004, A-003-003-001; different-meaning wrong answers 5: A-002-004-002, -008-007, -010-007, -012-002, A-003-003-010). Advanced still needing a full meaning check: 297 (275 not reviewed + 22 order-only). Next slice: all of A-004, 44 questions (A-004-001..004; includes order-only A-004-001-001, -001-005, -002-002, -002-005, -002-009, -003-002, -003-011, -004-010).
 <!-- SECTION:NOTES:END -->
