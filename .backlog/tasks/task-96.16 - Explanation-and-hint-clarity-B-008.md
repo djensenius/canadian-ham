@@ -1,11 +1,11 @@
 ---
 id: TASK-96.16
 title: 'Explanation and hint clarity: B-008'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:51Z'
-updated_date: '2026-12-09T14:44:00Z'
+updated_date: '2026-12-09T14:46:56Z'
 labels:
   - content
 dependencies:
@@ -22,7 +22,7 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Every explanation in content/explanations/b-008 is reviewed and clarified where needed without changing quoted official answer text
+- [ ] #1 Every explanation in content/explanations/b-008 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-008 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
 - [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
@@ -37,6 +37,8 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 4. Focus items: B-008-001-010, B-008-005-009, B-008-004-010, out-of-band vs spurious wording (keep B-008-004-004 pinned phrases).
 5. Run check:explanations, check:hints, check:schemas, check:links, import:check, originality, typecheck and pnpm test; no Apple/xbuild/swift runs.
 6. Commit with required trailers and record results in notes.
+
+7. Address reviewer findings for 004-006 keying speed and clicks, 002-009 speaker-lead RF pickup, and 001-011 intermodulation and filtering; preserve official quotations and run focused checks.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -53,10 +55,6 @@ Review round 2 (re-review on 5bac5f4b): fixed in 08a9473c9ef80ba9a045f707bbb5934
 Review round 3 (APPROVE WITH NOTES on 7bf7b1ce, low finding): restored test assertion that 004-004 defines out-of-band emission as energy immediately outside the necessary bandwidth resulting from the modulation or keying process, in 62a7b9bcba5c27d58b49cc6ee7d49fc930301aa0 (test-only; no source text change). Checks: lesson-faded-practice 62/62 pass; check-explanations B-008 55/55, 165 notes; check-hints B-008 --require-complete pass; pnpm typecheck exit 0; git diff --check clean. No Apple/xbuild/swift test.
 
 Final verification at source head cfc99a258adf91dc3922c67868f714b564e845b2: coordinator reports internal reviewer APPROVE on this head; owner chose English-only explanations with existing fallback and equivalent bilingual hints. B-008 explanation checker: 55 files, 55 references, 165 per-choice notes, 55/55 present; hint checker: 55 files/55 questions with completeness enabled. The checkers validate quoted choices, lesson citations and hint anchors; no official source, generated bank or fixture files changed. pnpm check:hints: 984 files/984 questions; pnpm check:schemas: 61 passed, 0 failed (2071 validation targets); pnpm check:links: Markdown relative links verified; pnpm test: content-tools 251 passed/0 failed, Morse 23 passed, calculator 127 passed/0 failed, web 306 passed, plus script self-tests passed. git diff --check passed. Coordinator independently ran DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.16/packages/content-swift: 27 passed, including 10 Darwin renderer tests. No Apple build or suite run by this worker. Previously noted answer-bearing lesson headings remain out of scope; the web hint link uses a generic label before opening the lesson.
+
+Reviewer d8f4368a-02ce-408f-a4f2-cdeb72a6a384 requests changes on b12ffde4f33511308216751c62d60fb852e713a6: qualify keying speed versus clicks, RF pickup versus lead length/routing/resonance, and nonlinear receiver mixing versus the effect of input filtering. Reopened pending fix and re-review.
 <!-- SECTION:NOTES:END -->
-
-## Final Summary
-
-<!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Reviewed B-008 explanations and bilingual hints for clarity and non-leakage, preserved official answer quotations and English-only explanation fallback, aligned lesson references, and updated the dependent faded-practice assertion. Internal reviewer approved source head cfc99a258adf91dc3922c67868f714b564e845b2. B-008 explanation and hint checks, required hint/schema/link checks and pnpm test passed; coordinator reports content-swift 27 passed including 10 Darwin renderer tests. Some linked lesson headings name answers after opening the lesson; unchanged and out of scope.
-<!-- SECTION:FINAL_SUMMARY:END -->
