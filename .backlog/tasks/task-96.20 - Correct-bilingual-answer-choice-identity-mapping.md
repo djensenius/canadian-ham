@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:43:12Z'
+updated_date: '2026-12-09T04:44:16Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -78,4 +78,10 @@ Full manual EN/FR comparison of every choice, correct-answer correspondence and 
 Next bounded subset: Basic B-001-007..B-001-012 (52 questions), then B-001-013..B-001-018 (58).
 
 Audit ledger moved from temporary storage to session files/bilingual-answer-audit/ for persistence within this session. Preliminary 40-question review covers B-001-001..006; other questions are not yet fully reviewed. No source or user data changed.
+
+Audit slice 3 (investigation only; no repo/source/generated/fixture/user-data changes). Ledger/scripts now at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit (ledger.json, build_queue.py, show.py, queue.json/csv); the old /tmp path is no longer used. Queue rebuilt; generated==source re-verified for all 1533 questions.
+Full manual EN/FR comparison of every choice plus the meaning of the keyed answer for Basic B-001-007..B-001-012, 52 questions: B-001-007-001..011, B-001-008-001..008, B-001-009-001..009, B-001-010-001..010, B-001-011-001..010, B-001-012-001..004.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 52/52 (B-001-009-006 only approximately: different wording, same intended answer, medium confidence); same meaning 37; minor wording 10 (B-001-007-002, -007-005, -007-006, -007-008, -009-004, -009-009, -010-002, -011-002, -011-005, -012-001); approximate 3 (B-001-009-006 idx0 keyed, B-001-010-001 idx1, B-001-012-004 idx1); different-meaning wrong answers, not swaps, 2 (B-001-007-001 idx3, with idx1/idx2 approximate; B-001-011-006 idx2).
+Unresolved: B-001-011-006 idx2, where the French wrong answer overlaps the keyed meaning and could be read as partly correct. This is ambiguity in the official content, not an app pairing defect; it needs an owner/expert note. 4 of the 5 non-identical cases sat in heuristic tier D and 1 in tier C.
+Cumulative: full-semantic 92 Basic; choice-order-only 3 + 87 Basic and 42 Advanced; none 802 Basic and 507 Advanced. Next slice: B-001-013..B-001-018 (58 questions).
 <!-- SECTION:NOTES:END -->
