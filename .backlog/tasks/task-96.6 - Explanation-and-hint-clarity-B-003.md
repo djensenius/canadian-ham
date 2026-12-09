@@ -1,11 +1,11 @@
 ---
 id: TASK-96.6
 title: 'Explanation and hint clarity: B-003'
-status: In Progress
+status: Done
 assignee:
   - '@copilot'
 created_date: '2026-12-08T02:40:26Z'
-updated_date: '2026-12-09T15:28:12Z'
+updated_date: '2026-12-09T15:30:11Z'
 labels:
   - content
 dependencies:
@@ -54,10 +54,12 @@ French distractor order for 009-002 and 009-003 still differs from English; the 
 Final evidence: pnpm check:hints checked 984 files (completeness requirement disabled); pnpm check:schemas validated 2,071 targets and passed 61 tests; pnpm check:links verified Markdown relative links; check:explanations verified 984 files, 984 references and 2,952 per-choice notes; pnpm test passed content-tools 251, Morse 23, calculator 127 and web 306 tests plus gate self-tests; Swift content package executed 27 tests with 0 failures including bundled hint-anchor resolution; pnpm typecheck passed; pnpm import:check verified both banks and 34 reference entries. After a final safety-wording clarification, explanation/schema checks were repeated successfully. Quoted choice headers and null French bodies matched baseline for all seven changed explanations; French punctuation scan found zero violations; git diff --check passed. No Apple app suites: content-only changes.
 
 Review follow-up: reviewer identified that the general warning does not prevent mismatched French note labels. Preparing position-qualified notes; TASK-96.20 remains the underlying mapping fix.
+
+Review fix: confirmed official and generated EN/FR source-position pairs; each affected 009-002 (1–3) and 009-003 (1–2) note now explains both choices. Removed the general warning. Web actual parser and server-rendered French panels verified shuffled D/A/C labels and all five dual notes. Source inspection: iOS/macOS label Swift-parsed notes by permutation; watchOS orders by source index but uses English choice text for fallback; tvOS/visionOS platform sources have no explanation renderer. No Apple UI was run for this content-only fix. Underlying association remains TASK-96.20. Checks: check:explanations verified 984 files/references and 2,952 notes; schemas validated 2,071 targets, 61 passed; web test command ran all 306 tests, passed (jsdom canvas warnings); targeted Swift content parser test passed 1, 0 failures after selecting Xcode developer directory. First Swift invocation failed to resolve XCTest under CommandLineTools; the corrected developer directory resolved the environment error. git diff --check passed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Reviewed all 199 B-003 explanation and bilingual hint pairs against the official questions and M3 lesson topics. Clarified safety and teaching, removed choice-revealing cues, and preserved English-only explanations and official wording. Required content, test, link, Swift package and import checks passed. French distractor-label mapping remains a TASK-96.20 follow-up; the two affected explanations warn about it.
+Reviewed all 199 B-003 explanation and bilingual hint pairs. Clarified safety, teaching, hints and five bilingual source-position notes while preserving official wording. Content checks and relevant tests passed; the underlying French answer association remains TASK-96.20.
 <!-- SECTION:FINAL_SUMMARY:END -->
