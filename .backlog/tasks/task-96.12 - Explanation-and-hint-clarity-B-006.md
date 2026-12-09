@@ -1,11 +1,11 @@
 ---
 id: TASK-96.12
 title: 'Explanation and hint clarity: B-006'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-09T14:37:05Z'
+updated_date: '2026-12-09T14:48:58Z'
 labels:
   - content
 dependencies:
@@ -22,7 +22,7 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
+- [ ] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-006 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
 - [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
@@ -39,6 +39,8 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 6. Commit content changes and record results in notes.
 
 Owner decision 2026-12-08: B-001 and B-003-B-008 explanations remain English-only (body.fr null) with the existing app fallback for now; hints must stay equivalent in EN/FR.
+
+PR #1427 review fix: qualify connector sealing by the specified product rating, retain Type N as the exam-keyed answer and official quotations, then run focused explanation validation and tests before review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -71,6 +73,8 @@ Review fix round on 98fedf99 (content commit 65d6bab967ac8b01c43fe075d0e0fcd8741
 Checks: check-explanations B-006 140/140, 420 notes; full 984/984, 2952 notes; check:hints 984 files pass; check:hints:self-test passed; check:schemas 61/61; import:check exit 0; check:links pass; pnpm test pass (251, 23, 127, 304). No Apple lanes or swift test (iOS reference train running).
 
 Final verification on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3: subsection-by-subsection review and quote preservation are recorded above; commit 02584315ebb4064c8af52ebab79132fb375f52a9 documents review of all 140 explanations and bilingual hints; review fixes are in 65d6bab967ac8b01c43fe075d0e0fcd8741c22b9. Coordinator reports internal reviewer APPROVE on this source head. Rechecked: package check:explanations B-006: 140 files, 140 references, 420 per-choice notes, 140/140 present; check:hints: 984 hint files for 984 active Basic questions; check:hints:self-test passed; check:schemas: 2071 validation targets, 61 tests passed, 0 failed; check:links: Markdown relative links verified; pnpm test: content-tools 251/251, morse 23/23, calculator 127/127, web 304/304, ancillary script checks passed; import:check and typecheck passed. Hint checker verifies lesson IDs, subsection coverage, and section anchors; explanation checker verifies lesson citations, supplementing the recorded topical review. Coordinator independently reports DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.12/packages/content-swift: 27 tests passed, including 10 Darwin MarkdownLessonContentTests renderer tests. No Apple app build or test run in this finalization. An initial pnpm check:explanations --category B-006 failed because the root has no such script; the correctly scoped package command passed as above.
+
+PR #1427 Copilot review on e6433c2b30571b200a344683c42e406346a3c477 identified a factual issue in EXP-B-006-003-006: BNC connectors can have interface gasket seals and weather-sealed SMA variants exist. Correct the overgeneralizations while retaining Type N as the exam-keyed answer. Await renewed review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
