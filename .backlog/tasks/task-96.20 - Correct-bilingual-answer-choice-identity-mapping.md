@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:22:33Z'
+updated_date: '2026-12-09T17:51:42Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -355,4 +355,6 @@ Checks run:
 - content-tools 258/258 pass.
 - pnpm typecheck passed.
 Pending (iOS train): swift test in packages/content-swift (testManifestDecodingRejectsNullChoiceIdentityButAllowsMissing, testManifestChoiceIdentityIsOptionalAndMustNameThisBank); app unit test QuestionBankTests.testAppBankManifestRejectsNullChoiceIdentityButAllowsMissing.
+
+S1 coordinator validation after the train: DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path packages/content-swift passed 29 tests including manifest missing/null and bank identity cases. Targeted iOS xbuild QuestionBankTests.testAppBankManifestRejectsNullChoiceIdentityButAllowsMissing passed (0.007s; 1 test, 0 failures) on a fresh disposable iPhone 17 Pro simulator, then removed. App and embedded watch compiled. Other platform suites remain pending applicable merge batch. The groundwork remains inactive.
 <!-- SECTION:NOTES:END -->
