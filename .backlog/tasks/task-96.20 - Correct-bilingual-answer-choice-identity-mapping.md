@@ -4,7 +4,7 @@ title: Correct bilingual answer-choice identity mapping
 status: To Do
 assignee: []
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:35:51Z'
+updated_date: '2026-12-09T04:35:59Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -20,9 +20,9 @@ Owner authorized investigation and correction after B-004-003-009 exposed swappe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Audit the active Basic bank for bilingual answer-order mismatches and document verified affected questions and any scoring or saved-answer impact.
+- [ ] #1 Audit the active Basic and Advanced banks for bilingual answer-order mismatches and document verified affected questions and any scoring or saved-answer impact.
 - [ ] #2 French and English choices, correctness and explanation notes correspond to the same semantic answer on every affected app surface without altering official text.
-- [ ] #3 Shuffled choices, language switches and existing saved attempts preserve their intended answer identities; migrations or compatibility handling are validated where needed.
+- [ ] #3 Investigate ambiguous historical answer identities and obtain the owner decision before changing their presentation or interpretation; validate selected compatibility handling.
 - [ ] #4 Focused regression tests cover affected real questions on web and relevant Apple surfaces, including incorrect distractors and correct-answer scoring.
 - [ ] #5 All affected content, schema, web and Apple targeted checks pass, and required full platform suites are selected by target membership in the merge batch.
 <!-- AC:END -->
