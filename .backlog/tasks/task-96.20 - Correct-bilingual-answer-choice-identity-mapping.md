@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:05:47Z'
+updated_date: '2026-12-09T17:11:24Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -51,6 +51,44 @@ S3 (activation, single PR): regenerate Basic with FR aligned to EN identity + ma
 - language-switch regressions (web unit + App tests; Apple unit; targeted UI per platform in the merge batch);
 - export writes v2.
 Staging: S1 and S2 are safe alone (no marker/v2 written, display either unchanged or honest notice). S3 flips data and writing together; intermediate builds reject v2 because their bank lacks the aligned identity. Future alignment changes bump the identity and the export version.
+
+PLAN RECONCILIATION after independent review (2026-12-09; evidence in notes). These items amend S1-S3 above:
+R1 Manifest identity (supported).
+- Neither the app BankManifest (apps/apple/CanadianHam/Models/QuestionBankModels.swift:180) nor content-swift BankManifest (Models.swift:121) has choiceIdentity; web imports named manifest fields only (apps/web/src/data/bank.ts:2,6,168,182).
+- S1: add an optional choiceIdentity to both Swift models (memberwise init default nil, keeping QuestionBankTests:206 and the watch decoder working) and to the web BankManifest type and the explicit named import plus defineManifest.
+- ContentLibrary validation next to validateManifestCounts (ContentLibrary.swift:180-189): identity is absent or exactly "<bankId>:en-source:<rev>", with a known bankId, an integer rev and an alignment table present for that rev. Tests on both platforms.
+- Apple marker creation and v2 acceptance read QuestionBank.manifest.choiceIdentity as decoded, never a constant.
+R2 v1+marker rejection (supported).
+- Web validators check fields one by one and ignore unknown keys (progressStore.ts:1402-1437), and Apple synthesized decoding drops unknown keys.
+- S2: web validateExamAttempt/Item rejects an own "choiceIdentity" key (hasOwnProperty) when version==1, including in syncDeviceRows.
+- Apple adds an optional choiceIdentity to StoredExamAttempt CodingKeys so it is decoded, then validateProgressExport rejects it when version==1.
+- Shared fixtures in fixtures/progress (v1-legacy-valid, v1-with-marker-invalid, v2-marked, v2-mixed-marked-unmarked, v2-unknown-rev, v2-bank-mismatch) run by the web tests, the Apple ProgressStoreTests and schema negative tests.
+R3 Future identity values (design within the owner decisions; no own-export rejection).
+- The marker format is "<bankId>:en-source:<rev>". The export stays v2 for future revs. Import rejects only malformed values or a bankId other than the file/bank.
+- A well-formed marker with an unknown or newer rev is preserved verbatim in storage and on export, never rewritten. For display, all wrong selections in that attempt are unrecoverable (any question), and correctness is kept.
+- A rev older than the current one is treated as legacy only for questions whose alignment changed between revs.
+- Own v2 exports therefore always re-import, and nothing is silently discarded.
+R4 IndexedDB lifecycle (partly supported).
+- Every build has had onversionchange -> db.close() since 1e174d4f, so old tabs release the DB and onblocked is unlikely (hypothesis; untested).
+- Gap: onblocked rejects the open promise but the request can still succeed later, leaving an orphan connection (progressStore.ts:413-433). And after the bump an old tab's next write fails with VersionError, losing an unsaved mock exam held in memory (App.tsx:665-686, error surfaced generically).
+- S2 (before the S3 bump), new code:
+  - detect VersionError and closed-by-versionchange, and show localized guidance to reload this tab because a newer Canadian Ham updated stored progress, without discarding in-memory state;
+  - in onsuccess after a blocked rejection, close the late db;
+  - otherwise no change.
+- fake-indexeddb tests: a stale v6 connection plus a v7 open; a write after versionchange; the blocked-then-success path.
+- Builds released before S2 still show the existing generic error (web is not yet deployed).
+R5 Sync de-duplication (hypothesis partly unsupported).
+- Web and Apple dedupe group by bankId+submittedAt and return one whole input copy (progressStore.ts:473-476, 634-640; ProgressSyncMerge.swift:127-131, 258-262); web dedupe has no non-test caller, and Apple uses it in the merged view (ProgressStore.swift:1225) and import (1833).
+- No field merging, so no fabricated marker today.
+- Conservative rule added: if a group's copies are not all identically marked with identical items, the merged result is the tie-break winner without a marker (legacy semantics), and stored rows are not rewritten.
+- Tests: marked vs unmarked identical copies; differing selections; output equals one input copy except for marker removal; never a marker absent from the winner.
+R6
+- Marker captured when the exam is generated from the session bank (web mockExam state; Apple MockExam state.generatedItems with the bank), stored with the session and written at submit; not re-read at submit.
+- Language-switch tests include lesson quizzes QZ-L-003-04-A (B-003-009-002) and QZ-L-004-02-A (B-004-003-009) as well as practice and mock exam on web and Apple; tvOS, visionOS and watchOS get unit checks that the aligned FR text follows the selected sourceIndex.
+R7 (confirmed)
+- v2 is written only when the decoded manifest has a known identity.
+- v1 imports remain accepted, are stored unmarked and display as legacy.
+- All released web/Apple validators reject version!=1 (progressStore.ts:755; ProgressStore.swift:1682; present since 331d21db/f65bc39a).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
