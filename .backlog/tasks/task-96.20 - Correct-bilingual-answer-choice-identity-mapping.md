@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:40:34Z'
+updated_date: '2026-12-09T04:42:44Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -70,4 +70,10 @@ D2 legacy ambiguous exam selections (7 pairs above; correctness never ambiguous)
 D3 whether new exam items should record answer language/semantic ID (schema/export version change) so future records are unambiguous.
 
 PROPOSED SMALL PR SLICES after approval: 1) content-tools: alignment override + importer validation + regression tests for the 3 IDs and a no-unexpected-mismatch heuristic check; 2) web rendering/notes/exam history + App tests (FR choice, notes, language switch, correct-answer scoring); 3) Apple iOS/macOS + watch + tv/vision rendering with targeted unit/UI tests; 4) persistence compatibility per D2/D3 with web+Apple import/export tests; 5) separate human bilingual review of unreviewed tiers (Basic 644, Advanced 365 questions in margin<0.5 tiers), by category.
+
+Audit slice 2 (investigation only; no repo/source/generated/user-data changes):
+Correction to slice 1: heuristic tiers (numeric/trigram/translation-memory) do NOT establish alignment or semantic equivalence; Advanced is not shown mismatch-free; only manually reviewed IDs count as audited.
+Ledger: session-local, outside repo at /tmp/canadian-ham-task-96.20-audit/ (build_queue.py verifies generated==source for all 1533 questions and writes queue.json/csv with per-question heuristic tier, manual scope, verdict, EN->FR permutation, confidence; show.py prints text to terminal only; ledger.json holds IDs/permutations/brief findings, no official text). Scopes: full-semantic 40 Basic; choice-identity-only 3 (B-003-009-002 0312, B-003-009-003 0213, B-004-003-009 0132); positional-only prior pass 90 Basic + 42 Advanced X-tier; none 851 Basic + 507 Advanced.
+Full manual EN/FR comparison of every choice, correct-answer correspondence and each distractor: Basic B-001-001..B-001-006, 40 questions (B-001-001-001..004, B-001-002-001..009, B-001-003-001..008, B-001-004-001..007, B-001-005-001..006, B-001-006-001..006). Results: correct answer corresponds in 40/40; positional mismatches 0 (all perm 0123); aligned-equivalent 36; aligned-minor-wording 2 (B-001-002-003 idx0/idx2, B-001-006-002 idx0); true non-equivalent distractors, not swaps, 2 (B-001-003-006 idx2 FR omits an EN condition; B-001-006-004 idx2 EN equipment-ownership condition vs FR authorization condition); unresolved 0. Both non-equivalences sat in heuristic tiers C/D, confirming heuristics miss semantic differences. Stems read for context only, not audited.
+Next bounded subset: Basic B-001-007..B-001-012 (52 questions), then B-001-013..B-001-018 (58).
 <!-- SECTION:NOTES:END -->
