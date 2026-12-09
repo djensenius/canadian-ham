@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:05:31Z'
+updated_date: '2026-12-09T17:05:47Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -31,20 +31,26 @@ Owner authorized investigation and correction after B-004-003-009 exposed swappe
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
-Investigation-only step (no source/bank/docs/fixture changes):
-1. Locate official Basic and Advanced source files and generated banks; confirm how importers pair EN/FR choices by source position and how correct answer is derived.
-2. Mechanically check correct-answer position agreement EN vs FR in official sources for both banks (provable swaps).
-3. Build safe local heuristic inventories of possibly mismatched distractors (numbers/units/formulas/symbols/cognates/lexicon pairs) with explicit confidence tiers; manually verify flagged candidates; record what is not checked.
-4. Trace scoring, shuffling, language switch, persisted/imported records (web IndexedDB/export, SwiftData, watch/tv/vision) and current tests to assess impact.
-5. Record findings, owner-facing options for ambiguous historical selections, and proposed small PR slices/tests in notes. Leave task In Progress, ACs unchecked.
-
-PROPOSED implementation plan (2026-12-09; pending coordinator/owner sign-off of open items O1-O3 in notes; no code yet):
-Model: canonical choice identity = official EN source index (answers[i].sourceIndex). Generated answers[i].text.fr becomes the verbatim FR field whose meaning matches EN i, via a project-authored alignment table (Basic: B-003-009-002 0312, B-003-009-003 0213, B-004-003-009 0132; Advanced: empty). Engines, scoring, shuffling and explanation/hint keys need no change. A bank-manifest marker states that the bank is aligned. New exam attempts record a choice-identity marker. Attempts without the marker (or with an unknown one) are legacy: a wrong selectedSourceIndex where the alignment perm[i]!=i is unrecoverable; every other legacy index is canonical as-is.
-S1 (no behavior change): alignment table + schema (manifest choiceIdentity optional; export attempt choiceIdentity optional) + shared TS/Swift classifier (isLegacyChoiceUnrecoverable, alignment lookup) in engine-ts/engine-swift with a shared fixture; importer validation (perm of 0-3, idx0 fixed, IDs exist, Advanced table empty) and tests.
-S2 web: write the attempt marker only when the active bank manifest declares the aligned identity; never add it on import, merge, sync dedupe or migration. Results: for unrecoverable items replace the selected-answer text with a localized unrecoverable notice (keep Incorrect and the correct answer); for legacy items of aligned-perm questions do not label explanation notes by the stored permutation (O2). Validator, export round-trip, sync-rows tests.
-S3 Apple iOS/macOS: StoredExamAttempt optional choiceIdentity (decodeIfPresent; encode only if present) written under the same manifest gate; mock results ExplanationPanelView labels follow the same O2 rule; no selected-wrong-text UI added. ProgressStore/AppleStudyEngine unit tests incl. legacy decode, marker round-trip, import of an old export, pre-v2 fixtures. tvOS/visionOS/watchOS need no code (no saved exams) beyond consuming aligned data.
-S4 activate: regenerate Basic with aligned FR pairing + manifest marker (Advanced regenerated with no answer diff, still inactive); import:check, check:schemas, check-explanations; tests that every FR/EN text is verbatim from source and only the 3 questions change; language-switch regression tests (web unit; Apple unit plus targeted UI per platform at merge batch).
-Merge S2-S4 in one train so aligned data never ships without legacy handling.
+Investigation (complete): full EN/FR audit of Basic 984 + Advanced 549. Positional mismatches only B-003-009-002 0312, B-003-009-003 0213, B-004-003-009 0132 (keyed idx0 aligned). Owner decisions recorded in notes (mark-ambiguous legacy; export v2; EN-position IDs; labels; structural validation only).
+REVISED IMPLEMENTATION PLAN (no code yet):
+Invariants:
+- I1 Official EN/FR text verbatim; sourceIndex = EN position is the canonical choice ID; scoring stays selectedSourceIndex==0.
+- I2 Legacy records are never rewritten; an attempt without a recognised marker is legacy; a legacy wrong selection at idx where alignment perm[idx]!=idx is unrecoverable (B-003-009-002 1/2/3, B-003-009-003 1/2, B-004-003-009 2/3); other legacy indices are read as-is.
+- I3 The attempt marker (choiceIdentity, bound to bank + alignment-table version) is written only for attempts created after the bank is aligned, never on import, merge, sync dedupe or migration.
+- I4 Readers accept v2 or a marker only if their own bank declares the same aligned identity.
+- I5 v2 is written only by aligned builds.
+- I6 Unknown or mismatched markers or versions are rejected; no provenance claims.
+S1 (no runtime change): alignment table (Basic 3 entries, Advanced empty) + importer validation tests (perm of 0-3, idx0 fixed, IDs exist); shared TS/Swift helpers (alignment lookup, isLegacyChoiceUnrecoverable, labelTextForNote) with a shared fixture; schemas: generated manifest optional choiceIdentity, generated answer unchanged, new progress-export-v2.schema.json (v1 unchanged, still rejects markers).
+S2 (code paths dormant, gated on the bank manifest choiceIdentity, which is still absent):
+- Web: validator accepts v1 (reject any marker field) and v2 (top-level choiceIdentity must equal the bank's; per-attempt marker absent or equal; structural checks incl. isCorrect==(selected==0), permutation, idx range, also inside syncDeviceRows); exportData writes v2 + markers only when aligned; v1 import stores attempts unmarked; IndexedDB DB_VERSION bump (no-op upgrade) taken only with activation so stale PWA builds fail closed.
+- Web: Results unrecoverable notice (normal style, localized EN/FR) for legacy unrecoverable wrong items; this is valid even before alignment.
+- Apple: StoredExamAttempt optional choiceIdentity (decodeIfPresent; encoded only when present) and the same validator rules (both import UIs via ProgressStore.validate); write the marker and v2 only when aligned. No new Apple results UI (Apple shows only just-submitted attempts).
+- Tests: v1 historical fixtures (fixtures/progress/pre-v2 + new legacy exam fixture) import unchanged; v1+marker rejected; v2 accepted only with matching identity; unknown or mismatched identity rejected; round-trip v2; marker never added on import/merge/dedupe; correctness unchanged.
+S3 (activation, single PR): regenerate Basic with FR aligned to EN identity + manifest choiceIdentity (Advanced regenerated: no answer diff, stays inactive); web DB_VERSION bump; labels: for legacy attempts of aligned questions, web explanation notes are labelled with the choice text in the current language (lang-tagged), keeping the English-only fallback notice; new attempts keep display letters. Tests:
+- verbatim per-field source checks; only 3 questions' FR pairing changes; import:check, check:schemas, explanations check;
+- language-switch regressions (web unit + App tests; Apple unit; targeted UI per platform in the merge batch);
+- export writes v2.
+Staging: S1 and S2 are safe alone (no marker/v2 written, display either unchanged or honest notice). S3 flips data and writing together; intermediate builds reject v2 because their bank lacks the aligned identity. Future alignment changes bump the identity and the export version.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
