@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:42:44Z'
+updated_date: '2026-12-09T04:43:12Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -76,4 +76,6 @@ Correction to slice 1: heuristic tiers (numeric/trigram/translation-memory) do N
 Ledger: session-local, outside repo at /tmp/canadian-ham-task-96.20-audit/ (build_queue.py verifies generated==source for all 1533 questions and writes queue.json/csv with per-question heuristic tier, manual scope, verdict, EN->FR permutation, confidence; show.py prints text to terminal only; ledger.json holds IDs/permutations/brief findings, no official text). Scopes: full-semantic 40 Basic; choice-identity-only 3 (B-003-009-002 0312, B-003-009-003 0213, B-004-003-009 0132); positional-only prior pass 90 Basic + 42 Advanced X-tier; none 851 Basic + 507 Advanced.
 Full manual EN/FR comparison of every choice, correct-answer correspondence and each distractor: Basic B-001-001..B-001-006, 40 questions (B-001-001-001..004, B-001-002-001..009, B-001-003-001..008, B-001-004-001..007, B-001-005-001..006, B-001-006-001..006). Results: correct answer corresponds in 40/40; positional mismatches 0 (all perm 0123); aligned-equivalent 36; aligned-minor-wording 2 (B-001-002-003 idx0/idx2, B-001-006-002 idx0); true non-equivalent distractors, not swaps, 2 (B-001-003-006 idx2 FR omits an EN condition; B-001-006-004 idx2 EN equipment-ownership condition vs FR authorization condition); unresolved 0. Both non-equivalences sat in heuristic tiers C/D, confirming heuristics miss semantic differences. Stems read for context only, not audited.
 Next bounded subset: Basic B-001-007..B-001-012 (52 questions), then B-001-013..B-001-018 (58).
+
+Audit ledger moved from temporary storage to session files/bilingual-answer-audit/ for persistence within this session. Preliminary 40-question review covers B-001-001..006; other questions are not yet fully reviewed. No source or user data changed.
 <!-- SECTION:NOTES:END -->
