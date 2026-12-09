@@ -1,11 +1,11 @@
 ---
 id: TASK-96.16
 title: 'Explanation and hint clarity: B-008'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:51Z'
-updated_date: '2026-12-09T14:48:11Z'
+updated_date: '2026-12-09T14:53:19Z'
 labels:
   - content
 dependencies:
@@ -22,7 +22,7 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-008 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #1 Every explanation in content/explanations/b-008 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-008 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
 - [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
@@ -59,4 +59,12 @@ Final verification at source head cfc99a258adf91dc3922c67868f714b564e845b2: coor
 Reviewer d8f4368a-02ce-408f-a4f2-cdeb72a6a384 requests changes on b12ffde4f33511308216751c62d60fb852e713a6: qualify keying speed versus clicks, RF pickup versus lead length/routing/resonance, and nonlinear receiver mixing versus the effect of input filtering. Reopened pending fix and re-review.
 
 Review fixes committed as 9cef4970e068171a101ef860c294e6821c715990: qualified keying speed and clicks, lead pickup and resonance, and receiver intermodulation/filtering. B-008 explanation checker: 55 files, 55 references, 165 notes, 55/55 present. Focused explanation validator tests: 16 passed, 0 failed. Comparison against b12ffde4f33511308216751c62d60fb852e713a6 confirmed all choice quotations, French null fallback, and citations unchanged in the three files; git diff --check passed. No Apple suites run. Blocked on commit metadata: both requested trailer lines appear in the source commit message, but a blank line separates them, so git interpret-trailers --parse recognizes only Copilot-Session, not Co-authored-by. History was not rewritten. Leave In Progress for reviewer and coordinator to decide how to handle metadata.
+
+Final re-review: coordinator reports reviewer APPROVE on 9a087208ff46c57d2fdf1b80675bec6106f32af3 after the three teaching corrections, with independent B-008 explanation validation and 16 focused tests passing. Verification at that head: B-008 explanations 55/55, 55 references, 165 notes; focused explanation tests 16 passed, 0 failed; pnpm check:hints 984 files/984 questions; pnpm check:schemas 61 passed, 0 failed, 2071 validation targets; pnpm check:links verified; pnpm test content-tools 251 passed/0 failed, Morse 23 passed, calculator 127 passed/0 failed, web 306 passed, script self-tests passed; git diff --check clean. Earlier coordinator macOS content-swift result retained: 27 passed including 10 Darwin renderer tests. No Apple app suites run. Source commit 9cef4970e068171a101ef860c294e6821c715990 contains both requested attribution lines, but Git parses only Copilot-Session as a trailer because they are separated by a blank line; no history rewritten.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed B-008 explanations and equivalent bilingual hints, retained English-only explanation fallback and official quotations, aligned lesson references, and corrected the three reviewer-identified teaching inaccuracies. Reviewer approved head 9a087208ff46c57d2fdf1b80675bec6106f32af3. B-008 explanation validation, focused tests and all required hint/schema/link/test checks passed; coordinator reported macOS content-swift 27 passed including 10 Darwin renderer tests. Some linked lesson headings name answers after opening; unchanged and out of scope. Source commit trailer parsing limitation is recorded in the notes.
+<!-- SECTION:FINAL_SUMMARY:END -->
