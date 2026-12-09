@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:48:12Z'
+updated_date: '2026-12-09T04:48:59Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -102,4 +102,8 @@ Correction to slice-6 next step: B-002 ends at subsection 009, so the next slice
 Audit slice 7 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Basic B-002-006..B-002-009, 44 questions: B-002-006-001..011, B-002-007-001..011, B-002-008-001..011, B-002-009-001..011. Ledger entries were written after each reviewed block (006-007: 22 questions; 008-009: 22 questions).
 Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 44/44; same meaning 28; minor wording 16 (B-002-006-001 keyed, -006-003, -006-004 keyed, -006-005 keyed [medium confidence: FR implies readability rather than stating it], -006-010 keyed and idx1, -008-001, -008-005, -008-006 keyed, -008-009 keyed, -009-001 keyed, -009-002, -009-003, -009-005, -009-007, -009-008, -009-011 keyed); approximate 0; different-meaning wrong answers 0; unresolved 0.
 B-002 is now fully reviewed by hand: 99/99. Cumulative ledger: full-semantic 298 Basic (all of B-001 and B-002); choice-identity-only 3; positional-only 58 Basic + 42 Advanced; no manual review 625 Basic + 507 Advanced. Cumulative Basic verdicts: equivalent 218, minor wording 66, approximate 9, different-meaning wrong answers 5, positional mismatches 3; unresolved content ambiguity 1 (B-001-011-006). Remaining Basic sections still need a full meaning check: B-003 199 (21 subsections; includes known swaps B-003-009-002/003), B-004 63, B-005 142, B-006 140, B-007 87, B-008 55. Next slice: B-003-001..B-003-005.
+
+Audit slice 8 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Basic B-003-001..B-003-005, 42 questions: B-003-001-001..009, B-003-002-001..007, B-003-003-001..010, B-003-004-001..006, B-003-005-001..010. Ledger entries were written after each reviewed block (001-003: 26 questions; 004-005: 16 questions).
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 42/42; same meaning 34; minor wording 7 (B-003-002-002 keyed, -002-005 keyed, -003-008, -005-003, -005-005, -005-006, -005-007); approximate 0; different-meaning wrong answers 1 (B-003-004-005 idx1: EN and FR name different transmitter defects, using the same two FR terms that B-003-004-004 keeps distinct; high confidence; not a swap; heuristic tier D-weak); unresolved 0.
+Cumulative ledger: full-semantic 340 Basic (B-001, B-002, B-003-001..005); choice-identity-only 3; positional-only 52 Basic + 42 Advanced; no manual review 589 Basic + 507 Advanced. Cumulative Basic verdicts: equivalent 252, minor wording 73, approximate 9, different-meaning wrong answers 6, positional mismatches 3; unresolved content ambiguity 1 (B-001-011-006). Next slice: B-003-006..B-003-010 (36 questions; includes known swaps B-003-009-002/003, which need full-semantic review beyond their choice-identity check).
 <!-- SECTION:NOTES:END -->
