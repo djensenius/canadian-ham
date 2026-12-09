@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:13:55Z'
+updated_date: '2026-12-09T17:17:46Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -329,4 +329,20 @@ Verification evidence (read-only):
 (2) The JSON schema has version const 1 (progress-export-v1.schema.json:10), with strict additionalProperties.
 (3) Web is a PWA (vite.config.ts, src/lib/pwa.ts), so a stale cached build can open the same IndexedDB. Opening with a lower version than stored fails (open onerror, progressStore.ts:411-433), so a DB_VERSION bump fails closed for old builds.
 (4) Apple stores exams as JSON payloadData; old builds drop unknown keys, so markers decay to legacy. Old Apple builds show only just-submitted results and score with ==0, so there is no misdisplay.
+
+S1 groundwork committed 25a384a1e22883f61a66a6814a7f6f461fbcd848 (inactive; no runtime reader, no markers, no v2, no UI, no generated-bank/importer/source/user-data change).
+Added:
+- content/choice-alignment.json (Basic rev 1: B-003-009-002 [0,3,1,2], B-003-009-003 [0,2,1,3], B-004-003-009 [0,1,3,2]; Advanced rev 1: none) and packages/schemas/choice-alignment.schema.json (registered in validate.mjs).
+- content-tools choice-alignment.ts with a check:choice-alignment script: exact bank set, revisions 1..n, sorted unique real IDs, permutation, index 0 fixed, no identity maps, generated keyed answer at 0.
+- common $defs choiceIdentity plus an optional own-bank manifest choiceIdentity (generated manifests unchanged).
+- engine-ts choice-identity.ts (parse/format; isSelectionUnrecoverable: legacy = positional, known rev = own pairing, unknown/newer/malformed/other-bank = every wrong selection unrecoverable, index 0 always recoverable) with fixtures/choice-identity.json, tied to the content table by test.
+- Swift: optional choiceIdentity on app and content-swift BankManifest; ContentLibrary rejects a malformed or other-bank identity; content-swift tests added.
+Checks run:
+- schemas test 63/63 pass; validate.mjs passed 2072 targets.
+- content-tools test 258/258 pass; check:choice-alignment passed.
+- engine-ts test 74/74 pass.
+- pnpm typecheck passed.
+- pnpm import:check passed.
+Pending (iOS train active, not run): `swift test` in packages/content-swift (new testManifestChoiceIdentityIsOptionalAndMustNameThisBank plus the real-content nil assertion); compile of apps/apple BankManifest change (iOS/macOS, watch, and any target compiling QuestionBankModels.swift) in the next merge-batch suites.
+Deferred to S2: progress-export-v2 schema, engine-swift helper port, web manifest import of choiceIdentity, bundling the alignment into apps.
 <!-- SECTION:NOTES:END -->
