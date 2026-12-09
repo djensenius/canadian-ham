@@ -1,11 +1,11 @@
 ---
 id: TASK-96.14
 title: 'Explanation and hint clarity: B-007'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-09T14:41:27Z'
+updated_date: '2026-12-09T14:44:53Z'
 labels:
   - content
 dependencies:
@@ -22,16 +22,18 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
+- [ ] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-007 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
-- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Read teaching, review, French and hint guides; inspect all 87 B-007 explanations and 87 bilingual hints against official EN/FR questions and choices and the updated L-007-01 (001-003), L-007-02 (004-006) and L-007-03 (007-008) lessons. 2. Clarify original explanation prose (correct-answer reasoning and technically accurate distractor notes) without changing quoted official text, sourceIndex format, citations or parser delimiters; keep English-only fallback. 3. Fix hint leakage (including both levels of B-007-006-005), EN/FR equivalence, French typography and lesson-link relevance; use neutral single-level pointers with singleLevelReason where a progressive hint would leak. 4. Run focused B-007 explanation/hint checks plus pnpm typecheck, test, check:schemas, check:hints (+self-test), check:links, import:check and lesson originality; no Apple lanes (coordinator's iOS merge-batch suite active).
+
+Review follow-up: clarify B-007-006-007 bilingual ambiguity in the English fallback, preserve official quotations and validate the focused explanation.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -69,6 +71,8 @@ Final verification at source head 4c228bbccb79723bc08aaed8e9693073556f2f53: work
 Focused checks: check-explanations --category B-007: Explanation files verified: 87; Explanation question references verified: 87; Per-choice notes verified: 261; Question explanations present: 87/87. check-hints --category B-007 --require-complete: checked 87 hint file(s) for 87 active Basic question(s); completeness requirement enabled.
 Final source-head checks: pnpm check:hints: checked 984 hint file(s) for 984 active Basic question(s). pnpm check:schemas: 61 tests, 61 pass, 0 fail; 2071 validation targets. pnpm check:links: Markdown relative links verified. pnpm test: content-tools 251 pass, morse-engine 23 passed, calculator-engine 127 pass, web 306 passed, all zero failures; quiet figure runner 6 scenarios passed and remaining gate self-tests passed.
 Coordinator-reported Darwin renderer evidence: DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.14/packages/content-swift: 27 passed, including 10 Darwin MarkdownLessonContentTests. No Apple app build or test run here; content-only change.
+
+Review follow-up on 0886e31ce1b531b255e58bdd684345e72e701cbd: reviewer f719bce3-7628-4d05-a4ae-5937c4fa99cb REQUEST CHANGES. B-007-006-007 French official choices 1 and 2 omit the English only qualifier and describe valid subsets of the keyed any-point answer; the English fallback must acknowledge this and identify the more complete ISED-keyed answer without changing official quotations. Reopened pending fix and review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
