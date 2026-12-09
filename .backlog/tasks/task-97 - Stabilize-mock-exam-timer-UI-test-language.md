@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot'
 created_date: '2026-12-09T14:50:34Z'
-updated_date: '2026-12-09T14:54:32Z'
+updated_date: '2026-12-09T14:54:51Z'
 labels: []
 dependencies: []
 priority: high
@@ -25,3 +25,9 @@ The reference-sheet merge-train iOS default suite failed testMockExamCalculatorK
 - [ ] #2 A focused reproduction or test demonstrates the relevant language-state isolation and verifies the fix without weakening timer assertions.
 - [ ] #3 Record actual validation and retain the original failed suite evidence; do not treat an isolated retry as a clean full-suite result.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Pin the timer test UI language and locale to English without changing its assertions. 2. Add a controlled French-to-English regression if feasible. 3. Run targeted tests on a new disposable simulator and the test guard; record results and retain failed-train evidence.
+<!-- SECTION:PLAN:END -->
