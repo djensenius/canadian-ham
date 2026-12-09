@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T15:25:59Z'
+updated_date: '2026-12-09T15:26:06Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -258,4 +258,14 @@ Read-only persistence investigation for D2 (no source changes). Findings:
 (3) Display: web Results shows the latest stored attempt's wrong answers with "your answer" = answers[sourceIndex].text[current language] (App.tsx:2457-2466). Apple mock results PracticeFeedback shows Incorrect plus the correct answer and explanation, not the selected wrong text (StudyViews.swift:1657-1666, 2453-2470). Scoring, readiness and weak-subsection logic use only selectedSourceIndex==0 and are unaffected.
 (4) Genuinely unrecoverable legacy selections (positions that differ EN vs FR, from ledger permEnToFr): B-003-009-002 idx {1,2,3}; B-003-009-003 idx {1,2} (idx 3 identical in both languages); B-004-003-009 idx {2,3} (idx 1 identical). Every other question/index is recoverable.
 A bounded plan and the open product questions are in the worker report to the coordinator. Task remains In Progress; criteria unchecked.
+
+Planning evidence (2026-12-09, read-only):
+- Generated answer schema is strict (common.schema.json $defs/answer additionalProperties false); the export item/attempt schema is strict (progress-export-v1.schema.json); the bank manifest uses importer.version const "1". Apple BankAnswer and StoredExamAttempt use synthesized Decodable; StoredExamAttempt has explicit CodingKeys, so unknown keys are dropped.
+- Explanations for all 3 affected questions exist; notes are keyed "sourceIndex N" with quoted EN text, and FR bodies are null. Hints carry no choice indices. Lesson quizzes QZ-L-003-04-A and QZ-L-004-02-A include B-003-009-002 and B-004-003-009 (in-session only; attempts store IDs only).
+- Label paths: web ExplanationPanel labels notes with the display letter from the stored permutation, or else "source index N". Apple ExplanationPanelView does the same with "Source choice N" (LearnViews.swift:1517-1527) and does not use selectedSourceIndex. watchOS labels notes with choice text (WatchPracticeBank.swift:131-152).
+- No app/package tests reference the 3 IDs except the engine full-bank exam fixture.
+Open items:
+- O1: confirm canonical identity = EN source index (supersedes D1/D3: no per-answer language needed).
+- O2: for legacy attempts of the 3 questions, label explanation notes by choice text in the current language (existing watch pattern) vs omit distractor labels; the stored-permutation letter cannot be trusted.
+- O3: EN/FR wording of the web unrecoverable notice.
 <!-- SECTION:NOTES:END -->
