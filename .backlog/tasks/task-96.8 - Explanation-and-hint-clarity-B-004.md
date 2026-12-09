@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:31Z'
-updated_date: '2026-12-09T04:34:17Z'
+updated_date: '2026-12-09T04:36:34Z'
 labels:
   - content
 dependencies:
@@ -58,4 +58,6 @@ Review round 1 fixes, commit d6561998adebb891607b92689d9a17561043b143:
 Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:hints 984; check:hints:self-test passed; check:schemas pass 61 fail 0; check:explanations 984/984, 2952 notes; check:links verified; check:reference-sheet 34 entries; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed); FR typography scan 0 issues. No Apple/xbuild/swift test (iOS train active).
 
 Review round 2, commit 36d3e844eb21317a2d3bce294ab35ecfb33ca8d9: replaced the b-004-003-009 parenthetical mitigation with explicit temporary disclosures. Each English fallback note for sourceIndex 2/3 keeps its official English quote ('Collector' / 'Source'), sourceIndex and parser format. Each then says the official French bank lists the last two choices in the opposite order, so the note appears beside « La source » (sourceIndex 2) or « Le collecteur » (sourceIndex 3). It also says why that French choice is wrong: source is a FET terminal, not a bipolar electrode; the collector carries the controlled current but does not set it. Risk/dependency: this is a temporary content-only mitigation. The underlying per-language choice mapping (English notes keyed by sourceIndex, labelled at the French display position) is NOT fixed here and depends on owner-approved TASK-96.20. Remove these disclosures once TASK-96.20 delivers the mapping fix. Other bank items with reordered French choices are not covered here. Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:explanations 984/984, 2952 notes; check:hints 984; check:hints:self-test passed; check:schemas pass 61 fail 0; check:reference-sheet 34; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed). No Apple/xbuild/swift test (reference train active).
+
+Review round 3 (low finding), commit 84a18c5a4cc5755884b6967ca203567907120873: the b-004-003-009 French-order disclosures no longer claim which label is displayed; watchOS labels fallback notes in English. Each note now says it belongs to the same choice position as the French choice (sourceIndex 2 = « La source », sourceIndex 3 = « Le collecteur »). The swapped-order disclosure and the reason each French choice is wrong are unchanged. The mapping fix still depends on TASK-96.20. Checks: check-explanations B-004 63/63, 189 notes; check-hints B-004 --require-complete 63; check:explanations 984/984, 2952 notes; check:hints:self-test passed; check:schemas pass 61 fail 0; pnpm typecheck exit 0; pnpm test exit 0 (251/23/127/306 passed, 0 failed). No Apple/xbuild/swift test.
 <!-- SECTION:NOTES:END -->
