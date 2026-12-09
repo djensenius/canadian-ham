@@ -138,6 +138,32 @@ public struct BankManifest: Codable, Equatable, Sendable {
         self.counts = counts
         self.choiceIdentity = choiceIdentity
     }
+
+    private enum CodingKeys: String, CodingKey {
+        case bankId, certificate, effectiveDate, source, importer, counts, choiceIdentity
+    }
+}
+
+extension BankManifest {
+    /// A missing `choiceIdentity` is allowed; an explicit `null` is rejected, matching the schema.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let choiceIdentity: String?
+        if container.contains(.choiceIdentity) {
+            choiceIdentity = try container.decode(String.self, forKey: .choiceIdentity)
+        } else {
+            choiceIdentity = nil
+        }
+        self.init(
+            bankId: try container.decode(String.self, forKey: .bankId),
+            certificate: try container.decode(String.self, forKey: .certificate),
+            effectiveDate: try container.decode(String.self, forKey: .effectiveDate),
+            source: try container.decode(BankManifestSource.self, forKey: .source),
+            importer: try container.decode(BankManifestImporter.self, forKey: .importer),
+            counts: try container.decode(BankManifestCounts.self, forKey: .counts),
+            choiceIdentity: choiceIdentity
+        )
+    }
 }
 
 public struct BankManifestSource: Codable, Equatable, Sendable {

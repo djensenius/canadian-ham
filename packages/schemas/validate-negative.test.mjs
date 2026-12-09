@@ -398,7 +398,7 @@ test("generated manifests accept only an own-bank choiceIdentity and keep it opt
     assert.deepEqual(validateDataAgainstSchema(manifest, "generated-bank-manifest.schema.json"), []);
     assert.deepEqual(validateDataAgainstSchema({ ...manifest, choiceIdentity: `${bankId}:en-source:1` }, "generated-bank-manifest.schema.json"), []);
     const otherBankId = bankId.startsWith("basic") ? "advanced-2025-02-04" : "basic-2025-07-15";
-    for (const choiceIdentity of [`${otherBankId}:en-source:1`, `${bankId}:en-source:0`, `${bankId}:en-source:01`, `${bankId}:en-source:`, `${bankId}:fr-source:1`, `${bankId}`, 1]) {
+    for (const choiceIdentity of [`${otherBankId}:en-source:1`, `${bankId}:en-source:0`, `${bankId}:en-source:01`, `${bankId}:en-source:`, `${bankId}:fr-source:1`, `${bankId}`, 1, null]) {
       assert.notDeepEqual(validateDataAgainstSchema({ ...manifest, choiceIdentity }, "generated-bank-manifest.schema.json"), [], JSON.stringify(choiceIdentity));
     }
   }

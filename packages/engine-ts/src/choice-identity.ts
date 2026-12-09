@@ -46,55 +46,62 @@ export function parseChoiceIdentity(value: unknown): ChoiceIdentity | null {
 }
 
 /**
- * Whether a stored selection's meaning cannot be reconstructed for display.
+ * Whether a stored selection's meaning cannot be reconstructed for display against the pairing
+ * the active bank actually uses (`activeRevision`, from its manifest choiceIdentity). The table
+ * may also hold staged revisions above the active one; they never define the current pairing.
  *
  * - `recordIdentity` undefined/null: a legacy record (no marker). Legacy French records stored the
  *   French position under positional pairing, and the answer language was not stored.
- * - A recognised marker for this bank: the record stored the English source index under that
- *   revision's pairing; it is ambiguous only where that pairing differs from the current one.
- * - Malformed, other-bank, or unknown (for example newer) revisions are never treated as
- *   identified: every wrong selection is unrecoverable.
+ * - A marker for this bank at a known revision no newer than the active one: the record stored the
+ *   English source index under that revision's pairing; it is ambiguous only where that pairing
+ *   differs from the active one.
+ * - Malformed or other-bank markers, revisions missing from the table, revisions newer than the
+ *   active one, and an active revision missing from the table are never treated as identified:
+ *   every wrong selection is unrecoverable.
  *
  * Index 0 (the keyed answer) is always recoverable. Correctness is unaffected either way.
  */
 export function isSelectionUnrecoverable(
   alignment: BankChoiceAlignment,
+  activeRevision: number,
   questionId: string,
   selectedSourceIndex: number,
   recordIdentity?: string | null,
 ): boolean {
   if (selectedSourceIndex === 0) return false;
-  const current = currentRevision(alignment);
-  if (current === undefined) return true;
+  const active = revisionNumbered(alignment, activeRevision);
+  if (active === undefined) return true;
   let recordedPairing: ChoiceAlignmentRevision | null;
   if (recordIdentity === undefined || recordIdentity === null) {
     recordedPairing = null;
   } else {
     const parsed = parseChoiceIdentity(recordIdentity);
-    if (parsed === null || parsed.bankId !== alignment.bankId) return true;
-    const known = alignment.revisions.find((revision) => revision.revision === parsed.revision);
+    if (parsed === null || parsed.bankId !== alignment.bankId || parsed.revision > active.revision) return true;
+    const known = revisionNumbered(alignment, parsed.revision);
     if (known === undefined) return true;
     recordedPairing = known;
   }
   return frenchIndexFor(recordedPairing, questionId, selectedSourceIndex)
-    !== frenchIndexFor(current, questionId, selectedSourceIndex);
+    !== frenchIndexFor(active, questionId, selectedSourceIndex);
 }
 
-/** Legacy source indices whose meaning cannot be reconstructed under the current revision. */
-export function legacyUnrecoverableSourceIndices(alignment: BankChoiceAlignment, questionId: string, answerCount: number): number[] {
+/** Legacy source indices whose meaning cannot be reconstructed under the active revision. */
+export function legacyUnrecoverableSourceIndices(
+  alignment: BankChoiceAlignment,
+  activeRevision: number,
+  questionId: string,
+  answerCount: number,
+): number[] {
   const indices: number[] = [];
   for (let index = 0; index < answerCount; index += 1) {
-    if (isSelectionUnrecoverable(alignment, questionId, index)) indices.push(index);
+    if (isSelectionUnrecoverable(alignment, activeRevision, questionId, index)) indices.push(index);
   }
   return indices;
 }
 
-function currentRevision(alignment: BankChoiceAlignment): ChoiceAlignmentRevision | undefined {
-  let current: ChoiceAlignmentRevision | undefined;
-  for (const revision of alignment.revisions) {
-    if (current === undefined || revision.revision > current.revision) current = revision;
-  }
-  return current;
+function revisionNumbered(alignment: BankChoiceAlignment, revision: number): ChoiceAlignmentRevision | undefined {
+  if (!Number.isInteger(revision) || revision < 1) return undefined;
+  return alignment.revisions.find((candidate) => candidate.revision === revision);
 }
 
 /** `null` revision means legacy positional pairing. */

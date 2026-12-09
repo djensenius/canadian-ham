@@ -206,6 +206,32 @@ struct BankManifest: Decodable, Hashable, Sendable {
     /// TASK-96.20: `<bankId>:en-source:<revision>` once the bank pairs French choices by English
     /// source index. Absent in current banks; nothing reads it at runtime yet.
     var choiceIdentity: String?
+
+    private enum CodingKeys: String, CodingKey {
+        case bankId, certificate, effectiveDate, source, importer, counts, choiceIdentity
+    }
+}
+
+extension BankManifest {
+    /// A missing `choiceIdentity` is allowed; an explicit `null` is rejected, matching the schema.
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let choiceIdentity: String?
+        if container.contains(.choiceIdentity) {
+            choiceIdentity = try container.decode(String.self, forKey: .choiceIdentity)
+        } else {
+            choiceIdentity = nil
+        }
+        self.init(
+            bankId: try container.decode(String.self, forKey: .bankId),
+            certificate: try container.decode(String.self, forKey: .certificate),
+            effectiveDate: try container.decode(String.self, forKey: .effectiveDate),
+            source: try container.decode(Source.self, forKey: .source),
+            importer: try container.decode(Importer.self, forKey: .importer),
+            counts: try container.decode(Counts.self, forKey: .counts),
+            choiceIdentity: choiceIdentity
+        )
+    }
 }
 
 struct QuestionBank: Sendable {

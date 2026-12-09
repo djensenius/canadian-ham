@@ -36,15 +36,15 @@ test("formatChoiceIdentity refuses values that would not parse", () => {
 });
 
 for (const item of fixture.legacyUnrecoverableSourceIndices) {
-  test(`legacy unrecoverable indices: ${item.alignment} ${item.questionId}`, () => {
-    assert.deepEqual(legacyUnrecoverableSourceIndices(alignments[item.alignment]!, item.questionId, item.answerCount), item.expected);
+  test(`legacy unrecoverable indices: ${item.alignment} active ${item.activeRevision} ${item.questionId}`, () => {
+    assert.deepEqual(legacyUnrecoverableSourceIndices(alignments[item.alignment]!, item.activeRevision, item.questionId, item.answerCount), item.expected);
   });
 }
 
 for (const item of fixture.selections) {
   test(`selection recoverability: ${item.id}`, () => {
     assert.equal(
-      isSelectionUnrecoverable(alignments[item.alignment]!, item.questionId, item.selectedSourceIndex, item.recordIdentity),
+      isSelectionUnrecoverable(alignments[item.alignment]!, item.activeRevision, item.questionId, item.selectedSourceIndex, item.recordIdentity),
       item.unrecoverable,
     );
   });
@@ -52,6 +52,15 @@ for (const item of fixture.selections) {
 
 test("an alignment without revisions never claims a wrong selection is identified", () => {
   const empty: BankChoiceAlignment = { bankId: "basic-2025-07-15", revisions: [] };
-  assert.equal(isSelectionUnrecoverable(empty, "B-001-001-001", 1), true);
-  assert.equal(isSelectionUnrecoverable(empty, "B-001-001-001", 0), false);
+  assert.equal(isSelectionUnrecoverable(empty, 1, "B-001-001-001", 1), true);
+  assert.equal(isSelectionUnrecoverable(empty, 1, "B-001-001-001", 0), false);
+});
+
+test("the active revision, not the highest table revision, defines the current pairing", () => {
+  const staged = alignments["synthetic-two-revisions"]!;
+  assert.deepEqual(legacyUnrecoverableSourceIndices(staged, 1, "B-001-001-001", 4), [1, 2]);
+  assert.deepEqual(legacyUnrecoverableSourceIndices(staged, 2, "B-001-001-001", 4), [1, 2, 3]);
+  for (const activeRevision of [Number.NaN, 1.5, -1]) {
+    assert.equal(isSelectionUnrecoverable(staged, activeRevision, "B-001-001-002", 1), true, String(activeRevision));
+  }
 });

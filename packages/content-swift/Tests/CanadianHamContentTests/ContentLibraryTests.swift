@@ -276,6 +276,29 @@ final class ContentLibraryTests: XCTestCase {
         }
     }
 
+    func testManifestDecodingRejectsNullChoiceIdentityButAllowsMissing() throws {
+        try withTemporaryContentFixture { root in
+            let manifestURL = root.appendingPathComponent("content/generated/basic-2025-07-15/manifest.json")
+            var object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: manifestURL)) as? [String: Any])
+            XCTAssertNil(object["choiceIdentity"])
+            XCTAssertNil(try JSONDecoder().decode(BankManifest.self, from: Data(contentsOf: manifestURL)).choiceIdentity)
+
+            object["choiceIdentity"] = NSNull()
+            let nullData = try JSONSerialization.data(withJSONObject: object)
+            XCTAssertThrowsError(try JSONDecoder().decode(BankManifest.self, from: nullData))
+            try nullData.write(to: manifestURL)
+            XCTAssertThrowsError(try ContentLibrary.load(fromDirectory: root))
+
+            object["choiceIdentity"] = 1
+            XCTAssertThrowsError(try JSONDecoder().decode(BankManifest.self, from: JSONSerialization.data(withJSONObject: object)))
+
+            object["choiceIdentity"] = "basic-2025-07-15:en-source:1"
+            let decoded = try JSONDecoder().decode(BankManifest.self, from: JSONSerialization.data(withJSONObject: object))
+            XCTAssertEqual(decoded.choiceIdentity, "basic-2025-07-15:en-source:1")
+            XCTAssertEqual(try JSONDecoder().decode(BankManifest.self, from: JSONEncoder().encode(decoded)), decoded)
+        }
+    }
+
     func testContentLibraryRejectsMissingExplanationForQuestion() throws {
         try withTemporaryContentFixture { root in
             try FileManager.default.removeItem(at: root.appendingPathComponent("content/explanations/b-001/b-001-001-001.json"))
