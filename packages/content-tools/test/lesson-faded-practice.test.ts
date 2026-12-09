@@ -153,6 +153,7 @@ test("EXP-B-008-004-004 keeps out-of-band and spurious categories distinct", asy
   };
   assert.equal(explanation.questionId, "B-008-004-004");
   assert.match(explanation.body.en, /the intended ISED exam answer for that wording is out-of-band emissions/u);
+  assert.match(explanation.body.en, /an out-of-band emission is energy immediately outside the necessary bandwidth that results from the modulation or keying process/u);
   assert.match(explanation.body.en, /Location alone does not establish that cause or classification: spurious products can also land close to a signal/u);
   assert.doesNotMatch(explanation.body.en, /That is the case described here/u);
   assert.doesNotMatch(explanation.body.en, /that region is the one named by out-of-band emissions/u);
