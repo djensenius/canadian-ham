@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:11:24Z'
+updated_date: '2026-12-09T17:11:29Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -89,6 +89,8 @@ R7 (confirmed)
 - v2 is written only when the decoded manifest has a known identity.
 - v1 imports remain accepted, are stored unmarked and display as legacy.
 - All released web/Apple validators reject version!=1 (progressStore.ts:755; ProgressStore.swift:1682; present since 331d21db/f65bc39a).
+
+Precedence: R1-R7 supersede conflicting text above. In particular, I6 and the "future alignment changes bump the export version" line are replaced by R3 (well-formed unknown revisions are preserved and treated conservatively, not rejected; only malformed or bank-mismatched markers, v1+marker and unknown export versions are rejected).
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
