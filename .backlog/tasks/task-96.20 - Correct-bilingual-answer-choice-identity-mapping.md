@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:17:46Z'
+updated_date: '2026-12-09T17:22:33Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -345,4 +345,14 @@ Checks run:
 - pnpm import:check passed.
 Pending (iOS train active, not run): `swift test` in packages/content-swift (new testManifestChoiceIdentityIsOptionalAndMustNameThisBank plus the real-content nil assertion); compile of apps/apple BankManifest change (iOS/macOS, watch, and any target compiling QuestionBankModels.swift) in the next merge-batch suites.
 Deferred to S2: progress-export-v2 schema, engine-swift helper port, web manifest import of choiceIdentity, bundling the alignment into apps.
+
+S1 review fixes committed (see git log):
+(1) engine-ts isSelectionUnrecoverable/legacyUnrecoverableSourceIndices take an explicit activeRevision (from the active manifest), not the highest table revision. Staged higher revisions never define the current pairing; markers newer than the active revision, unknown revisions and an active revision missing from the table stay unidentified. Fixture has 8 new staged/active cases.
+(2) Swift BankManifest (content-swift and app) custom decoding: missing choiceIdentity -> nil; explicit null or non-string -> decode error. Schema negative test also covers null.
+Checks run:
+- engine-ts 85/85 pass.
+- schemas 63/63 pass; validate.mjs passed 2072 targets.
+- content-tools 258/258 pass.
+- pnpm typecheck passed.
+Pending (iOS train): swift test in packages/content-swift (testManifestDecodingRejectsNullChoiceIdentityButAllowsMissing, testManifestChoiceIdentityIsOptionalAndMustNameThisBank); app unit test QuestionBankTests.testAppBankManifestRejectsNullChoiceIdentityButAllowsMissing.
 <!-- SECTION:NOTES:END -->
