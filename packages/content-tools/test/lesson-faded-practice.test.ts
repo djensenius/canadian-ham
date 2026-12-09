@@ -152,7 +152,12 @@ test("EXP-B-008-004-004 keeps out-of-band and spurious categories distinct", asy
     questionId: string; body: { en: string; fr: string | null };
   };
   assert.equal(explanation.questionId, "B-008-004-004");
-  assert.match(explanation.body.en, /Out-of-band emission is modulation-related/u);
+  assert.match(explanation.body.en, /the intended ISED exam answer for that wording is out-of-band emissions/u);
+  assert.match(explanation.body.en, /an out-of-band emission is energy immediately outside the necessary bandwidth that results from the modulation or keying process/u);
+  assert.match(explanation.body.en, /Location alone does not establish that cause or classification: spurious products can also land close to a signal/u);
+  assert.doesNotMatch(explanation.body.en, /That is the case described here/u);
+  assert.doesNotMatch(explanation.body.en, /that region is the one named by out-of-band emissions/u);
+  assert.doesNotMatch(explanation.body.en, /the term for energy just outside the necessary bandwidth is out-of-band/u);
   assert.match(explanation.body.en, /Unwanted emissions is the umbrella term for both out-of-band and spurious emissions/u);
   assert.match(explanation.body.en, /sourceIndex 3: "Spurious emissions": This category excludes out-of-band emissions/u);
   assert.doesNotMatch(explanation.body.en, /Spurious emissions is a broad category/u);

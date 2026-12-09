@@ -6,19 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Convert the 15 m band to its real frequency limits from the band table (not 300 / λ) and compare them with the channel 3 range.",
-      "fr": "Convertissez la bande de 15 m en limites de fréquences réelles à partir du tableau des bandes (et non avec 300 / λ), puis comparez-les à la plage du canal 3."
-    },
-    {
-      "level": 2,
-      "en": "Find how many times those limits must be multiplied to land in channel 3, then recall what the lesson calls an output at that many times the operating frequency.",
-      "fr": "Trouvez par combien il faut multiplier ces limites pour tomber dans le canal 3, puis rappelez-vous comment la leçon nomme une sortie à ce nombre de fois la fréquence d'exploitation."
+      "en": "Use the band table for the 15 m band's real frequencies, not 300 / λ from its name. Then, for each choice, ask which TV channels that cause would be expected to affect.",
+      "fr": "Utilisez le tableau des bandes pour trouver les fréquences réelles de la bande de 15 m, et non 300 / λ à partir de son nom. Ensuite, pour chaque choix, demandez-vous quels canaux de télévision cette cause devrait toucher."
     }
   ],
   "lessonLink": {
     "lessonId": "L-008-02",
     "sectionAnchor": "harmonics"
   },
+  "singleLevelReason": "Frequency-relationship item: a second hint linking the 15 m frequencies to the channel 3 range would identify the answer.",
   "referenceSheetSection": null,
   "licenseClass": "original"
 }
