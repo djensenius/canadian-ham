@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T04:59:57Z'
+updated_date: '2026-12-09T05:01:00Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -165,4 +165,12 @@ Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 5
 The 3 minor-wording questions: A-001-001-005 (French adds "applied to a circuit"; idx2 is a nonsense formula wrong answer in both languages); A-001-002-001 (the English comparative becomes "very thin" in French in both the correct answer and idx1; no change of answer); A-001-002-004 idx1 (French drops "much").
 A-001 has no questions previously checked for choice order only and no prior ledger entries, so no upgrades. A backup was taken first (ledger.pre-slice19.json); the diff confirms 0 existing entries changed or removed and 54 added.
 Cumulative: Basic 984/984 fully checked (unchanged). Advanced fully checked 54; Advanced still needing a full meaning check: 495 (453 not reviewed + 42 order-only). Next slice: A-002-001..006, 66 questions (includes order-only A-002-002-004, -002-011, -004-001, -004-002, -004-005); then A-002-007..012, 66 questions.
+
+Audit slice 20 (investigation only; ledger at /Users/david/.copilot/session-state/47073ab4-5c54-4bbe-a6e3-7a55c13225f1/files/bilingual-answer-audit; queue rebuilt; generated==source re-verified for 1533; no Advanced activation or distribution). Full manual EN/FR comparison of every choice and the keyed-answer meaning for Advanced A-002-001..A-002-006, 66 questions (count verified: 6x11): A-002-001-001..011, A-002-002-001..011, A-002-003-001..011, A-002-004-001..011, A-002-005-001..011, A-002-006-001..011.
+Results: positional mismatches 0 (all mappings 0123); keyed answer corresponds 66/66 (1 approximate); same meaning 57; minor wording 7 (A-002-002-005, -002-010, -004-001, -004-003, -004-004, -004-005, -005-001); approximate 1; different-meaning wrong answers 1.
+NEW different-meaning wrong answer: A-002-004-002 idx2 (medium confidence; previously checked for choice order only through the X-tier rule). The French relative clause changes what this wrong answer asserts about current through the gate. It is still a channel-less FET and still wrong for depletion mode in both languages. No swap; the correct answer and the other choices have the same meaning.
+NEW approximate: A-002-005-004 (medium confidence; heuristic tier D-weak). French explains the English "gated on/off" correct answer and idx1 as positive or negative gate voltage. idx3 is narrower in French (only the transition from off to on). The correct-answer meaning is intact; no swap.
+Conventions noted: the French bank uses a literal word for FET/transistor "gate", and for SCRs both the trigger and gate words. In A-002-004-007 the correct answer lists the channel types in the opposite order (same set).
+There were no explicit prior ledger entries, so upgrade_entry.py was not needed. Five questions previously counted as checked for choice order only through the X-tier rule now have full-semantic entries: A-002-002-004, -002-011, -004-001, -004-002, -004-005; the rule itself is unchanged. A backup was taken first (ledger.pre-slice20.json); the diff confirms 0 existing entries changed or removed and 66 added. Starting this slice, add_entries.py stamps the current date (2026-12-09) instead of a fixed date; existing entries are untouched.
+Cumulative: Basic 984/984 (unchanged). Advanced fully checked 120 (equivalent 108, minor 10, approximate 1, different-meaning wrong answers 1); Advanced still needing a full meaning check: 429 (392 not reviewed + 37 order-only). Next slice: A-002-007..012, 66 questions (includes order-only A-002-007-003, -008-004, -010-002, -010-004, -011-001, -011-005, -011-007, -012-005).
 <!-- SECTION:NOTES:END -->
