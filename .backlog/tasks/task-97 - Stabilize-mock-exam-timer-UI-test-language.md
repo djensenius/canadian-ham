@@ -1,9 +1,11 @@
 ---
 id: TASK-97
 title: Stabilize mock-exam timer UI test language
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@copilot'
 created_date: '2026-12-09T14:50:34Z'
+updated_date: '2026-12-09T14:54:32Z'
 labels: []
 dependencies: []
 priority: high
