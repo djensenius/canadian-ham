@@ -7,12 +7,12 @@
     {
       "level": 1,
       "en": "Estimate FM bandwidth with Carson's rule: about 2 × (peak deviation + highest audio frequency).",
-      "fr": "Estimez la largeur de bande FM avec la règle de Carson : environ 2 × (excursion de crête + plus haute fréquence audio)."
+      "fr": "Estimez la largeur de bande FM avec la règle de Carson : environ 2 × (excursion de crête + plus haute fréquence audio)."
     },
     {
       "level": 2,
       "en": "Use the given deviation and a typical voice audio limit of about 3 kHz. Add them, double the sum, then find the range that contains your estimate.",
-      "fr": "Utilisez l'excursion donnée et une limite audio vocale typique d'environ 3 kHz ; additionnez-les, doublez la somme, puis trouvez l'intervalle qui contient votre estimation."
+      "fr": "Utilisez l'excursion donnée et une limite audio vocale typique d'environ 3 kHz; additionnez-les, doublez la somme, puis trouvez l'intervalle qui contient votre estimation."
     }
   ],
   "lessonLink": {

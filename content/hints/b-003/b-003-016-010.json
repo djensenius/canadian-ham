@@ -6,15 +6,11 @@
   "hints": [
     {
       "level": 1,
-      "en": "For matched sources in series, add the voltages and keep the ampere-hour capacity of one string.",
-      "fr": "Pour des sources appariées en série, additionnez les tensions et gardez la capacité en ampèreheures d’une seule chaîne."
-    },
-    {
-      "level": 2,
-      "en": "Use the two given voltage values as the addends; leave the capacity value unchanged while you compare the options.",
-      "fr": "Utilisez les deux tensions données comme termes de l’addition; laissez la capacité inchangée pendant la comparaison des choix."
+      "en": "Review matched batteries connected in series.",
+      "fr": "Revoyez les batteries appariées branchées en série."
     }
   ],
+  "singleLevelReason": "The connection rules identify or eliminate choices in this set; a topic pointer and lesson link avoid revealing them.",
   "lessonLink": {
     "lessonId": "L-003-07",
     "sectionAnchor": "capacity-series-and-parallel-connections"
