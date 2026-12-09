@@ -1,11 +1,11 @@
 ---
 id: TASK-96.12
 title: 'Explanation and hint clarity: B-006'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:40Z'
-updated_date: '2026-12-09T14:49:35Z'
+updated_date: '2026-12-09T14:51:51Z'
 labels:
   - content
 dependencies:
@@ -22,7 +22,7 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #1 Every explanation in content/explanations/b-006 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-006 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
 - [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
@@ -77,10 +77,12 @@ Final verification on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3: subs
 PR #1427 Copilot review on e6433c2b30571b200a344683c42e406346a3c477 identified a factual issue in EXP-B-006-003-006: BNC connectors can have interface gasket seals and weather-sealed SMA variants exist. Correct the overgeneralizations while retaining Type N as the exam-keyed answer. Await renewed review.
 
 PR #1427 fix committed as ade38e2a4ad1a1768353badabfbf33e399cf82ff: Type N remains the exam-keyed answer; BNC and SMA sealing variants and product-specific sealing ratings are acknowledged. Official question and choice quotations remain unchanged. Focused package check:explanations --category B-006 passed: 140 files, 140 question references, 420 per-choice notes, 140/140 explanations. node --test packages/content-tools/test/check-explanations.test.ts: 16 tests passed, 0 failed, 0 skipped. git diff --check passed. Await review; task remains In Progress.
+
+Final review after PR #1427 connector-sealing fix: coordinator reports reviewer APPROVE on head 1ef330da71c799d64968198614fc75d5c689d81b and an independently passing B-006 explanation validation. Focused validation and 16/16 tests are recorded above; earlier required hint, schema, links and pnpm test results remain applicable to the unchanged hints and tooling. Prior coordinator-reported macOS Swift content package result remains 27/27 passed, including 10 Darwin renderer tests. No Apple app suites were run for this finalization.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Reviewed all B-006 explanations and bilingual hints; clarified teaching, neutralized option-revealing hints, aligned EN/FR and lesson links, and preserved official text. Explanations remain English-only with existing fallback per owner decision. All four acceptance criteria verified: B-006 explanation check 140/140 with 420 notes; hint, schema, links, import, typecheck and pnpm test passed. Coordinator reports Swift content package 27/27 passed including 10 Darwin renderer tests and internal reviewer APPROVE on source head 2a0d80ddee77365ecbca99181cbaec276404d7d3. Manual pedagogy and bilingual equivalence remain judgment-based; existing mixed French apostrophe styles were not normalized.
+Reviewed B-006 explanations and bilingual hints for clarity, preserving official question and choice quotations and existing English-only explanation fallback. Corrected the connector-sealing overgeneralization while retaining Type N as the exam-keyed answer. Reviewer approved head 1ef330da71c799d64968198614fc75d5c689d81b and independently passed B-006 explanation validation. Focused explanation validation: 140/140, 420 notes; focused tests: 16/16. Prior hint, schema, links and pnpm tests passed; coordinator reported Swift content package 27/27 including 10 Darwin renderer tests. Pedagogy and bilingual equivalence involve manual judgment.
 <!-- SECTION:FINAL_SUMMARY:END -->
