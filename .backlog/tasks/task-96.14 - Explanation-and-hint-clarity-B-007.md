@@ -1,11 +1,11 @@
 ---
 id: TASK-96.14
 title: 'Explanation and hint clarity: B-007'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-09T14:45:28Z'
+updated_date: '2026-12-09T14:51:15Z'
 labels:
   - content
 dependencies:
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
 - [x] #2 Every hint in content/hints/b-007 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
 - [x] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -75,10 +75,14 @@ Coordinator-reported Darwin renderer evidence: DEVELOPER_DIR=/Applications/Xcode
 Review follow-up on 0886e31ce1b531b255e58bdd684345e72e701cbd: reviewer f719bce3-7628-4d05-a4ae-5937c4fa99cb REQUEST CHANGES. B-007-006-007 French official choices 1 and 2 omit the English only qualifier and describe valid subsets of the keyed any-point answer; the English fallback must acknowledge this and identify the more complete ISED-keyed answer without changing official quotations. Reopened pending fix and review.
 
 Review follow-up fix: B-007-006-007 English fallback now explains that French minimum and maximum choices omit only and are valid subsets, while ISED keys the more complete any-point answer; official choice quotations and fr:null remain unchanged. Focused validation: node packages/content-tools/src/check-explanations.ts --category B-007: 87 explanation files, 87 question references, 261 per-choice notes, 87/87 present. Focused tests: node --test packages/content-tools/test/check-explanations.test.ts: 16 tests, 16 pass, 0 fail, 0 skipped. git diff --check passed. Awaiting reviewer; no Apple suites run.
+
+Coordinator reports reviewer APPROVE on source head 773d1cd9b248686e05ad021b1557c4b17efd3cdc after the French ambiguity fix; reviewer independently passed B-007 explanation and schema checks and 251 content-tools tests. The final source change only clarifies the English fallback for B-007-006-007; quoted official choices and fr:null remain intact.
+Required checks rerun on that source head: pnpm check:hints checked 984 hint files for 984 active Basic questions; pnpm check:schemas validated 2071 targets and passed 61 tests, 0 failed; pnpm check:links: Markdown relative links verified; pnpm test passed content-tools 251, morse-engine 23, calculator-engine 127 and web 306, plus the figure-runner and other gate self-tests. Focused B-007 explanation validation passed 87/87 with 261 per-choice notes and explanation-check tests passed 16/16, 0 failed. git diff --check passed.
+Prior coordinator-reported macOS content-swift result remains 27/27 passed, including 10 Darwin renderer tests. No Apple app suites: content-only change.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Reviewed 87 B-007 explanations and bilingual hints, clarifying original prose and neutral hints while preserving official text, English-only explanation fallback, and current lesson links. Internal reviewer APPROVE reported on source head 4c228bbccb79723bc08aaed8e9693073556f2f53. Focused checks, required hints/schemas/links/tests, and coordinator-reported Darwin content-swift tests passed (27 total, including 10 renderer tests). No Apple app suites: content-only scope.
+Reviewed all 87 B-007 explanations and bilingual hints, preserving official text, English-only explanation fallback and current lesson links. Clarified B-007-006-007 French choice ambiguity following review. Coordinator reports reviewer APPROVE on source head 773d1cd9b248686e05ad021b1557c4b17efd3cdc; focused explanation validation, required hints/schemas/links/tests and the previously reported 27/27 macOS content-swift tests passed. No Apple app suites for this content-only task.
 <!-- SECTION:FINAL_SUMMARY:END -->
