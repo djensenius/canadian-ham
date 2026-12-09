@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T14:32:31Z'
+updated_date: '2026-12-09T14:34:10Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -243,4 +243,11 @@ H6 Leave the history untouched in storage and treat the issue only in review/dis
 Related pending decisions: D1 identity model (per-question EN-to-FR permutation table vs per-language choice IDs), D3 recording answer language in new records, and whether to flag or report the 16 different-meaning wrong answers and 9 approximate correct answers to ISED or annotate them in-app (verbatim text must stay unchanged).
 
 Owner decision 2026-12-09 (D2, relayed by coordinator; verbatim): "The owner chose mark-ambiguous: for legacy saved wrong choices whose semantic identity genuinely cannot be reconstructed, preserve the original record and show that the specific choice is unrecoverable, retaining correct/incorrect result." Maps to option H2. Other decisions (D1 identity model, D3 recording answer language, handling of official-text translation issues) remain undecided. No source changes; criteria unchecked; task remains In Progress.
+
+Read-only persistence investigation for D2 (no source changes). Findings:
+(1) Only mock-exam items persist a chosen answer: web ExamAttemptItem {choicePermutation, selectedSourceIndex, isCorrect} in IndexedDB examAttempts (apps/web/src/lib/progressStore.ts:23-32; DB_VERSION 6); Apple StoredExamAttemptItem with the same fields, JSON payloadData in a SwiftData ExamAttemptEntity (ProgressStore.swift:385-396; ProgressModels.swift schema V4). Question progress and lesson-quiz attempts store only IDs and results. tvOS, visionOS and watchOS persist no exam history (in-session only).
+(2) Neither platform records answer language or a choice-identity version. The export is canadian-ham.progress-export version 1 on both platforms; import requires version==1 (web progressStore.ts:755, Apple ProgressStore.swift:1682). Unknown item keys are tolerated: web stores raw objects (progressStore.ts:339); Apple synthesized Codable drops them. So a new marker lost in an old-app round trip makes a record look legacy (the conservative direction). Web sync device rows also carry exam attempts.
+(3) Display: web Results shows the latest stored attempt's wrong answers with "your answer" = answers[sourceIndex].text[current language] (App.tsx:2457-2466). Apple mock results PracticeFeedback shows Incorrect plus the correct answer and explanation, not the selected wrong text (StudyViews.swift:1657-1666, 2453-2470). Scoring, readiness and weak-subsection logic use only selectedSourceIndex==0 and are unaffected.
+(4) Genuinely unrecoverable legacy selections (positions that differ EN vs FR, from ledger permEnToFr): B-003-009-002 idx {1,2,3}; B-003-009-003 idx {1,2} (idx 3 identical in both languages); B-004-003-009 idx {2,3} (idx 1 identical). Every other question/index is recoverable.
+A bounded plan and the open product questions are in the worker report to the coordinator. Task remains In Progress; criteria unchecked.
 <!-- SECTION:NOTES:END -->
