@@ -1,11 +1,11 @@
 ---
 id: TASK-96.14
 title: 'Explanation and hint clarity: B-007'
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:45Z'
-updated_date: '2026-12-08T21:46:37Z'
+updated_date: '2026-12-09T14:41:27Z'
 labels:
   - content
 dependencies:
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review the original explanations (content/ex
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
-- [ ] #2 Every hint in content/hints/b-007 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
-- [ ] #3 Explanation and hint lesson links match the current lesson anchors
-- [ ] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
+- [x] #1 Every explanation in content/explanations/b-007 is reviewed and clarified where needed without changing quoted official answer text
+- [x] #2 Every hint in content/hints/b-007 is reviewed; EN and FR stay equivalent, follow docs/french-style.md and never identify or eliminate answer options
+- [x] #3 Explanation and hint lesson links match the current lesson anchors
+- [x] #4 pnpm check:hints, pnpm check:schemas, pnpm check:links and pnpm test pass
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -64,4 +64,15 @@ Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --cate
 Review round 2, commit ff4c508f5fdea1a3669f4f4caece082f21fac798: b-007-004-010 idx1 and idx3 no longer say 'slight'. The phase (crest) speed in the ionosphere exceeds c and sets a longer local wavelength, which can become much longer near the turning height. The group (energy and information) speed is below c and drops sharply near the turning height. Transmitted frequency is unchanged, and the wavelength returns to the original in air; the lasting shared change is polarization. Basis: cold-plasma relation n^2 = 1 - fN^2/f^2 (n < 1), v_phase = c/n, v_group = c*n, v_phase*v_group = c^2 (standard ionospheric radio texts, for example Davies, Ionospheric Radio; Wikipedia Ionosphere confirms n < 1 and frequency dependence). Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; all explanations 984/984; check:schemas 61/61; content-tools test 251/251. No Apple or swift lanes run.
 
 Review round 3, commit 76fb70452f108c2ba1b1df6ce4958b6232236af7: removed the universal phase, group and wavelength relations from b-007-004-010. idx1 now says refraction involves the medium (that is why the path bends), but a faster signal is not the shared effect; polarization is. idx3 says frequency is fixed by the transmitter, wavelength in a medium depends on frequency and phase speed and need not stay the same inside the ionosphere, and polarization is the shared effect. No claims about signal speed or the size or direction of the change. Consistent with L-007-02 (refraction, reflection and Faraday rotation change polarization); official choices and quotes unchanged. Checks: check-explanations --category B-007 87/87, 261 notes; check-hints --category B-007 --require-complete 87 OK; all explanations 984/984; check:schemas 61/61; content-tools test 251/251. No Apple or swift lanes run.
+
+Final verification at source head 4c228bbccb79723bc08aaed8e9693073556f2f53: worker notes document review of all 87 explanations and 87 bilingual hints against the questions and current lesson anchors, including the review-round fixes; the coordinator reports internal reviewer APPROVE on this head. Official question sources and generated bank files are unchanged on this branch. English-only explanations retain the existing fallback per owner decision; hints remain bilingual.
+Focused checks: check-explanations --category B-007: Explanation files verified: 87; Explanation question references verified: 87; Per-choice notes verified: 261; Question explanations present: 87/87. check-hints --category B-007 --require-complete: checked 87 hint file(s) for 87 active Basic question(s); completeness requirement enabled.
+Final source-head checks: pnpm check:hints: checked 984 hint file(s) for 984 active Basic question(s). pnpm check:schemas: 61 tests, 61 pass, 0 fail; 2071 validation targets. pnpm check:links: Markdown relative links verified. pnpm test: content-tools 251 pass, morse-engine 23 passed, calculator-engine 127 pass, web 306 passed, all zero failures; quiet figure runner 6 scenarios passed and remaining gate self-tests passed.
+Coordinator-reported Darwin renderer evidence: DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path ../canadian-ham-task-96.14/packages/content-swift: 27 passed, including 10 Darwin MarkdownLessonContentTests. No Apple app build or test run here; content-only change.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed 87 B-007 explanations and bilingual hints, clarifying original prose and neutral hints while preserving official text, English-only explanation fallback, and current lesson links. Internal reviewer APPROVE reported on source head 4c228bbccb79723bc08aaed8e9693073556f2f53. Focused checks, required hints/schemas/links/tests, and coordinator-reported Darwin content-swift tests passed (27 total, including 10 renderer tests). No Apple app suites: content-only scope.
+<!-- SECTION:FINAL_SUMMARY:END -->
