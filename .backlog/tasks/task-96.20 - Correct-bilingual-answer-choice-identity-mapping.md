@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-09T04:32:51Z'
-updated_date: '2026-12-09T17:11:29Z'
+updated_date: '2026-12-09T17:13:55Z'
 labels: []
 dependencies: []
 parent_task_id: TASK-96
@@ -91,6 +91,14 @@ R7 (confirmed)
 - All released web/Apple validators reject version!=1 (progressStore.ts:755; ProgressStore.swift:1682; present since 331d21db/f65bc39a).
 
 Precedence: R1-R7 supersede conflicting text above. In particular, I6 and the "future alignment changes bump the export version" line are replaced by R3 (well-formed unknown revisions are preserved and treated conservatively, not rejected; only malformed or bank-mismatched markers, v1+marker and unknown export versions are rejected).
+
+S1 EXECUTION SCOPE (2026-12-09, coordinator-authorised groundwork only; inactive):
+1. content/choice-alignment.json (project-authored; IDs + EN->FR position maps only, no official text): Basic revision 1 = B-003-009-002 [0,3,1,2], B-003-009-003 [0,2,1,3], B-004-003-009 [0,1,3,2]; Advanced revision 1 = no entries. Schema packages/schemas/choice-alignment.schema.json registered in validate.mjs.
+2. content-tools choice-alignment.ts validation (exact bank set, contiguous revisions, sorted unique real question IDs in the right bank, permutation of the question's answer indices, index 0 fixed, non-identity), tested against the real generated banks and synthetic negatives. Importers and generated banks unchanged.
+3. Generated manifest schema: optional choiceIdentity "<bankId>:en-source:<rev>" bound to the manifest bankId (absent in generated manifests).
+4. engine-ts choice-identity.ts: strict identity parse/format, and isSelectionUnrecoverable (legacy = positional pairing; known revision = its own pairing; unknown/newer/malformed/other-bank identity = every wrong selection unrecoverable; index 0 always recoverable). Shared fixture fixtures/choice-identity.json, tied to the content table by a TS test.
+5. Swift: optional choiceIdentity on app BankManifest and content-swift BankManifest; ContentLibrary rejects a malformed or other-bank identity; Swift tests written but not run (iOS train active), handed to coordinator.
+Not in S1: progress-export-v2 schema (top-level vs per-attempt semantics settle in S2), engine-swift helper port, any runtime use, markers, v2 exports, UI, regeneration.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
