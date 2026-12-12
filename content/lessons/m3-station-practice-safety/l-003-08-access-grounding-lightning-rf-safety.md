@@ -45,11 +45,13 @@ By the end of this lesson, you can:
 
 Station control begins with preventing unauthorized operation. At home, a key-operated switch or another positive power-control method is stronger than a warning sign. In a vehicle, removing the microphone or control head can be more effective than turning the radio off.
 
-Electrical shock risk depends on current path, current amount, voltage, time, and conditions such as wet skin. Currents on the order of 20 mA can be fatal when the path includes the chest, because the heart can be driven into ventricular fibrillation. Voltages around 30 V and above are usually treated as hazardous to humans, especially in wet or conductive conditions.
+An electrical shock is current flowing through the body. Voltage is what pushes that current through the skin's resistance. Wet skin has much lower resistance, so the same voltage can drive far more current. How harmful a shock is depends on how much current flows, the path it takes, and how long it lasts. A path through the chest is the most dangerous, because current can throw the heart into a fatal irregular rhythm called ventricular fibrillation.
+
+Two reference points are worth remembering. Currents on the order of 20 mA can be fatal when the path includes the chest. Voltages of about 30 V and above are usually treated as hazardous to humans, especially in wet or conductive conditions. These are not safe limits: smaller values can still injure you in the wrong conditions. Treat every conductor as live until it has been de-energized and checked.
 
 Do not troubleshoot live mains-operated supplies unless you are qualified and equipped. Before opening equipment, turn it off and unplug it. Capacitors may still hold charge. High-voltage supplies may include cabinet interlock switches that remove power when a cover opens. Never defeat an interlock, and never assume it discharged stored energy.
 
-If someone is in contact with high voltage, do not become the second victim. De-energize the source if you can do so safely. Call emergency help. Provide first aid only when it is safe and within your training.
+If someone is in contact with high voltage, do not touch them; you could become the second victim. Turn off the power at the source if you can do so safely. Call emergency help. Only once the power is off, provide first aid within your training.
 
 ### In the real world: making a home station unavailable
 
@@ -77,7 +79,7 @@ All ground electrodes on a property should be bonded together with heavy copper 
 
 A driven earth electrode is often copper-clad steel. The steel provides strength for driving. The copper surface provides corrosion-resistant conductive contact with soil. A bonding connection needs clean metal-to-metal contact, proper clamps or hardware, short conductors, and a continuity check.
 
-RF grounding has an extra complication. A long wire that looks like a ground at DC can have high impedance at radio frequencies. A third-floor wire down a building may not cure RF burns at the desk. The fix may involve antenna balance, common-mode choking, a better bonding layout, or moving the antenna.
+RF grounding has an extra complication. A ground or bonding conductor's electrical-safety job is set by the electrical code: its material, size, length, and routing must suit the fault current it may carry. A long or undersized conductor has more resistance, so a fault can raise a dangerous voltage across it. Follow the adopted Canadian Electrical Code and your authority having jurisdiction for those choices. At radio frequencies there is a separate problem: a long wire can be a sizeable fraction of a wavelength. Depending on the frequency, the wire's length and routing, and what it connects to at each end, it can then present a high impedance at the operating frequency and carry RF itself instead of draining it away. That is why a wire run from a third-floor station down the building may not cure RF burns at the desk. Good RF behaviour and electrical safety are separate checks; passing one does not prove the other. The fix may involve antenna balance, common-mode choking, a better bonding layout, or moving the antenna.
 
 ::figure grounding-lightning-rf-safety
 Alt text: A left-to-right station safety layout shows indoor equipment bonded to a bar, a single-point entry, a surge arrestor, a ground rod bonded to the building grounding electrode system, and an outside antenna mast.
@@ -126,7 +128,7 @@ A qualified repair mentor supervises a student inspecting an unplugged supply.
 - Confirm the power cord is unplugged and the unit cannot be accidentally energized.
 - Prepare the safe work area before opening the cabinet.
 - Discharge filter capacitors with an insulated resistor tool and verify with a meter.
-- Use the one-hand rule for necessary measurements so accidental contact is less likely to put current across the chest.
+- For any necessary measurement, use the one-hand rule: keep one hand away from the equipment so accidental contact is less likely to put current across the chest. It reduces the risk; it does not make live work safe.
 
 The first action inside is to make stored energy safe.
 
@@ -136,7 +138,9 @@ Lightning protection is a system. Bonding, grounding, surge protectors, cable ro
 
 When the station is not in use, grounding or disconnecting antenna and rotator cables helps reduce damage risk. For severe storms, disconnecting equipment from power and antenna cables is the most conservative protection.
 
-No amateur installation can be made lightning-proof. Plan so a surge has a low-impedance path outside the operating position. Do not operate or service antennas during storms.
+Timing matters. Disconnect well before a storm arrives, never once thunder can be heard or lightning is near. Lightning current can travel along wires and cables into the building, so during a thunderstorm stay away from antenna cables, connectors, and any equipment connected to outdoor wiring or mains power. Do not operate or service antennas during storms.
+
+No amateur installation can be made lightning-proof. Plan so a surge has a low-impedance path to ground outside the operating position.
 
 Antenna work adds fall and falling-object hazards. Before any antenna repair, shut the transmitter down and separate the feedline from the station equipment. Grounding the antenna structure does not remove an RF source if the transmitter remains connected.
 
@@ -170,7 +174,7 @@ Use only the simple free-space point-source model here, not a real installation 
 - Answer: ratio = 0.25, or one quarter of the original power density.
 - Sanity check: doubling distance spreads power over four times the area in this model.
 
-Nearby antennas, reflections, and real patterns can depart from this simple model. Do not use the ratio alone to approve an occupied location.
+Nearby antennas, reflections, and real patterns can depart from this simple model. Close to an antenna, in the region called the near field, the fields do not follow this rule at all. Do not use the ratio alone to approve an occupied location.
 
 ### Faded practice: square the distance ratio
 
@@ -216,7 +220,7 @@ Do not assume the unit is harmless; filter capacitors can still hold charge.
 2. A temporary control circuit measures 48 V in a damp work area. How should it be treated?
 
 :::answer
-Treat it as hazardous because it is above the usual 30 V shock threshold, and wet conditions can lower body resistance.
+Treat it as hazardous: it is above the 30 V level usually considered hazardous, damp conditions lower skin resistance, and even lower voltages are not guaranteed safe.
 :::
 
 3. A station bonding strap is clamped over painted, corroded metal. What should be corrected?
@@ -228,7 +232,7 @@ Clean the contact area to bare metal, use proper bonding hardware, keep the bond
 4. A club schedules roof-antenna maintenance for the same afternoon that thunderstorms are forecast nearby. What conservative change should the team make?
 
 :::answer
-Postpone the work, shut the transmitter down, separate the feedline from station equipment before any repair, and keep antennas disconnected or grounded during storm conditions.
+Postpone the work. Disconnect antennas and equipment before the storms arrive, not while lightning is near, and before any later repair shut the transmitter down and separate the feedline from station equipment.
 :::
 
 5. An indoor antenna test is upgraded from a low-power whip to a directional antenna. What parts of the RF-safety plan should change?

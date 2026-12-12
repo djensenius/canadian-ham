@@ -238,7 +238,7 @@ struct NativeDataSettingsTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
-            Text("Progress is stored on this device. Export, import, and reset are user-initiated only.") // l10n: localized
+            Text("Progress is stored on this device. Export, import, and reset happen only when you choose them.") // l10n: localized
                 .font(DesignTokens.FontScale.body)
             HStack {
                 Button("Export…") { prepareExport() } // l10n: localized

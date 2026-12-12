@@ -15,172 +15,172 @@
     {
       "id": "QZ-L-003-03-A-C1",
       "prompt": {
-        "en": "The receive-input meter in digital-mode software clips because the audio interface is overdriven. The incoming RF signal is normal. Which adjustment targets the fault?",
-        "fr": null
+        "en": "The receive-level meter in digital-mode software shows clipping: too much audio is reaching the interface input. The incoming RF signal is normal. Which adjustment fixes the fault?",
+        "fr": "L’indicateur de niveau de réception du logiciel de mode numérique montre de l’écrêtage : trop de signal audio atteint l’entrée de l’interface. Le signal RF reçu est normal. Quel réglage corrige le problème?"
       },
       "choices": [
         {
           "text": {
             "en": "Reduce receiver-audio or interface input level before sampling.",
-            "fr": null
+            "fr": "Réduire le niveau audio du récepteur ou le niveau d’entrée de l’interface avant l’échantillonnage."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The excessive level is on the receive-audio path before conversion. Reduce it there so peaks fit the sampling range.",
-            "fr": null
+            "fr": "Le niveau excessif se trouve dans la chaîne audio de réception, avant la conversion. Réduisez-le à cet endroit pour que les crêtes restent dans la plage d’échantillonnage."
           }
         },
         {
           "text": {
             "en": "Increase receiver-audio level to fill the converter range more fully.",
-            "fr": null
+            "fr": "Augmenter le niveau audio du récepteur pour mieux remplir la plage du convertisseur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The peaks already exceed the input range. More audio drive makes clipping worse.",
-            "fr": null
+            "fr": "Les crêtes dépassent déjà la plage d’entrée. Un signal audio plus fort aggrave l’écrêtage."
           }
         },
         {
           "text": {
             "en": "Reduce computer transmit-playback level before the radio audio input.",
-            "fr": null
+            "fr": "Réduire le niveau de lecture de l’ordinateur destiné à l’émission avant l’entrée audio de la radio."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Playback is the opposite audio direction. It does not reduce the receive-input level.",
-            "fr": null
+            "fr": "La lecture correspond au sens audio opposé. Elle ne réduit pas le niveau d’entrée en réception."
           }
         },
         {
           "text": {
             "en": "Change push-to-talk timing so the software samples later.",
-            "fr": null
+            "fr": "Modifier la temporisation de la commande d’émission (PTT) pour que le logiciel échantillonne plus tard."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Push-to-talk controls transmit switching, not the amplitude range of receive samples.",
-            "fr": null
+            "fr": "La commande d’émission (PTT) gère la commutation en émission, pas la plage d’amplitude des échantillons reçus."
           }
         }
       ],
       "explanation": {
         "en": "Receive and transmit audio are separate directions. Fix clipping before the overloaded receive converter rather than adjusting transmit controls.",
-        "fr": null
+        "fr": "L’audio de réception et l’audio d’émission circulent dans des sens distincts. Corrigez l’écrêtage avant le convertisseur de réception surchargé plutôt que de modifier les commandes d’émission."
       }
     },
     {
       "id": "QZ-L-003-03-A-C2",
       "prompt": {
-        "en": "A linear regulator has 19 V input, 13.8 V output, and a 3 A load. The exercise heat sink can handle 10 W. Which heat estimate and decision fit?",
-        "fr": null
+        "en": "A linear regulator has 19 V input, 13.8 V output, and a 3 A load. The heat sink can safely remove 10 W. Which heat estimate and decision fit?",
+        "fr": "Un régulateur linéaire a une entrée de 19 V, une sortie de 13,8 V et une charge de 3 A. Le dissipateur thermique peut évacuer sans danger 10 W. Quelle estimation de la chaleur et quelle décision conviennent?"
       },
       "choices": [
         {
           "text": {
             "en": "15.6 W; the stated heat sink is too small.",
-            "fr": null
+            "fr": "15,6 W; le dissipateur thermique indiqué est trop petit."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The regulator drops 5.2 V. At 3 A, 5.2 x 3 = 15.6 W becomes heat, above the exercise rating.",
-            "fr": null
+            "fr": "Le régulateur fait chuter la tension de 5,2 V. À 3 A, 5,2 x 3 = 15,6 W sont transformés en chaleur, ce qui dépasse la valeur nominale de l’exercice."
           }
         },
         {
           "text": {
             "en": "5.2 W; the stated heat sink has margin.",
-            "fr": null
+            "fr": "5,2 W; le dissipateur thermique indiqué offre une marge."
           },
           "isCorrect": false,
           "feedback": {
             "en": "5.2 is the voltage drop in volts, not heat in watts. Multiply it by the load current.",
-            "fr": null
+            "fr": "5,2 est la chute de tension en volts, pas la chaleur en watts. Multipliez-la par le courant de charge."
           }
         },
         {
           "text": {
             "en": "41.4 W; the stated heat sink is too small.",
-            "fr": null
+            "fr": "41,4 W; le dissipateur thermique indiqué est trop petit."
           },
           "isCorrect": false,
           "feedback": {
             "en": "13.8 x 3 = 41.4 W is delivered to the load. Regulator heat comes from the voltage dropped across the regulator.",
-            "fr": null
+            "fr": "13,8 x 3 = 41,4 W est la puissance fournie à la charge. La chaleur du régulateur provient de la chute de tension aux bornes du régulateur."
           }
         },
         {
           "text": {
             "en": "57 W; the stated heat sink is too small.",
-            "fr": null
+            "fr": "57 W; le dissipateur thermique indiqué est trop petit."
           },
           "isCorrect": false,
           "feedback": {
             "en": "19 x 3 = 57 W is input power. Subtract the output power, or multiply current by the regulator voltage drop.",
-            "fr": null
+            "fr": "19 x 3 = 57 W est la puissance d’entrée. Soustrayez la puissance de sortie, ou multipliez le courant par la chute de tension du régulateur."
           }
         }
       ],
       "explanation": {
         "en": "Linear-regulator heat is input-output voltage difference times current. Input power and useful load power are different quantities.",
-        "fr": null
+        "fr": "La chaleur d’un régulateur linéaire est égale à la différence entre les tensions d’entrée et de sortie, multipliée par le courant. La puissance d’entrée et la puissance utile fournie à la charge sont des grandeurs différentes."
       }
     },
     {
       "id": "QZ-L-003-03-A-C3",
       "prompt": {
         "en": "A qualified technician has unplugged a linear supply before internal service. Which next plan accounts for stored capacitor energy?",
-        "fr": null
+        "fr": "Un technicien qualifié a débranché une alimentation linéaire avant une intervention interne. Quelle étape suivante tient compte de l’énergie emmagasinée dans les condensateurs?"
       },
       "choices": [
         {
           "text": {
             "en": "Use the dark power lamp as the indication that internal work can begin.",
-            "fr": null
+            "fr": "Considérer le voyant d’alimentation éteint comme l’indication que le travail interne peut commencer."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The lamp can be off while capacitors remain charged. It is not a stored-voltage measurement.",
-            "fr": null
+            "fr": "Le voyant peut être éteint alors que des condensateurs restent chargés. Ce n’est pas une mesure de la tension emmagasinée."
           }
         },
         {
           "text": {
             "en": "Wait for the bleeder resistor, then begin once the case has cooled.",
-            "fr": null
+            "fr": "Attendre l’action de la résistance de décharge, puis commencer dès que le boîtier a refroidi."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A bleeder may fail, and a cool case does not show capacitor voltage. Controlled discharge and verification are still needed.",
-            "fr": null
+            "fr": "Une résistance de décharge peut tomber en panne, et un boîtier froid n’indique pas la tension des condensateurs. Une décharge contrôlée et une vérification restent nécessaires."
           }
         },
         {
           "text": {
             "en": "Follow controlled discharge procedures, then verify capacitor voltage with a meter.",
-            "fr": null
+            "fr": "Suivre les procédures de décharge contrôlée, puis vérifier la tension des condensateurs avec un appareil de mesure."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Unplugging removes the source, not necessarily stored charge. Qualified service follows the specified discharge procedure and verifies the result.",
-            "fr": null
+            "fr": "Débrancher l’appareil coupe la source, mais n’élimine pas nécessairement la charge emmagasinée. Une intervention qualifiée suit la procédure de décharge prescrite et vérifie le résultat."
           }
         },
         {
           "text": {
             "en": "Open the interlocked cover and use the open switch as proof of discharge.",
-            "fr": null
+            "fr": "Ouvrir le couvercle muni d’un verrouillage de sécurité et considérer l’interrupteur ouvert comme une preuve de décharge."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An interlock removes a power path. It does not prove stored energy is gone.",
-            "fr": null
+            "fr": "Un verrouillage de sécurité coupe un chemin d’alimentation. Il ne prouve pas que l’énergie emmagasinée a disparu."
           }
         }
       ],
       "explanation": {
         "en": "Removing input power and removing stored energy are separate safety steps. An indicator or interlock does not replace controlled discharge and verification.",
-        "fr": null
+        "fr": "Couper l’alimentation d’entrée et éliminer l’énergie emmagasinée sont deux étapes de sécurité distinctes. Un voyant ou un verrouillage de sécurité ne remplace pas une décharge contrôlée suivie d’une vérification."
       }
     }
   ]

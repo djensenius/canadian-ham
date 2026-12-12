@@ -4,7 +4,7 @@
   "bankId": "basic-2025-07-15",
   "status": "draft",
   "body": {
-    "en": "Question B-004-003-007.\n\nWhy the correct answer is right: The two basic bipolar transistor polarities are NPN and PNP.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Diode and triode\": Diode and triode describe different two-electrode or three-electrode device categories, not bipolar transistor polarities.\n- sourceIndex 2: \"Varicap and varistor\": Varicap and varistor are voltage-dependent components, not bipolar transistor types.\n- sourceIndex 3: \"P channel and N channel\": P channel and N channel describe field-effect transistor channel types, not bipolar transistor types.",
+    "en": "Question B-004-003-007.\n\nWhy the correct answer is right: The two basic bipolar transistor polarities are NPN and PNP.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Diode and triode\": Diode and triode name devices, such as vacuum tubes, by their electrode count: two and three. They are not bipolar transistor polarities.\n- sourceIndex 2: \"Varicap and varistor\": A varicap is a diode used as a voltage-variable capacitor, and a varistor is a voltage-dependent resistor used to clamp surges. Neither is a bipolar transistor type.\n- sourceIndex 3: \"P channel and N channel\": P channel and N channel describe field-effect transistor channel types, not bipolar transistor types.",
     "fr": null
   },
   "citations": [

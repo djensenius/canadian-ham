@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the beginner feed-point placement rule for a triangular loop with a horizontal bottom side.",
-      "fr": "Revoyez la règle de base de position du point d’alimentation pour une boucle triangulaire dont le côté inférieur est horizontal."
+      "en": "Review how feed-point location sets a delta loop's polarization.",
+      "fr": "Revoyez comment l’emplacement du point d’alimentation détermine la polarisation d’une boucle delta."
     }
   ],
   "lessonLink": {

@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the emission description where the RF envelope follows the audio.",
-      "fr": "Revoyez la description d’émission où l’enveloppe RF suit l’audio."
+      "en": "Review modulation types used for audio.",
+      "fr": "Revoyez les types de modulation utilisés pour l’audio."
     }
   ],
   "lessonLink": {
