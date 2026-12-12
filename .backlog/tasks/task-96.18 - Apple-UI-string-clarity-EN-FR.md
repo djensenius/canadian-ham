@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-12T07:37:39Z'
+updated_date: '2026-12-12T07:50:40Z'
 labels:
   - apple
   - content
@@ -824,4 +824,6 @@ iOS per-test outcomes:
 - Passed `UITestContrastMeasurementTests/testValidButtonCropWithoutTextIsUnmeasurable()` (0.15s)
 
 iOS contrast diagnosis, 2026-12-12: the isolated unchanged-main baseline (c93521e2d781b3574a9f52350ddd85a747d88668) passed in 94.538 s and the identical isolated test on unchanged train d726ea58524a261c21d985c1114eec31e8733697 passed in 94.113 s. Retained bundles: iOS-main-contrast.xcresult and iOS-train-contrast-targeted.xcresult. Same PR app/test inputs failed within the full suite; this is a failed-then-passing flake, not a clear pass. The answer chip code and colors were not changed; the English quiz summary was changed, so its effect on positioning cannot be ruled out. The post-submit helper checks that the title and help summary are fully visible, not that the answer chip is entirely on or off screen. One focused test pair is now queued: immediately preceding AX-XXXL test then the same dark audit, matching the full suite order. No scope exceptions, audit filters or layout changes.
+
+Order control: unchanged train d726ea58524a261c21d985c1114eec31e8733697 passed the immediate-predecessor and dark-result-audit pair on a fresh iPhone 17 Pro/iOS 27.2 simulator, in full-run order (largest Dynamic Type 150.835 s, dark audit 76.475 s, 2 passed, 0 skipped/failed). Result iOS-contrast-predecessor.xcresult; owned device removed. This does not reproduce the full-run failure or implicate the preceding test. The failed app screenshot shows the quiz header at the top and only the top edge of the answer C chip visible; the passing result did not retain a comparable app screenshot. The final result audit remains unfiltered and the full-train failure remains open.
 <!-- SECTION:NOTES:END -->
