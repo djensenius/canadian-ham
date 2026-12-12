@@ -17,171 +17,171 @@
       "id": "QZ-L-005-06-A-C1",
       "prompt": {
         "en": "An ideal calculation predicts 24 W of input for a transformer delivering 24 W to a load. A real transformer takes more input power and its core warms. Which explanation fits?",
-        "fr": null
+        "fr": "Un calcul idéal prévoit 24 W à l’entrée d’un transformateur qui fournit 24 W à une charge. Un transformateur réel consomme plus de puissance à l’entrée, et son noyau se réchauffe. Quelle explication convient?"
       },
       "choices": [
         {
           "text": {
             "en": "The extra input is probably reactive loading rather than energy lost as heat.",
-            "fr": null
+            "fr": "L’entrée supplémentaire est probablement une charge réactive plutôt que de l’énergie perdue en chaleur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Reactive loading can affect VA and current, but the observations here include extra real power in watts and a warm core. Heat loss contributes to that real input.",
-            "fr": null
+            "fr": "Une charge réactive peut influer sur les VA et le courant, mais les observations comprennent ici une puissance réelle supplémentaire en watts et un noyau qui se réchauffe. Les pertes en chaleur contribuent à cette puissance réelle d’entrée."
           }
         },
         {
           "text": {
             "en": "Equal ideal power means a warm core can be ignored in real sizing.",
-            "fr": null
+            "fr": "Une puissance idéale égale signifie qu’on peut ignorer un noyau chaud dans le dimensionnement réel."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The ideal model neglects losses. Real heat requires extra input energy.",
-            "fr": null
+            "fr": "Le modèle idéal néglige les pertes. La chaleur réelle exige de l’énergie d’entrée supplémentaire."
           }
         },
         {
           "text": {
             "en": "Some input power becomes heat, so the lossless model underestimates real input.",
-            "fr": null
+            "fr": "Une partie de la puissance d’entrée devient de la chaleur; le modèle sans pertes sous-estime donc l’entrée réelle."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The output still needs 24 W, and transformer losses require additional input power.",
-            "fr": null
+            "fr": "La sortie exige toujours 24 W, et les pertes du transformateur exigent une puissance d’entrée supplémentaire."
           }
         },
         {
           "text": {
             "en": "A meter offset is the better explanation because equal-power calculations apply beyond the ideal model.",
-            "fr": null
+            "fr": "Un décalage de l’appareil de mesure est la meilleure explication, car les calculs de puissance égale s’appliquent au-delà du modèle idéal."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The calculation assumes away losses. Extending that assumption to a warm real transformer is not a reason to dismiss the heat loss as a meter offset.",
-            "fr": null
+            "fr": "Le calcul fait abstraction des pertes. Étendre cette hypothèse à un transformateur réel qui se réchauffe ne justifie pas d’attribuer la perte en chaleur à un décalage de l’appareil de mesure."
           }
         }
       ],
       "explanation": {
         "en": "Ideal transformer calculations are a useful baseline, not a guarantee of real efficiency.",
-        "fr": null
+        "fr": "Les calculs de transformateur idéal constituent une base de référence utile, pas une garantie du rendement réel."
       }
     },
     {
       "id": "QZ-L-005-06-A-C2",
       "prompt": {
         "en": "In a low-energy, current-limited bench demonstration, a transformer primary is switched to steady DC instead of AC. The secondary shows a brief pulse, then no sustained voltage. Why?",
-        "fr": null
+        "fr": "Lors d’une démonstration sur l’établi à faible énergie et à courant limité, on branche le primaire d’un transformateur sur du courant continu stable au lieu du courant alternatif. Le secondaire présente une brève impulsion, puis aucune tension soutenue. Pourquoi?"
       },
       "choices": [
         {
           "text": {
             "en": "The field changes during switching, but the steady field does not sustain an induced secondary voltage.",
-            "fr": null
+            "fr": "Le champ change pendant la commutation, mais le champ stable n’entretient pas de tension induite au secondaire."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Induction depends on a changing magnetic field. The connection transient changes the field; steady DC does not keep repeating that change.",
-            "fr": null
+            "fr": "L’induction dépend d’un champ magnétique variable. Le régime transitoire de branchement fait varier le champ; le courant continu stable ne répète pas cette variation."
           }
         },
         {
           "text": {
             "en": "The field needs more settling time before a continuous secondary voltage develops.",
-            "fr": null
+            "fr": "Le champ a besoin de plus de temps pour se stabiliser avant qu’une tension soutenue apparaisse au secondaire."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Once primary current is steady, waiting longer does not provide the changing field needed for sustained induction.",
-            "fr": null
+            "fr": "Une fois le courant primaire stable, attendre plus longtemps ne fournit pas le champ variable nécessaire à une induction soutenue."
           }
         },
         {
           "text": {
             "en": "The secondary needs more turns to maintain output from the steady field.",
-            "fr": null
+            "fr": "Le secondaire a besoin de plus de spires pour maintenir une sortie à partir du champ stable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "More secondary turns can change the voltage during a field change. They cannot make a steady field keep inducing voltage.",
-            "fr": null
+            "fr": "Plus de spires au secondaire peuvent changer la tension pendant une variation du champ. Elles ne peuvent pas faire en sorte qu’un champ stable continue d’induire une tension."
           }
         },
         {
           "text": {
             "en": "Reversing the DC leads would turn the brief pulse into a continuous output.",
-            "fr": null
+            "fr": "Inverser les fils CC transformerait la brève impulsion en sortie permanente."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Reversing the leads changes the direction of the switching transient. It does not make the eventual DC field vary continuously.",
-            "fr": null
+            "fr": "Inverser les fils change le sens du régime transitoire de commutation. Cela ne fait pas varier continuellement le champ CC final."
           }
         }
       ],
       "explanation": {
         "en": "A transformer needs continuing magnetic-field changes for sustained induction. A one-time change can produce a pulse without providing continuous secondary output.",
-        "fr": null
+        "fr": "Un transformateur a besoin de variations continues du champ magnétique pour maintenir l’induction. Une variation unique peut produire une impulsion sans fournir de sortie permanente au secondaire."
       }
     },
     {
       "id": "QZ-L-005-06-A-C3",
       "prompt": {
         "en": "A meter displays tiny voltage steps but gives scattered readings around a stable reference. What has its fine display established?",
-        "fr": null
+        "fr": "Un appareil de mesure affiche de très petits pas de tension, mais donne des lectures dispersées autour d’une référence stable. Qu’est-ce que son affichage détaillé a établi?"
       },
       "choices": [
         {
           "text": {
             "en": "Good accuracy, because adding digits improves the whole measurement.",
-            "fr": null
+            "fr": "Une bonne exactitude, car l’ajout de chiffres améliore l’ensemble de la mesure."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Extra digits do not correct calibration errors or unstable readings.",
-            "fr": null
+            "fr": "Des chiffres supplémentaires ne corrigent ni les erreurs d’étalonnage ni les lectures instables."
           }
         },
         {
           "text": {
             "en": "Good precision, because every displayed number is detailed.",
-            "fr": null
+            "fr": "Une bonne fidélité de mesure (précision), car chaque nombre affiché est détaillé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Precision concerns repeated agreement. Scattered readings show poor repeatability.",
-            "fr": null
+            "fr": "La fidélité concerne la concordance de mesures répétées. Des lectures dispersées montrent une faible répétabilité."
           }
         },
         {
           "text": {
             "en": "Both accuracy and precision, because the reference is stable.",
-            "fr": null
+            "fr": "À la fois l’exactitude et la fidélité, car la référence est stable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A stable reference does not make the meter's scattered readings accurate or repeatable.",
-            "fr": null
+            "fr": "Une référence stable ne rend ni exactes ni répétables les lectures dispersées de l’appareil."
           }
         },
         {
           "text": {
             "en": "Fine resolution, while accuracy and precision still need checking.",
-            "fr": null
+            "fr": "Une résolution fine, alors que l’exactitude et la fidélité restent à vérifier."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Small display steps establish resolution. The scattered readings and unverified calibration are separate concerns.",
-            "fr": null
+            "fr": "De petits pas d’affichage établissent la résolution. Les lectures dispersées et l’étalonnage non vérifié sont des questions distinctes."
           }
         }
       ],
       "explanation": {
         "en": "Resolution, precision, and accuracy describe different measurement qualities.",
-        "fr": null
+        "fr": "La résolution, la fidélité (précision) et l’exactitude décrivent des qualités de mesure différentes."
       }
     }
   ]

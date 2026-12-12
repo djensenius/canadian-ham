@@ -1,10 +1,5 @@
 [
   {
-    "lessonId": "L-005-04",
-    "blockHeading": "Decibels as power ratios",
-    "reason": "Reviewed principle table: Basic-level dB power-ratio shortcuts are standard facts, not a copied worked example. Numerals are intentionally preserved for clarity. Current checker: numeric-overlap for B-005-008-011."
-  },
-  {
     "lessonId": "L-006-01",
     "blockHeading": "In the real world: cutting coax does not change Z0",
     "reason": "Reviewed fifty-ohm coax teaching fact for B-006-001-006: the block teaches characteristic impedance and cable length using an original cut-coax scenario; it does not mirror the transmitter, resistive-load, or RF-energy-absorption stem. Current checker: numeric-overlap for B-006-001-006."

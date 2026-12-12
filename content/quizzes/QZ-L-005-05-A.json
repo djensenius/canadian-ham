@@ -17,171 +17,171 @@
       "id": "QZ-L-005-05-A-C1",
       "prompt": {
         "en": "A timer was designed for a pair of equal capacitors in parallel, but they were wired in series. How does the actual total compare with the planned total?",
-        "fr": null
+        "fr": "Un circuit de temporisation a été conçu pour deux condensateurs égaux en parallèle, mais ils ont été branchés en série. Comment le total réel se compare-t-il au total prévu?"
       },
       "choices": [
         {
           "text": {
             "en": "It is unchanged because the same parts were used.",
-            "fr": null
+            "fr": "Il est inchangé, car les mêmes composants ont été utilisés."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Connection changes the total even when the parts stay the same.",
-            "fr": null
+            "fr": "Le branchement change le total, même si les composants restent les mêmes."
           }
         },
         {
           "text": {
             "en": "It is half the planned total.",
-            "fr": null
+            "fr": "Il correspond à la moitié du total prévu."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The series total is half a single part, but the plan called for twice a single part.",
-            "fr": null
+            "fr": "Le total en série correspond à la moitié de la valeur d’un seul composant, mais le plan prévoyait le double de la valeur d’un seul composant."
           }
         },
         {
           "text": {
             "en": "It is a quarter of the planned total.",
-            "fr": null
+            "fr": "Il correspond au quart du total prévu."
           },
           "isCorrect": true,
           "feedback": {
             "en": "For each value C, the plan gives 2 x C and the actual circuit gives C / 2. Their ratio is 1/4.",
-            "fr": null
+            "fr": "Pour chaque valeur C, le plan donne 2 x C et le circuit réel donne C / 2. Leur rapport est de 1/4."
           }
         },
         {
           "text": {
             "en": "It is four times the planned total.",
-            "fr": null
+            "fr": "Il vaut quatre fois le total prévu."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That reverses the comparison. The actual series total is smaller, not larger.",
-            "fr": null
+            "fr": "Cela inverse la comparaison. Le total réel en série est plus petit, pas plus grand."
           }
         }
       ],
       "explanation": {
         "en": "Check both the intended topology and the actual topology before comparing their totals.",
-        "fr": null
+        "fr": "Vérifiez à la fois la topologie prévue et la topologie réelle avant de comparer leurs totaux."
       }
     },
     {
       "id": "QZ-L-005-05-A-C2",
       "prompt": {
         "en": "A supply has a smoothing capacitor after its rectifier. A heavier load makes the dips between charging peaks deeper. Which explanation fits?",
-        "fr": null
+        "fr": "Une alimentation comporte un condensateur de filtrage après son redresseur. Une charge plus importante accentue les creux entre les crêtes de recharge. Quelle explication convient?"
       },
       "choices": [
         {
           "text": {
             "en": "The load draws stored energy faster between charging peaks.",
-            "fr": null
+            "fr": "La charge puise l’énergie stockée plus rapidement entre les crêtes de recharge."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The capacitor has to support a larger load between recharges. More of its stored energy is used in that interval, so the voltage dips farther.",
-            "fr": null
+            "fr": "Le condensateur doit alimenter une charge plus importante entre les recharges. Il utilise une plus grande partie de son énergie stockée durant cet intervalle; la tension baisse donc davantage."
           }
         },
         {
           "text": {
             "en": "The capacitor voltage rating sets a slower recharge schedule under heavier load.",
-            "fr": null
+            "fr": "La tension nominale du condensateur impose un rythme de recharge plus lent sous une charge plus importante."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The voltage rating is a limit for the part, not a timing control. It does not set when the rectifier can recharge it.",
-            "fr": null
+            "fr": "La tension nominale est une limite du composant, pas une commande de synchronisation. Elle ne détermine pas quand le redresseur peut le recharger."
           }
         },
         {
           "text": {
             "en": "The deeper dips mean the capacitor has permanently used up its storage capacity.",
-            "fr": null
+            "fr": "Les creux plus profonds signifient que le condensateur a épuisé de façon permanente sa capacité de stockage."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Discharging uses stored energy, not the ability to store it again. The next charging peak can replenish that energy.",
-            "fr": null
+            "fr": "La décharge utilise l’énergie stockée, pas la capacité à en stocker de nouveau. La prochaine crête de recharge peut rétablir cette énergie."
           }
         },
         {
           "text": {
             "en": "The heavier load increases the energy stored between peaks, causing the deeper dips.",
-            "fr": null
+            "fr": "La charge plus importante augmente l’énergie stockée entre les crêtes, ce qui accentue les creux."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The load draws energy from the capacitor between peaks. It does not add energy during that interval.",
-            "fr": null
+            "fr": "La charge puise de l’énergie dans le condensateur entre les crêtes. Elle n’ajoute pas d’énergie durant cet intervalle."
           }
         }
       ],
       "explanation": {
         "en": "A smoothing capacitor supports the load between charging peaks. A larger load can deepen the voltage dips without changing the capacitor itself.",
-        "fr": null
+        "fr": "Un condensateur de filtrage alimente la charge entre les crêtes de recharge. Une charge plus importante peut accentuer les creux de tension sans que le condensateur lui-même change."
       }
     },
     {
       "id": "QZ-L-005-05-A-C3",
       "prompt": {
         "en": "A series tuned circuit is at resonance. Its capacitance is then increased while the source frequency stays fixed. What happens?",
-        "fr": null
+        "fr": "Un circuit accordé série est à la résonance. On augmente ensuite sa capacité, tandis que la fréquence de la source reste fixe. Que se passe-t-il?"
       },
       "choices": [
         {
           "text": {
             "en": "It remains exactly resonant because the resistance stayed the same.",
-            "fr": null
+            "fr": "Il reste exactement à la résonance, car la résistance n’a pas changé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Resistance affects losses and sharpness. L and C set the ideal resonant frequency.",
-            "fr": null
+            "fr": "La résistance influe sur les pertes et sur l’acuité de la résonance. L et C fixent la fréquence de résonance idéale."
           }
         },
         {
           "text": {
             "en": "Its resonant frequency falls, so the source is now above resonance.",
-            "fr": null
+            "fr": "Sa fréquence de résonance baisse; la source est donc maintenant au-dessus de la résonance."
           },
           "isCorrect": true,
           "feedback": {
             "en": "More capacitance lowers the resonant frequency; the unchanged source now lies above it.",
-            "fr": null
+            "fr": "Une capacité plus grande abaisse la fréquence de résonance; la source inchangée se trouve maintenant au-dessus."
           }
         },
         {
           "text": {
             "en": "Its resonant frequency rises, so the source is now below resonance.",
-            "fr": null
+            "fr": "Sa fréquence de résonance augmente; la source est donc maintenant au-dessous de la résonance."
           },
           "isCorrect": false,
           "feedback": {
             "en": "More capacitance lowers, rather than raises, the resonant frequency.",
-            "fr": null
+            "fr": "Une capacité plus grande abaisse la fréquence de résonance, plutôt que de l’augmenter."
           }
         },
         {
           "text": {
             "en": "Its resonant frequency falls, so the unchanged source is now below resonance.",
-            "fr": null
+            "fr": "Sa fréquence de résonance baisse; la source inchangée est donc maintenant au-dessous de la résonance."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The direction of the frequency shift is right, but the comparison is reversed. The source stayed at the old, higher frequency.",
-            "fr": null
+            "fr": "Le sens du déplacement de fréquence est juste, mais la comparaison est inversée. La source est restée à l’ancienne fréquence, plus élevée."
           }
         }
       ],
       "explanation": {
         "en": "Resonance is a frequency condition as well as a circuit arrangement. Changing C moves that condition.",
-        "fr": null
+        "fr": "La résonance est une condition de fréquence autant qu’une disposition du circuit. Modifier C déplace cette condition."
       }
     }
   ]
