@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-12T14:36:58Z'
+updated_date: '2026-12-12T14:42:00Z'
 labels:
   - apple
   - accessibility
@@ -50,4 +50,6 @@ Investigation on source 5cb57af7ffd83ffeccba9c79ef3a0477f050d4a2 retained the ow
 Optimized host probe uses actual content-swift parser/anchor sources and six current lesson bodies, three warmups and 15 iterations. Across 8,133–30,765 bytes and 30–126 blocks, follow-up median parse was 2.11–6.47 ms and anchor derivation 0.54–1.70 ms; host-only, not SwiftUI body frequency, layout, simulator or audit timings. Initial compile missed Models.swift and failed; adding the existing source corrected it. Reproducible harness, toolchain and results retained under session files/task-65.1/.
 
 One non-audit iPhone 17 Pro deep-link navigation test passed 53.981 s, while the SwiftUI xctrace template failed exit 2: Hitches unsupported; export failed exit 10. A single alternate Time Profiler with SwiftUI instrument ran the same non-audit test (pass 41.961 s); trace exited 0 but reported no SwiftUI data and exported zero update rows, not evidence of zero updates. CPU export contained 9,647 unsymbolicated samples; symbolication failed due to missing relevant dSYMs. Both exact commands, result bundles, traces, exports and errors are retained under session files/task-65.1/. No Code=-56 audits were repeated, no existing test/audit altered, no lazy implementation and no caching change made. Actual body-update frequency and audit CPU cost remain unmeasured; timeout cause remains unproven. Blocked: a valid SwiftUI update capture and matching simulator symbols are needed for further profiler-based causal analysis.
+
+Offline trace-symbol salvage: Debug simulator build and installed-app executable, debug dylib and content-framework UUIDs match, and the framework debug map references both parser objects. However, the captured trace exposes no dyld-library-load table (xctrace export exit 10), so matching those local UUIDs to the recorded trace cannot be established. No dSYM was generated and no symbols or parser samples were attributed. The trace has 9,647 CPU samples, approximately 1,494 during the lesson visit; these are statistical samples, not invocation counts. No simulator, rebuild or audit was run; timeout cause and SwiftUI update frequency remain unknown.
 <!-- SECTION:NOTES:END -->
