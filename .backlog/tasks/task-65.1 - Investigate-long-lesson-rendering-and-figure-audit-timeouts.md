@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-12T14:59:48Z'
+updated_date: '2026-12-12T22:08:34Z'
 labels:
   - apple
   - accessibility
@@ -38,6 +38,8 @@ Owner selected option 2: investigate long-lesson rendering before considering a 
 
 <!-- SECTION:PLAN:BEGIN -->
 1. Map existing rendering, state, anchors and accessibility before choosing an experiment. 2. Compare representative lesson behavior and bounded structural measurements, including a candidate lazy container only if safely testable without weakening existing audits. 3. Record per-test evidence, limitations and a recommendation, preserving the original timeout failures.
+
+Enable explicit owned simulator UUID selection in the quiet figure runner, preserving its default and quiet gate; verify the runner with fake xbuild tests before collecting any non-audit profile.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes

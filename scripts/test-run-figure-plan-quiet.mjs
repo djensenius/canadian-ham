@@ -77,6 +77,52 @@ exit "$FAKE_EXIT"`);
   const median = samples.length % 2 ? samples[middle] : (samples[middle - 1] + samples[middle]) / 2;
   assert.ok(passed.output.includes(`median ${median.toFixed(2)}`), passed.output);
 
+  const uuid = "12345678-9abc-DEF0-1234-56789abcdef0";
+  const owned = run({ args: ["--simulator-id", uuid, "-only-testing:Some/Test", "--", "VALUE=a b"] });
+  assert.equal(owned.status, 0, owned.output);
+  assert.deepEqual(readFileSync(path.join(owned.dir, "args"), "utf8").trimEnd().split("\n"), [
+    "-project", "apps/apple/CanadianHam.xcodeproj", "-scheme", "CanadianHam",
+    "-testPlan", "CanadianHamLessonFigures", "-destination", `platform=iOS Simulator,id=${uuid}`,
+    "-parallel-testing-enabled", "NO", "-resultBundlePath", `${owned.out}/figures.xcresult`,
+    "-only-testing:Some/Test", "VALUE=a b", "test", "CODE_SIGNING_ALLOWED=NO",
+  ]);
+  const ownedNoPass = run({ args: ["--simulator-id", uuid] });
+  assert.equal(ownedNoPass.status, 0, ownedNoPass.output);
+  assert.deepEqual(readFileSync(path.join(ownedNoPass.dir, "args"), "utf8").trimEnd().split("\n"), [
+    "-project", "apps/apple/CanadianHam.xcodeproj", "-scheme", "CanadianHam",
+    "-testPlan", "CanadianHamLessonFigures", "-destination", `platform=iOS Simulator,id=${uuid}`,
+    "-parallel-testing-enabled", "NO", "-resultBundlePath", `${ownedNoPass.out}/figures.xcresult`,
+    "test", "CODE_SIGNING_ALLOWED=NO",
+  ]);
+  for (const [args, message] of [
+    [["--simulator-id"], /requires a UUID/],
+    [["--simulator-id", "--"], /requires a canonical UUID/],
+    [["--simulator-id", ""], /requires a canonical UUID/],
+    [["--simulator-id", "12345678-9abc-DEF0-1234-56789abcdeg0"], /requires a canonical UUID/],
+    [["--simulator-id", "123456789abcDEF0123456789abcdef0"], /requires a canonical UUID/],
+    [["--simulator-id", uuid, "--simulator-id", uuid], /only be specified once/],
+    [["--simulator-id", uuid, "--", "--simulator-id", uuid], /only be specified once/],
+    [[`--simulator-id=${uuid}`], /use --simulator-id UUID/],
+    [["--simulator-id=bad"], /use --simulator-id UUID/],
+    [["--", `--simulator-id=${uuid}`], /use --simulator-id UUID/],
+    [["--", "--simulator-id=bad"], /use --simulator-id UUID/],
+    [["--", "--simulator-id"], /must appear before --/],
+    [["--", "--simulator-id", uuid], /must appear before --/],
+    [["--simulator-id", uuid, "--", `--simulator-id=${uuid}`], /use --simulator-id UUID/],
+    [["-destination", "platform=iOS Simulator,name=Other", "--simulator-id", uuid], /raw -destination conflicts/],
+    [["--simulator-id", uuid, "--", "-destination", "platform=iOS Simulator,name=Other"], /raw -destination conflicts/],
+    [["--simulator-id", uuid, "-destination=platform=iOS Simulator,name=Other"], /raw -destination conflicts/],
+    [["--simulator-id", uuid, "--", "-destination=platform=iOS Simulator,name=Other"], /raw -destination conflicts/],
+  ]) {
+    const rejected = run({ args });
+    assert.equal(rejected.status, 1, rejected.output);
+    assert.match(rejected.output, message);
+    assert.throws(() => readFileSync(path.join(rejected.dir, "args")), { code: "ENOENT" });
+  }
+  const defaultRaw = run({ args: ["--", "-destination=platform=iOS Simulator,name=Other"] });
+  assert.equal(defaultRaw.status, 0, defaultRaw.output);
+  assert.ok(readFileSync(path.join(defaultRaw.dir, "args"), "utf8").includes("-destination=platform=iOS Simulator,name=Other\n"));
+
   const failed = run({ code: 65 });
   assert.equal(failed.status, 65, failed.output);
   assert.match(failed.output, /xcodebuild exit code: 65/);
@@ -99,7 +145,7 @@ exit "$FAKE_EXIT"`);
   assert.equal(malformed.status, 1, malformed.output);
   assert.match(malformed.output, /cannot read valid load averages; refusing to run/);
   assert.throws(() => readFileSync(path.join(malformed.dir, "args")), { code: "ENOENT" });
-  console.log("Quiet figure runner: 6 integration scenarios passed (no Xcode dependency).");
+  console.log("Quiet figure runner: integration scenarios passed (no Xcode dependency).");
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

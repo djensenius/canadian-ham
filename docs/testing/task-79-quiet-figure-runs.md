@@ -14,8 +14,16 @@ host), checks every 60 seconds, and refuses to launch after its 7200-second wait
 timeout. `--max-load-factor`, `--wait-timeout` (seconds) and `--out` configure
 those settings. Other arguments are passed unchanged to `xbuild`.
 
-It runs the `CanadianHamLessonFigures` plan on one iPhone 17 Pro simulator,
-serial testing, through the unchanged shared `xbuild` wrapper and its build lock.
+It runs the `CanadianHamLessonFigures` plan on one iPhone 17 Pro simulator by
+default, serial testing, through the unchanged shared `xbuild` wrapper and its
+build lock. Use `--simulator-id <UUID>` (canonical UUID syntax) to select one
+explicitly owned iOS simulator instead; raw `-destination` arguments cannot be
+combined with this option.
+
+Selecting a device does **not** limit the wrapper's global simulator shutdown.
+On a shared host, use `XBUILD_KEEP_SIMS=1` and clean up only your own explicitly
+identified simulator.
+
 Each completed test output directory contains `command.txt`, `xbuild.log`, `xbuild.exit`,
 `figures.xcresult`, `load.log` and `summary.txt`. Runtime samples contain UTC and
 1/5/15-minute loads every 60 seconds, plus launch/completion samples. Max/median
@@ -26,10 +34,11 @@ not audit-call times. `-test-iterations` repeats every selected test a fixed num
 of times; it is not an until-success retry.
 
 Fast, Xcode-independent integration coverage runs with
-`pnpm test:figure-plan-quiet` (also part of `pnpm test`). Six fake-command scenarios
+`pnpm test:figure-plan-quiet` (also part of `pnpm test`). Fake-command scenarios
 cover high-to-low waiting and the threshold boundary, exact arguments including
-spaces and selections, sampling/median/max reporting, exit 65 propagation,
-timeout without launch, configurable factor/timeout, and invalid loads/options.
+spaces and selections, owned simulator selection and rejection of invalid or
+conflicting inputs, sampling/median/max reporting, exit 65 propagation, timeout
+without launch, configurable factor/timeout, and invalid loads/options.
 The runner is exercised with `/bin/bash` (macOS Bash 3.2 here).
 
 ## Recorded runs — 2026-10-28
