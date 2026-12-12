@@ -678,12 +678,40 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         submit.tap()
         XCTAssertTrue(app.staticTexts["lesson-quiz-latest-score"].firstMatch.waitForExistence(timeout: 10))
         let summary = app.staticTexts["lesson-quiz-help-summary"].firstMatch
-        let quizTitle = app.staticTexts["QZ-L-005-01-A"].firstMatch
-        let quizScroll = app.scrollViews.firstMatch
-        for _ in 0..<16 where !isFullyVisible(summary, in: app, requiresHittable: true) || !isFullyVisible(quizTitle, in: app, requiresHittable: true) {
-            quizScroll.swipeDown()
-            waitBriefly()
+        let quizScroll = scrollView(containing: summary, in: app)
+        let quizTitle = quizScroll.staticTexts["QZ-L-005-01-A"].firstMatch
+        var trace: [String] = []
+        func titleSample() -> CGRect? {
+            let viewport = visibleFrameExcludingNavigationBar(in: app).intersection(quizScroll.frame)
+            let title = quizTitle.exists ? quizTitle.frame : .null
+            trace.append("title: \(frameDescription(title)); viewport: \(frameDescription(viewport))")
+            guard !title.isEmpty, !title.isInfinite, viewport.contains(title), quizTitle.isHittable else { return nil }
+            return title
         }
+        func sameTitlePosition(_ before: CGRect?, _ after: CGRect?) -> Bool {
+            guard let before, let after else { return false }
+            let tolerance: CGFloat = 0.25 // points; less than one pixel on the simulator
+            return abs(before.minX - after.minX) <= tolerance && abs(before.maxX - after.maxX) <= tolerance
+                && abs(before.minY - after.minY) <= tolerance && abs(before.maxY - after.maxY) <= tolerance
+        }
+
+        var before = titleSample()
+        var unchangedSwipes = 0
+        // A visible title can still be scrolled up slightly. Confirm that two downward
+        // swipes leave it at the same settled position, rather than trusting one no-op.
+        for _ in 0..<16 {
+            quizScroll.swipeDown()
+            waitBriefly(0.35)
+            var after = titleSample()
+            if sameTitlePosition(before, after) {
+                waitBriefly()
+                after = titleSample()
+            }
+            unchangedSwipes = sameTitlePosition(before, after) ? unchangedSwipes + 1 : 0
+            if unchangedSwipes == 2 { break }
+            before = after
+        }
+        XCTAssertEqual(unchangedSwipes, 2, "Quiz did not settle at its natural top. \(trace.joined(separator: " -> "))")
         XCTAssertTrue(isFullyVisible(summary, in: app, requiresHittable: true), "Saved help summary must be fully visible below the navigation bar")
         XCTAssertTrue(isFullyVisible(quizTitle, in: app, requiresHittable: true), "Quiz title must not be clipped under the navigation bar")
     }
