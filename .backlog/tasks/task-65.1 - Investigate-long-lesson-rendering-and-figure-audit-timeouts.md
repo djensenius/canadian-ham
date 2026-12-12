@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-12T14:20:33Z'
+updated_date: '2026-12-12T14:36:58Z'
 labels:
   - apple
   - accessibility
@@ -44,4 +44,10 @@ Owner selected option 2: investigate long-lesson rendering before considering a 
 
 <!-- SECTION:NOTES:BEGIN -->
 Owner selected option 2 on 2026-12-12: investigate long-lesson rendering first. No Code=-56 retries, weakened accessibility audits, skips or new exceptions are authorized.
+
+Investigation on source 5cb57af7ffd83ffeccba9c79ef3a0477f050d4a2 retained the owner-approved eager reader, existing tests and all audits unchanged. Original M1/M5 figure runs had Code=-56 after 207.002/236.981 s whole method, then isolated passes at 226.006/226.017 s; failure followed the last logged geometry query by about 15 s, not a precisely measured audit duration. Max sampled one-minute host load was 319.27/122.99, with M5 samples about 7–9 near failure; neither load nor eager rendering was proven causal. Prior TASK-79 lazy prototype reduced top-of-lesson accessibility trees about fivefold but produced real Dynamic Type/contrast findings and height shifts; its app-side mitigations failed. Retain the existing eager reader.
+
+Optimized host probe uses actual content-swift parser/anchor sources and six current lesson bodies, three warmups and 15 iterations. Across 8,133–30,765 bytes and 30–126 blocks, follow-up median parse was 2.11–6.47 ms and anchor derivation 0.54–1.70 ms; host-only, not SwiftUI body frequency, layout, simulator or audit timings. Initial compile missed Models.swift and failed; adding the existing source corrected it. Reproducible harness, toolchain and results retained under session files/task-65.1/.
+
+One non-audit iPhone 17 Pro deep-link navigation test passed 53.981 s, while the SwiftUI xctrace template failed exit 2: Hitches unsupported; export failed exit 10. A single alternate Time Profiler with SwiftUI instrument ran the same non-audit test (pass 41.961 s); trace exited 0 but reported no SwiftUI data and exported zero update rows, not evidence of zero updates. CPU export contained 9,647 unsymbolicated samples; symbolication failed due to missing relevant dSYMs. Both exact commands, result bundles, traces, exports and errors are retained under session files/task-65.1/. No Code=-56 audits were repeated, no existing test/audit altered, no lazy implementation and no caching change made. Actual body-update frequency and audit CPU cost remain unmeasured; timeout cause remains unproven. Blocked: a valid SwiftUI update capture and matching simulator symbols are needed for further profiler-based causal analysis.
 <!-- SECTION:NOTES:END -->
