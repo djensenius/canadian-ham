@@ -62,7 +62,7 @@ jobs:
               full_checks=true
             fi
             case "${changed_file}" in
-              packages/*-swift/*|fixtures/*|content/*|scripts/check-engine-parity.sh|.github/workflows/ci.yml)
+              apps/apple/*|packages/*-swift/*|fixtures/*|content/*|scripts/check-engine-parity.sh|.github/workflows/ci.yml)
                 swift_packages=true
                 ;;
             esac
