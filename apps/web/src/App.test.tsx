@@ -1633,8 +1633,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await reviewStore.putQuestionProgressMany(applyPracticeAnswer([], testQuestions[0]!.id, 1, fixedNow));
     render(<App store={reviewStore} now={() => fixedNow} seedFactory={() => "review-hint-availability"} />);
     await screen.findByRole("heading", { name: "Practice" });
-    await practiceUser.selectOptions(screen.getByLabelText("Practice scope"), "due");
-    await practiceUser.click(screen.getByRole("button", { name: "Start set" }));
+    await startDueReviewForQuestion(testQuestions[0]!.id);
     await screen.findByText(/Scope: Due review/);
     assert.ok(screen.getByRole("button", { name: "Hint" }));
 
@@ -1910,11 +1909,97 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     render(<App store={createStore("failed-practice-bank")} now={() => fixedNow} />);
 
     await screen.findByRole("heading", { name: "Practice" });
+    fireEvent.click(screen.getByRole("button", { name: "Practice" }));
+    assert.ok(screen.getByText(t("en", "errorQuestionBankLoading")));
     await act(async () => { rejectBank(new Error("simulated bank failure")); });
     assert.match((await screen.findByRole("alert")).textContent ?? "", /simulated bank failure/u);
-    assert.ok(screen.getByRole("status").textContent?.includes("Loading question bank"));
+    assert.equal(screen.queryByText(t("en", "errorQuestionBankLoading")) === null, true);
+    assert.equal(screen.queryByText("Loading question bank") === null, true);
     assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, true);
     assert.equal((screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement).disabled, true);
+  });
+
+  it("preserves an early bank failure after stored preferences load", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    const store = new DelayedInitialPreferencesStore("early-bank-failure");
+    stores.push(store);
+    await store.putPreferences({ ...defaultPreferences, language: "fr" });
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} />);
+
+    await store.initialPreferencesReadStarted;
+    await act(async () => { rejectBank(new Error("early bank failure")); });
+    assert.match(screen.getByRole("alert").textContent ?? "", /early bank failure/u);
+    await act(async () => {
+      store.releaseInitialPreferences();
+      await store.initialPreferencesReturned;
+    });
+    await screen.findByRole("heading", { name: t("fr", "practiceTitle") });
+    assert.equal(screen.getByRole("alert").textContent, t("fr", "errorLoadQuestionBank", "early bank failure"));
+    assert.equal(screen.queryByText(t("fr", "loadingQuestionBank")) === null, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "practiceStartSet") }) as HTMLButtonElement).disabled, true);
+    await setAppHash("#/mock");
+    assert.equal(screen.queryByText(t("fr", "loadingQuestionBank")) === null, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "startMockExam") }) as HTMLButtonElement).disabled, true);
+    await setAppHash("#/learn/M1/L-001-01");
+    await screen.findByRole("heading", { name: "QZ-L-001-01-A" });
+    assert.equal(screen.queryByText(/se charge depuis la banque incluse/u) === null, true);
+    assert.equal(screen.getByRole("alert").textContent, t("fr", "errorLoadQuestionBank", "early bank failure"));
+  });
+
+  it("reports both storage and bank failures independently", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    const store = createStore("independent-storage-bank-errors");
+    vi.spyOn(store, "getQuestionProgress").mockRejectedValue(new Error("storage failure"));
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} />);
+
+    await screen.findByText(t("en", "errorOpenStorage", "storage failure"));
+    await act(async () => { rejectBank(new Error("bank failure")); });
+    assert.ok(screen.getByText(t("en", "errorOpenStorage", "storage failure")));
+    assert.ok(screen.getByText(t("en", "errorLoadQuestionBank", "bank failure")));
+    assert.equal(screen.queryByText("Loading question bank") === null, true);
+  });
+
+  it("clears the old bank failure when switching to another course", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : Promise.reject(new Error("basic bank failure")));
+    window.location.hash = "#/practice";
+    render(<App store={createStore("switch-from-failed-bank")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    await screen.findByText(t("en", "errorLoadQuestionBank", "basic bank failure"));
+    fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
+    await waitFor(() => assert.equal(screen.queryByText(t("en", "errorLoadQuestionBank", "basic bank failure")) === null, true));
+    assert.ok(screen.getByText("Loading question bank"));
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1 of/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, false);
+  });
+
+  it("ignores an old course bank failure after switching courses", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    let rejectBasic!: (error: Error) => void;
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const basicBank = new Promise<readonly Question[]>((_resolve, reject) => { rejectBasic = reject; });
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : basicBank);
+    window.location.hash = "#/practice";
+    render(<App store={createStore("cancelled-bank-failure")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
+    await act(async () => { rejectBasic(new Error("stale bank failure")); });
+    assert.equal(screen.queryByText(t("en", "errorLoadQuestionBank", "stale bank failure")) === null, true);
+    assert.ok(screen.getByText("Loading question bank"));
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1 of/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
   });
 
   it("keeps helped state across the lesson link in review-later mode", async () => {

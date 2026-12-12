@@ -290,6 +290,8 @@ function AppContent({
   // Loaded questions are tagged with their course and only exposed while that course is active,
   // so a render never sees the previous course's questions after a switch.
   const [loadedBankQuestions, setLoadedBankQuestions] = useState<{ readonly bankId: CourseBankId; readonly questions: readonly Question[] } | null>(null);
+  const [bankLoadFailure, setBankLoadFailure] = useState<{ readonly bankId: CourseBankId; readonly message: string } | null>(null);
+  const [bankLoadingRequested, setBankLoadingRequested] = useState(false);
   const [initialStoreLoaded, setInitialStoreLoaded] = useState(false);
   const [progress, setProgress] = useState<readonly QuestionProgressRecord[]>([]);
   const [examAttempts, setExamAttempts] = useState<readonly ExamAttempt[]>([]);
@@ -368,15 +370,20 @@ function AppContent({
   useEffect(() => {
     let cancelled = false;
     const bankId = preferences.activeBankId;
+    setBankLoadFailure(null);
+    setBankLoadingRequested(false);
     loadQuestions(bankId)
       .then((questions) => {
         if (!cancelled) {
           setLoadedBankQuestions({ bankId, questions });
+          setBankLoadFailure(null);
+          setBankLoadingRequested(false);
         }
       })
       .catch((error: unknown) => {
         if (!cancelled) {
-          setAlertMessage(t(interfaceLanguageRef.current, "errorLoadQuestionBank", formatError(error)));
+          setBankLoadFailure({ bankId, message: formatError(error) });
+          setBankLoadingRequested(false);
         }
       });
     return () => {
@@ -433,7 +440,8 @@ function AppContent({
   }, [preferences.theme]);
 
   const activeBank = useMemo(() => bankDataForId(preferences.activeBankId), [preferences.activeBankId]);
-  const bankQuestions = loadedBankQuestions?.bankId === preferences.activeBankId ? loadedBankQuestions.questions : null;
+  const bankError = bankLoadFailure?.bankId === preferences.activeBankId ? bankLoadFailure.message : null;
+  const bankQuestions = bankError === null && loadedBankQuestions?.bankId === preferences.activeBankId ? loadedBankQuestions.questions : null;
   const activeProgress = useMemo(() => progress.filter((record) => record.bankId === activeBank.bankId), [activeBank.bankId, progress]);
   const activeExamAttempts = useMemo(() => examAttempts.filter((attempt) => attempt.bankId === activeBank.bankId), [activeBank.bankId, examAttempts]);
   const bankQuestionsById = useMemo(() => bankQuestions === null ? new Map<string, Question>() : questionsById(bankQuestions), [bankQuestions]);
@@ -486,7 +494,9 @@ function AppContent({
 
   function startPractice(scope: PracticeScope = practiceScope, mode: PracticeMode = preferences.practiceMode): void {
     if (bankQuestions === null) {
-      setAlertMessage(t(interfaceLanguage, "errorQuestionBankLoading"));
+      if (bankError === null) {
+        setBankLoadingRequested(true);
+      }
       return;
     }
     const seed = seedFactory();
@@ -727,6 +737,8 @@ function AppContent({
 
       <main id="main" ref={mainRef} tabIndex={-1}>
         {alertMessage ? <p className="alert-message" role="alert">{alertMessage}</p> : null}
+        {bankError !== null ? <p className="alert-message" role="alert">{t(interfaceLanguage, "errorLoadQuestionBank", bankError)}</p> : null}
+        {bankError === null && bankQuestions === null && bankLoadingRequested ? <p className="alert-message" role="alert">{t(interfaceLanguage, "errorQuestionBankLoading")}</p> : null}
         {!initialStoreLoaded ? <InitialStoreLoading interfaceLanguage={interfaceLanguage} /> : null}
         {initialStoreLoaded && route === "home" ? (
           <Home
@@ -762,6 +774,7 @@ function AppContent({
           activeBank.hasLessons ? <LessonPage
             interfaceLanguage={interfaceLanguage}
             attempts={lessonQuizAttempts}
+            bankFailed={bankError !== null}
             bankQuestionsById={bankQuestionsById}
             language={language}
             lessonId={currentLessonId ?? ""}
@@ -797,6 +810,7 @@ function AppContent({
             interfaceLanguage={interfaceLanguage}
             language={language}
             bankReady={bankQuestions !== null}
+            bankFailed={bankError !== null}
             activeBank={activeBank}
             activeScope={practiceScope}
             now={now}
@@ -821,6 +835,7 @@ function AppContent({
             activeBank={activeBank}
             exam={mockExam}
             language={language}
+            bankFailed={bankError !== null}
             questions={bankQuestions}
             now={now}
             onExamChange={setMockExam}
@@ -1087,6 +1102,7 @@ interface LessonPageProps {
   readonly moduleId: string;
   readonly lessonId: string;
   readonly language: Language;
+  readonly bankFailed: boolean;
   readonly bankQuestionsById: ReadonlyMap<string, Question>;
   readonly progress: readonly QuestionProgressRecord[];
   readonly lessonProgress: readonly LessonProgressRecord[];
@@ -1131,7 +1147,7 @@ function LessonPrerequisites({ interfaceLanguage, lesson, onOpenLesson }: { read
   );
 }
 
-function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankQuestionsById, progress, lessonProgress, attempts, now, targetAnchor, onLessonRead, onOpenModule, onOpenLesson, onQuizAttempt, quizSessions, onQuizSessionChange, onOpenHintLesson }: LessonPageProps) {
+function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankFailed, bankQuestionsById, progress, lessonProgress, attempts, now, targetAnchor, onLessonRead, onOpenModule, onOpenLesson, onQuizAttempt, quizSessions, onQuizSessionChange, onOpenHintLesson }: LessonPageProps) {
   const lesson = lessonsById.get(lessonId);
   const module = modulesById.get(moduleId) ?? (lesson !== undefined ? modulesById.get(lesson.moduleId) : undefined);
   useEffect(() => {
@@ -1202,6 +1218,7 @@ function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankQuest
           ) : (
             <LessonQuizView
               attempts={lessonAttempts.filter((attempt) => attempt.quizId === quiz.id)}
+              bankFailed={bankFailed}
               bankQuestionsById={bankQuestionsById}
               key={quiz.id}
               interfaceLanguage={interfaceLanguage}
@@ -1227,6 +1244,7 @@ interface LessonQuizViewProps {
   readonly lesson: LessonMeta;
   readonly interfaceLanguage: InterfaceLanguage;
   readonly language: Language;
+  readonly bankFailed: boolean;
   readonly bankQuestionsById: ReadonlyMap<string, Question>;
   readonly progress: readonly QuestionProgressRecord[];
   readonly attempts: readonly LessonQuizAttempt[];
@@ -1237,7 +1255,7 @@ interface LessonQuizViewProps {
   readonly onOpenHintLesson: (lessonId: string, anchor?: string) => void;
 }
 
-function LessonQuizView({ quiz, lesson, interfaceLanguage, language, bankQuestionsById, progress, attempts, now, onQuizAttempt, session: storedSession, onSessionChange, onOpenHintLesson }: LessonQuizViewProps) {
+function LessonQuizView({ quiz, lesson, interfaceLanguage, language, bankFailed, bankQuestionsById, progress, attempts, now, onQuizAttempt, session: storedSession, onSessionChange, onOpenHintLesson }: LessonQuizViewProps) {
   const [initialSession] = useState(() => createLessonQuizSession(quiz, `${quiz.id}:${Date.now().toString(36)}`));
   const session = storedSession ?? initialSession;
   const { seed, items, currentIndex, selectedByItemId, submittedAttemptId } = session;
@@ -1391,7 +1409,7 @@ function LessonQuizView({ quiz, lesson, interfaceLanguage, language, bankQuestio
             onOpenHintLesson={onOpenHintLesson}
             instanceId={quiz.id}
           >
-            <LessonQuizQuestion answeredWithHelp={currentItem.type === "official" && session.answeredWithHelpIds.has(currentItem.questionId)} interfaceLanguage={interfaceLanguage} item={currentItem} language={language} questionsById={bankQuestionsById} selectedSourceOrChoiceIndex={selectedByItemId.get(currentItem.id)} showCorrectness={selectedByItemId.has(currentItem.id)} onChoose={selectCurrent} />
+            <LessonQuizQuestion answeredWithHelp={currentItem.type === "official" && session.answeredWithHelpIds.has(currentItem.questionId)} bankFailed={bankFailed} interfaceLanguage={interfaceLanguage} item={currentItem} language={language} questionsById={bankQuestionsById} selectedSourceOrChoiceIndex={selectedByItemId.get(currentItem.id)} showCorrectness={selectedByItemId.has(currentItem.id)} onChoose={selectCurrent} />
           </ExamTools>
           <div className="action-row">
             <button type="button" disabled={currentIndex === 0} onClick={() => updateSession((current) => ({ ...current, currentIndex: Math.max(0, current.currentIndex - 1) }))}>{t(interfaceLanguage, "previous")}</button>
@@ -1417,14 +1435,14 @@ function useFocusOnAnswerChosen(answerableId: string, showCorrectness: boolean, 
   }, [answerableId, showCorrectness, feedbackRef]);
 }
 
-function LessonQuizQuestion({ item, answeredWithHelp, interfaceLanguage, language, questionsById, selectedSourceOrChoiceIndex, showCorrectness, onChoose }: { readonly item: LessonQuizItem; readonly answeredWithHelp: boolean; readonly interfaceLanguage: InterfaceLanguage; readonly language: Language; readonly questionsById: ReadonlyMap<string, Question>; readonly selectedSourceOrChoiceIndex: number | undefined; readonly showCorrectness: boolean; readonly onChoose: (displayIndex: number) => void }) {
+function LessonQuizQuestion({ item, answeredWithHelp, bankFailed, interfaceLanguage, language, questionsById, selectedSourceOrChoiceIndex, showCorrectness, onChoose }: { readonly item: LessonQuizItem; readonly answeredWithHelp: boolean; readonly bankFailed: boolean; readonly interfaceLanguage: InterfaceLanguage; readonly language: Language; readonly questionsById: ReadonlyMap<string, Question>; readonly selectedSourceOrChoiceIndex: number | undefined; readonly showCorrectness: boolean; readonly onChoose: (displayIndex: number) => void }) {
   const feedbackRef = useRef<HTMLParagraphElement>(null);
   useFocusOnAnswerChosen(item.id, showCorrectness, feedbackRef);
 
   if (item.type === "official") {
     const question = questionsById.get(item.questionId);
     if (question === undefined) {
-      return <p role="status">{t(interfaceLanguage, "officialQuestionLoading", item.questionId)}</p>;
+      return bankFailed ? null : <p role="status">{t(interfaceLanguage, "officialQuestionLoading", item.questionId)}</p>;
     }
     return (
       <>
@@ -1487,6 +1505,7 @@ interface PracticeProps {
   readonly activeScope: PracticeScope;
   readonly language: Language;
   readonly bankReady: boolean;
+  readonly bankFailed: boolean;
   readonly now: () => string;
   readonly onOpenLesson: (lessonId: string, sectionAnchor?: string) => void;
   readonly preferences: WebPreferences;
@@ -1510,6 +1529,7 @@ function Practice({
   activeScope,
   language,
   bankReady,
+  bankFailed,
   now,
   onOpenLesson,
   preferences,
@@ -1697,7 +1717,7 @@ function Practice({
         <button type="button" className="primary-button" disabled={controlsDisabled} onClick={() => restartWithControls()}>{t(interfaceLanguage, "practiceStartSet")}</button>
       </div>
 
-      {!bankReady ? (
+      {!bankReady && bankFailed ? null : !bankReady ? (
         <div className="empty-state" role="status">
           <p>{t(interfaceLanguage, "loadingQuestionBank")}</p>
         </div>
@@ -2205,6 +2225,7 @@ interface MockExamProps {
   readonly interfaceLanguage: InterfaceLanguage;
   readonly exam: MockExamSession | null;
   readonly language: Language;
+  readonly bankFailed: boolean;
   readonly questions: readonly Question[] | null;
   readonly preferences: WebPreferences;
   readonly now: () => string;
@@ -2213,7 +2234,7 @@ interface MockExamProps {
   readonly onSubmitExam: (attempt: ExamAttempt) => Promise<void>;
 }
 
-function MockExam({ activeBank, interfaceLanguage, exam, language, questions, preferences, now, seedFactory, onExamChange, onSubmitExam }: MockExamProps) {
+function MockExam({ activeBank, interfaceLanguage, exam, language, bankFailed, questions, preferences, now, seedFactory, onExamChange, onSubmitExam }: MockExamProps) {
   const [seed, setSeed] = useState("");
   const [timerEnabled, setTimerEnabled] = useState(preferences.examTimerEnabled);
   const [timerAnnouncement, setTimerAnnouncement] = useState("");
@@ -2279,7 +2300,7 @@ function MockExam({ activeBank, interfaceLanguage, exam, language, questions, pr
         <label><input type="checkbox" checked={timerEnabled} onChange={(event) => setTimerEnabled(event.currentTarget.checked)} /> {t(interfaceLanguage, "timerEnable")}</label>
         <p id="timer-note">{t(interfaceLanguage, "timerNote")}</p>
         <p className="reference-note">{activeBank.course === "advanced" ? t(interfaceLanguage, "advancedNoReferenceSheetNote") : t(interfaceLanguage, "referenceSheetNote")}</p>
-        <button type="button" className="primary-button" disabled={questions === null} onClick={startExam}>{questions === null ? t(interfaceLanguage, "loadingQuestionBank") : t(interfaceLanguage, "startMockExam")}</button>
+        <button type="button" className="primary-button" disabled={questions === null} onClick={startExam}>{questions === null && !bankFailed ? t(interfaceLanguage, "loadingQuestionBank") : t(interfaceLanguage, "startMockExam")}</button>
       </section>
     );
   }
