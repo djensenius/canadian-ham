@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T13:22:17Z'
+updated_date: '2026-12-12T13:23:47Z'
 labels:
   - ci
 dependencies: []
@@ -36,3 +37,9 @@ Main requires Swift package tests to succeed. CI currently skips that job on npm
 2. Clarify the existing CI quickstart wording and validate the actual classifier, job, and lint. Preserve the required check and its real test commands.
 3. Deliver the small prerequisite and rerun the affected PRs on the fixed workflow.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Source eb98bbea0b7d2b72e08727dd79fbe369b44f131c removes only the obsolete Swift path predicate/output and updates the README so every successful classification runs the four existing Linux Swift tests. Local actionlint 1.7.12, diff check and base Test guard self-test/candidate check passed. The actual classifier passed 8 cases: Backlog-only, Backlog-only newline name, npm-only, Apple, empty diff, push, bad base and bad head. Invalid refs exited 128 with no outputs; Node/content outputs remained correct and the four Swift commands are unchanged. Remote test steps and exact-head reviews pending. No Apple suites for this workflow-only change.
+<!-- SECTION:NOTES:END -->
