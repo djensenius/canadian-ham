@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T13:34:07Z'
-updated_date: '2026-12-12T13:35:37Z'
+updated_date: '2026-12-12T13:36:47Z'
 labels:
   - web
   - dependencies
@@ -44,4 +44,6 @@ Dependabot #1090 proposes jsdom 31.0.0, whose locked parser combination crashes 
 
 <!-- SECTION:NOTES:BEGIN -->
 First 31.2.0 run: frozen install passed, both parser edges resolved to the same parse5 8.1.1 install, and web test startup succeeded; Morse 23/23, web 305 passed, 1 failed. The remaining failure is a synthetic dash pointer ID 2 which jsdom 31.2.0 rejects (`NotFoundError`). It supports mouse pointer ID 1 only; dot and dash gestures are sequential, not a simultaneous multi-pointer test. Preserve the failed result and all existing timing assertions, and use one valid mouse pointer ID for both gestures in that single test, not a global shim or application catch.
+
+Implementation commit 16bf03963b8ce937a4560d8a95656ddaf273f94b uses one realistic mouse pointer for the sequential dot and dash gestures; all delays and assertions are intact. Frozen install and policy passed on Node 26.15.0 / pnpm 12.8.2, both parse5 edges resolve to 8.1.1, web 306/306 after the fixture change, Morse engine 23/23, and web typecheck passed. Test guard self-test and diff passed. No app, content or Apple changes. The separate main-push review-later failure on jsdom 30 is tracked in TASK-101.
 <!-- SECTION:NOTES:END -->
