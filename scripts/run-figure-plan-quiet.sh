@@ -36,6 +36,7 @@ while (($#)); do
       [[ $simulator_id =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]] ||
         fail '--simulator-id requires a canonical UUID'
       shift 2 ;;
+    --simulator-id=*) fail 'use --simulator-id UUID, not --simulator-id=UUID' ;;
     --max-load-factor|--wait-timeout|--out)
       (($# >= 2)) || fail "$1 requires a value"
       case "$1" in
@@ -50,13 +51,17 @@ while (($#)); do
   esac
 done
 destination='platform=iOS Simulator,name=iPhone 17 Pro'
+for arg in ${pass[@]+"${pass[@]}"}; do
+  case "$arg" in
+    --simulator-id=*) fail 'use --simulator-id UUID, not --simulator-id=UUID' ;;
+    --simulator-id)
+      [[ -z $simulator_id ]] || fail '--simulator-id may only be specified once'
+      fail '--simulator-id must appear before --' ;;
+    -destination|-destination=*)
+      [[ -z $simulator_id ]] || fail 'raw -destination conflicts with --simulator-id' ;;
+  esac
+done
 if [[ -n $simulator_id ]]; then
-  for arg in ${pass[@]+"${pass[@]}"}; do
-    case "$arg" in
-      -destination|-destination=*) fail 'raw -destination conflicts with --simulator-id' ;;
-      --simulator-id|--simulator-id=*) fail '--simulator-id may only be specified once' ;;
-    esac
-  done
   destination="platform=iOS Simulator,id=$simulator_id"
 fi
 if [[ ! $factor =~ ^[0-9]+([.][0-9]+)?$ ]] ||
