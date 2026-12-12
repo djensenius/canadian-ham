@@ -42,6 +42,28 @@ By the end of this lesson, you can:
 - compare FET source and drain roles with bipolar emitter and collector roles; and
 - identify the cathode, grid, and plate in a triode vacuum tube.
 
+## Three active devices at a glance
+
+Each device family in this lesson has one control terminal and one main current path. A small signal at the control terminal sets a larger current, and that larger current comes from the power supply.
+
+| Device family | Control terminal | Main current path between | What the control does |
+|---|---|---|---|
+| Bipolar transistor | base | collector and emitter | a small base current controls a larger current |
+| Field-effect transistor (FET) | gate | drain and source, through a channel | gate voltage widens or narrows the channel |
+| Triode vacuum tube | grid | plate and cathode, through a vacuum | grid voltage controls the electron stream |
+
+The table names the two terminals at the ends of each path, not a direction of current. The direction depends on the device type and how the circuit biases it. In typical amplifier and switch circuits, conventional current in an NPN transistor or an N-channel FET enters at the collector or drain and leaves at the emitter or source. PNP transistors and P-channel FETs are usually biased with the opposite polarities, so their current flows the other way. This is the usual arrangement, not a fixed rule: a FET channel can conduct in either direction under suitable bias. In normal triode operation, electrons travel from the heated cathode toward the plate; at cut-off, almost no current flows.
+
+The figure shows simplified symbols for all three, with each control terminal circled. In the NPN transistor symbol, notice the small arrow on the emitter lead. The next section explains what it means.
+
+::figure control-terminals
+Alt text: Three side-by-side simplified symbols for an NPN transistor, an N-channel FET, and a triode tube, with their control terminals highlighted.
+Text equivalent:
+- The NPN sketch labels base, collector, and emitter, with the base control circled.
+- The N-FET sketch labels gate, drain, and source, with the gate control circled.
+- The triode sketch labels cathode, grid, and plate, with the grid between cathode and plate and circled.
+::
+
 ## Bipolar transistors: current-controlled devices
 
 A bipolar transistor is a semiconductor device that can amplify a small signal at low circuit voltages. The word bipolar reminds you that both electrons and holes take part in its operation. A hole is a missing-electron position in a semiconductor that behaves like a positive charge carrier.
@@ -50,13 +72,13 @@ For Basic study, focus on its terminals and behaviour.
 
 The three electrodes are:
 
-- emitter: the terminal associated with carriers entering or leaving the active region;
-- base: the thin control region; and
-- collector: the terminal that collects the controlled current.
+- emitter: sends charge carriers into the base;
+- base: the thin middle layer that controls how many of those carriers get across; and
+- collector: gathers most of the carriers that cross the base.
 
-In many common explanations, a small base current controls a larger collector-emitter current. That is enough to understand why a transistor can act as an amplifier.
+The main controlled current flows between collector and emitter. In many common explanations, a small base current controls this larger collector-emitter current. That is enough to understand why a transistor can act as an amplifier.
 
-A small changing input at the base can produce a larger changing output in the collector circuit. Bias means the steady DC voltages and currents that set the starting point. For smooth amplification, the transistor must be biased in its active region, between fully off and fully on.
+To amplify smoothly, the transistor needs bias. Bias means the steady DC voltages and currents that set its resting point partway between fully off and fully on. That middle range is called the active region. A small changing input at the base then produces a larger changing output in the collector circuit.
 
 ### Memory trick: transistor terminal jobs
 
@@ -66,9 +88,11 @@ A small changing input at the base can produce a larger changing output in the c
 
 ### NPN and PNP polarity
 
-The two main bipolar polarities are NPN and PNP. They are not drop-in replacements for each other because the required polarities are reversed. A circuit designed for one type has its supply, signal, and bias directions arranged for that type.
+The two main bipolar polarities are NPN and PNP. The letters name the three semiconductor layers. In an NPN transistor, a thin P-type base sits between two N-type layers. In a PNP transistor, a thin N-type base sits between two P-type layers.
 
-A useful memory aid is the emitter-arrow symbol. In an NPN symbol, the emitter arrow points out. In a PNP symbol, the emitter arrow points in. The arrow is part of the schematic symbol and helps prevent mixing the two in a real circuit.
+Because the layers are reversed, the required polarities are reversed too. In a typical NPN circuit, the collector is positive compared with the emitter, and the base is driven slightly positive compared with the emitter to turn the transistor on. A PNP circuit needs the opposite polarities. A circuit designed for one type has its supply, signal, and bias directions arranged for that type, so the two are not drop-in replacements for each other.
+
+The schematic symbol shows the difference with an arrow on the emitter lead. The arrow shows the direction of conventional current through the emitter. In an NPN symbol, the emitter arrow points out, away from the base. In a PNP symbol, it points in, toward the base. Reading the arrow helps prevent mixing the two in a real circuit.
 
 ### Memory trick: NPN arrow
 
@@ -90,7 +114,7 @@ A switching transistor is often used to control a relay, lamp, fan, or logic sig
 
 The circuit deliberately drives the device between off and on states. It does not keep the transistor in the smooth active region used for linear amplification.
 
-Heat is a common way to destroy semiconductors. Too much current, too much voltage, poor heat sinking, or incorrect bias can raise the device temperature beyond its rating.
+Whether a transistor switches or amplifies, heat is a common way to destroy it. Too much current, too much voltage, poor heat sinking, or incorrect bias can raise the device temperature beyond its rating.
 
 ### Misconception: saturation is always bad
 
@@ -108,7 +132,9 @@ A 3.3 V control pin can drive an NPN transistor through a base resistor. The tra
 - Answer: I = 0.0046 A, or 4.6 mA.
 - Sanity check: a few milliamperes is reasonable for a small control output, but the transistor datasheet still decides what load it can switch.
 
-A relay coil is an inductor. When the transistor turns off, the coil can make a voltage spike. A flyback diode across a DC relay coil gives that current a safe path and helps protect the transistor.
+A relay coil is an inductor. While current flows, the coil stores energy in its magnetic field. When the transistor turns off, the coil tries to keep that current flowing and can make a voltage spike far above the 12 V supply. A flyback diode connected across a DC relay coil gives that current a safe path and helps protect the transistor.
+
+The flyback diode faces backwards for normal operation. Its cathode connects to the positive-supply end of the coil, and its anode connects to the end that goes to the transistor. While the relay is on, the diode is reverse biased and carries no current. At switch-off, the coil voltage reverses, the diode conducts, and the stored energy dies away in the loop formed by the coil and diode.
 
 ### Faded practice: find base-resistor current
 
@@ -151,7 +177,11 @@ At a Basic level, the FET gate is treated as high impedance because it draws lit
 
 ### Gate control and channel current
 
-In a junction FET style explanation, reverse bias at the gate narrows the channel. More reverse bias reduces channel current. Less reverse bias opens the channel more and allows current to increase. Other FET families use insulated gates and different details, but the gate-control idea is still central.
+In a junction FET, or JFET, the gate forms a junction with the channel. In normal use, that junction is reverse biased, so the gate draws almost no current. For an N-channel JFET, reverse bias means the gate is negative compared with the source.
+
+More reverse bias narrows the channel, so channel current falls. With enough reverse bias, the channel closes completely and current almost stops; this is called cut-off. Less reverse bias opens the channel more and allows current to increase.
+
+Other FET families, such as insulated-gate FETs (MOSFETs), use different bias details. The gate still controls the channel.
 
 The source of a FET corresponds roughly to the emitter of a bipolar transistor. The drain corresponds roughly to the collector. The gate corresponds to the base as the control terminal, while remembering that gate current is normally much smaller.
 
@@ -163,7 +193,7 @@ This is why the phrase high impedance is so closely associated with FET input ci
 
 ## Triode vacuum tubes
 
-A triode is a vacuum tube with a cathode, one control grid, and a plate. The cathode emits electrons inside an evacuated envelope. The plate attracts electrons because it is at a high positive voltage compared with the cathode.
+A triode is a vacuum tube with a cathode, one control grid, and a plate. The glass or metal envelope holds a vacuum. A heater warms the cathode so that it emits electrons. The plate attracts electrons because it is at a high positive voltage compared with the cathode.
 
 The grid sits between the cathode and plate. It controls the electron stream.
 
@@ -175,7 +205,13 @@ That does not make tubes automatically better. It means the device family has st
 
 ### In the real world: why tube amplifiers need caution
 
-A tube RF amplifier may keep high voltage on capacitors after power is turned off. That stored energy can be dangerous. A bleeder resistor is a high-value resistor used to drain stored charge. Service instructions and safe discharge procedures matter.
+A tube RF amplifier runs from a high-voltage supply, often hundreds or thousands of volts. Its filter capacitors can stay charged after the power is turned off, and that stored energy can cause a dangerous or fatal shock.
+
+Work inside a tube amplifier is only for people trained and equipped for high voltage. If that is not you, leave the cover on and have a qualified person do the work.
+
+Many such supplies include a bleeder resistor: a high-value resistor across the capacitors that drains the charge slowly. Do not count on it. A bleeder can fail, and draining takes time, so waiting is no proof that the capacitors are empty.
+
+A qualified technician first isolates every power source. The technician then discharges the capacitors as the service procedure directs, using a tool with an inline current-limiting resistor rather than a screwdriver, and confirms with a meter that the voltage is gone.
 
 For Basic study, the key point is simpler: cathode, grid, and plate identify a triode, and the grid is the control element.
 
@@ -186,14 +222,6 @@ A FET often feels more like a tube than a bipolar transistor does. Both use an e
 A triode grid controls electron flow through a vacuum. A FET gate controls conduction through a semiconductor channel.
 
 The materials are completely different, but the control analogy helps with exam-level recognition.
-
-::figure control-terminals
-Alt text: Three side-by-side simplified symbols for an NPN transistor, an N-channel FET, and a triode tube, with their control terminals highlighted.
-Text equivalent:
-- The NPN sketch labels base, collector, and emitter, with the base control circled.
-- The N-FET sketch labels gate, drain, and source, with the gate control circled.
-- The triode sketch labels cathode, grid, and plate, with the grid between cathode and plate and circled.
-::
 
 ## Try it
 
@@ -239,6 +267,7 @@ When reading a block diagram or schematic, terminal names give fast clues. Base 
 - Calling every three-terminal semiconductor a bipolar transistor. FETs also have three terminals but use gate, source, and drain names.
 - Forgetting that source and drain are the channel ends, while the gate controls the channel.
 - Forgetting that tube circuits can contain dangerous high voltages even after power is removed.
+- Trusting a bleeder resistor alone to make a tube amplifier safe to touch.
 
 ## Illustration brief
 

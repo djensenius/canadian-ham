@@ -45,13 +45,15 @@ By the end of this lesson, you can:
 
 An amplifier uses energy from a power supply to make a signal larger. The information in the signal should stay recognizable. The same voice waveform, code waveform, or RF pattern is present, but at a greater level.
 
-The increase is called gain. Gain may describe voltage, current, or power, depending on what the circuit is meant to increase. A stage labelled with gain is therefore a stage that amplifies rather than one that intentionally reduces signal level.
+The increase is called gain. Gain may describe voltage, current, or power, depending on what the circuit is meant to increase.
+
+Gain can be written as a plain ratio or in decibels (dB), as in the AC and decibels lesson. A ratio above 1, or a positive dB figure, means the output is larger than the input, so the block is an amplifier. A stage built to make a signal smaller on purpose is an attenuator; it has loss, not gain.
 
 An RF amplifier works with radio-frequency signals. In a receiver, it can raise a weak antenna signal before later stages select and process it. In a transmitter, later RF stages can raise a clean drive signal toward the power needed at the antenna connector.
 
-An audio amplifier works with sound-frequency signals after a microphone, detector, or audio processing stage. Human speech occupies a modest audio band compared with RF.
+An audio amplifier works with sound-frequency signals, such as the output of a microphone or a detector.
 
-For communications work, the important speech information is commonly treated as roughly 300 Hz to 3 000 Hz. An audio stage is designed for voice clarity in that range, not for a radio carrier frequency.
+Voice radio does not need the full range of human hearing. Most of what makes speech understandable lies roughly between 300 Hz and 3 000 Hz, so a communications audio stage is designed for that range. Even the top of that range is far below any radio carrier frequency.
 
 ### In the real world: following a signal through a receiver
 
@@ -98,9 +100,18 @@ Efficiency is a different idea. Amplifier efficiency is the ratio of useful outp
 
 ### Positive feedback and oscillation
 
-Feedback means a portion of an output signal is returned to an input or earlier point. Negative feedback can make many circuits more stable. Positive feedback reinforces the signal.
+Feedback means part of a stage's output signal returns to its input or an earlier point. Negative feedback returns the signal so that it opposes the input. That trades away some gain for steadier, cleaner behaviour, so many amplifiers use it on purpose.
 
-A small amount may be part of an oscillator design. Too much positive feedback in an amplifier stage can make the stage oscillate when it was supposed to amplify.
+Positive feedback returns the signal in step with the input, so it adds to the input instead of opposing it. Each trip around the loop can then make the signal bigger.
+
+A stage starts to oscillate when both of these are true at some frequency:
+
+- the returned signal arrives in step, or in phase, with the input; and
+- after one trip around the loop, it is larger than the signal that started it.
+
+Even tiny electrical noise is then enough to start the process. The stage keeps feeding itself, and the signal grows each trip. As it grows, the stage nears its limits and its gain falls. The signal stops growing when one trip around the loop returns exactly as much as it started with. The output then holds steady with no input signal at all. That is oscillation.
+
+An oscillator is designed to meet these conditions on purpose, at one chosen frequency. In an amplifier, excessive positive feedback meets them by accident. The stage oscillates when it was supposed to amplify. That can cause squeals, false signals in a receiver, or unwanted transmitted signals that interfere with other stations.
 
 A squealing public-address system is an everyday analogy. Sound from the speaker re-enters the microphone, gets amplified again, and grows into a tone. RF circuits can do the same thing invisibly if layout, shielding, or feedback paths are poor.
 
@@ -111,11 +122,13 @@ A squealing public-address system is an everyday analogy. Sound from the speaker
 
 ## Diodes conduct mainly one way
 
-A semiconductor diode has two electrodes: an anode and a cathode. In ordinary circuit language, forward biased means the anode is more positive than the cathode by enough voltage for the diode to conduct. The diode blocks, except for tiny leakage or special breakdown behaviour, when it is reverse biased.
+A semiconductor diode has two electrodes: an anode and a cathode.
+
+A diode conducts when it is forward biased. That means the anode is more positive than the cathode. There is no sharp switch-on point: the current is tiny at first and then rises steeply as the forward voltage increases. A common small silicon diode carrying a few milliamperes has a forward drop of roughly 0.6 to 0.7 V. Datasheets state the forward drop at a stated current. When the cathode is the more positive end, the diode is reverse biased. It then blocks current, apart from a tiny leakage current or special breakdown behaviour.
 
 Conventional current is described as flowing from anode to cathode when a diode conducts. Electron flow is opposite: electrons move from cathode toward anode. Both descriptions appear in electronics, so always notice which convention is being used.
 
-The circuit symbol is a triangle-like wedge touching a line. The line marks the cathode side in the usual schematic symbol. Real parts often have a band or marking near the cathode lead.
+The circuit symbol is a triangle pointing at a short bar. The triangle points in the direction of conventional current, and the bar marks the cathode. Real parts usually have a painted band or other marking near the cathode lead.
 
 ### Memory trick: cathode has the bar
 
@@ -133,7 +146,9 @@ Text equivalent:
 
 ## Rectifiers, detectors, and protectors
 
-Rectification is changing alternating current into current that flows one way. A single diode can pass one half of an AC waveform, producing pulsating DC. A power supply normally follows the rectifier with filtering so the result becomes smoother DC.
+Rectification is changing alternating current into current that flows one way. AC reverses direction every half-cycle. A single diode conducts during the half-cycles that make its anode positive and blocks the others.
+
+The output then flows one way, but it rises and falls in pulses. That is pulsating DC. A power supply normally follows the rectifier with filtering, usually a large capacitor, so the result becomes smoother DC.
 
 Detection uses diode non-linearity to recover information from some RF signals. For example, a simple envelope detector can recover audio variations from an amplitude-varying RF signal. The important Basic-level idea is that a diode can recover information; receiver design details come later.
 
@@ -166,7 +181,9 @@ An LED needs a series resistor. Suppose a red LED drops about 2.1 V and should r
 - Answer: R = 145 ohms ideal.
 - Sanity check: the resistor drops the extra voltage that the LED does not use.
 
-E12 is a common resistor-value series. The nearest E12 value above 145 ohms is 150 ohms. With 150 ohms, current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
+Real resistors come in standard values. The common E12 series has 12 standard values in each factor-of-ten range. Pick the next standard value above the ideal one, so the nominal current lands at or a little below the target. The next E12 value above 145 ohms is 150 ohms. With 150 ohms, nominal current is I = 2.9 V / 150 ohms = 0.0193 A, or 19.3 mA. Resistor power is P = 0.0193 A x 2.9 V = 0.056 W, so a 0.25 W resistor has margin.
+
+Nominal is not worst case. A ± 5 % resistor marked 150 ohms may measure as low as 142.5 ohms, and then the current is about 20.4 mA. The source voltage and LED drop also vary from part to part. If this LED's drop were only 1.8 V with that same 142.5 ohms, the current would be I = 3.2 V / 142.5 ohms = about 22.5 mA. Here, 20 mA is a design target, not a strict limit. If a current must never be exceeded, aim lower. Then check the worst case: highest expected source voltage, lowest resistor value within tolerance, and lowest LED forward drop from the datasheet. Keep that worst-case current within the LED and resistor ratings.
 
 ### In the real world: 9 V battery LED indicator
 
@@ -223,10 +240,10 @@ The diode can block a reversed battery, but it also drops some voltage during no
 That is a warning sign of non-linearity and distortion.
 :::
 
-5. A builder connects a sensitive audio accessory straight to a diode circuit with nothing after it. The accessory hums. What does the hum tell the builder about the supply?
+5. A builder powers a sensitive audio accessory from a transformer winding through a single diode, with no filtering after the diode. The accessory hums loudly. What is the most likely cause, and what is missing?
 
 :::answer
-The supply still delivers one-direction pulses, not steady DC. A diode only sets the current direction; something after it must smooth those pulses before a sensitive load will run quietly.
+A diode alone delivers one-direction pulses, not steady DC, and that ripple is the most likely source of the hum. Add filtering after the diode first; if hum remains, look for other causes such as wiring or grounding.
 :::
 
 ## Radio connection
@@ -256,7 +273,7 @@ Description: Draw two ink-brush panels. In the first panel, a small sine wave en
 - Gain may describe voltage, current, or power increase.
 - RF amplifiers handle radio-frequency signals; audio amplifiers handle sound-frequency signals.
 - Linearity preserves waveform shape; non-linearity causes distortion and unwanted products.
-- Excess positive feedback can make an amplifier oscillate.
+- Excess positive feedback can make an amplifier oscillate: the returned signal is in step with the input and strong enough to keep itself going.
 - A diode has an anode and cathode and conducts mainly when forward biased.
 - Diodes are used for rectification, detection, voltage regulation, light emission, and polarity protection.
 - An LED indicator needs a series resistor sized for current and power.

@@ -1448,7 +1448,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         version.tap()
         XCTAssertEqual(app.staticTexts["reference-sheet-version-title"].firstMatch.label, "Study sheet")
         XCTAssertTrue(app.descendants(matching: .any)["reference-sheet-study-text"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet."].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing.")).firstMatch.exists)
         XCTAssertTrue(app.staticTexts["Ohm's law"].firstMatch.exists)
         XCTAssertFalse(image.exists)
         try app.performAccessibilityAudit()
@@ -1513,7 +1513,43 @@ final class CanadianHamExamToolsUITests: XCTestCase {
     }
 
     func testMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    func testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference() throws {
+        addTeardownBlock { [weak self] in
+            guard let self else { return }
+            let resetApp = self.launchApp(arguments: [
+                "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+                "-CanadianHamInitialScreen", "home"
+            ])
+            defer { resetApp.terminate() }
+            XCTAssertTrue(resetApp.staticTexts["Ready for Basic with Honours?"].firstMatch.waitForExistence(timeout: 10), "Reset teardown should wait for Home before terminating")
+        }
+        let settings = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+            "-CanadianHamInitialScreen", "settings"
+        ])
+        defer { settings.terminate() }
+        let language = settings.segmentedControls["language-setting-picker"].firstMatch
+        XCTAssertTrue(language.waitForExistence(timeout: 10))
+        language.buttons["Français"].firstMatch.tap()
+        XCTAssertTrue(settings.staticTexts["Restart Canadian Ham to change the interface language."].firstMatch.waitForExistence(timeout: 10))
+        settings.terminate()
+
+        let frenchSettings = XCUIApplication()
+        frenchSettings.launchArguments = ["-CanadianHamInitialScreen", "settings"]
+        frenchSettings.launch()
+        defer { frenchSettings.terminate() }
+        XCTAssertTrue(frenchSettings.staticTexts["Réglages"].firstMatch.waitForExistence(timeout: 10), "The saved French preference must affect the next launch")
+        frenchSettings.terminate()
+
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    private func verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
         let app = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
             "-CanadianHamInitialScreen", "mock",
             "-CanadianHamMockExamSeed", "ui-exam-tools-timer",
             "-CanadianHamMockExamQuestionID", "B-001-002-002",

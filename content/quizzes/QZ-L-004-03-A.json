@@ -16,171 +16,171 @@
       "id": "QZ-L-004-03-A-C1",
       "prompt": {
         "en": "A resistor reads grey, red, brown, gold. What nominal value do the first three bands give?",
-        "fr": null
+        "fr": "Les bandes d’une résistance se lisent gris, rouge, brun, or. Quelle valeur nominale les trois premières bandes donnent-elles?"
       },
       "choices": [
         {
           "text": {
             "en": "82 ohms",
-            "fr": null
+            "fr": "82 ohms"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This forms the digits 82 but treats the multiplier as x 1. Brown is x 10.",
-            "fr": null
+            "fr": "Ce choix forme les chiffres 82, mais traite le multiplicateur comme × 1. Le brun correspond à × 10."
           }
         },
         {
           "text": {
             "en": "820 ohms",
-            "fr": null
+            "fr": "820 ohms"
           },
           "isCorrect": true,
           "feedback": {
             "en": "Grey and red form 82; brown multiplies by 10, giving 820 ohms. Gold marks tolerance here.",
-            "fr": null
+            "fr": "Le gris et le rouge forment 82; le brun multiplie par 10, ce qui donne 820 ohms. Ici, l’or indique la tolérance."
           }
         },
         {
           "text": {
             "en": "8 200 ohms",
-            "fr": null
+            "fr": "8 200 ohms"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This applies x 100, the red multiplier. In the stated third position the band is brown, meaning x 10.",
-            "fr": null
+            "fr": "Ce choix applique × 100, le multiplicateur du rouge. À la troisième position indiquée, la bande est brune, ce qui signifie × 10."
           }
         },
         {
           "text": {
             "en": "8.2 ohms",
-            "fr": null
+            "fr": "8,2 ohms"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This uses x 0.1, the gold multiplier. Gold is in the tolerance position here; brown sets the value multiplier.",
-            "fr": null
+            "fr": "Ce choix utilise × 0,1, le multiplicateur de l’or. Ici, l’or occupe la position de tolérance; c’est le brun qui fixe le multiplicateur de la valeur."
           }
         }
       ],
       "explanation": {
         "en": "Read band position as well as colour. The first pair gives digits, the next band sets place value, and the separated band sets tolerance.",
-        "fr": null
+        "fr": "Tenez compte de la position de la bande autant que de sa couleur. Les deux premières bandes donnent les chiffres, la suivante fixe la puissance de dix et la bande séparée indique la tolérance."
       }
     },
     {
       "id": "QZ-L-004-03-A-C2",
       "prompt": {
-        "en": "You measure a 1 kilohm resistor as 1 080 ohms. Which marked part could still be within its tolerance?",
-        "fr": null
+        "en": "You measure a 1 kilohm resistor out of circuit as 1 080 ohms. Which marked part could still be within its tolerance?",
+        "fr": "Vous mesurez hors circuit une résistance de 1 kilohm et obtenez 1 080 ohms. Quelle résistance marquée pourrait encore respecter sa tolérance?"
       },
       "choices": [
         {
           "text": {
             "en": "A 1 kilohm ± 1 % part only.",
-            "fr": null
+            "fr": "Seulement une résistance de 1 kilohm ± 1 %."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A 1 % range is 990 to 1 010 ohms. The measured value is 80 ohms above nominal, beyond that range.",
-            "fr": null
+            "fr": "Une plage de 1 % va de 990 à 1 010 ohms. La valeur mesurée dépasse la valeur nominale de 80 ohms, ce qui la place hors de cette plage."
           }
         },
         {
           "text": {
             "en": "Both a 1 kilohm ± 1 % part and a 1 kilohm ± 10 % part.",
-            "fr": null
+            "fr": "À la fois une résistance de 1 kilohm ± 1 % et une résistance de 1 kilohm ± 10 %."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The 10 % part allows this value, but the 1 % part does not. Check each allowed change from nominal separately.",
-            "fr": null
+            "fr": "La résistance à 10 % admet cette valeur, mais pas la résistance à 1 %. Vérifiez séparément, pour chacune, l’écart permis par rapport à la valeur nominale."
           }
         },
         {
           "text": {
             "en": "A 1 kilohm ± 10 % part only.",
-            "fr": null
+            "fr": "Seulement une résistance de 1 kilohm ± 10 %."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The value is 8 % above nominal. It exceeds 1 % but fits the 10 % range of 900 to 1 100 ohms.",
-            "fr": null
+            "fr": "La valeur dépasse la valeur nominale de 8 %. Elle excède 1 %, mais se situe dans la plage de 10 %, qui va de 900 à 1 100 ohms."
           }
         },
         {
           "text": {
             "en": "Neither a 1 kilohm ± 1 % part nor a 1 kilohm ± 10 % part.",
-            "fr": null
+            "fr": "Ni une résistance de 1 kilohm ± 1 % ni une résistance de 1 kilohm ± 10 %."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Tolerance allows a range, not just the exact nominal value. The measured value fits the wider 10 % range.",
-            "fr": null
+            "fr": "La tolérance permet une plage de valeurs, pas seulement la valeur nominale exacte. La valeur mesurée se situe dans la plage plus large de 10 %."
           }
         }
       ],
       "explanation": {
         "en": "Use the nominal resistance as the base for each percentage. A tighter tolerance allows a smaller spread, not a different nominal value.",
-        "fr": null
+        "fr": "Utilisez la résistance nominale comme base de chaque pourcentage. Une tolérance plus serrée permet un écart plus petit, pas une valeur nominale différente."
       }
     },
     {
       "id": "QZ-L-004-03-A-C3",
       "prompt": {
         "en": "A 330 ohm resistor has orange, orange, brown value bands. Which third-band colour gives 3.3 kilohms while keeping the first two bands?",
-        "fr": null
+        "fr": "Une résistance de 330 ohms porte les bandes de valeur orange, orange, brun. Quelle couleur de troisième bande donne 3,3 kilohms tout en gardant les deux premières bandes?"
       },
       "choices": [
         {
           "text": {
             "en": "Brown",
-            "fr": null
+            "fr": "Brun"
           },
           "isCorrect": false,
           "feedback": {
             "en": "Brown keeps x 10, so the unchanged digits still give 330 ohms.",
-            "fr": null
+            "fr": "Le brun conserve × 10; les chiffres inchangés donnent donc encore 330 ohms."
           }
         },
         {
           "text": {
             "en": "Red",
-            "fr": null
+            "fr": "Rouge"
           },
           "isCorrect": true,
           "feedback": {
             "en": "Red is x 100. The digits 33 become 3 300 ohms, or 3.3 kilohms.",
-            "fr": null
+            "fr": "Le rouge correspond à × 100. Les chiffres 33 deviennent 3 300 ohms, soit 3,3 kilohms."
           }
         },
         {
           "text": {
             "en": "Orange",
-            "fr": null
+            "fr": "Orange"
           },
           "isCorrect": false,
           "feedback": {
             "en": "Orange is x 1 000, which gives 33 000 ohms, or 33 kilohms. That is another factor of ten too large.",
-            "fr": null
+            "fr": "L’orange correspond à × 1 000, ce qui donne 33 000 ohms, soit 33 kilohms. C’est dix fois trop grand."
           }
         },
         {
           "text": {
             "en": "Gold",
-            "fr": null
+            "fr": "Or"
           },
           "isCorrect": false,
           "feedback": {
             "en": "Gold as a multiplier is x 0.1, giving 3.3 ohms rather than 3.3 kilohms. Its role differs from gold in a tolerance position.",
-            "fr": null
+            "fr": "Comme multiplicateur, l’or correspond à × 0,1, ce qui donne 3,3 ohms plutôt que 3,3 kilohms. Son rôle diffère de celui de l’or à la position de tolérance."
           }
         }
       ],
       "explanation": {
         "en": "With fixed digit bands, the multiplier changes the resistance scale. Convert kilohms to ohms before choosing that multiplier.",
-        "fr": null
+        "fr": "Lorsque les bandes de chiffres ne changent pas, le multiplicateur change l’ordre de grandeur de la résistance. Convertissez les kilohms en ohms avant de choisir ce multiplicateur."
       }
     }
   ]

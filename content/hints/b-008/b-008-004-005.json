@@ -6,19 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Compare the reported frequency with your operating frequency: work out their ratio.",
-      "fr": "Comparez la fréquence rapportée à votre fréquence d'exploitation : calculez leur rapport."
-    },
-    {
-      "level": 2,
-      "en": "Recall what the lesson calls an unwanted output at that many times the operating frequency.",
-      "fr": "Rappelez-vous comment la leçon nomme une sortie indésirable à ce nombre de fois la fréquence d'exploitation."
+      "en": "Compare the two frequencies in the question, then review what each cause in the choices would do to your transmitted signal and where its effects would appear.",
+      "fr": "Comparez les deux fréquences de la question, puis revoyez l’effet de chaque cause proposée sur votre signal émis et l’endroit où ses effets apparaîtraient."
     }
   ],
   "lessonLink": {
     "lessonId": "L-008-02",
     "sectionAnchor": "worked-example-finding-a-harmonic"
   },
+  "singleLevelReason": "Frequency-relationship item: a second hint giving the relationship between the two frequencies would identify the answer.",
   "referenceSheetSection": null,
   "licenseClass": "original"
 }

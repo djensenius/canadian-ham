@@ -16,171 +16,171 @@
       "id": "QZ-L-003-07-A-C1",
       "prompt": {
         "en": "A portable kit has a lithium-based pack from another hobby. Which compatibility check is sufficient before using it in the station?",
-        "fr": null
+        "fr": "Une trousse portable comprend un bloc-batterie à base de lithium provenant d’un autre loisir. Quelle vérification de compatibilité est suffisante avant de l’utiliser dans la station?"
       },
       "choices": [
         {
           "text": {
             "en": "Check its specified charger, protection, connection method, and suitability for the radio load.",
-            "fr": null
+            "fr": "Vérifier son chargeur spécifié, sa protection, son mode de raccordement et son aptitude à alimenter la charge que représente la radio."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The pack design and chemistry govern charging and protection as well as the station connection. Follow the specified system and load ratings.",
-            "fr": null
+            "fr": "La conception et la chimie du bloc-batterie déterminent la recharge et la protection, ainsi que le raccordement à la station. Respectez le système spécifié et les valeurs nominales relatives à la charge alimentée."
           }
         },
         {
           "text": {
             "en": "Treat matching connector fit and nominal voltage as sufficient for this pack.",
-            "fr": null
+            "fr": "Considérer qu’un connecteur compatible et une tension nominale identique suffisent pour ce bloc-batterie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Those checks do not establish suitable charging, protection, or load behaviour for a lithium-based pack.",
-            "fr": null
+            "fr": "Ces vérifications n’établissent pas que la recharge, la protection et le comportement sous la charge alimentée conviennent à un bloc-batterie à base de lithium."
           }
         },
         {
           "text": {
             "en": "Treat adequate transmit-current capability as sufficient, even with a charger from a different battery type.",
-            "fr": null
+            "fr": "Considérer qu’une capacité de courant suffisante en émission suffit, même avec un chargeur conçu pour un autre type de batterie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Load capability and charging compatibility are different checks. A charger must suit the pack's chemistry and specifications.",
-            "fr": null
+            "fr": "La capacité à alimenter la charge et la compatibilité de recharge sont des vérifications différentes. Un chargeur doit convenir à la chimie et aux spécifications du bloc-batterie."
           }
         },
         {
           "text": {
             "en": "Use the existing charger if its nominal voltage matches, since that is a reasonable chemistry check.",
-            "fr": null
+            "fr": "Utiliser le chargeur existant si sa tension nominale correspond, puisque c’est une vérification raisonnable de la chimie."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Equal nominal voltage does not establish compatible chemistry or charge control. Use the pack's specified charging method.",
-            "fr": null
+            "fr": "Une tension nominale égale n’établit pas la compatibilité de la chimie ni du contrôle de recharge. Utilisez la méthode de recharge spécifiée pour le bloc-batterie."
           }
         }
       ],
       "explanation": {
         "en": "Battery compatibility includes chemistry, protection, load capability, polarity, and approved connection and charging methods. No single label or connector establishes all of them.",
-        "fr": null
+        "fr": "La compatibilité d’une batterie comprend la chimie, la protection, la capacité à alimenter la charge, la polarité ainsi que les méthodes de raccordement et de recharge approuvées. Aucune étiquette ni aucun connecteur ne permet à lui seul de toutes les établir."
       }
     },
     {
       "id": "QZ-L-003-07-A-C2",
       "prompt": {
         "en": "A battery station draws twice the planned transmit current. In a simple model, source voltage and lead resistance stay fixed. What happens at the radio input?",
-        "fr": null
+        "fr": "Une station sur batterie consomme deux fois le courant d’émission prévu. Dans un modèle simple, la tension de la source et la résistance des câbles restent fixes. Que se passe-t-il à l’entrée de la radio?"
       },
       "choices": [
         {
           "text": {
             "en": "The voltage drop doubles and radio input voltage rises.",
-            "fr": null
+            "fr": "La chute de tension double et la tension d’entrée de la radio augmente."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The drop does double, but it is subtracted from source voltage. The radio receives less voltage, not more.",
-            "fr": null
+            "fr": "La chute double bien, mais elle se soustrait de la tension de la source. La radio reçoit moins de tension, pas plus."
           }
         },
         {
           "text": {
             "en": "The voltage drop stays fixed because the same leads are installed.",
-            "fr": null
+            "fr": "La chute de tension reste fixe, car les mêmes câbles sont installés."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Resistance stayed fixed, not voltage drop. By E = I x R, more current causes more drop.",
-            "fr": null
+            "fr": "C’est la résistance qui reste fixe, pas la chute de tension. Selon E = I x R, plus de courant cause une plus grande chute."
           }
         },
         {
           "text": {
             "en": "The voltage drop doubles and radio input voltage falls.",
-            "fr": null
+            "fr": "La chute de tension double et la tension d’entrée de la radio diminue."
           },
           "isCorrect": true,
           "feedback": {
             "en": "At fixed resistance, doubling current doubles the lead drop. More of the source voltage is lost in the leads.",
-            "fr": null
+            "fr": "À résistance fixe, doubler le courant double la chute dans les câbles. Une plus grande part de la tension de la source est perdue dans les câbles."
           }
         },
         {
           "text": {
             "en": "The voltage drop halves and radio input voltage rises.",
-            "fr": null
+            "fr": "La chute de tension diminue de moitié et la tension d’entrée de la radio augmente."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This reverses the current relationship. Fixed resistance gives a larger drop at larger current.",
-            "fr": null
+            "fr": "Cette réponse inverse la relation avec le courant. Une résistance fixe donne une plus grande chute à un courant plus élevé."
           }
         }
       ],
       "explanation": {
         "en": "At fixed resistance, lead voltage drop follows current. Greater drop leaves less of the source voltage available at the radio.",
-        "fr": null
+        "fr": "À résistance fixe, la chute de tension dans les câbles suit le courant. Une plus grande chute laisse moins de tension de la source disponible à la radio."
       }
     },
     {
       "id": "QZ-L-003-07-A-C3",
       "prompt": {
         "en": "A switching supply rated 30 A powers a 19 A radio. DC voltage is correct at idle and during transmit. Which further check addresses remaining signal-quality risks?",
-        "fr": null
+        "fr": "Une alimentation à découpage de 30 A alimente une radio de 19 A. La tension CC est correcte au repos et en émission. Quelle vérification supplémentaire traite les risques restants pour la qualité du signal?"
       },
       "choices": [
         {
           "text": {
             "en": "Check receiver and transmitted noise with the supply installed and loaded.",
-            "fr": null
+            "fr": "Vérifier le bruit en réception et dans le signal émis avec l’alimentation installée et en charge."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Adequate current does not prove RF quietness. Test the installed station under relevant receive and transmit loads.",
-            "fr": null
+            "fr": "Un courant suffisant ne prouve pas l’absence de bruit RF. Testez la station installée sous les charges pertinentes en réception et en émission."
           }
         },
         {
           "text": {
             "en": "Confirm again that the printed current rating exceeds 19 A.",
-            "fr": null
+            "fr": "Confirmer de nouveau que le courant nominal imprimé dépasse 19 A."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This rechecks current headroom, not RF noise. Both are needed for a useful station supply.",
-            "fr": null
+            "fr": "Cette étape revérifie la marge de courant, pas le bruit RF. Les deux sont nécessaires pour une alimentation de station utile."
           }
         },
         {
           "text": {
             "en": "Accept the idle voltage check as a useful substitute for an RF noise test.",
-            "fr": null
+            "fr": "Accepter la vérification de la tension au repos comme un substitut valable à un essai de bruit RF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Correct idle DC voltage does not establish clean receiver or transmitter operation with the supply installed.",
-            "fr": null
+            "fr": "Une tension CC correcte au repos n’établit pas un fonctionnement propre du récepteur ou de l’émetteur avec l’alimentation installée."
           }
         },
         {
           "text": {
             "en": "Accept steady loaded DC voltage as evidence that switching noise is adequately suppressed.",
-            "fr": null
+            "fr": "Accepter une tension CC stable en charge comme preuve que le bruit de commutation est suffisamment supprimé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Good regulation and RF cleanliness are different properties. The installed supply still needs a signal-quality check.",
-            "fr": null
+            "fr": "Une bonne régulation et la propreté RF sont des propriétés différentes. L’alimentation installée doit quand même faire l’objet d’une vérification de la qualité du signal."
           }
         }
       ],
       "explanation": {
         "en": "A station supply must have adequate voltage and current and behave quietly in the installed system. A rating label cannot establish all three.",
-        "fr": null
+        "fr": "Une alimentation de station doit fournir une tension et un courant suffisants et rester silencieuse dans l’installation. Une étiquette de valeurs nominales ne peut pas établir ces trois points."
       }
     }
   ]

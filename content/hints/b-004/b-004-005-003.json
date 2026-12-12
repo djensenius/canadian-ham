@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review what the lesson introduction says transistors and tubes have in common.",
-      "fr": "Revoyez ce que l'introduction de la leçon dit du point commun entre les transistors et les tubes."
+      "en": "Review the overview that compares transistors and tubes side by side.",
+      "fr": "Revoyez l’aperçu qui compare côte à côte les transistors et les tubes."
     }
   ],
   "lessonLink": {
     "lessonId": "L-004-02",
-    "sectionAnchor": "triode-vacuum-tubes"
+    "sectionAnchor": "three-active-devices-at-a-glance"
   },
   "singleLevelReason": "Common-feature recall: a second hint would state the shared function directly.",
   "referenceSheetSection": null,

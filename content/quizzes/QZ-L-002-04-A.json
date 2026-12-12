@@ -19,171 +19,171 @@
       "id": "QZ-L-002-04-A-C1",
       "prompt": {
         "en": "A weekly net keeps the same UTC schedule. Your local clock offset changes for the season. How should you update a local calendar reminder?",
-        "fr": null
+        "fr": "Un réseau hebdomadaire garde le même horaire UTC. Le décalage horaire de votre heure locale change selon la saison. Comment devriez-vous mettre à jour un rappel dans votre calendrier local?"
       },
       "choices": [
         {
           "text": {
             "en": "Keep local time fixed by moving the published UTC event time.",
-            "fr": null
+            "fr": "Garder l’heure locale fixe en déplaçant l’heure UTC publiée de la séance."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That changes the event instead of converting its time. A fixed UTC schedule may have a different local time.",
-            "fr": null
+            "fr": "Cela change la séance au lieu de convertir son heure. Un horaire UTC fixe peut correspondre à une autre heure locale."
           }
         },
         {
           "text": {
             "en": "Recalculate local time using the offset on the event date, keeping UTC fixed.",
-            "fr": null
+            "fr": "Recalculer l’heure locale avec le décalage en vigueur à la date de la séance, en gardant l’heure UTC fixe."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Use the event-date offset and check for a date crossing. UTC stays the shared schedule.",
-            "fr": null
+            "fr": "Utilisez le décalage en vigueur à la date de la séance et vérifiez si la conversion fait changer de date. L’heure UTC reste l’horaire commun."
           }
         },
         {
           "text": {
             "en": "Keep the earlier local reminder until the net changes its UTC schedule.",
-            "fr": null
+            "fr": "Garder l’ancien rappel local jusqu’à ce que le réseau change son horaire UTC."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The local offset changed even though the UTC event did not. The old reminder can now be an hour off.",
-            "fr": null
+            "fr": "Le décalage local a changé même si l’heure UTC de la séance n’a pas changé. L’ancien rappel peut maintenant être décalé d’une heure."
           }
         },
         {
           "text": {
             "en": "Use the offset on the date you entered the reminder, rather than the event date.",
-            "fr": null
+            "fr": "Utiliser le décalage en vigueur à la date où vous avez créé le rappel, plutôt qu’à la date de la séance."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The relevant offset is the one in force when the event occurs. Entry time does not set the conversion.",
-            "fr": null
+            "fr": "Le décalage pertinent est celui en vigueur au moment de la séance. Le moment où vous créez le rappel ne détermine pas la conversion."
           }
         }
       ],
       "explanation": {
         "en": "A fixed UTC schedule can move on the local clock when the offset changes. Convert using the offset on the event date.",
-        "fr": null
+        "fr": "Un horaire UTC fixe peut se déplacer sur l’horloge locale lorsque le décalage change. Faites la conversion avec le décalage en vigueur à la date de la séance."
       }
     },
     {
       "id": "QZ-L-002-04-A-C2",
       "prompt": {
         "en": "A club gives you an azimuthal map centred far from your home station. You want a bearing from home to a distant contact. Which method is suitable?",
-        "fr": null
+        "fr": "Un club vous remet une carte azimutale centrée loin de votre station à domicile. Vous voulez l’azimut de votre domicile vers un correspondant éloigné. Quelle méthode convient?"
       },
       "choices": [
         {
           "text": {
             "en": "Use the club map bearing because the destination is unchanged.",
-            "fr": null
+            "fr": "Utiliser l’azimut lu sur la carte du club, puisque la destination ne change pas."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A bearing depends on the starting point as well as the destination. The club centre is a different starting point.",
-            "fr": null
+            "fr": "Un azimut dépend du point de départ autant que de la destination. Le centre de la carte du club est un point de départ différent."
           }
         },
         {
           "text": {
             "en": "Use the reciprocal of the club bearing because your station is at a different centre.",
-            "fr": null
+            "fr": "Utiliser l’azimut réciproque de celui du club, puisque votre station se trouve à un autre centre."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A reciprocal reverses a path from the same starting point. It does not move the map centre to your station.",
-            "fr": null
+            "en": "A reciprocal turns a heading half a circle around from the same centre, as when finding long path. It does not move the starting point to your station.",
+            "fr": "Un azimut réciproque fait tourner une direction d’un demi-tour autour du même centre, comme pour trouver le trajet long. Il ne déplace pas le point de départ jusqu’à votre station."
           }
         },
         {
           "text": {
             "en": "Use an azimuthal map centred on your home station.",
-            "fr": null
+            "fr": "Utiliser une carte azimutale centrée sur votre station à domicile."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A home-centred map gives outward bearings from your own location to the destination.",
-            "fr": null
+            "fr": "Une carte centrée sur votre domicile donne les azimuts à partir de votre propre emplacement vers la destination."
           }
         },
         {
           "text": {
             "en": "Use the club bearing after adjusting it by your UTC offset.",
-            "fr": null
+            "fr": "Utiliser l’azimut du club après l’avoir corrigé selon votre décalage UTC."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Time-zone conversion changes clock labels, not the map geometry between stations.",
-            "fr": null
+            "fr": "La conversion de fuseau horaire change l’heure affichée, pas la géométrie de la carte entre les stations."
           }
         }
       ],
       "explanation": {
         "en": "Azimuthal bearings radiate from the map centre. Use your own station as that centre for home antenna headings.",
-        "fr": null
+        "fr": "Les azimuts rayonnent à partir du centre de la carte. Prenez votre propre station comme centre pour orienter l’antenne de votre domicile."
       }
     },
     {
       "id": "QZ-L-002-04-A-C3",
       "prompt": {
         "en": "Your log shows better reception just after you turn the antenna. The distant station kept the same power. What would best test whether antenna direction caused the improvement?",
-        "fr": null
+        "fr": "Votre journal radio indique une meilleure réception juste après que vous avez tourné l’antenne. La station éloignée a gardé la même puissance. Quelle méthode permettrait le mieux de vérifier si l’orientation de l’antenne a causé l’amélioration?"
       },
       "choices": [
         {
           "text": {
             "en": "Compare repeated turns between the headings while watching for path changes.",
-            "fr": null
+            "fr": "Comparer les deux orientations en tournant l’antenne à plusieurs reprises, tout en surveillant les changements du trajet."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Repeated comparisons with other settings held steady give better evidence than one change. Propagation can still vary, so watch the path.",
-            "fr": null
+            "fr": "Des comparaisons répétées, avec les autres réglages stables, fournissent de meilleures preuves qu’un seul changement. La propagation peut tout de même varier, alors surveillez le trajet."
           }
         },
         {
           "text": {
             "en": "Treat the time order in the log as sufficient proof of the cause.",
-            "fr": null
+            "fr": "Considérer l’ordre chronologique du journal comme une preuve suffisante de la cause."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The log shows sequence, not control over other causes. A path change could have happened at the same time.",
-            "fr": null
+            "fr": "Le journal montre une séquence, sans contrôle des autres causes. Le trajet a pu changer au même moment."
           }
         },
         {
           "text": {
             "en": "Treat unchanged transmitter power as proof that propagation stayed fixed.",
-            "fr": null
+            "fr": "Considérer la puissance d’émission inchangée comme une preuve que la propagation est restée la même."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Transmitter power and propagation are different conditions. One can stay fixed while the other changes.",
-            "fr": null
+            "fr": "La puissance de l’émetteur et la propagation sont des conditions différentes. L’une peut rester fixe pendant que l’autre change."
           }
         },
         {
           "text": {
             "en": "Compare a later reading using a different receiver gain setting.",
-            "fr": null
+            "fr": "Comparer avec une lecture ultérieure prise à un autre réglage de gain du récepteur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Changing receiver gain adds another cause for a meter difference. Hold settings steady to compare antenna headings.",
-            "fr": null
+            "fr": "Changer le gain du récepteur ajoute une autre cause possible de différence sur le S-mètre. Gardez les réglages stables pour comparer les orientations de l’antenne."
           }
         }
       ],
       "explanation": {
         "en": "A log preserves observations. Repeated comparisons with other conditions held steady help distinguish an antenna effect from changing propagation.",
-        "fr": null
+        "fr": "Un journal conserve des observations. Des comparaisons répétées, avec les autres conditions stables, aident à distinguer l’effet de l’antenne d’une variation de la propagation."
       }
     }
   ]

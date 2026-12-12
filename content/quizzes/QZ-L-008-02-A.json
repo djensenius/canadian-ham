@@ -17,172 +17,172 @@
     {
       "id": "QZ-L-008-02-A-C1",
       "prompt": {
-        "en": "An unwanted output is at 14.4 MHz with a 4.8 MHz test carrier. After retuning the carrier to 5.0 MHz, the unwanted output stays at 14.4 MHz. What does this do to the third-harmonic hypothesis?",
-        "fr": null
+        "en": "An unwanted output is at 10.95 MHz with a 3.65 MHz test carrier. After retuning the carrier to 3.8 MHz, the unwanted output stays at 10.95 MHz. What does this do to the third-harmonic hypothesis?",
+        "fr": "Une émission indésirable apparaît à 10,95 MHz avec une porteuse d’essai à 3,65 MHz. Après le réaccord de la porteuse sur 3,8 MHz, l’émission indésirable reste à 10,95 MHz. Quel effet cela a-t-il sur l’hypothèse du troisième harmonique?"
       },
       "choices": [
         {
           "text": {
             "en": "It confirms the hypothesis because the first measurement was an exact multiple.",
-            "fr": null
+            "fr": "Cela confirme l’hypothèse, car la première mesure correspondait à un multiple exact."
           },
           "isCorrect": false,
           "feedback": {
             "en": "One matching ratio is not enough when the later observation breaks that relationship.",
-            "fr": null
+            "fr": "Un seul rapport concordant ne suffit pas lorsque l’observation suivante rompt cette relation."
           }
         },
         {
           "text": {
             "en": "It confirms the hypothesis because changing the carrier should not move a harmonic.",
-            "fr": null
+            "fr": "Cela confirme l’hypothèse, car un changement de porteuse ne devrait pas déplacer un harmonique."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A harmonic follows an integer multiple of the carrier. The third harmonic would move to 15.0 MHz.",
-            "fr": null
+            "en": "A harmonic follows an integer multiple of the carrier. The third harmonic would move to 11.4 MHz.",
+            "fr": "Un harmonique suit un multiple entier de la fréquence porteuse. Le troisième harmonique se déplacerait à 11,4 MHz."
           }
         },
         {
           "text": {
-            "en": "It weakens the hypothesis; a third harmonic should have moved to 15.0 MHz.",
-            "fr": null
+            "en": "It weakens the hypothesis; a third harmonic should have moved to 11.4 MHz.",
+            "fr": "Cela affaiblit l’hypothèse; un troisième harmonique aurait dû se déplacer à 11,4 MHz."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The fixed unwanted frequency no longer follows a three-to-one relationship. Investigate another unwanted-output mechanism.",
-            "fr": null
+            "fr": "La fréquence indésirable, restée fixe, ne suit plus un rapport de trois pour un. Examinez un autre mécanisme d’émission indésirable."
           }
         },
         {
           "text": {
             "en": "It proves that the second harmonic stayed fixed instead.",
-            "fr": null
+            "fr": "Cela prouve plutôt que le deuxième harmonique est resté fixe."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "The new carrier's second harmonic is 10.0 MHz, not 14.4 MHz.",
-            "fr": null
+            "en": "The new carrier's second harmonic is 7.6 MHz, not 10.95 MHz.",
+            "fr": "Le deuxième harmonique de la nouvelle porteuse est à 7,6 MHz, pas à 10,95 MHz."
           }
         }
       ],
       "explanation": {
         "en": "Test a frequency relationship across changed conditions. A single numerical coincidence does not settle the diagnosis.",
-        "fr": null
+        "fr": "Vérifiez une relation de fréquence dans des conditions modifiées. Une seule coïncidence numérique ne suffit pas à établir le diagnostic."
       }
     },
     {
       "id": "QZ-L-008-02-A-C2",
       "prompt": {
         "en": "A bench transmitter passes an unwanted-output check with its metal cover fitted. The cover is then removed for cooling. What should happen before returning it to on-air use?",
-        "fr": null
+        "fr": "Un émetteur sur l’établi réussit une vérification des émissions indésirables avec son couvercle métallique en place. Le couvercle est ensuite retiré pour le refroidissement. Que faut-il faire avant de l’utiliser de nouveau en ondes?"
       },
       "choices": [
         {
           "text": {
-            "en": "If it will run uncovered, recheck it that way; otherwise refit the cover for the check.",
-            "fr": null
+            "en": "Refit the cover, meet the cooling need another safe way, and recheck unwanted output in that covered setup.",
+            "fr": "Remettre le couvercle, répondre au besoin de refroidissement d’une autre façon sécuritaire et vérifier de nouveau les émissions indésirables dans cette configuration avec couvercle."
           },
           "isCorrect": true,
           "feedback": {
-            "en": "The cover forms part of the shielding and coupling environment. Validate the configuration that will actually be used, rather than carrying over an earlier result.",
-            "fr": null
+            "en": "The cover is part of the shielding and also guards against dangerous voltages, so the covered setup is the one to operate. Solve cooling with airflow or a lower duty cycle, then validate that configuration rather than carrying over an earlier result.",
+            "fr": "Le couvercle fait partie du blindage et protège aussi contre des tensions dangereuses; c’est donc la configuration avec couvercle qu’il faut utiliser. Réglez le refroidissement par la circulation d’air ou un facteur d’utilisation plus faible, puis validez cette configuration au lieu de reprendre un résultat antérieur."
           }
         },
         {
           "text": {
             "en": "Accept the old result if the RF drive setting is unchanged.",
-            "fr": null
+            "fr": "Accepter l’ancien résultat si le réglage d’excitation RF n’a pas changé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The same drive setting does not preserve the shielding or internal coupling after the cover is removed.",
-            "fr": null
+            "fr": "Le même réglage d’excitation ne préserve ni le blindage ni le couplage interne une fois le couvercle retiré."
           }
         },
         {
           "text": {
             "en": "Accept the uncovered setup if its lower temperature gives a steadier power reading.",
-            "fr": null
+            "fr": "Accepter la configuration sans couvercle si sa température plus basse donne une lecture de puissance plus stable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A steadier wanted-power reading does not establish acceptable unwanted output. Cooling and emission checks answer different questions.",
-            "fr": null
+            "fr": "Une lecture plus stable de la puissance utile ne démontre pas que les émissions indésirables sont acceptables. Les vérifications du refroidissement et des émissions répondent à des questions différentes."
           }
         },
         {
           "text": {
-            "en": "Use a good antenna SWR reading to extend the earlier bench result to the uncovered setup.",
-            "fr": null
+            "en": "Recheck unwanted output with the cover off, and operate uncovered if that check passes.",
+            "fr": "Vérifier de nouveau les émissions indésirables sans le couvercle, puis utiliser l’émetteur sans couvercle si cette vérification est réussie."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "The antenna match does not measure the effect of a missing shield. It cannot validate the altered transmitter configuration.",
-            "fr": null
+            "en": "That check describes the uncovered emissions, but it says nothing about electrical safety. The cover also guards against dangerous voltages, so it belongs on before on-air use.",
+            "fr": "Cette vérification décrit les émissions sans couvercle, mais elle ne dit rien de la sécurité électrique. Le couvercle protège aussi contre des tensions dangereuses; il doit donc être en place avant toute utilisation en ondes."
           }
         }
       ],
       "explanation": {
-        "en": "A test result applies to the configuration tested. A shielding change needs validation before the transmitter is used on air.",
-        "fr": null
+        "en": "A test result applies to the configuration tested. Operate in the safe, covered configuration, solve cooling another way, and validate that configuration before on-air use. A clean emissions result does not show that an uncovered unit is electrically safe.",
+        "fr": "Un résultat d’essai s’applique à la configuration essayée. Utilisez la configuration sécuritaire, avec couvercle, réglez le refroidissement autrement et validez cette configuration avant toute utilisation en ondes. Un bon résultat d’émissions ne montre pas qu’un appareil sans couvercle est sécuritaire sur le plan électrique."
       }
     },
     {
       "id": "QZ-L-008-02-A-C3",
       "prompt": {
         "en": "A transmitter output low-pass filter reduces a measured third harmonic, but voice peaks remain flattened and adjacent splatter persists. Which conclusion is justified?",
-        "fr": null
+        "fr": "Un filtre passe-bas à la sortie d’un émetteur réduit un troisième harmonique mesuré, mais les crêtes de la voix restent aplaties et l’élargissement des bandes latérales (« splatter ») persiste sur les fréquences voisines. Quelle conclusion est justifiée?"
       },
       "choices": [
         {
           "text": {
             "en": "The residual clipping is evidence to replace the harmonic filter before investigating the transmitter stages.",
-            "fr": null
+            "fr": "L’écrêtage résiduel justifie de remplacer le filtre d’harmoniques avant d’examiner les étages de l’émetteur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The harmonic reduction shows that the filter is doing useful work. It does not repair waveform clipping in a separate stage.",
-            "fr": null
+            "fr": "La réduction des harmoniques montre que le filtre fait un travail utile. Il ne corrige pas l’écrêtage de la forme d’onde qui se produit dans un autre étage."
           }
         },
         {
           "text": {
             "en": "The transmitter is now clean because the harmonic level improved.",
-            "fr": null
+            "fr": "L’émetteur est maintenant propre, puisque le niveau de l’harmonique s’est amélioré."
           },
           "isCorrect": false,
           "feedback": {
             "en": "One improved emission does not excuse the remaining voice-related splatter and clipping.",
-            "fr": null
+            "fr": "Une seule émission améliorée n’excuse pas l’élargissement des bandes latérales et l’écrêtage liés à la voix qui persistent."
           }
         },
         {
           "text": {
             "en": "An antenna tuner can remove the remaining modulation distortion without changing transmitter drive.",
-            "fr": null
+            "fr": "Un bloc d’accord d’antenne peut éliminer la distorsion de modulation restante sans modifier l’excitation de l’émetteur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An impedance match does not restore clipped voice peaks or correct overdrive in the transmitter.",
-            "fr": null
+            "fr": "Une adaptation d’impédance ne rétablit pas les crêtes vocales écrêtées et ne corrige pas la surexcitation de l’émetteur."
           }
         },
         {
           "text": {
             "en": "The harmonic reduction is useful, but the separate overdrive or modulation problem remains.",
-            "fr": null
+            "fr": "La réduction des harmoniques est utile, mais le problème distinct de surexcitation ou de modulation persiste."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A clean signal needs both adequate output filtering and operation within the clean drive range.",
-            "fr": null
+            "fr": "Un signal propre exige à la fois un filtrage de sortie adéquat et un fonctionnement dans la plage d’excitation où le signal reste propre."
           }
         }
       ],
       "explanation": {
         "en": "Different unwanted outputs can need different corrections. Do not treat one successful measurement as a complete repair.",
-        "fr": null
+        "fr": "Des émissions indésirables différentes peuvent exiger des corrections différentes. Ne considérez pas une seule mesure réussie comme une réparation complète."
       }
     }
   ]

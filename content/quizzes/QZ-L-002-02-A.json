@@ -41,171 +41,171 @@
       "id": "QZ-L-002-02-A-C1",
       "prompt": {
         "en": "You send QRL? and hear no direct reply. During the pause, a faint ongoing contact becomes audible. What should guide the next step?",
-        "fr": null
+        "fr": "Vous envoyez QRL? et n’entendez aucune réponse directe. Pendant la pause, un contact faible en cours devient audible. Qu’est-ce qui devrait guider l’étape suivante?"
       },
       "choices": [
         {
           "text": {
             "en": "Treat only a reply addressed to you as evidence that the channel is busy.",
-            "fr": null
+            "fr": "Considérer seulement une réponse qui vous est adressée comme une preuve que le canal est occupé."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A contact can already be using the channel without answering your check. Listening supplies evidence too.",
-            "fr": null
+            "fr": "Un contact peut déjà utiliser le canal sans répondre à votre vérification. L’écoute fournit aussi une preuve."
           }
         },
         {
           "text": {
             "en": "Repeat QRL? at higher power to establish which station has priority.",
-            "fr": null
+            "fr": "Répéter QRL? à plus forte puissance pour établir quelle station a la priorité."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A busy check does not establish priority. Repeating over the contact would cover the traffic you just found.",
-            "fr": null
+            "fr": "Une vérification d’occupation n’établit pas de priorité. Répéter par-dessus le contact couvrirait le trafic que vous venez de découvrir."
           }
         },
         {
           "text": {
             "en": "Treat the heard contact as evidence of use and look for a clear channel.",
-            "fr": null
+            "fr": "Considérer le contact entendu comme une preuve d’utilisation et chercher un canal libre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The ongoing contact shows use even without a direct reply. Listen on a different clear frequency before calling.",
-            "fr": null
+            "fr": "Le contact en cours montre que le canal est utilisé, même sans réponse directe. Écoutez sur une autre fréquence libre avant d’appeler."
           }
         },
         {
           "text": {
             "en": "Begin CQ during a fading dip because the contact is below a steady copy level.",
-            "fr": null
+            "fr": "Commencer un appel CQ pendant un creux d’évanouissement, puisque le contact n’atteint pas un niveau de réception stable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A fading dip is not a free channel. The other stations may still be exchanging information.",
-            "fr": null
+            "fr": "Un creux d’évanouissement ne libère pas le canal. Les autres stations échangent peut-être encore de l’information."
           }
         }
       ],
       "explanation": {
         "en": "An occupied channel can be heard without a reply addressed to you. Listening is part of the busy check.",
-        "fr": null
+        "fr": "Un canal occupé peut s’entendre sans qu’aucune réponse ne vous soit adressée. L’écoute fait partie de la vérification d’occupation."
       }
     },
     {
       "id": "QZ-L-002-02-A-C2",
       "prompt": {
         "en": "A transmitter rises from 7 W to 28 W while the path stays steady. Assume a meter calibrated at 6 dB per S-unit. What change should you expect?",
-        "fr": null
+        "fr": "La puissance d’un émetteur passe de 7 W à 28 W alors que le trajet reste stable. Supposez un S-mètre étalonné à 6 dB par unité S. Quel changement devriez-vous prévoir?"
       },
       "choices": [
         {
           "text": {
             "en": "About one S-unit upward.",
-            "fr": null
+            "fr": "Environ une unité S de plus."
           },
           "isCorrect": true,
           "feedback": {
             "en": "28 / 7 = 4. Two power doublings give about 6 dB, or one calibrated S-unit upward.",
-            "fr": null
+            "fr": "28 / 7 = 4. Deux doublements de puissance donnent environ 6 dB, soit une unité S étalonnée de plus."
           }
         },
         {
           "text": {
             "en": "About two S-units upward.",
-            "fr": null
+            "fr": "Environ deux unités S de plus."
           },
           "isCorrect": false,
           "feedback": {
             "en": "This counts each power doubling as a full S-unit. Under the stated calibration, each doubling is about half an S-unit.",
-            "fr": null
+            "fr": "Ce calcul compte chaque doublement de puissance comme une unité S complète. Selon l’étalonnage indiqué, chaque doublement vaut environ une demi-unité S."
           }
         },
         {
           "text": {
             "en": "About one S-unit downward.",
-            "fr": null
+            "fr": "Environ une unité S de moins."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The power increased. A one-unit fall would correspond to quartering power under the same assumptions.",
-            "fr": null
+            "fr": "La puissance a augmenté. Une baisse d’une unité correspondrait à une puissance divisée par quatre, selon les mêmes hypothèses."
           }
         },
         {
           "text": {
             "en": "About half an S-unit upward.",
-            "fr": null
+            "fr": "Environ une demi-unité S de plus."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Half an S-unit is about 3 dB, or a doubling. This change includes two doublings.",
-            "fr": null
+            "fr": "Une demi-unité S représente environ 3 dB, soit un doublement. Ce changement comprend deux doublements."
           }
         }
       ],
       "explanation": {
         "en": "The fourfold rise is two power doublings, about 6 dB. Under the stated calibration, that is one S-unit upward.",
-        "fr": null
+        "fr": "La puissance quadruplée équivaut à deux doublements, soit environ 6 dB. Selon l’étalonnage indiqué, cela donne une unité S de plus."
       }
     },
     {
       "id": "QZ-L-002-02-A-C3",
       "prompt": {
         "en": "You turn a directional antenna and the strength meter drops. The distant station says its power is unchanged. Which conclusion is supported?",
-        "fr": null
+        "fr": "Vous tournez une antenne directionnelle et l’indication du S-mètre baisse. La station éloignée dit que sa puissance n’a pas changé. Quelle conclusion est justifiée?"
       },
       "choices": [
         {
           "text": {
             "en": "The drop measures a transmitter-power reduction despite the unchanged-power report.",
-            "fr": null
+            "fr": "La baisse mesure une réduction de la puissance de l’émetteur, malgré le rapport indiquant une puissance inchangée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The power-only shortcut requires an unchanged antenna. Turning it breaks that condition.",
-            "fr": null
+            "fr": "Le raccourci fondé sur la puissance seule exige une antenne inchangée. La tourner rompt cette condition."
           }
         },
         {
           "text": {
             "en": "The drop shows poorer readability by the same number of report steps.",
-            "fr": null
+            "fr": "La baisse indique une lisibilité réduite d’autant d’échelons dans le rapport."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Strength and readability are different observations. A weaker signal can remain fully readable.",
-            "fr": null
+            "fr": "L’intensité et la lisibilité sont des observations différentes. Un signal plus faible peut rester parfaitement lisible."
           }
         },
         {
           "text": {
             "en": "The drop proves the receiver gain setting changed during the turn.",
-            "fr": null
+            "fr": "La baisse prouve que le réglage du gain du récepteur a changé pendant la rotation."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The antenna changed, but the evidence does not show a receiver gain adjustment. Several causes can move the meter.",
-            "fr": null
+            "fr": "L’antenne a changé, mais les indices ne montrent aucun réglage du gain du récepteur. Plusieurs causes peuvent faire varier l’indication du S-mètre."
           }
         },
         {
           "text": {
             "en": "The drop may come from antenna direction, so it cannot isolate a transmitter-power change.",
-            "fr": null
+            "fr": "La baisse peut venir de l’orientation de l’antenne; elle ne permet donc pas d’isoler un changement de puissance de l’émetteur."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The antenna can change received strength at fixed transmitter power. Keep other conditions steady before using the power shortcut.",
-            "fr": null
+            "fr": "L’antenne peut modifier l’intensité reçue à puissance d’émission constante. Gardez les autres conditions stables avant d’utiliser le raccourci de puissance."
           }
         }
       ],
       "explanation": {
         "en": "The calibrated power shortcut requires unchanged antennas, path, and receiver settings. An antenna turn breaks that comparison.",
-        "fr": null
+        "fr": "Le raccourci de puissance étalonné exige que les antennes, le trajet et les réglages du récepteur restent inchangés. Tourner une antenne fausse cette comparaison."
       }
     }
   ]

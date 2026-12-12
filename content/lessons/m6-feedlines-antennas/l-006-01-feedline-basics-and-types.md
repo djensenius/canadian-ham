@@ -40,11 +40,18 @@ By the end of this lesson, you can:
 
 ## What a feedline does
 
-A feedline carries RF energy between station blocks. The station end may be a transmitter, receiver, tuner, or meter. The antenna end is the feed point.
+A feedline carries RF energy between station blocks. The station end may be a transmitter, receiver, tuner, or meter. The antenna end is the feed point. In this course, feedline and transmission line mean the same thing.
 
-A transmission line has characteristic impedance, often written as Z0. This is not the resistance you would read with an ordinary DC ohmmeter. Z0 comes from the line's shape and insulation. In coax, the important shape is the ratio of shield diameter to centre-conductor diameter. In open-wire line, it is the ratio of conductor spacing to wire diameter.
+Every transmission line has a characteristic impedance, often written as Z0. It is the ratio of RF voltage to RF current in a wave travelling along the line, with no reflected wave mixed in. It is not the resistance you would read with an ordinary DC ohmmeter.
 
-When the load at the far end equals the line's Z0, the load ideally absorbs all the arriving energy and reflects essentially none. With a matched load, changing line length does not change the match seen by the radio. When the load is badly mismatched, the impedance measured at the radio end depends on line length because forward and reflected waves combine along the line.
+Z0 comes from the line's shape and insulation, not its length:
+
+- In coax, the key shape is the ratio of the shield's inside diameter to the centre conductor's diameter.
+- In open-wire line, the key shape is the spacing between the two conductors compared with the wire diameter.
+
+When the load at the far end equals the line's Z0, the load ideally absorbs all the arriving energy and reflects essentially none. With a matched load, changing line length does not change the match seen by the radio.
+
+When the load is badly mismatched, some energy bounces back toward the radio. The forward and reflected waves combine along the line. As a result, the impedance measured at the radio end depends on line length. The next lesson explains these reflections and how an SWR meter measures them.
 
 ### In the real world: cutting coax does not change Z0
 
@@ -64,7 +71,11 @@ Coax is unbalanced because one side is normally the shield and is often connecte
 
 The insulation between the centre conductor and shield is the dielectric. The dielectric affects velocity factor, which is the fraction of light speed at which an RF wave travels in that cable.
 
-Foam dielectric can reduce cable loss because it is mostly air, and air has less dielectric loss than solid plastic. Solid dielectric is preferred when coax is wound tightly on a ferrite toroid for a common-mode choke, because the centre conductor is less likely to move and risk a short. For shielding, a continuous solid outer conductor shields best, then double braid, then single braid, with foil construction more fragile in repeated flexing.
+Foam dielectric can reduce cable loss because it is mostly air, and air has less dielectric loss than solid plastic.
+
+Solid dielectric is better when coax is wound tightly on a ferrite toroid to make a common-mode choke. Tight bends can push the centre conductor through soft foam toward the shield. Solid plastic holds the conductor in place, so a short is less likely.
+
+The outer conductor also varies. A continuous solid shield gives the best shielding. Double braid shields better than single braid. Foil can be damaged by repeated flexing.
 
 ### In the real world: TV coax and radio coax
 
@@ -83,11 +94,15 @@ For a receive-only experiment, many cable types may pass a signal. For transmitt
 
 ## Balanced lines: twin-lead, window line, and open-wire line
 
-Balanced feedline uses two conductors with equal and opposite RF currents. Twin-lead and window line hold the conductors in plastic insulation. Open-wire line keeps the conductors separated by insulating spreaders and mostly air.
+Balanced feedline uses two matching conductors that carry equal and opposite RF currents. Neither conductor is the grounded one.
+
+- Twin-lead holds two wires side by side in a flat plastic ribbon.
+- Window line is similar, but has openings cut in the plastic web to reduce weight and loss.
+- Open-wire line keeps the wires apart with insulating spreaders, so mostly air sits between them.
 
 Balanced line can have very low loss when it is installed in open air and kept away from metal. Nearby metal, wet branches, gutters, tower legs, or a long run against a fence can disturb the fields around the line. A balanced line normally wants clear space.
 
-Open-wire line often handles mismatch with less heating than small coax. That does not mean every station should use it. It means a station with space, supports, and a suitable tuner can benefit from it.
+Open-wire line often handles mismatch with less heating than small coax. That does not mean every station should use it. It means a station with space, supports, and a tuner that can feed a balanced line can benefit from it.
 
 ## Balanced and unbalanced parts
 
@@ -122,8 +137,6 @@ Start with the route, not a catalogue page.
 - Keep connectors clean and tight so small contact resistance does not become heat, noise, or intermittent operation.
 
 ## Try it
-
-Try these before reading the feedback below.
 
 1. A fifty-ohm coax jumper is shortened from 9 m to 5 m. What happens to its characteristic impedance?
 

@@ -47,9 +47,9 @@ reflector ---- driven element ---- director
         all mounted along the boom
 ```
 
-The boom is the mechanical support. The driven element is where the feedline attaches. The reflector is the longer radiating element behind the driven element. The director is the shorter radiating element toward the main forward direction.
+The boom is the mechanical support. The driven element is where the feedline attaches. The reflector is the longer radiating element behind the driven element. The director is the shorter radiating element on the side the main beam points toward.
 
-The parasitic elements are not directly fed. Their length and placement shape the pattern.
+The reflector and director are called parasitic elements because no feedline is connected to them. They pick up energy from the driven element and re-radiate it. Their length and spacing make that re-radiated energy add up toward the front and partly cancel toward the back, which shapes the pattern.
 
 ::figure yagi-receiver-specs
 Alt text: A labelled Yagi antenna appears beside a receiver display with wide, medium, and narrow passband choices, plus an image-frequency marker.
@@ -78,15 +78,17 @@ A receiver bandwidth that is too narrow can remove part of the information you w
 
 ## Receiver performance terms
 
-Sensitivity describes how small an RF input signal can be while still producing a specified signal-to-noise result. It is a weak-signal measurement for the receiver input.
+Sensitivity describes how small an RF input signal can be while still giving a specified signal-to-noise ratio. Signal-to-noise ratio compares the wanted signal with the background noise; a higher ratio means easier copy. Sensitivity is a weak-signal measurement for the receiver input.
 
-Selectivity describes how well the receiver separates the desired signal from nearby signals. IF filters usually provide most of this ability. For CW, a narrow audio band-pass filter about 100 Hz wide, centred on your tone, works well. With an 800 Hz tone, 100 Hz total width means about 50 Hz below and 50 Hz above the tone, so the passband is roughly 750 Hz to 850 Hz.
+Selectivity describes how well the receiver separates the desired signal from nearby signals. IF filters usually provide most of this ability.
 
-Dynamic range describes how well the receiver handles strong and weak signals at the same time. A receiver with poor dynamic range may overload, block, or make unwanted mixing products.
+Audio filters can add more selectivity for CW. A narrow audio band-pass filter about 100 Hz wide, centred on your tone, works well. With an 800 Hz tone, 100 Hz total width means about 50 Hz below and 50 Hz above the tone, so the passband is roughly 750 Hz to 850 Hz.
+
+Dynamic range describes how well the receiver handles strong and weak signals at the same time. A receiver with poor dynamic range may overload, block, or make unwanted mixing products. Blocking means a strong nearby signal overloads an early stage and reduces the receiver's sensitivity, so a weak wanted signal fades or disappears.
 
 Automatic gain control, or AGC, reduces audio volume swings when signal strength changes. It does not replace filtering, and it does not make the receiver infinitely sensitive.
 
-A waterfall display, or spectrogram, shows signals across the tuned spectrum as time scrolls. Brightness or colour shows amplitude, or relative signal strength.
+A waterfall display, or spectrogram, is a picture of the band over time. Frequency runs across the display, and new lines scroll in as time passes. Brightness or colour shows amplitude, or relative signal strength, so a steady signal draws a bright streak.
 
 ### In the real world: filter choice on a busy display
 
@@ -162,9 +164,9 @@ Fill the gaps before checking below.
 
 ## Tuning accuracy for narrow modes
 
-SSB needs accurate tuning because the receiver must recreate audio from a signal with no full carrier. A small tuning error shifts the recovered speech frequencies. Voices become high, low, or distorted.
+SSB needs accurate tuning because the signal has no carrier. The receiver's BFO must put back a reference at just the right frequency. If tuning is off, every recovered speech frequency shifts by the same amount, so voices sound high, low, or distorted.
 
-AM carries its own carrier for envelope detection, so modest tuning error is usually less critical than with SSB voice. FM receivers recover audio from frequency deviation inside the receiver passband. CW also needs careful tuning, but a small tuning offset mainly changes the pitch of the received tone.
+AM carries its own carrier for envelope detection, so modest tuning error is usually less critical than with SSB voice. FM receivers recover audio from frequency deviation, so a small tuning error does little harm as long as the signal stays inside the receiver passband. CW also needs careful tuning, but a small tuning offset mainly changes the pitch of the received tone.
 
 ## Try it
 
