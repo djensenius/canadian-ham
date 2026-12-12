@@ -47,8 +47,11 @@ jobs:
             exit 0
           fi
 
-          changed_files="$(git diff --name-only --no-renames "${BASE_SHA}...${HEAD_SHA}")"
-          if [[ -z "${changed_files}" ]]; then
+          # Keep Git failures fatal while preserving NUL-delimited paths.
+          changed_files="$(mktemp)"
+          trap 'rm -f -- "${changed_files}"' EXIT
+          git diff --name-only --no-renames -z "${BASE_SHA}...${HEAD_SHA}" > "${changed_files}"
+          if [[ ! -s "${changed_files}" ]]; then
             printf '%s\n' 'full_checks=true' 'backlog_only=false' 'swift_packages=true' >> "${GITHUB_OUTPUT}"
             echo "No changed files detected: running full checks."
             exit 0
@@ -56,7 +59,7 @@ jobs:
 
           full_checks=false
           swift_packages=false
-          while IFS= read -r changed_file; do
+          while IFS= read -r -d '' changed_file; do
             [[ -z "${changed_file}" ]] && continue
             if [[ "${changed_file}" != .backlog/* ]]; then
               full_checks=true
@@ -66,7 +69,7 @@ jobs:
                 swift_packages=true
                 ;;
             esac
-          done <<< "${changed_files}"
+          done < "${changed_files}"
           echo "swift_packages=${swift_packages}" >> "${GITHUB_OUTPUT}"
 
           if [[ "${full_checks}" == "true" ]]; then
