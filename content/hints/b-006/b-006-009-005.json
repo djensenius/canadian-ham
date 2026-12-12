@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the antenna property that describes usable response across frequencies.",
-      "fr": "Revoyez la propriété d’une antenne qui décrit sa réponse utile sur une gamme de fréquences."
+      "en": "Review the antenna property names in the directivity section.",
+      "fr": "Revoyez les noms des propriétés d’antenne dans la section sur la directivité."
     }
   ],
   "lessonLink": {

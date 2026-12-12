@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Split the report into its two basic digits and the extra amount above the S-meter reference.",
-      "fr": "Séparez le rapport en ses deux chiffres de base et la quantité supplémentaire au-dessus de la référence du S-mètre."
-    },
-    {
-      "level": 2,
-      "en": "Read each digit on its own scale, then decide what the plus figure is measured against.",
-      "fr": "Lisez chaque chiffre sur sa propre échelle, puis déterminez par rapport à quoi la valeur « plus » est mesurée."
+      "en": "Review how to read signal reports that include a decibel figure.",
+      "fr": "Revoyez comment lire les rapports de signal qui comprennent une valeur en décibels."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "read-strength-above-s9"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Report-format recall: saying what the added decibel figure measures rules out the bandwidth and frequency-change options, and saying it is counted from S9 rather than as a ratio of increase identifies the answer; topic pointer and lesson link only."
 }

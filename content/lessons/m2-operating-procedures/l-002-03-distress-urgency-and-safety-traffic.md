@@ -39,11 +39,21 @@ By the end of this lesson, you can:
 
 ## Match the priority to the danger
 
-Distress means immediate danger to life. The voice signal is MAYDAY, repeated three times. The Morse signal is SOS. Reserve those signals for life-threatening situations so listeners know to act immediately.
+For the Basic exam, priority traffic has three levels. Sort a message by asking one question first: is someone's life in immediate danger?
 
-An urgent request needs serious assistance but has no immediate threat to life. Safety traffic warns of hazards affecting people, navigation, or weather. A warning about a developing hazard is different from a call from someone whose life is already at risk.
+| Priority | Level | When it applies |
+|---|---|---|
+| First | Distress | Someone's life is in immediate danger. |
+| Second | Urgent | Serious help is needed, but no life is in immediate danger. |
+| Third | Safety | An important warning, such as a navigation or weather hazard. |
 
-Distress takes priority over emergency messages; emergency messages take priority over safety messages. In this order, urgent requests for help belong with emergency messages, below distress and above safety warnings. Keep that order in mind, but listen to the actual situation rather than guessing from an anxious voice alone.
+Distress has its own signals. On voice, say MAYDAY three times. In Morse, send SOS. Reserve these signals for life-threatening situations, so listeners know to act at once.
+
+Labels for these levels vary between radio services and message-handling systems. In the Basic exam's ranking, distress outranks the level called emergency, and urgent requests for help belong at that emergency level, ahead of safety.
+
+Other systems can use the word differently. For example, some formal message-handling systems label a written message about life and death as emergency. So do not judge priority from the word alone. Whatever label you meet, a call about someone whose life is in immediate danger right now comes first on the air.
+
+A safety warning describes a hazard that could harm people later. It is different from a call from someone whose life is already at risk. Sort by the facts you hear, not by how anxious the speaker sounds.
 
 ### In the real world: sort the facts before choosing a signal
 
@@ -67,13 +77,13 @@ Text equivalent:
 
 ## Open a path for help
 
-On a busy repeater, a station in distress enters between transmissions with its call sign and a short description of the situation. Identification tells listeners who needs help; the situation tells them why routine traffic must stop. Then give the location and assistance needed, and listen for a reply.
+If you are in distress on a busy repeater, do not wait to be invited. Break in during a gap between transmissions. Give your call sign and a short description of the situation. Your call sign tells listeners who needs help; the situation tells them why routine traffic must stop. Then give your location and the help you need, and listen for a reply.
 
-The routine stations should acknowledge the caller and find out where they are and what help is needed. Keep the channel open for those details instead of continuing the old conversation.
+If you are in the routine conversation when that happens, stop it. Acknowledge the caller, then find out where they are and what help they need. Keep the channel clear for those details instead of returning to the old conversation.
 
 ### Worked example: turn a break-in into useful action
 
-In a practice scenario, VA3PQR hears a distressed station enter during a gap. VA3PQR does not assume that a louder or more distant station will handle it.
+In a practice scenario, VA3PQR is in a routine conversation when a station in distress breaks in during a gap. VA3PQR does not assume that someone with a stronger station will handle it.
 
 1. Acknowledge the distressed station so the caller knows someone heard.
 2. Obtain the location and the assistance needed. Ask for unclear details again.
@@ -82,21 +92,29 @@ In a practice scenario, VA3PQR hears a distressed station enter during a gap. VA
 
 ### Keep the link when help is indirect
 
-A station unable to provide direct assistance still has a job. Contacting authorities and maintaining watch can preserve a link that nobody else has. More transmitter power is not a replacement for clear location details or accurate relaying.
+Your station may be unable to help the caller directly, for example because you are far away. You still have a job. Contact the appropriate authorities, then keep listening, which operators call maintaining a watch. You may be the only link between the caller and help. More transmitter power is not a replacement for clear location details or accurate relaying.
 
 ## Keep a record you can relay
 
-Stress makes details easy to lose. Write down the time, call signs, locations, frequency, names supplied, help requested, and actions taken. Keep what was reported separate from what you assume.
+Stress makes details easy to lose, so write them down as you hear them:
 
-When a detail is unclear, ask for it again rather than filling the gap from memory. Plain language helps when stations do not share the same abbreviations. A neat message is useful only if the content is accurate.
+- the time and frequency;
+- the call signs involved;
+- the location and any names given;
+- the help requested; and
+- the actions you and others take.
+
+Keep what was reported separate from what you assume. When a detail is unclear, ask for it again rather than filling the gap from memory. Use plain language, because not every station shares the same abbreviations. A neat message is useful only if its content is accurate.
 
 ## Prepare the whole station
 
-Alternate power allows communication when commercial AC power fails. A handheld needs an adequate supply of charged batteries, not just an empty spare pack. Check repeater settings and a suitable simplex plan before an outage.
+An emergency can come with a power outage. A station that can run without commercial AC power can keep communicating when the mains fail.
 
-For portable HF, a dipole or vertical can be carried and erected without a large permanent installation. Pack the feedline, supports, and notebook with the radio. A good antenna left at home cannot help the portable station.
+A handheld needs an adequate supply of charged batteries, not just an empty spare pack. Before an outage, check the radio's repeater settings and agree on a simplex plan in case the repeater goes off the air.
 
-Battery capacity in ampere-hours gives a rough runtime estimate when divided by average current in amperes. Use the average over receiving and transmitting, not just the lowest current printed in the manual.
+For portable HF, a dipole or a vertical antenna can be carried and put up without a large permanent installation. Pack the feedline, supports, and notebook with the radio. A good antenna left at home cannot help the portable station.
+
+To estimate how long a battery will last, divide its capacity in ampere-hours (Ah) by the average current in amperes (A). Use the average over both receiving and transmitting, not just the lowest current printed in the manual.
 
 ### Worked example: estimate a battery budget
 
@@ -129,7 +147,7 @@ Ideal time is 8 h. The exercise budget is 8 h x 0.75 = 6 h. Real use still needs
 
 ## Try it
 
-Stop and make your decisions before reading the feedback.
+Stop and make your decisions before you reveal each answer.
 
 1. You hear a distress break-in, but your station cannot reach the people directly. Name two useful actions you can still take.
 

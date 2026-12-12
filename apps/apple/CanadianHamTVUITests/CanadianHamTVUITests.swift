@@ -325,7 +325,7 @@ final class CanadianHamTVUITests: XCTestCase {
                 isFrench ? "Banque de questions d’ISDE" : "ISED Amateur Radio Operator Certificate Basic Qualification question bank",
                 "2025-07-15", "amat_basic_quest.zip#amat_basic_quest_delim.txt",
                 "https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/licences-and-certificates/regulations-reference-rbr/rbr-4-standards-operation-radio-stations-amateur-radio-service",
-                isFrench ? "les PDF de référence sont des sources et ne sont pas inclus dans les applications." : "the reference PDFs are source artifacts and are not shipped in the apps."
+                isFrench ? "Les PDF de référence sont conservés comme fichiers sources et ne sont pas inclus dans les applications." : "The reference PDFs are kept as source files and are not included in the apps."
             ]),
             ("attribution", "Attribution", [
                 "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release.",

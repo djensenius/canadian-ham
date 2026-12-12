@@ -15,7 +15,7 @@ status: draft
 ---
 # Operating and Procedures
 
-Teach practical on-air behaviour after the station and interference foundations are in place. Module 2 focuses on courteous operating, clear identification, message priority, and the records and maps that make contacts useful after the signal fades.
+Module 2 turns to practical on-air behaviour, building on the station and interference modules. It covers courteous operating, clear identification, priority traffic when someone needs help, and the records and maps that keep a contact useful after the signal fades.
 
 ## Lessons
 

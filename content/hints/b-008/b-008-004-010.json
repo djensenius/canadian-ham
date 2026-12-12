@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Convert each band in the options to its real amateur frequency limits from the band table, not the 300 / λ estimate.",
-      "fr": "Convertissez chaque bande des choix en ses limites de fréquences amateur réelles à partir du tableau des bandes, et non avec l'estimation 300 / λ."
+      "en": "Review how transmitter frequencies relate to possible unwanted signals.",
+      "fr": "Révisez les liens entre les fréquences d’un émetteur et les signaux indésirables possibles."
     },
     {
       "level": 2,
-      "en": "Multiply each band's limits by the harmonic number in its option and check whether 56 MHz falls inside the result.",
-      "fr": "Multipliez les limites de chaque bande par le rang harmonique indiqué dans le choix et vérifiez si 56 MHz se trouve dans la plage obtenue."
+      "en": "Consider what frequency information is provided for each possible source and what can be inferred from it.",
+      "fr": "Examinez les renseignements sur la fréquence fournis pour chaque source possible et ce qu’ils permettent de déduire."
     }
   ],
   "lessonLink": {

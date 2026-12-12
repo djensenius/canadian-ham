@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Read a colour-coded resistor band by band in order: value digit, value digit, multiplier.",
-      "fr": "Lisez une résistance codée par couleurs bande par bande dans l'ordre : chiffre de valeur, chiffre de valeur, multiplicateur."
+      "en": "Write each nominal resistance as two significant digits followed by a power-of-ten multiplier.",
+      "fr": "Écrivez chaque résistance nominale sous la forme de deux chiffres significatifs suivis d’un multiplicateur en puissance de dix."
     },
     {
       "level": 2,
-      "en": "Write the band colours for 120 ohms and for 1200 ohms side by side using the colour-code table, then compare them.",
-      "fr": "Écrivez côte à côte les couleurs des bandes pour 120 ohms et pour 1200 ohms à l'aide du tableau du code de couleurs, puis comparez-les."
+      "en": "Do this for 120 ohms and for 1200 ohms, match each part to the band that encodes it, then compare the two resistors part by part.",
+      "fr": "Faites-le pour 120 ohms et pour 1200 ohms, associez chaque partie à la bande qui la code, puis comparez les deux résistances partie par partie."
     }
   ],
   "lessonLink": {

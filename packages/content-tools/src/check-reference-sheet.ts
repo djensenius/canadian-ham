@@ -7,6 +7,9 @@ import { isMainModule } from "./cli.ts";
 const REPO_ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const DEFAULT_SHEET_PATH = fileURLToPath(new URL("../../../content/reference-sheet/basic.md", import.meta.url));
 
+export const referenceSheetDisclaimer =
+  "Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing.";
+
 export interface RequiredReferenceSheetEntry {
   readonly name: string;
   readonly sheetText: string;
@@ -93,8 +96,12 @@ export async function validateReferenceSheet(options: ValidateReferenceSheetOpti
   if (!sheet.startsWith("# Original Basic formula and reference study aid\n")) {
     issues.push(`${sheetLabel} must start with the approved original-study-aid heading.`);
   }
-  if (!sheet.includes("Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet.")) {
-    issues.push(`${sheetLabel} must state that it is a study aid and that the exam provides the official ISED sheet.`);
+  if (!sheet.includes(referenceSheetDisclaimer)) {
+    issues.push(`${sheetLabel} must state that it is a study aid that may not be used during the closed-book Basic exam, where only the ISED-approved reference sheet may be used.`);
+  }
+  // RIC-1 s7.2 permits the ISED-approved sheet during the exam; it does not promise that the exam supplies it.
+  if (/exam (?:provides|supplies)|(?:given|provided|supplied) (?:to you )?(?:at|during|in) the (?:real )?(?:Basic )?exam/i.test(sheet)) {
+    issues.push(`${sheetLabel} must not claim that the exam provides the reference sheet; RIC-1 s7.2 only permits its use.`);
   }
   for (const section of requiredSections) {
     if (!sheet.includes(section)) {

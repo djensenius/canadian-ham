@@ -178,22 +178,22 @@ private struct HomeSummary {
         switch readiness.state {
         case .notEnoughData:
             title = "Not enough data"
-            message = hasHonours ? "Complete at least two mock exams before Canadian Ham claims pass or honours readiness. Keep practicing by category while you build evidence." : "Complete at least two mock exams before Canadian Ham claims pass readiness. Keep practicing by topic while you build evidence."
+            message = hasHonours ? "Complete at least two mock exams so Canadian Ham can estimate whether you are ready to pass or earn Honours. Keep practising by category in the meantime." : "Complete at least two Advanced mock exams so Canadian Ham can estimate whether you are ready to pass. Keep practising by topic in the meantime."
             symbol = "chart.bar.doc.horizontal"
             tint = DesignTokens.Colors.ink
         case .needsReview:
             title = "Needs review"
-            message = "Your local progress shows weak categories, due reviews, or fewer passing mock exams than needed. Review weak and due questions before relying on exam readiness."
+            message = "Your recent mock exams show weak categories, you have several questions due for review, or too few recent mock exams meet the pass threshold. Practise weak areas and review due questions before relying on your mock exam scores."
             symbol = "exclamationmark.triangle.fill"
             tint = DesignTokens.Colors.warningText
         case .passReady:
             title = "Pass-ready"
-            message = hasHonours ? "At least two recent mock exams meet the 70% pass threshold. Keep working toward 80% for Basic with Honours." : "At least two recent mock exams meet the 70% Advanced pass threshold. There is no Advanced Honours result."
+            message = hasHonours ? "At least two of your last three mock exams are at or above the 70% pass threshold. Keep practising weak areas to aim for Honours (80%)." : "At least two of your last three Advanced mock exams are at or above the 70% pass threshold. There is no Advanced Honours result."
             symbol = "checkmark.seal.fill"
             tint = DesignTokens.Colors.correctText
         case .honoursReady:
             title = "Honours-ready"
-            message = "At least two recent mock exams meet the 80% Basic with Honours target with no blocking due-review or weak-category signal."
+            message = "At least two of your last three mock exams are at or above the 80% Basic with Honours threshold, with no weak categories and fewer than 5 questions due for review."
             symbol = "star.circle.fill"
             tint = DesignTokens.Colors.correctText
         }
@@ -234,8 +234,8 @@ struct PracticeHubView: View {
                     )
                     practiceButton(
                         "Due review",
-                        detail: String(localized: "\(due) due questions; unseen excluded"),
-                        accessibilityLabel: String(localized: "Start due review. \(due) due questions; unseen excluded"),
+                        detail: String(localized: "\(due) questions due for review from your saved progress"),
+                        accessibilityLabel: String(localized: "Start due review. \(due) questions due for review from your saved progress"),
                         systemImage: "calendar.badge.clock",
                         scope: .due
                     )
@@ -511,7 +511,7 @@ struct PracticeSessionView: View {
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .accessibilityIdentifier("practice-session-tally")
                 .accessibilityHidden(true)
-            Text("Due review excludes unseen questions. Progress is saved locally after each answer.")
+            Text(practiceSaveSummary) // l10n: localized
                 .font(DesignTokens.FontScale.caption)
                 .foregroundStyle(DesignTokens.Colors.inkMuted)
                 .accessibilityIdentifier("practice-category-summary")
@@ -562,18 +562,27 @@ struct PracticeSessionView: View {
         }
     }
 
+    private var practiceSaveSummary: String {
+        switch progressStore.preferences.practiceMode {
+        case .immediate:
+            String(localized: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Immediate feedback mode, each answer is saved on this device right away.")
+        case .reviewLater:
+            String(localized: "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Review later mode, answers are saved on this device when you submit for review.")
+        }
+    }
+
     private var headerAccessibilityLabel: Text {
         var label = scopeTitleAttributed
         label += AttributedString(". \(sessionProgressText). ")
-        label += AttributedString(String(localized: "Due review excludes unseen questions. Progress is saved locally after each answer."))
+        label += AttributedString(practiceSaveSummary)
         return Text(label) // l10n: localized
     }
 
     private var emptyMessage: String {
         switch scope {
-        case .due: String(localized: "No stored progress records are due. Unseen questions are not included in due review.")
+        case .due: String(localized: "No questions are due for review yet. Due review uses saved progress from practice, mock exams, and lesson quizzes.")
         case .weak: String(localized: "No weak subsections are available yet. Complete practice or a mock exam first.")
-        default: String(localized: "No bundled questions match this scope.")
+        default: String(localized: "No bundled questions match this selection.")
         }
     }
 
@@ -1278,10 +1287,10 @@ struct MockExamView: View {
                 .font(DesignTokens.FontScale.headline.weight(.bold))
                 .foregroundStyle(DesignTokens.Colors.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text(bank.courseBankID == .advanced ? "Generate 50 Advanced questions: one from each topic area, mixed into a repeatable order. The optional timer is off by default." : "Generate 100 questions: one from each subsection, mixed into a repeatable order. The optional timer is off by default.") // l10n: localized
+            Text(bank.courseBankID == .advanced ? "Each Advanced mock exam has 50 questions, one from each topic area, mixed into a repeatable order. The optional timer is off by default." : "Each mock exam has 100 questions, one from each subsection, mixed into a repeatable order. The optional timer is off by default.") // l10n: localized
                 .font(DesignTokens.FontScale.body)
                 .foregroundStyle(DesignTokens.Colors.ink)
-            Text(bank.courseBankID == .advanced ? "No ISED reference sheet is provided for the Advanced exam. Do not use the Basic reference sheet as Advanced exam-allowed material." : "In the real exam you are given ISED's reference sheet of formulas and block diagrams. The lessons teach everything on it.") // l10n: localized
+            Text(bank.courseBankID == .advanced ? "There is no ISED-approved reference sheet for the Advanced exam. Do not treat the Basic reference sheet as allowed material for the Advanced exam." : "ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it.") // l10n: localized
                 .font(DesignTokens.FontScale.body)
                 .foregroundStyle(DesignTokens.Colors.ink)
             tokenButton("Start mock exam") { startExam() }
@@ -1625,7 +1634,7 @@ struct MockExamView: View {
                     .accessibilityLabel(Text(mockExamSubmissionAnnouncement(for: attempt))) // l10n: localized
                     .accessibilityFocused($resultFocus, equals: .resultsHeading)
                     .onAppear { focusResultsHeadingAfterLayout() }
-                Text(bank.courseBankID == .advanced ? "Score: \(attempt.score.correct) / \(attempt.score.total) (\(attempt.score.percent, format: .number.precision(.fractionLength(0...1)))%). Pass is 70%; there is no Advanced Honours." : "Score: \(attempt.score.correct) / \(attempt.score.total) (\(attempt.score.percent, format: .number.precision(.fractionLength(0...1)))%). Pass is 70%; honours is 80%.") // l10n: localized
+                Text(bank.courseBankID == .advanced ? "Score: \(attempt.score.correct) / \(attempt.score.total) (\(attempt.score.percent, format: .number.precision(.fractionLength(0...1)))%). The pass threshold is 70%. There is no Advanced Honours result." : "Score: \(attempt.score.correct) / \(attempt.score.total) (\(attempt.score.percent, format: .number.precision(.fractionLength(0...1)))%). The pass threshold is 70%; the Honours threshold is 80%.") // l10n: localized
                     .font(DesignTokens.FontScale.body)
                     .foregroundStyle(DesignTokens.Colors.ink)
                 Text("Exam code: \(attempt.seed)")
@@ -1908,7 +1917,7 @@ struct SettingsView: View {
                         .font(DesignTokens.FontScale.title.weight(.bold))
                         .foregroundStyle(DesignTokens.Colors.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text("Progress is stored on this device. Export, import, and reset are user-initiated only.")
+                    Text("Progress is stored on this device. Export, import, and reset happen only when you choose them.")
                         .font(DesignTokens.FontScale.body)
                         .foregroundStyle(DesignTokens.Colors.ink)
                     HStack {

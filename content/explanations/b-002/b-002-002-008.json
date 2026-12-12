@@ -4,7 +4,7 @@
   "bankId": "basic-2025-07-15",
   "status": "draft",
   "body": {
-    "en": "Question B-002-002-008.\n\nWhy the correct answer is right: India is the ITU phonetic word for I.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Iran\": Iran is a country name beginning with I but not the standard code word.\n- sourceIndex 2: \"Italy\": Italy may be a tempting geographic word; the ITU list uses India instead.\n- sourceIndex 3: \"Item\": Item is an ordinary word, not the radiotelephony spelling word for I.",
+    "en": "Question B-002-002-008.\n\nWhy the correct answer is right: India is the ITU phonetic word for I.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Iran\": Iran is a country name beginning with I but not the standard code word.\n- sourceIndex 2: \"Italy\": Italy may be a tempting geographic word; the ITU list uses India instead.\n- sourceIndex 3: \"Item\": Item belongs to an older spelling alphabet; the current ITU word for I is India.",
     "fr": null
   },
   "citations": [

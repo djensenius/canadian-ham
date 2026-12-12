@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review which device families in the active-device lesson can make a small signal larger.",
-      "fr": "Revoyez quelles familles de composants de la leçon sur les composants actifs peuvent rendre un faible signal plus grand."
+      "en": "Review which components can provide signal gain at low supply voltages.",
+      "fr": "Revoyez quels composants peuvent fournir un gain de signal sous de faibles tensions d’alimentation."
     }
   ],
   "lessonLink": {

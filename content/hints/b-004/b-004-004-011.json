@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the channel-ends sentence in the FET terminal list.",
-      "fr": "Revoyez la phrase sur les extrémités du canal dans la liste des bornes du FET."
+      "en": "Review the FET terminal list and which terminals the channel connects.",
+      "fr": "Revoyez la liste des bornes du FET et les bornes que relie le canal."
     }
   ],
   "lessonLink": {

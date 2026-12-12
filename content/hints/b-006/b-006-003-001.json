@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review which feedline type is forgiving when the route must pass close to metal supports.",
-      "fr": "Revoyez quel type de ligne convient lorsqu’un trajet doit passer près de supports métalliques."
+      "en": "Review how nearby metal affects different feedline types.",
+      "fr": "Revoyez l’effet du métal à proximité sur les différents types de lignes."
     }
   ],
   "lessonLink": {

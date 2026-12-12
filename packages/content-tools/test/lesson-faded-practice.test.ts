@@ -92,8 +92,24 @@ const reviewedTransfers = [
   { lessonId: "L-006-05", check: 3, prompt: /trap antenna.*unwanted-output check/u, answer: /Recheck radiation on related bands/u, excludedContent: /audio distortion|counterpoise|RF feedback/iu },
   { lessonId: "L-007-03", check: 3, prompt: /taller VHF mast.*more power/u, answer: /same route, frequency, and power/u, excludedContent: /skip zone|scatter|ground wave/iu },
   { lessonId: "L-008-01", check: 2, prompt: /switching off a charger.*rerouting/u, answer: /changes separately/u, excludedContent: /IF filter|attenuator|suitable input filter/iu },
-  { lessonId: "L-008-02", check: 2, prompt: /metal cover.*removed for cooling/u, answer: /run uncovered, recheck it that way.*refit the cover/u, excludedContent: /keying|click|symbol rate|rise time/iu },
+  { lessonId: "L-008-02", check: 2, prompt: /metal cover.*removed for cooling/u, answer: /Refit the cover.*cooling.*recheck unwanted output in that covered setup/u, excludedContent: /keying|click|symbol rate|rise time/iu },
 ];
+
+test("QZ-L-008-02-A-C2 never keys operating uncovered as correct", async () => {
+  const quiz = JSON.parse(await readFile(fileURLToPath(new URL("../../../content/quizzes/QZ-L-008-02-A.json", import.meta.url)), "utf8")) as {
+    conceptChecks: { id: string; explanation: { en: string }; choices: { text: { en: string }; isCorrect: boolean; feedback: { en: string } }[] }[];
+  };
+  const concept = quiz.conceptChecks.find((item) => item.id === "QZ-L-008-02-A-C2");
+  assert.ok(concept);
+  const correct = concept.choices.filter((choice) => choice.isCorrect);
+  assert.equal(correct.length, 1);
+  assert.doesNotMatch(correct[0]!.text.en, /uncovered|cover off|without (?:the|its) cover/iu, "the keyed answer must not permit uncovered operation");
+  assert.match(correct[0]!.feedback.en, /dangerous voltages/u);
+  const uncoveredChoices = concept.choices.filter((choice) => /operate uncovered/iu.test(choice.text.en));
+  assert.ok(uncoveredChoices.length > 0, "keep the uncovered-operation misconception as a distractor");
+  assert.ok(uncoveredChoices.every((choice) => !choice.isCorrect));
+  assert.match(concept.explanation.en, /not show that an uncovered unit is electrically safe/u);
+});
 
 for (const { lessonId, check, prompt, answer, excludedContent } of reviewedTransfers) {
   test(`QZ-${lessonId}-A-C${check} retains the reviewed transfer instead of the old recognition item`, async () => {
@@ -136,7 +152,12 @@ test("EXP-B-008-004-004 keeps out-of-band and spurious categories distinct", asy
     questionId: string; body: { en: string; fr: string | null };
   };
   assert.equal(explanation.questionId, "B-008-004-004");
-  assert.match(explanation.body.en, /Out-of-band emission is modulation-related/u);
+  assert.match(explanation.body.en, /the intended ISED exam answer for that wording is out-of-band emissions/u);
+  assert.match(explanation.body.en, /an out-of-band emission is energy immediately outside the necessary bandwidth that results from the modulation or keying process/u);
+  assert.match(explanation.body.en, /Location alone does not establish that cause or classification: spurious products can also land close to a signal/u);
+  assert.doesNotMatch(explanation.body.en, /That is the case described here/u);
+  assert.doesNotMatch(explanation.body.en, /that region is the one named by out-of-band emissions/u);
+  assert.doesNotMatch(explanation.body.en, /the term for energy just outside the necessary bandwidth is out-of-band/u);
   assert.match(explanation.body.en, /Unwanted emissions is the umbrella term for both out-of-band and spurious emissions/u);
   assert.match(explanation.body.en, /sourceIndex 3: "Spurious emissions": This category excludes out-of-band emissions/u);
   assert.doesNotMatch(explanation.body.en, /Spurious emissions is a broad category/u);

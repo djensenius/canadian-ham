@@ -279,6 +279,37 @@ final class HintSessionStateTests: XCTestCase {
         XCTAssertEqual(record.leitner.dueAt, "2026-01-02T00:00:00.000Z")
     }
 
+    func testUnansweredMockExamQuestionBecomesDueFromSavedProgress() throws {
+        // Due-review copy says due questions come from saved practice or mock exam progress, because mock
+        // submission records unanswered questions (selectedSourceIndex -1) as incorrect and due.
+        let question = BankQuestion(
+            id: "B-006-004-002",
+            bankId: CourseBankID.basic.rawValue,
+            categoryId: "B-006",
+            subsectionId: "B-006-004",
+            sourceOrder: 2,
+            text: LocalizedText(en: "Sample question", fr: "Exemple"),
+            answers: [
+                BankAnswer(sourceIndex: 0, isCorrect: true, text: LocalizedText(en: "Correct", fr: "Correct")),
+                BankAnswer(sourceIndex: 1, isCorrect: false, text: LocalizedText(en: "Wrong", fr: "Incorrect")),
+                BankAnswer(sourceIndex: 2, isCorrect: false, text: LocalizedText(en: "Wrong", fr: "Incorrect")),
+                BankAnswer(sourceIndex: 3, isCorrect: false, text: LocalizedText(en: "Wrong", fr: "Incorrect"))
+            ]
+        )
+        let submittedAt = "2026-01-02T00:00:00.000Z"
+
+        let records = try AppleStudyEngine.applyPracticeAnswer(
+            progress: [],
+            question: question,
+            selectedSourceIndex: -1,
+            now: submittedAt
+        )
+        let record = try XCTUnwrap(records.first)
+
+        XCTAssertEqual(record.lastResult, .incorrect)
+        XCTAssertEqual(try dueQuestionIds(records: records, now: submittedAt), [question.id])
+    }
+
     func testHintVisibilityTimerDoesNotQualifyShortPeekRoute() async throws {
         let questionID = "B-001-002-002"
         let timer = HintVisibilityQualificationTimer()

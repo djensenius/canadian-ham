@@ -21,7 +21,6 @@ jobs:
     outputs:
       full_checks: ${{ steps.classify.outputs.full_checks }}
       backlog_only: ${{ steps.classify.outputs.backlog_only }}
-      swift_packages: ${{ steps.classify.outputs.swift_packages }}
 
     steps:
       # actions/checkout v7.0.1
@@ -42,32 +41,28 @@ jobs:
           set -euo pipefail
 
           if [[ "${EVENT_NAME}" != "pull_request" ]]; then
-            printf '%s\n' 'full_checks=true' 'backlog_only=false' 'swift_packages=true' >> "${GITHUB_OUTPUT}"
+            printf '%s\n' 'full_checks=true' 'backlog_only=false' >> "${GITHUB_OUTPUT}"
             echo "Non-PR event: running full checks."
             exit 0
           fi
 
-          changed_files="$(git diff --name-only --no-renames "${BASE_SHA}...${HEAD_SHA}")"
-          if [[ -z "${changed_files}" ]]; then
-            printf '%s\n' 'full_checks=true' 'backlog_only=false' 'swift_packages=true' >> "${GITHUB_OUTPUT}"
+          # Keep Git failures fatal while preserving NUL-delimited paths.
+          changed_files="$(mktemp)"
+          trap 'rm -f -- "${changed_files}"' EXIT
+          git diff --name-only --no-renames -z "${BASE_SHA}...${HEAD_SHA}" > "${changed_files}"
+          if [[ ! -s "${changed_files}" ]]; then
+            printf '%s\n' 'full_checks=true' 'backlog_only=false' >> "${GITHUB_OUTPUT}"
             echo "No changed files detected: running full checks."
             exit 0
           fi
 
           full_checks=false
-          swift_packages=false
-          while IFS= read -r changed_file; do
+          while IFS= read -r -d '' changed_file; do
             [[ -z "${changed_file}" ]] && continue
             if [[ "${changed_file}" != .backlog/* ]]; then
               full_checks=true
             fi
-            case "${changed_file}" in
-              packages/*-swift/*|fixtures/*|content/*|scripts/check-engine-parity.sh|.github/workflows/ci.yml)
-                swift_packages=true
-                ;;
-            esac
-          done <<< "${changed_files}"
-          echo "swift_packages=${swift_packages}" >> "${GITHUB_OUTPUT}"
+          done < "${changed_files}"
 
           if [[ "${full_checks}" == "true" ]]; then
             echo "full_checks=true" >> "${GITHUB_OUTPUT}"
@@ -84,7 +79,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: changes
-    if: needs.changes.outputs.swift_packages == 'true'
     container: swift:6.4.1
 
     steps:
@@ -140,14 +134,14 @@ jobs:
       # pnpm/action-setup v6.1.0
       - name: Set up pnpm
         if: needs.changes.outputs.full_checks == 'true'
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
         with:
           run_install: false
 
       # actions/setup-node v7.0.0
       - name: Set up Node.js
         if: needs.changes.outputs.full_checks == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 26
           cache: pnpm

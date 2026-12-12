@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review packet, digipeaters and reliability.",
-      "fr": "Revoyez la transmission par paquets, les digipeaters et la fiabilité."
+      "en": "Review packet radio communication.",
+      "fr": "Revoyez les radiocommunications par paquets."
     }
   ],
   "lessonLink": {

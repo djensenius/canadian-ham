@@ -16,171 +16,171 @@
       "id": "QZ-L-007-03-A-C1",
       "prompt": {
         "en": "In the practical radio-horizon model, one antenna is raised from 16 m to 64 m. What happens to that antenna's own horizon contribution?",
-        "fr": null
+        "fr": "Dans le modèle pratique de l’horizon radioélectrique, une antenne est élevée de 16 m à 64 m. Qu’arrive-t-il à la contribution de cette antenne à l’horizon?"
       },
       "choices": [
         {
           "text": {
             "en": "It doubles, because square root of height rises from 4 to 8.",
-            "fr": null
+            "fr": "Elle double, car la racine carrée de la hauteur passe de 4 à 8."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The model uses square root of height, not height itself. The other station's contribution is separate.",
-            "fr": null
+            "fr": "Le modèle utilise la racine carrée de la hauteur, pas la hauteur elle-même. La contribution de l’autre station est distincte."
           }
         },
         {
           "text": {
             "en": "It becomes four times larger because height becomes four times larger.",
-            "fr": null
+            "fr": "Elle devient quatre fois plus grande, car la hauteur devient quatre fois plus grande."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That treats horizon as directly proportional to height and ignores the square root.",
-            "fr": null
+            "fr": "Ce raisonnement traite l’horizon comme directement proportionnel à la hauteur et néglige la racine carrée."
           }
         },
         {
           "text": {
             "en": "It is unchanged unless transmitter power rises too.",
-            "fr": null
+            "fr": "Elle ne change pas, à moins que la puissance de l’émetteur n’augmente aussi."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The height term changes even at unchanged power.",
-            "fr": null
+            "fr": "Le terme lié à la hauteur change même si la puissance reste la même."
           }
         },
         {
           "text": {
             "en": "The whole two-station path necessarily becomes twice as long.",
-            "fr": null
+            "fr": "La longueur totale du trajet entre les deux stations double nécessairement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Only this antenna's contribution doubles. Add the other station's unchanged contribution before comparing total path estimates.",
-            "fr": null
+            "fr": "Seule la contribution de cette antenne double. Ajoutez la contribution inchangée de l’autre station avant de comparer les estimations du trajet total."
           }
         }
       ],
       "explanation": {
         "en": "Separate the changed antenna contribution from the combined path, and remember that terrain can still limit coverage.",
-        "fr": null
+        "fr": "Distinguez la contribution de l’antenne modifiée de celle du trajet combiné, et n’oubliez pas que le relief peut encore limiter la couverture."
       }
     },
     {
       "id": "QZ-L-007-03-A-C2",
       "prompt": {
         "en": "A steady VHF path opens along a lake inversion while an HF sky-wave route is poor. Are those observations contradictory?",
-        "fr": null
+        "fr": "Un trajet VHF stable s’ouvre le long d’une inversion de température au-dessus d’un lac, alors qu’un parcours HF par onde de ciel est médiocre. Ces observations sont-elles contradictoires?"
       },
       "choices": [
         {
           "text": {
             "en": "Yes; an inversion that guides VHF should improve the HF route by the same guiding mechanism.",
-            "fr": null
+            "fr": "Oui; une inversion qui guide les signaux VHF devrait améliorer le parcours HF par le même mécanisme de guidage."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A weather-layer enhancement on VHF does not imply a comparable improvement on an ionospheric HF route. The bands and physical paths respond differently.",
-            "fr": null
+            "fr": "Une amélioration en VHF due à une couche météorologique n’implique pas une amélioration comparable sur un parcours HF ionosphérique. Les bandes et les trajets physiques réagissent différemment."
           }
         },
         {
           "text": {
             "en": "No; lower-atmosphere conditions can improve VHF independently of the ionospheric HF route.",
-            "fr": null
+            "fr": "Non; les conditions de la basse atmosphère peuvent améliorer la VHF indépendamment du parcours HF ionosphérique."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A tropospheric enhancement does not establish a useful F-region path at the planned HF frequency.",
-            "fr": null
+            "fr": "Une amélioration troposphérique ne garantit pas un trajet utile par la région F à la fréquence HF prévue."
           }
         },
         {
           "text": {
             "en": "Yes; poor HF propagation indicates increased absorption throughout the atmosphere, which should weaken the VHF path too.",
-            "fr": null
+            "fr": "Oui; une mauvaise propagation HF indique une absorption accrue dans toute l’atmosphère, ce qui devrait aussi affaiblir le trajet VHF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A poor HF route does not establish increased absorption throughout the atmosphere or on VHF. Its ionospheric conditions can differ from those of the lower-atmosphere lake path.",
-            "fr": null
+            "fr": "Un mauvais parcours HF n’établit pas une absorption accrue dans toute l’atmosphère ni en VHF. Ses conditions ionosphériques peuvent différer de celles du trajet au-dessus du lac, dans la basse atmosphère."
           }
         },
         {
           "text": {
             "en": "No; the lake weather change also shifted the ionospheric return point past the HF destination.",
-            "fr": null
+            "fr": "Non; le changement météorologique au-dessus du lac a aussi déplacé le point de retour ionosphérique au-delà de la destination HF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The observations do not establish a link between the lake weather structure and the ionospheric return geometry. The paths can change independently.",
-            "fr": null
+            "fr": "Les observations n’établissent aucun lien entre la structure météorologique au-dessus du lac et la géométrie du retour ionosphérique. Les trajets peuvent changer indépendamment l’un de l’autre."
           }
         }
       ],
       "explanation": {
         "en": "Interpret the band and physical region together. An opening on one path does not prove that another band is open.",
-        "fr": null
+        "fr": "Interprétez ensemble la bande et la région physique. Une ouverture sur un trajet ne prouve pas qu’une autre bande est ouverte."
       }
     },
     {
       "id": "QZ-L-007-03-A-C3",
       "prompt": {
         "en": "A club credits a taller VHF mast for a longer contact. That trial also used more power during an unusual opening. Which follow-up best tests the height claim?",
-        "fr": null
+        "fr": "Un club attribue un contact plus lointain à un mât VHF plus haut. Cet essai a aussi utilisé plus de puissance pendant une ouverture inhabituelle. Quel suivi vérifie le mieux l’effet attribué à la hauteur?"
       },
       "choices": [
         {
           "text": {
             "en": "Repeat the taller-mast trial at the new power on several ordinary days, then compare with the original short-mast result.",
-            "fr": null
+            "fr": "Répéter l’essai avec le mât plus haut à la nouvelle puissance pendant plusieurs jours ordinaires, puis comparer avec le résultat initial du mât plus court."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Repeating on ordinary days helps remove the unusual opening, but power still differs from the original trial. Hold power fixed when comparing mast heights.",
-            "fr": null
+            "fr": "Répéter l’essai lors de jours ordinaires aide à écarter l’ouverture inhabituelle, mais la puissance diffère encore de l’essai initial. Gardez la puissance fixe pour comparer les hauteurs de mât."
           }
         },
         {
           "text": {
             "en": "Compare the taller mast during openings with the shorter mast on ordinary days.",
-            "fr": null
+            "fr": "Comparer le mât plus haut pendant des ouvertures avec le mât plus court lors de jours ordinaires."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That comparison ties height to different propagation conditions. A range difference could come from the opening instead of the mast.",
-            "fr": null
+            "fr": "Cette comparaison associe la hauteur à des conditions de propagation différentes. Une différence de portée pourrait venir de l’ouverture plutôt que du mât."
           }
         },
         {
           "text": {
             "en": "Compare mast heights on the same route, frequency, and power under comparable ordinary conditions.",
-            "fr": null
+            "fr": "Comparer les hauteurs de mât sur le même parcours, à la même fréquence et à la même puissance, dans des conditions ordinaires comparables."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Control the other influences and repeat the comparison. This tests height without crediting it for a simultaneous power increase or temporary path enhancement.",
-            "fr": null
+            "fr": "Contrôlez les autres influences et répétez la comparaison. On vérifie ainsi l’effet de la hauteur sans lui attribuer une hausse de puissance simultanée ou une amélioration temporaire du trajet."
           }
         },
         {
           "text": {
             "en": "Compare a short local contact on the lower mast with a distant contact on the taller mast.",
-            "fr": null
+            "fr": "Comparer un contact local court avec le mât plus bas et un contact lointain avec le mât plus haut."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Changing the route and distance changes the test. Two successful contacts on different paths do not isolate the effect of height.",
-            "fr": null
+            "fr": "Changer le parcours et la distance change l’essai. Deux contacts réussis sur des trajets différents n’isolent pas l’effet de la hauteur."
           }
         }
       ],
       "explanation": {
         "en": "A longer contact after several simultaneous changes does not isolate the effect of antenna height. Compare like conditions to test that claim.",
-        "fr": null
+        "fr": "Un contact plus lointain après plusieurs changements simultanés n’isole pas l’effet de la hauteur d’antenne. Comparez des conditions semblables pour vérifier cette affirmation."
       }
     }
   ]

@@ -26,7 +26,7 @@ struct AboutView: View {
                     Text("RBR-4, Standards for the Operation of Radio Stations in the Amateur Radio Service: \(verbatimText(aboutRBR4CitationURL))")
                         .font(DesignTokens.FontScale.caption)
                         .textSelection(.enabled)
-                    Text(bank.courseBankID == .advanced ? "There is no ISED-approved Advanced exam reference sheet; the Basic reference sheet must not be presented as exam-allowed for Advanced." : "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet.") // l10n: localized
+                    Text(bank.courseBankID == .advanced ? "There is no ISED-approved reference sheet for the Advanced exam. Do not treat the Basic reference sheet as allowed material for the Advanced exam." : "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet.") // l10n: localized
                 }
 
                 paperSection("Attribution") {

@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review which side of a Yagi uses the slightly longer parasitic element.",
-      "fr": "Revoyez quel côté d’une antenne Yagi utilise l’élément parasite légèrement plus long."
+      "en": "Review how parasitic elements shape a Yagi's pattern.",
+      "fr": "Revoyez comment les éléments parasites façonnent le diagramme d’une Yagi."
     }
   ],
   "lessonLink": {

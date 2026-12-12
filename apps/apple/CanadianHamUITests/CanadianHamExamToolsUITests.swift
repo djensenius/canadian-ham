@@ -249,7 +249,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         XCTAssertTrue(isFullyVisible(checkpoint, in: app, requiresHittable: true))
         try auditM1RoundsIgnoringOccludedOrMeasuredContrast(app: app)
         let score = app.staticTexts["lesson-quiz-round-score"].firstMatch
-        XCTAssertEqual(score.label, french ? "Score actuel : 0 / 5. Réponses : 0 / 5." : "Score so far: 0 / 5. Answered: 0 / 5.")
+        XCTAssertEqual(score.label, french ? "Résultat actuel\u{00A0}: 0 / 5. Réponses\u{00A0}: 0 / 5." : "Score so far: 0 / 5. Answered: 0 / 5.")
         positionConceptFeedback([score], in: app)
         XCTAssertTrue(isFullyVisible(score, in: app, requiresHittable: true))
         let continueButton = app.buttons["lesson-quiz-round-continue"].firstMatch
@@ -531,7 +531,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         XCTAssertEqual(marker.label, "Réponse avec aide")
         submitLessonQuiz(in: app)
         XCTAssertTrue(app.staticTexts["lesson-quiz-help-summary"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.staticTexts["lesson-quiz-help-summary"].firstMatch.label, "Réponses avec aide : 1.")
+        XCTAssertEqual(app.staticTexts["lesson-quiz-help-summary"].firstMatch.label, "Réponses avec aide\u{00A0}: 1.")
     }
 
     func testLessonQuizOneLevelHintAndHelpCountPersistsAfterRelaunch() throws {
@@ -678,12 +678,40 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         submit.tap()
         XCTAssertTrue(app.staticTexts["lesson-quiz-latest-score"].firstMatch.waitForExistence(timeout: 10))
         let summary = app.staticTexts["lesson-quiz-help-summary"].firstMatch
-        let quizTitle = app.staticTexts["QZ-L-005-01-A"].firstMatch
-        let quizScroll = app.scrollViews.firstMatch
-        for _ in 0..<16 where !isFullyVisible(summary, in: app, requiresHittable: true) || !isFullyVisible(quizTitle, in: app, requiresHittable: true) {
-            quizScroll.swipeDown()
-            waitBriefly()
+        let quizScroll = scrollView(containing: summary, in: app)
+        let quizTitle = quizScroll.staticTexts["QZ-L-005-01-A"].firstMatch
+        var trace: [String] = []
+        func titleSample() -> CGRect? {
+            let viewport = visibleFrameExcludingNavigationBar(in: app).intersection(quizScroll.frame)
+            let title = quizTitle.exists ? quizTitle.frame : .null
+            trace.append("title: \(frameDescription(title)); viewport: \(frameDescription(viewport))")
+            guard !title.isEmpty, !title.isInfinite, viewport.contains(title), quizTitle.isHittable else { return nil }
+            return title
         }
+        func sameTitlePosition(_ before: CGRect?, _ after: CGRect?) -> Bool {
+            guard let before, let after else { return false }
+            let tolerance: CGFloat = 0.25 // points; less than one pixel on the simulator
+            return abs(before.minX - after.minX) <= tolerance && abs(before.maxX - after.maxX) <= tolerance
+                && abs(before.minY - after.minY) <= tolerance && abs(before.maxY - after.maxY) <= tolerance
+        }
+
+        var before = titleSample()
+        var unchangedSwipes = 0
+        // A visible title can still be scrolled up slightly. Confirm that two downward
+        // swipes leave it at the same settled position, rather than trusting one no-op.
+        for _ in 0..<16 {
+            quizScroll.swipeDown()
+            waitBriefly(0.35)
+            var after = titleSample()
+            if sameTitlePosition(before, after) {
+                waitBriefly()
+                after = titleSample()
+            }
+            unchangedSwipes = sameTitlePosition(before, after) ? unchangedSwipes + 1 : 0
+            if unchangedSwipes == 2 { break }
+            before = after
+        }
+        XCTAssertEqual(unchangedSwipes, 2, "Quiz did not settle at its natural top. \(trace.joined(separator: " -> "))")
         XCTAssertTrue(isFullyVisible(summary, in: app, requiresHittable: true), "Saved help summary must be fully visible below the navigation bar")
         XCTAssertTrue(isFullyVisible(quizTitle, in: app, requiresHittable: true), "Quiz title must not be clipped under the navigation bar")
     }
@@ -1448,7 +1476,7 @@ final class CanadianHamExamToolsUITests: XCTestCase {
         version.tap()
         XCTAssertEqual(app.staticTexts["reference-sheet-version-title"].firstMatch.label, "Study sheet")
         XCTAssertTrue(app.descendants(matching: .any)["reference-sheet-study-text"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet."].firstMatch.exists)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing.")).firstMatch.exists)
         XCTAssertTrue(app.staticTexts["Ohm's law"].firstMatch.exists)
         XCTAssertFalse(image.exists)
         try app.performAccessibilityAudit()
@@ -1513,7 +1541,43 @@ final class CanadianHamExamToolsUITests: XCTestCase {
     }
 
     func testMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    func testMockExamCalculatorTimerUsesEnglishAfterFrenchPreference() throws {
+        addTeardownBlock { [weak self] in
+            guard let self else { return }
+            let resetApp = self.launchApp(arguments: [
+                "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+                "-CanadianHamInitialScreen", "home"
+            ])
+            defer { resetApp.terminate() }
+            XCTAssertTrue(resetApp.staticTexts["Ready for Basic with Honours?"].firstMatch.waitForExistence(timeout: 10), "Reset teardown should wait for Home before terminating")
+        }
+        let settings = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
+            "-CanadianHamInitialScreen", "settings"
+        ])
+        defer { settings.terminate() }
+        let language = settings.segmentedControls["language-setting-picker"].firstMatch
+        XCTAssertTrue(language.waitForExistence(timeout: 10))
+        language.buttons["Français"].firstMatch.tap()
+        XCTAssertTrue(settings.staticTexts["Restart Canadian Ham to change the interface language."].firstMatch.waitForExistence(timeout: 10))
+        settings.terminate()
+
+        let frenchSettings = XCUIApplication()
+        frenchSettings.launchArguments = ["-CanadianHamInitialScreen", "settings"]
+        frenchSettings.launch()
+        defer { frenchSettings.terminate() }
+        XCTAssertTrue(frenchSettings.staticTexts["Réglages"].firstMatch.waitForExistence(timeout: 10), "The saved French preference must affect the next launch")
+        frenchSettings.terminate()
+
+        try verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns()
+    }
+
+    private func verifyMockExamCalculatorKeepsAnswersHittableAndTimerRuns() throws {
         let app = launchApp(arguments: [
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA",
             "-CanadianHamInitialScreen", "mock",
             "-CanadianHamMockExamSeed", "ui-exam-tools-timer",
             "-CanadianHamMockExamQuestionID", "B-001-002-002",

@@ -15,172 +15,172 @@
     {
       "id": "QZ-L-003-02-A-C1",
       "prompt": {
-        "en": "A tracer finds the selected IF signal at an SSB receiver product-detector input, but no sound reaches the speaker. Where should the next checks be concentrated?",
-        "fr": null
+        "en": "A signal tracer finds the selected IF signal at the input of an SSB receiver's product detector, but no sound reaches the speaker. Where should you check next?",
+        "fr": "Un traceur de signaux détecte le signal FI sélectionné à l’entrée du détecteur de produit d’un récepteur BLU, mais aucun son n’atteint le haut-parleur. Où devriez-vous vérifier ensuite?"
       },
       "choices": [
         {
           "text": {
             "en": "At the BFO, product detector, and following audio path.",
-            "fr": null
+            "fr": "À l’oscillateur de battement (BFO), au détecteur de produit et dans la chaîne audio qui suit."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The wanted IF has reached the detector. Check the reference signal needed for detection and the path that carries recovered audio.",
-            "fr": null
+            "fr": "La FI voulue a atteint le détecteur. Vérifiez le signal de référence nécessaire à la détection et la chaîne qui transporte le signal audio récupéré."
           }
         },
         {
           "text": {
             "en": "At the antenna connector, before checking any later receive blocks.",
-            "fr": null
+            "fr": "Au connecteur d’antenne, avant de vérifier les blocs de réception suivants."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A useful IF signal has already passed through the upstream path. Start near the last confirmed signal rather than replacing the antenna first.",
-            "fr": null
+            "fr": "Un signal FI utilisable a déjà traversé la chaîne en amont. Commencez près du dernier signal confirmé plutôt que de remplacer d’abord l’antenne."
           }
         },
         {
           "text": {
             "en": "At the local oscillator tuning, because every silent speaker means a wrong IF.",
-            "fr": null
+            "fr": "À l’accord de l’oscillateur local, car un haut-parleur silencieux signifie toujours une mauvaise FI."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The selected IF is already present at the detector. Check its recovery into audio before assuming a tuning fault.",
-            "fr": null
+            "fr": "La FI sélectionnée est déjà présente au détecteur. Vérifiez sa conversion en signal audio avant de supposer un problème d’accord."
           }
         },
         {
           "text": {
             "en": "At the IF bandwidth control, widening it before checking audio recovery.",
-            "fr": null
+            "fr": "À la commande de largeur de bande FI, en l’élargissant avant de vérifier la récupération du signal audio."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A wider filter can admit more signals and noise. It does not supply a missing BFO or repair a silent audio stage.",
-            "fr": null
+            "fr": "Un filtre plus large peut laisser passer plus de signaux et de bruit. Il ne fournit pas un BFO manquant et ne répare pas un étage audio silencieux."
           }
         }
       ],
       "explanation": {
         "en": "Trace from the last confirmed signal toward the output. A product detector also needs its BFO reference before the audio chain can reproduce sound.",
-        "fr": null
+        "fr": "Suivez le signal du dernier point confirmé vers la sortie. Un détecteur de produit a aussi besoin de la référence de son BFO pour que la chaîne audio puisse reproduire le son."
       }
     },
     {
       "id": "QZ-L-003-02-A-C2",
       "prompt": {
-        "en": "An SSB exciter mixes a filtered 9.000 MHz signal with a 5.250 MHz VFO. The following network passes 14.0 to 14.35 MHz. Which frequency should it select?",
-        "fr": null
+        "en": "An SSB exciter mixes a filtered 9.000 MHz signal with a 5.250 MHz VFO. The filter after the mixer passes 14.0 to 14.35 MHz. Which frequency should it select?",
+        "fr": "Un excitateur BLU mélange un signal filtré de 9,000 MHz avec un oscillateur à fréquence variable (VFO) de 5,250 MHz. Le filtre qui suit le mélangeur laisse passer de 14,0 à 14,35 MHz. Quelle fréquence doit-il sélectionner?"
       },
       "choices": [
         {
           "text": {
             "en": "14.250 MHz",
-            "fr": null
+            "fr": "14,250 MHz"
           },
           "isCorrect": true,
           "feedback": {
             "en": "The sum product is 9.000 + 5.250 = 14.250 MHz, within the stated passband.",
-            "fr": null
+            "fr": "Le produit somme est 9,000 + 5,250 = 14,250 MHz, dans la bande passante indiquée."
           }
         },
         {
           "text": {
             "en": "3.750 MHz",
-            "fr": null
+            "fr": "3,750 MHz"
           },
           "isCorrect": false,
           "feedback": {
-            "en": "This is the difference product. It is a mixer output, but outside this network's passband.",
-            "fr": null
+            "en": "This is the difference product. It is a mixer output, but outside this filter's passband.",
+            "fr": "C’est le produit différence. C’est bien une sortie du mélangeur, mais elle est hors de la bande passante de ce filtre."
           }
         },
         {
           "text": {
             "en": "9.000 MHz",
-            "fr": null
+            "fr": "9,000 MHz"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This is the original filtered signal before translation. It is outside the following passband.",
-            "fr": null
+            "fr": "C’est le signal filtré d’origine, avant la transposition. Il est hors de la bande passante du filtre suivant."
           }
         },
         {
           "text": {
             "en": "5.250 MHz",
-            "fr": null
+            "fr": "5,250 MHz"
           },
           "isCorrect": false,
           "feedback": {
             "en": "This is the VFO signal alone, not the wanted translated sideband. It is also outside the passband.",
-            "fr": null
+            "fr": "C’est le signal du VFO seul, pas la bande latérale transposée voulue. Il est aussi hors de la bande passante."
           }
         }
       ],
       "explanation": {
         "en": "The mixer supplies sum and difference products. The following filter chooses the wanted translated sideband in its stated range.",
-        "fr": null
+        "fr": "Le mélangeur fournit des produits somme et différence. Le filtre suivant choisit la bande latérale transposée voulue dans la plage qui lui est indiquée."
       }
     },
     {
       "id": "QZ-L-003-02-A-C3",
       "prompt": {
-        "en": "A CW oscillator drifts upward during a dash. In a separate SSB exciter, a VFO rises 120 Hz after the sideband is formed; the sum product is selected. What is expected?",
-        "fr": null
+        "en": "Two separate transmitters each have a drift. In a CW transmitter, the oscillator drifts upward during a dash. In an SSB exciter, the VFO rises 120 Hz after the sideband is formed, and the mixer's sum product is selected. What happens in each case?",
+        "fr": "Deux émetteurs distincts présentent chacun une dérive. Dans un émetteur CW, l’oscillateur dérive vers le haut pendant un trait. Dans un excitateur BLU, le VFO monte de 120 Hz après la formation de la bande latérale, et le produit somme du mélangeur est sélectionné. Que se passe-t-il dans chaque cas?"
       },
       "choices": [
         {
           "text": {
             "en": "The CW note can slide; the SSB signal shifts 120 Hz upward with the same voice information.",
-            "fr": null
+            "fr": "La note CW peut glisser; le signal BLU se déplace de 120 Hz vers le haut avec la même information vocale."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Oscillator drift moves the RF frequency. The SSB mixer translates the already-formed sideband, so the message stays intact but its RF position moves.",
-            "fr": null
+            "fr": "La dérive de l’oscillateur déplace la fréquence RF. Le mélangeur BLU transpose la bande latérale déjà formée; le message reste donc intact, mais sa position en RF se déplace."
           }
         },
         {
           "text": {
             "en": "The CW note can slide; the SSB filter holds the final RF frequency fixed despite the later VFO drift.",
-            "fr": null
+            "fr": "La note CW peut glisser; le filtre BLU maintient la fréquence RF finale fixe malgré la dérive ultérieure du VFO."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The sideband filter acts before the drifting VFO and mixer. It cannot lock the later translated output frequency.",
-            "fr": null
+            "fr": "Le filtre de bande latérale agit avant le VFO qui dérive et le mélangeur. Il ne peut pas fixer la fréquence de la sortie transposée plus loin dans la chaîne."
           }
         },
         {
           "text": {
             "en": "The key timing holds the CW pitch fixed; the SSB signal shifts 120 Hz upward.",
-            "fr": null
+            "fr": "La synchronisation de la manipulation maintient fixe la hauteur de la note CW; le signal BLU se déplace de 120 Hz vers le haut."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The key controls carrier amplitude and timing. It does not hold a drifting oscillator frequency fixed.",
-            "fr": null
+            "fr": "Le manipulateur commande l’amplitude et la synchronisation de la porteuse. Il ne maintient pas fixe la fréquence d’un oscillateur qui dérive."
           }
         },
         {
           "text": {
             "en": "The CW note can slide; the SSB RF stays fixed while only its audio level changes.",
-            "fr": null
+            "fr": "La note CW peut glisser; la fréquence RF du signal BLU reste fixe et seul son niveau audio change."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Changing the VFO changes the mixer sum frequency. It is not an audio-gain adjustment.",
-            "fr": null
+            "fr": "Modifier le VFO change la fréquence somme du mélangeur. Ce n’est pas un réglage du gain audio."
           }
         }
       ],
       "explanation": {
         "en": "Keying controls amplitude; oscillator drift changes frequency. A later SSB mixer moves the already-formed sideband when its VFO moves.",
-        "fr": null
+        "fr": "La manipulation commande l’amplitude; la dérive de l’oscillateur change la fréquence. Un mélangeur BLU placé plus loin déplace la bande latérale déjà formée lorsque son VFO se déplace."
       }
     }
   ]

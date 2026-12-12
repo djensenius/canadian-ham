@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the voltage-distribution paragraph in the tube section.",
-      "fr": "Revoyez le paragraphe sur la répartition des tensions dans la section sur les tubes."
+      "en": "Review how the triode section describes the voltage on each element.",
+      "fr": "Revoyez comment la section sur la triode décrit la tension appliquée à chaque électrode."
     }
   ],
   "lessonLink": {

@@ -2024,7 +2024,7 @@
         }
       }
     },
-    "%lld due questions; unseen excluded" : {
+    "%lld questions due for review from your saved progress" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -2032,13 +2032,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld due question; unseen excluded"
+                  "value" : "%lld question due for review from your saved progress"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld due questions; unseen excluded"
+                  "value" : "%lld questions due for review from your saved progress"
                 }
               }
             }
@@ -2050,19 +2050,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; questions inédites exclues"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld questions à réviser; questions inédites exclues"
+                  "value" : "%lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; questions inédites exclues"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -2074,19 +2074,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; questions inédites exclues"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld questions à réviser; questions inédites exclues"
+                  "value" : "%lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld question à réviser; questions inédites exclues"
+                  "value" : "%lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -2393,15 +2393,69 @@
     "%lld questions: official bank questions update practice progress; concept checks do not." : {
       "localizations" : {
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld questions : les questions officielles de la banque mettent à jour la progression d’exercice; les vérifications des notions ne le font pas."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld question : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld questions : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld question : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              }
+            }
           }
         },
         "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld questions : les questions officielles de la banque mettent à jour la progression d’exercice; les vérifications des notions ne le font pas."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld question : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld questions : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld question : les questions officielles de la banque mettent à jour votre progression des exercices; les vérifications des notions ne le font pas."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld question: official bank questions update your practice progress; concept checks do not."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld questions: official bank questions update your practice progress; concept checks do not."
+                }
+              }
+            }
           }
         }
       }
@@ -3005,13 +3059,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Série %1$lld sur %2$lld : %3$@"
+            "value" : "Série %1$lld sur %2$lld : %3$@"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Série %1$lld sur %2$lld : %3$@"
+            "value" : "Série %1$lld sur %2$lld : %3$@"
           }
         }
       }
@@ -3021,13 +3075,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Score actuel : %1$lld / %2$lld. Réponses : %3$lld / %4$lld."
+            "value" : "Résultat actuel : %1$lld / %2$lld. Réponses : %3$lld / %4$lld."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Score actuel : %1$lld / %2$lld. Réponses : %3$lld / %4$lld."
+            "value" : "Résultat actuel : %1$lld / %2$lld. Réponses : %3$lld / %4$lld."
           }
         }
       }
@@ -3448,50 +3502,50 @@
         }
       }
     },
-    "At least two recent mock exams meet the 70% Advanced pass threshold. There is no Advanced Honours result." : {
+    "At least two of your last three Advanced mock exams are at or above the 70% pass threshold. There is no Advanced Honours result." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent le seuil de réussite de 70 % de la compétence supérieure. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
+            "value" : "Au moins deux de vos trois derniers examens simulés de compétence supérieure atteignent ou dépassent le seuil de réussite de 70 %. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent le seuil de réussite de 70 % de la compétence supérieure. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
+            "value" : "Au moins deux de vos trois derniers examens simulés de compétence supérieure atteignent ou dépassent le seuil de réussite de 70 %. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
           }
         }
       }
     },
-    "At least two recent mock exams meet the 70% pass threshold. Keep working toward 80% for Basic with Honours." : {
+    "At least two of your last three mock exams are at or above the 70% pass threshold. Keep practising weak areas to aim for Honours (80%)." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent le seuil de réussite de 70 %. Continuez à viser 80 % pour la compétence de base avec distinction."
+            "value" : "Au moins deux de vos trois derniers examens simulés atteignent ou dépassent le seuil de réussite de 70 %. Continuez à travailler vos points faibles pour viser la distinction (80 %)."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent le seuil de réussite de 70 %. Continuez à viser 80 % pour la compétence de base avec distinction."
+            "value" : "Au moins deux de vos trois derniers examens simulés atteignent ou dépassent le seuil de réussite de 70 %. Continuez à travailler vos points faibles pour viser la distinction (80 %)."
           }
         }
       }
     },
-    "At least two recent mock exams meet the 80% Basic with Honours target with no blocking due-review or weak-category signal." : {
+    "At least two of your last three mock exams are at or above the 80% Basic with Honours threshold, with no weak categories and fewer than 5 questions due for review." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent l’objectif de 80 % pour la compétence de base avec distinction, sans signal bloquant lié aux questions à réviser ou à une catégorie faible."
+            "value" : "Au moins deux de vos trois derniers examens simulés atteignent ou dépassent le seuil de 80 % de la compétence de base avec distinction, sans catégorie faible et avec moins de 5 questions à réviser."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Au moins deux examens simulés récents atteignent l’objectif de 80 % pour la compétence de base avec distinction, sans signal bloquant lié aux questions à réviser ou à une catégorie faible."
+            "value" : "Au moins deux de vos trois derniers examens simulés atteignent ou dépassent le seuil de 80 % de la compétence de base avec distinction, sans catégorie faible et avec moins de 5 questions à réviser."
           }
         }
       }
@@ -3869,13 +3923,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez une longueur de passage, démarrez la lecture et tapez ce que vous recevez pendant ou après celle-ci. Le passage utilise seulement les caractères de la section 8.2 de RIC-1."
+            "value" : "Choisissez une longueur de passage, démarrez la lecture et tapez ce que vous recevez pendant ou après celle-ci. Les passages utilisent seulement les caractères de la section 8.2 de RIC-1."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez une longueur de passage, démarrez la lecture et tapez ce que vous recevez pendant ou après celle-ci. Le passage utilise seulement les caractères de la section 8.2 de RIC-1."
+            "value" : "Choisissez une longueur de passage, démarrez la lecture et tapez ce que vous recevez pendant ou après celle-ci. Les passages utilisent seulement les caractères de la section 8.2 de RIC-1."
           }
         }
       }
@@ -3982,34 +4036,34 @@
         }
       }
     },
-    "Complete at least two mock exams before Canadian Ham claims pass or honours readiness. Keep practicing by category while you build evidence." : {
+    "Complete at least two mock exams so Canadian Ham can estimate whether you are ready to pass or earn Honours. Keep practising by category in the meantime." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effectuez au moins deux examens simulés avant que Canadian Ham indique que vous êtes prêt pour la réussite ou la compétence de base avec distinction. Continuez à vous exercer par catégorie pendant que vous accumulez des résultats."
+            "value" : "Effectuez au moins deux examens simulés pour que Canadian Ham puisse estimer si vous êtes prêt à réussir ou à obtenir la distinction. D’ici là, continuez à vous exercer par catégorie."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Effectuez au moins deux examens simulés avant que Canadian Ham indique que vous êtes prêt pour la réussite ou la compétence de base avec distinction. Continuez à vous exercer par catégorie pendant que vous accumulez des résultats."
+            "value" : "Effectuez au moins deux examens simulés pour que Canadian Ham puisse estimer si vous êtes prêt à réussir ou à obtenir la distinction. D’ici là, continuez à vous exercer par catégorie."
           }
         }
       }
     },
-    "Complete at least two mock exams before Canadian Ham claims pass readiness. Keep practicing by topic while you build evidence." : {
+    "Complete at least two Advanced mock exams so Canadian Ham can estimate whether you are ready to pass. Keep practising by topic in the meantime." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminez au moins deux examens simulés avant que Canadian Ham indique une préparation suffisante pour réussir. Continuez les exercices par sujet pendant que vous accumulez des données."
+            "value" : "Effectuez au moins deux examens simulés de compétence supérieure pour que Canadian Ham puisse estimer si vous êtes prêt à réussir. D’ici là, continuez à vous exercer par sujet."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminez au moins deux examens simulés avant que Canadian Ham indique une préparation suffisante pour réussir. Continuez les exercices par sujet pendant que vous accumulez des données."
+            "value" : "Effectuez au moins deux examens simulés de compétence supérieure pour que Canadian Ham puisse estimer si vous êtes prêt à réussir. D’ici là, continuez à vous exercer par sujet."
           }
         }
       }
@@ -4103,15 +4157,69 @@
     "Copy checked: %lld errors." : {
       "localizations" : {
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copie vérifiée : %lld erreurs."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreur."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreurs."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreur."
+                }
+              }
+            }
           }
         },
         "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copie vérifiée : %lld erreurs."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreur."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreurs."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copie vérifiée : %lld erreur."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copy checked: %lld error."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Copy checked: %lld errors."
+                }
+              }
+            }
           }
         }
       }
@@ -4229,13 +4337,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réponse correcte : %@."
+            "value" : "Bonne réponse : %@."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réponse correcte : %@."
+            "value" : "Bonne réponse : %@."
           }
         }
       }
@@ -4245,13 +4353,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correct."
+            "value" : "Bonne réponse."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Correct."
+            "value" : "Bonne réponse."
           }
         }
       }
@@ -4534,18 +4642,18 @@
         }
       }
     },
-    "Deletes local progress and preferences, then attempts to reopen the store" : {
+    "Deletes saved progress and app preferences, but not Morse settings, then tries to open local storage again" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprime la progression et les préférences locales, puis tente de rouvrir la base locale"
+            "value" : "Supprime la progression enregistrée et les préférences de l’application, sauf les réglages Morse, puis tente de rouvrir le stockage local"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Supprime la progression et les préférences locales, puis tente de rouvrir la base locale"
+            "value" : "Supprime la progression enregistrée et les préférences de l’application, sauf les réglages Morse, puis tente de rouvrir le stockage local"
           }
         }
       }
@@ -4980,18 +5088,34 @@
         }
       }
     },
-    "Due review excludes unseen questions. Progress is saved locally after each answer." : {
+    "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Immediate feedback mode, each answer is saved on this device right away." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser excluent les questions inédites. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Rétroaction immédiate, chaque réponse est enregistrée sur cet appareil tout de suite."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les questions à réviser excluent les questions inédites. La progression est enregistrée sur cet appareil après chaque réponse."
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Rétroaction immédiate, chaque réponse est enregistrée sur cet appareil tout de suite."
+          }
+        }
+      }
+    },
+    "Due review uses saved progress from practice, mock exams, and lesson quizzes. In Review later mode, answers are saved on this device when you submit for review." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Réviser plus tard, les réponses sont enregistrées sur cet appareil lorsque vous soumettez pour révision."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon. En mode Réviser plus tard, les réponses sont enregistrées sur cet appareil lorsque vous soumettez pour révision."
           }
         }
       }
@@ -5240,18 +5364,18 @@
         }
       }
     },
-    "Exam rule: fail at %lld%% because more than 5 errors is below the 100%% pass mark." : {
+    "Exam rule: fail at %lld%% because more than 5 errors result in a score below the required 100%%." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Règle d’examen : échec à %lld %%, car plus de 5 erreurs est inférieur au seuil de réussite de 100 %%."
+            "value" : "Règle d’examen : échec à %lld %%, car plus de 5 erreurs donnent une note inférieure aux 100 %% requis."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Règle d’examen : échec à %lld %%, car plus de 5 erreurs est inférieur au seuil de réussite de 100 %%."
+            "value" : "Règle d’examen : échec à %lld %%, car plus de 5 erreurs donnent une note inférieure aux 100 %% requis."
           }
         }
       }
@@ -5504,34 +5628,34 @@
         }
       }
     },
-    "Generate 50 Advanced questions: one from each topic area, mixed into a repeatable order. The optional timer is off by default." : {
+    "Each Advanced mock exam has 50 questions, one from each topic area, mixed into a repeatable order. The optional timer is off by default." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Générer 50 questions de compétence supérieure : une par sujet, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
+            "value" : "Chaque examen simulé de compétence supérieure comprend 50 questions, une par sujet, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Générer 50 questions de compétence supérieure : une par sujet, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
+            "value" : "Chaque examen simulé de compétence supérieure comprend 50 questions, une par sujet, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
           }
         }
       }
     },
-    "Generate 100 questions: one from each subsection, mixed into a repeatable order. The optional timer is off by default." : {
+    "Each mock exam has 100 questions, one from each subsection, mixed into a repeatable order. The optional timer is off by default." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Générez 100 questions : une par sous-section, dans un ordre reproductible. La minuterie facultative est désactivée par défaut."
+            "value" : "Chaque examen simulé comprend 100 questions, une par sous-section, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Générez 100 questions : une par sous-section, dans un ordre reproductible. La minuterie facultative est désactivée par défaut."
+            "value" : "Chaque examen simulé comprend 100 questions, une par sous-section, mélangées dans un ordre reproductible. Le chronomètre facultatif est désactivé par défaut."
           }
         }
       }
@@ -6111,13 +6235,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import morseCourseProgress.courseId ne doit pas être vide."
+            "value" : "Importation : morseCourseProgress.courseId ne doit pas être vide."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import morseCourseProgress.courseId ne doit pas être vide."
+            "value" : "Importation : morseCourseProgress.courseId ne doit pas être vide."
           }
         }
       }
@@ -6280,18 +6404,18 @@
         }
       }
     },
-    "In the real exam you are given ISED's reference sheet of formulas and block diagrams. The lessons teach everything on it." : {
+    "ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À l’examen réel, ISDE fournit une feuille de référence avec des formules et des schémas-blocs. Les leçons en enseignent tout le contenu."
+            "value" : "Les règles d’ISDE vous permettent d’utiliser sa feuille de référence approuvée, avec les formules et les schémas fonctionnels, pendant l’examen de compétence de base. Les leçons expliquent tout ce qu’elle contient."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À l’examen réel, ISDE fournit une feuille de référence avec des formules et des schémas-blocs. Les leçons en enseignent tout le contenu."
+            "value" : "Les règles d’ISDE vous permettent d’utiliser sa feuille de référence approuvée, avec les formules et les schémas fonctionnels, pendant l’examen de compétence de base. Les leçons expliquent tout ce qu’elle contient."
           }
         }
       }
@@ -6442,46 +6566,46 @@
         }
       }
     },
-    "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet." : {
+    "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet."
+            "value" : "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE fournit la feuille de référence de l’examen de compétence de base pendant l’examen. Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle."
+            "value" : "Selon la section 7.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base, avec les formules et les schémas fonctionnels, peut être utilisée pendant l’examen de compétence de base. Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE fournit la feuille de référence de l’examen de compétence de base pendant l’examen. Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle."
+            "value" : "Selon la section 7.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base, avec les formules et les schémas fonctionnels, peut être utilisée pendant l’examen de compétence de base. Les versions internes peuvent inclure sa feuille en anglais; les versions publiques utilisent la feuille d’étude originale en attendant l’autorisation pour la feuille officielle."
           }
         }
       }
     },
-    "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam; the reference PDFs are source artifacts and are not shipped in the apps." : {
+    "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. The reference PDFs are kept as source files and are not included in the apps." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam; the reference PDFs are source artifacts and are not shipped in the apps."
+            "value" : "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. The reference PDFs are kept as source files and are not included in the apps."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE fournit la feuille de référence de l’examen de compétence de base, avec les formules et les schémas fonctionnels, pendant l’examen; les PDF de référence sont des sources et ne sont pas inclus dans les applications."
+            "value" : "Selon la section 7.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base, avec les formules et les schémas fonctionnels, peut être utilisée pendant l’examen de compétence de base. Les PDF de référence sont conservés comme fichiers sources et ne sont pas inclus dans les applications."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE fournit la feuille de référence de l’examen de compétence de base, avec les formules et les schémas fonctionnels, pendant l’examen; les PDF de référence sont des sources et ne sont pas inclus dans les applications."
+            "value" : "Selon la section 7.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base, avec les formules et les schémas fonctionnels, peut être utilisée pendant l’examen de compétence de base. Les PDF de référence sont conservés comme fichiers sources et ne sont pas inclus dans les applications."
           }
         }
       }
@@ -6561,13 +6685,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rétroaction récente"
+            "value" : "Dernière rétroaction"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rétroaction récente"
+            "value" : "Dernière rétroaction"
           }
         }
       }
@@ -7892,34 +8016,34 @@
         }
       }
     },
-    "No bundled questions match this scope." : {
+    "No bundled questions match this selection." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question intégrée ne correspond à cette portée."
+            "value" : "Aucune question intégrée ne correspond à cette sélection."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune question intégrée ne correspond à cette portée."
+            "value" : "Aucune question intégrée ne correspond à cette sélection."
           }
         }
       }
     },
-    "No Canadian Ham explanation is bundled for this question yet." : {
+    "No explanation is available for this question yet." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune explication Canadian Ham n’est encore fournie pour cette question."
+            "value" : "Aucune explication n’est encore disponible pour cette question."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune explication Canadian Ham n’est encore fournie pour cette question."
+            "value" : "Aucune explication n’est encore disponible pour cette question."
           }
         }
       }
@@ -7994,18 +8118,18 @@
         }
       }
     },
-    "No ISED reference sheet is provided for the Advanced exam. Do not use the Basic reference sheet as Advanced exam-allowed material." : {
+    "There is no ISED-approved reference sheet for the Advanced exam. Do not treat the Basic reference sheet as allowed material for the Advanced exam." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE ne fournit pas de feuille de référence pour l’examen de compétence supérieure. N’utilisez pas la feuille de référence de la compétence de base comme matériel autorisé à l’examen de compétence supérieure."
+            "value" : "Il n’existe pas de feuille de référence approuvée par ISDE pour l’examen de compétence supérieure. Ne considérez pas la feuille de référence de la compétence de base comme du matériel autorisé à l’examen de compétence supérieure."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ISDE ne fournit pas de feuille de référence pour l’examen de compétence supérieure. N’utilisez pas la feuille de référence de la compétence de base comme matériel autorisé à l’examen de compétence supérieure."
+            "value" : "Il n’existe pas de feuille de référence approuvée par ISDE pour l’examen de compétence supérieure. Ne considérez pas la feuille de référence de la compétence de base comme du matériel autorisé à l’examen de compétence supérieure."
           }
         }
       }
@@ -8058,18 +8182,18 @@
         }
       }
     },
-    "No stored progress records are due. Unseen questions are not included in due review." : {
+    "No questions are due for review yet. Due review uses saved progress from practice, mock exams, and lesson quizzes." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune progression enregistrée n’est à réviser. Les questions inédites ne sont pas incluses dans les questions à réviser."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucune progression enregistrée n’est à réviser. Les questions inédites ne sont pas incluses dans les questions à réviser."
+            "value" : "Aucune question n’est encore à réviser. Les questions à réviser sont tirées de la progression enregistrée dans les exercices, les examens simulés et les questionnaires de leçon."
           }
         }
       }
@@ -8649,13 +8773,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouer le caractère"
+            "value" : "Lire le caractère"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouer le caractère"
+            "value" : "Lire le caractère"
           }
         }
       }
@@ -9060,18 +9184,18 @@
         }
       }
     },
-    "Progress is stored on this device. Export, import, and reset are user-initiated only." : {
+    "Progress is stored on this device. Export, import, and reset happen only when you choose them." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La progression est enregistrée sur cet appareil. L’exportation, l’importation et la réinitialisation sont lancées uniquement par vous."
+            "value" : "La progression est enregistrée sur cet appareil. L’exportation, l’importation et la réinitialisation se font uniquement lorsque vous les choisissez."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La progression est enregistrée sur cet appareil. L’exportation, l’importation et la réinitialisation sont lancées uniquement par vous."
+            "value" : "La progression est enregistrée sur cet appareil. L’exportation, l’importation et la réinitialisation se font uniquement lorsque vous les choisissez."
           }
         }
       }
@@ -9606,18 +9730,18 @@
         }
       }
     },
-    "Reset remains available so damaged local progress files can be cleared. Bundled questions are not deleted." : {
+    "You can reset saved progress and app preferences to clear damaged progress files. Morse settings and bundled questions are not deleted." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La réinitialisation reste disponible pour supprimer les fichiers de progression locale endommagés. Les questions intégrées ne sont pas supprimées."
+            "value" : "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La réinitialisation reste disponible pour supprimer les fichiers de progression locale endommagés. Les questions intégrées ne sont pas supprimées."
+            "value" : "Vous pouvez réinitialiser la progression enregistrée et les préférences de l’application pour supprimer les fichiers de progression endommagés. Les réglages Morse et les questions intégrées ne sont pas supprimés."
           }
         }
       }
@@ -9771,15 +9895,69 @@
     "Review time remaining: %lld seconds." : {
       "localizations" : {
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temps de révision restant : %lld secondes."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld seconde."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld secondes."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld seconde."
+                }
+              }
+            }
           }
         },
         "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Temps de révision restant : %lld secondes."
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld seconde."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld secondes."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Temps de révision restant : %lld seconde."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Review time remaining: %lld second."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Review time remaining: %lld seconds."
+                }
+              }
+            }
           }
         }
       }
@@ -9860,40 +10038,40 @@
         }
       }
     },
-    "Score: %lld / %lld (%@%%). Pass is 70%%; honours is 80%%." : {
+    "Score: %lld / %lld (%@%%). The pass threshold is 70%%; the Honours threshold is 80%%." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Score: %1$lld / %2$lld (%3$@%%). Pass is 70%%; honours is 80%%."
+            "value" : "Score: %1$lld / %2$lld (%3$@%%). The pass threshold is 70%%; the Honours threshold is 80%%."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Résultat : %lld / %lld (%@ %%). Le seuil de réussite est de 70 %%; la distinction est à 80 %%."
+            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). Le seuil de réussite est de 70 %%; le seuil de distinction est de 80 %%."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Résultat : %lld / %lld (%@ %%). Le seuil de réussite est de 70 %%; la distinction est à 80 %%."
+            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). Le seuil de réussite est de 70 %%; le seuil de distinction est de 80 %%."
           }
         }
       }
     },
-    "Score: %lld / %lld (%@%%). Pass is 70%%; there is no Advanced Honours." : {
+    "Score: %lld / %lld (%@%%). The pass threshold is 70%%. There is no Advanced Honours result." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). La réussite est à 70 %%; il n’y a pas de résultat avec distinction pour la compétence supérieure."
+            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). Le seuil de réussite est de 70 %%. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). La réussite est à 70 %%; il n’y a pas de résultat avec distinction pour la compétence supérieure."
+            "value" : "Résultat : %1$lld / %2$lld (%3$@ %%). Le seuil de réussite est de 70 %%. Il n’y a pas de résultat avec distinction pour la compétence supérieure."
           }
         }
       }
@@ -10484,7 +10662,7 @@
         }
       }
     },
-    "Start due review. %lld due questions; unseen excluded" : {
+    "Start due review. %lld questions due for review from your saved progress" : {
       "localizations" : {
         "en" : {
           "variations" : {
@@ -10492,13 +10670,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Start due review. %lld due question; unseen excluded"
+                  "value" : "Start due review. %lld question due for review from your saved progress"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Start due review. %lld due questions; unseen excluded"
+                  "value" : "Start due review. %lld questions due for review from your saved progress"
                 }
               }
             }
@@ -10510,19 +10688,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld questions à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -10534,19 +10712,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld questions à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld questions à réviser selon votre progression enregistrée"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Commencer les questions à réviser. %lld question à réviser; questions inédites exclues"
+                  "value" : "Commencer les questions à réviser. %lld question à réviser selon votre progression enregistrée"
                 }
               }
             }
@@ -11241,13 +11419,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’examen de réception joue une seule fois, sans pause ni reprise, puis accorde une révision de 2 minutes avant la correction. Les résultats s’ouvrent sur un écran distinct après la correction."
+            "value" : "L’examen de réception est diffusé une seule fois, sans pause ni réécoute, puis accorde une révision de 2 minutes avant la correction. Les résultats s’ouvrent sur un écran distinct après la correction."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’examen de réception joue une seule fois, sans pause ni reprise, puis accorde une révision de 2 minutes avant la correction. Les résultats s’ouvrent sur un écran distinct après la correction."
+            "value" : "L’examen de réception est diffusé une seule fois, sans pause ni réécoute, puis accorde une révision de 2 minutes avant la correction. Les résultats s’ouvrent sur un écran distinct après la correction."
           }
         }
       }
@@ -11264,22 +11442,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thème"
-          }
-        }
-      }
-    },
-    "There is no ISED-approved Advanced exam reference sheet; the Basic reference sheet must not be presented as exam-allowed for Advanced." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il n’existe pas de feuille de référence approuvée par ISDE pour l’examen de compétence supérieure; la feuille de référence de la compétence de base ne doit pas être présentée comme matériel autorisé pour la compétence supérieure."
-          }
-        },
-        "fr-CA" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il n’existe pas de feuille de référence approuvée par ISDE pour l’examen de compétence supérieure; la feuille de référence de la compétence de base ne doit pas être présentée comme matériel autorisé pour la compétence supérieure."
           }
         }
       }
@@ -11410,18 +11572,18 @@
         }
       }
     },
-    "This outline is bundled so module order and objectives remain visible offline while the full lesson is authored." : {
+    "This outline is included so you can see the module order and objectives offline while the full lesson is being written." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce plan est intégré afin que l’ordre des modules et les objectifs restent visibles hors ligne pendant la rédaction de la leçon complète."
+            "value" : "Ce plan est inclus pour que vous puissiez voir l’ordre des modules et les objectifs hors ligne pendant la rédaction de la leçon complète."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce plan est intégré afin que l’ordre des modules et les objectifs restent visibles hors ligne pendant la rédaction de la leçon complète."
+            "value" : "Ce plan est inclus pour que vous puissiez voir l’ordre des modules et les objectifs hors ligne pendant la rédaction de la leçon complète."
           }
         }
       }
@@ -11739,13 +11901,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volume de l’entraîneur"
+            "value" : "Volume de lecture"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Volume de l’entraîneur"
+            "value" : "Volume de lecture"
           }
         }
       }
@@ -12033,13 +12195,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez les indices lorsque vous avez besoin d’aide. Les réponses après un indice affiché sont enregistrées avec aide."
+            "value" : "Utilisez les indices lorsque vous avez besoin d’aide. Les réponses données après l’affichage d’un indice sont enregistrées comme réponses avec aide."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilisez les indices lorsque vous avez besoin d’aide. Les réponses après un indice affiché sont enregistrées avec aide."
+            "value" : "Utilisez les indices lorsque vous avez besoin d’aide. Les réponses données après l’affichage d’un indice sont enregistrées comme réponses avec aide."
           }
         }
       }
@@ -12119,13 +12281,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, placez d’abord le foyer sur cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un rapport points/traits et un minutage constants."
+            "value" : "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, sélectionnez d’abord cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un ratio point/trait et un minutage constants."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, placez d’abord le foyer sur cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un rapport points/traits et un minutage constants."
+            "value" : "Exercez le rythme d’envoi avec une clé droite ou des palettes de type iambique. Avec un clavier physique, sélectionnez d’abord cet écran, puis maintenez la barre d’espacement pour la clé droite; utilisez J pour les points et K pour les traits. Sinon, utilisez les grandes cibles tactiles. Visez un ratio point/trait et un minutage constants."
           }
         }
       }
@@ -12216,18 +12378,18 @@
         }
       }
     },
-    "Your local progress shows weak categories, due reviews, or fewer passing mock exams than needed. Review weak and due questions before relying on exam readiness." : {
+    "Your recent mock exams show weak categories, you have several questions due for review, or too few recent mock exams meet the pass threshold. Practise weak areas and review due questions before relying on your mock exam scores." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre progression locale indique des catégories faibles, des questions à réviser ou moins d’examens simulés réussis que nécessaire. Révisez les questions faibles et les questions à réviser avant de vous fier à votre préparation à l’examen."
+            "value" : "Vos examens simulés récents montrent des catégories faibles, plusieurs questions sont à réviser, ou trop peu d’examens simulés récents atteignent le seuil de réussite. Travaillez vos points faibles et révisez les questions à réviser avant de vous fier à vos résultats aux examens simulés."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Votre progression locale indique des catégories faibles, des questions à réviser ou moins d’examens simulés réussis que nécessaire. Révisez les questions faibles et les questions à réviser avant de vous fier à votre préparation à l’examen."
+            "value" : "Vos examens simulés récents montrent des catégories faibles, plusieurs questions sont à réviser, ou trop peu d’examens simulés récents atteignent le seuil de réussite. Travaillez vos points faibles et révisez les questions à réviser avant de vous fier à vos résultats aux examens simulés."
           }
         }
       }
@@ -12259,13 +12421,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agrandir le zoom"
+            "value" : "Zoom avant"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agrandir le zoom"
+            "value" : "Zoom avant"
           }
         }
       }
@@ -12281,13 +12443,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réduire le zoom"
+            "value" : "Zoom arrière"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réduire le zoom"
+            "value" : "Zoom arrière"
           }
         }
       }
@@ -12335,13 +12497,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérification d’examen"
+            "value" : "Vérification de type examen"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vérification d’examen"
+            "value" : "Vérification de type examen"
           }
         }
       }
@@ -12450,24 +12612,24 @@
         }
       }
     },
-    "Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download ISED's English unlabelled Basic reference sheet for practice." : {
+    "Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download the unlabelled English version of ISED's Basic reference sheet to practise with." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download ISED's English unlabelled Basic reference sheet for practice."
+            "value" : "Basic exams are closed book. The Authority, certificates, and exams lesson explains what to bring, allowed calculators, virtual exams, and where to download the unlabelled English version of ISED's Basic reference sheet to practise with."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les examens de compétence de base sont à livre fermé. La leçon sur l’autorité, les certificats et les examens explique quoi apporter, les calculatrices permises, les examens virtuels et où télécharger la feuille de référence non étiquetée d’ISDE pour la compétence de base (en anglais) afin de s’exercer."
+            "value" : "Les examens de compétence de base sont à livre fermé. La leçon sur l’autorité, les certificats et les examens explique quoi apporter, les calculatrices permises, les examens virtuels et où télécharger la version anglaise non étiquetée de la feuille de référence d’ISDE pour la compétence de base afin de vous exercer."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les examens de compétence de base sont à livre fermé. La leçon sur l’autorité, les certificats et les examens explique quoi apporter, les calculatrices permises, les examens virtuels et où télécharger la feuille de référence non étiquetée d’ISDE pour la compétence de base (en anglais) afin de s’exercer."
+            "value" : "Les examens de compétence de base sont à livre fermé. La leçon sur l’autorité, les certificats et les examens explique quoi apporter, les calculatrices permises, les examens virtuels et où télécharger la version anglaise non étiquetée de la feuille de référence d’ISDE pour la compétence de base afin de vous exercer."
           }
         }
       }
@@ -12618,13 +12780,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réponses avec aide : %lld."
+            "value" : "Réponses avec aide : %lld."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Réponses avec aide : %lld."
+            "value" : "Réponses avec aide : %lld."
           }
         }
       }
@@ -12714,13 +12876,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Identifiez la lettre en morse"
+            "value" : "Identifiez la lettre en Morse"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Identifiez la lettre en morse"
+            "value" : "Identifiez la lettre en Morse"
           }
         }
       }
@@ -12730,13 +12892,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortie morse indisponible. Essayez les vibrations ou désactivez les deux sorties pour utiliser le motif textuel."
+            "value" : "Sortie Morse indisponible. Essayez les vibrations ou désactivez les deux sorties pour utiliser le motif textuel."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortie morse indisponible. Essayez les vibrations ou désactivez les deux sorties pour utiliser le motif textuel."
+            "value" : "Sortie Morse indisponible. Essayez les vibrations ou désactivez les deux sorties pour utiliser le motif textuel."
           }
         }
       }
@@ -12762,13 +12924,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lecture du morse"
+            "value" : "Lecture Morse en cours"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lecture du morse"
+            "value" : "Lecture Morse en cours"
           }
         }
       }
@@ -12778,13 +12940,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouer le morse"
+            "value" : "Lire le code Morse"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jouer le morse"
+            "value" : "Lire le code Morse"
           }
         }
       }
@@ -12794,13 +12956,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher le motif morse"
+            "value" : "Afficher le motif Morse"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Afficher le motif morse"
+            "value" : "Afficher le motif Morse"
           }
         }
       }
@@ -12810,13 +12972,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Motif morse"
+            "value" : "Motif Morse"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Motif morse"
+            "value" : "Motif Morse"
           }
         }
       }
@@ -12858,13 +13020,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 MPM"
+            "value" : "1 mot/min"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1 MPM"
+            "value" : "1 mot/min"
           }
         }
       }
@@ -12874,13 +13036,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1,5 MPM"
+            "value" : "1,5 mot/min"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1,5 MPM"
+            "value" : "1,5 mot/min"
           }
         }
       }
@@ -12890,13 +13052,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2 MPM"
+            "value" : "2 mots/min"
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "2 MPM"
+            "value" : "2 mots/min"
           }
         }
       }
@@ -12906,13 +13068,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cadence lente de vibrations prédéfinies; pas une cadence d’examen."
+            "value" : "Cadence lente prédéfinie; ne correspond pas au minutage d’examen."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cadence lente de vibrations prédéfinies; pas une cadence d’examen."
+            "value" : "Cadence lente prédéfinie; ne correspond pas au minutage d’examen."
           }
         }
       }
@@ -13114,13 +13276,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le choix de langue est conservé jusqu’à la fermeture de l’app."
+            "value" : "Le choix de langue est conservé jusqu’à la fermeture de l’application."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le choix de langue est conservé jusqu’à la fermeture de l’app."
+            "value" : "Le choix de langue est conservé jusqu’à la fermeture de l’application."
           }
         }
       }
@@ -13153,6 +13315,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choix de réponse disponibles."
+          }
+        }
+      }
+    },
+    "Lesson content is unavailable." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le contenu de la leçon est indisponible."
+          }
+        },
+        "fr-CA" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le contenu de la leçon est indisponible."
           }
         }
       }

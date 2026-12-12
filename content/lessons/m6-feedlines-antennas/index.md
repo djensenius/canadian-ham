@@ -16,7 +16,7 @@ status: draft
 ---
 # Feedlines and Antenna Systems
 
-Apply circuit ideas to the path from transmitter to antenna, then to practical antenna dimensions and patterns.
+Follow RF energy from the transmitter, through the feedline, to the antenna. Then use wavelength to estimate antenna lengths and to read radiation patterns.
 
 ## Lessons
 

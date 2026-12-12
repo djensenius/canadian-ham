@@ -11,8 +11,8 @@
     },
     {
       "level": 2,
-      "en": "Think of the width of a single-sideband voice signal, then leave that much room from the net before making the brief adjustment.",
-      "fr": "Pensez à la largeur d’un signal vocal en bande latérale unique, puis laissez cet espace par rapport au réseau avant le bref réglage."
+      "en": "Recall roughly how many kilohertz a single-sideband voice signal occupies, then consider where a brief tuning signal would land relative to the net's signal.",
+      "fr": "Rappelez-vous combien de kilohertz occupe à peu près un signal vocal en bande latérale unique, puis considérez où un bref signal de réglage se situerait par rapport au signal du réseau."
     }
   ],
   "lessonLink": {

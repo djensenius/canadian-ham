@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review the troubleshooting section for very high standing-wave readings.",
-      "fr": "Revoyez la section de dépannage pour les lectures d’ondes stationnaires très élevées."
+      "en": "Review what affects SWR readings.",
+      "fr": "Revoyez ce qui influence les lectures de ROS."
     }
   ],
   "lessonLink": {

@@ -13,7 +13,7 @@ import { afterEach, beforeEach, describe, it, vi } from "vitest";
 import { type QuestionProgressRecord } from "@canadian-ham/engine-ts";
 import { MORSE_BEACON_AREA_CSS_PIXELS, MORSE_LIGHT_ACCENT_RGB, MORSE_LIGHT_PAPER_INSET_RGB, evaluateMorseBeaconFlashSafety, generateMorseExamText, maxMorseFlashesPerSecond, morseBeaconPalette, morseSignalEvents, profileForName, textToTimedMorse } from "@canadian-ham/morse-engine";
 
-import { App, AppErrorBoundary, CitationLink, ExplanationPanel } from "./App";
+import { App, AppErrorBoundary, CitationLink, ExplanationPanel, readinessCopy } from "./App";
 import { answerMorseCourseSession, morseCourseSummaryMessage, type SessionState } from "./morse/course/MorseCoursePanel";
 import * as bankData from "./data/bank";
 import { ADVANCED_BANK_ID, advancedBank, bankId, categories, loadQuestions, loadQuestionsFromUrl, manifest, type Answer, type Category, type Question } from "./data/bank";
@@ -34,7 +34,7 @@ const fixedNow = "2026-01-02T03:04:05.000Z";
 const lessonRenderAsyncTimeoutMs = 5_000;
 const appFlowTestTimeoutMs = 10_000;
 const lessonRenderWaitOptions = { timeout: lessonRenderAsyncTimeoutMs };
-const referenceSheetNote = "In the real exam you are given ISED's reference sheet of formulas and block diagrams. The lessons teach everything on it.";
+const referenceSheetNote = "ISED rules allow you to use its approved reference sheet of formulas and block diagrams during the Basic exam. The lessons teach everything on it.";
 let stores: ProgressStore[] = [];
 let testQuestions: readonly Question[] = [];
 
@@ -147,10 +147,14 @@ function correctAnswerChoiceForCurrentQuestion(): HTMLElement {
 }
 
 async function startDueReviewForQuestion(questionId: string): Promise<void> {
+  await screen.findByText(/Question 1 of/);
   const user = userEvent.setup();
   await user.selectOptions(screen.getByLabelText("Practice scope"), "due");
   await user.click(screen.getByRole("button", { name: "Start set" }));
-  await waitFor(() => assert.equal(currentPracticeQuestionId(), questionId));
+  await waitFor(() => {
+    assert.ok(screen.getByText(/Scope: Due review/));
+    assert.equal(currentPracticeQuestionId(), questionId);
+  });
 }
 
 function weakDueProgressRecord(questionId: string): QuestionProgressRecord {
@@ -832,6 +836,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     cleanup();
     render(<App store={passStore} now={() => fixedNow} seedFactory={() => "home-seed"} />);
     assert.match((await screen.findByText("Pass-ready")).textContent ?? "", /Pass-ready/);
+    assert.ok(screen.getByText(t("en", "readinessPassCopy")));
 
     const readyStore = createStore("ready-home");
     await readyStore.putExamAttempt(readinessAttempt("ready-a", "2026-01-02T01:00:00.000Z", 85));
@@ -839,6 +844,23 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     cleanup();
     render(<App store={readyStore} now={() => fixedNow} seedFactory={() => "home-seed"} />);
     assert.match((await screen.findByText("Honours-ready")).textContent ?? "", /Honours-ready/);
+  });
+
+  it("words pass-ready guidance for the active course without promising Advanced Honours", () => {
+    const passReady = {
+      state: "pass-ready",
+      consideredExamCount: 2,
+      consideredSubmittedAt: ["2026-01-03T01:00:00.000Z", "2026-01-02T01:00:00.000Z"],
+      reasons: [{ type: "exam-threshold", threshold: 70, countAtOrAbove: 2 }],
+    } as const;
+    for (const language of ["en", "fr"] as const) {
+      assert.equal(readinessCopy(language, passReady, "basic"), t(language, "readinessPassCopy"));
+      assert.equal(readinessCopy(language, passReady, "advanced"), t(language, "advancedReadinessPassCopy"));
+    }
+    assert.match(readinessCopy("en", passReady, "basic"), /aim for Honours \(80%\)/);
+    assert.doesNotMatch(readinessCopy("en", passReady, "advanced"), /aim for Honours/);
+    assert.match(readinessCopy("en", passReady, "advanced"), /no Advanced Honours result/);
+    assert.match(readinessCopy("fr", passReady, "advanced"), /pas de résultat avec distinction pour la compétence supérieure/);
   });
 
   it("renders Learn and module pages in study order with no axe violations", async () => {
@@ -1128,10 +1150,13 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
         it(`shows only the chosen concept option feedback with focus and axe in ${language} ${theme} (${correct ? "correct" : "incorrect"})`, async () => {
           const original = lessonQuizzesById.get("QZ-L-004-01-A")!;
           const source = original.conceptChecks[0]!;
+          // Keep one unselected choice untranslated so French fallback to English stays covered.
+          const fallbackIndex = source.choices.findIndex((choice) => choice.isCorrect !== correct);
           const concept = {
             ...source,
             choices: source.choices.map((choice, index) => ({
               ...choice,
+              text: index === fallbackIndex ? { en: choice.text.en, fr: null } : choice.text,
               feedback: { en: `Feedback for source option ${index}.`, fr: choice.isCorrect ? `Rétroaction du choix source ${index}.` : null },
             })),
           };
@@ -1154,9 +1179,24 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
             await screen.findByRole("heading", { name: original.id });
             const section = getLessonQuizSection();
             const choice = concept.choices[sourceIndex]!;
+            const expectedTag = language === "fr" ? "fr-CA" : "en";
+            // French copy uses no-break spaces, which the default text normalizer would collapse.
+            const exactText = { normalizer: (text: string) => text };
+            const prompt = concept.prompt[language];
+            const choiceText = choice.text[language];
+            const explanation = concept.explanation[language];
+            assert.ok(prompt && choiceText && explanation, "M4 concept check must be translated for the displayed language");
+            assert.equal(within(section).getByText(prompt, exactText).getAttribute("lang"), expectedTag);
             const buttons = within(section).getAllByTestId("lesson-quiz-choice");
-            const button = buttons.find((item) => item.textContent?.includes(choice.text.en))!;
+            const button = buttons.find((item) => item.textContent?.includes(choiceText))!;
             assert.ok(button);
+            assert.equal(within(button).getByText(choiceText, exactText).getAttribute("lang"), expectedTag);
+            if (language === "fr") {
+              assert.equal(section.textContent?.includes(concept.prompt.en), false);
+              assert.equal(button.textContent?.includes(choice.text.en), false);
+            }
+            const fallbackText = concept.choices[fallbackIndex]!.text.en;
+            assert.equal(within(section).getByText(fallbackText).getAttribute("lang"), "en");
             assert.notEqual(buttons.indexOf(button), sourceIndex, "feedback must follow source identity, not displayed letter");
             assert.equal(within(section).queryByRole("status"), null);
             assert.equal(section.textContent?.includes("Feedback for source option"), false);
@@ -1169,7 +1209,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
             assert.ok(status.textContent?.includes(expected));
             const feedback = status.querySelector("span[lang]");
             assert.equal(feedback?.getAttribute("lang"), language === "fr" && correct ? "fr-CA" : "en");
-            assert.ok(within(section).getByText(concept.explanation.en));
+            assert.equal(within(section).getByText(explanation, exactText).getAttribute("lang"), expectedTag);
             for (const other of concept.choices.filter((item) => item !== choice)) {
               assert.equal(section.textContent?.includes(other.feedback.en), false);
               if (other.feedback.fr !== null) assert.equal(section.textContent?.includes(other.feedback.fr), false);
@@ -1184,6 +1224,52 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
         });
       }
     }
+  }
+
+  for (const correct of [true, false]) {
+    it(`renders real translated French feedback for an M4 concept choice (${correct ? "correct" : "incorrect"})`, async () => {
+      const original = lessonQuizzesById.get("QZ-L-004-01-A")!;
+      const concept = original.conceptChecks[0]!;
+      lessonQuizzesById.set(original.id, { ...original, officialQuestionIds: [], conceptChecks: [concept] });
+      try {
+        const choice = concept.choices.find((item) => item.isCorrect === correct)!;
+        const choiceText = choice.text.fr;
+        const feedbackText = choice.feedback?.fr;
+        const explanation = concept.explanation.fr;
+        assert.ok(choiceText && feedbackText && explanation, "real M4 concept choice must have French text, feedback and explanation");
+        // French copy uses no-break spaces, which the default text normalizer would collapse.
+        const exactText = { normalizer: (text: string) => text };
+        window.location.hash = "#/learn/M4/L-004-01";
+        window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, "fr");
+        const store = createStore(`real-concept-feedback-fr-${correct}`);
+        await store.putPreferences({ ...defaultPreferences, language: "fr" });
+        const user = userEvent.setup();
+        const { container } = render(<App store={store} now={() => fixedNow} />);
+        await screen.findByRole("heading", { name: original.id });
+        const section = getLessonQuizSection();
+        const buttons = within(section).getAllByTestId("lesson-quiz-choice");
+        const button = buttons.find((item) => item.textContent?.includes(choiceText))!;
+        assert.ok(button);
+        assert.equal(within(section).queryByRole("status"), null);
+        button.focus();
+        await user.keyboard("{Enter}");
+        const status = within(section).getByRole("status");
+        await waitFor(() => assert.equal(document.activeElement, status));
+        const feedback = status.querySelector("span[lang]");
+        assert.equal(feedback?.getAttribute("lang"), "fr-CA");
+        assert.equal(feedback?.textContent?.trim(), feedbackText);
+        assert.equal(status.textContent?.includes(choice.feedback!.en), false);
+        for (const other of concept.choices.filter((item) => item !== choice)) {
+          assert.equal(section.textContent?.includes(other.feedback!.fr!), false);
+        }
+        assert.equal(within(section).getByText(explanation, exactText).getAttribute("lang"), "fr-CA");
+        assert.equal(button.getAttribute("aria-pressed"), "true");
+        assert.ok(buttons.every((item) => item.hasAttribute("disabled")));
+        await expectNoAxeViolations(container);
+      } finally {
+        lessonQuizzesById.set(original.id, original);
+      }
+    });
   }
 
   it("keeps the generic concept explanation for legacy choices without feedback", async () => {
@@ -1547,8 +1633,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await reviewStore.putQuestionProgressMany(applyPracticeAnswer([], testQuestions[0]!.id, 1, fixedNow));
     render(<App store={reviewStore} now={() => fixedNow} seedFactory={() => "review-hint-availability"} />);
     await screen.findByRole("heading", { name: "Practice" });
-    await practiceUser.selectOptions(screen.getByLabelText("Practice scope"), "due");
-    await practiceUser.click(screen.getByRole("button", { name: "Start set" }));
+    await startDueReviewForQuestion(testQuestions[0]!.id);
     await screen.findByText(/Scope: Due review/);
     assert.ok(screen.getByRole("button", { name: "Hint" }));
 
@@ -1735,6 +1820,188 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await waitFor(async () => assert.equal((await store.getQuestionProgress())[0]?.lastAnsweredWithHelp, true));
   });
 
+  it("prevents a premature due-review start while the bank loads", async () => {
+    const questionId = "B-005-004-002";
+    const store = createStore("late-bank-due-review");
+    await store.putPreferences({ ...defaultPreferences, practiceMode: "review-later" });
+    await store.putQuestionProgressMany(applyPracticeAnswer([], questionId, 1, fixedNow));
+    let releaseBank!: (questions: readonly Question[]) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((resolve) => { releaseBank = resolve; }));
+    window.location.hash = "#/practice";
+    const { container } = render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    const scope = screen.getByLabelText("Practice scope") as HTMLSelectElement;
+    const start = screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement;
+    assert.equal(scope.disabled, true);
+    assert.equal(start.disabled, true);
+    assert.equal(screen.getByRole("radio", { name: "Immediate feedback" }).matches(":disabled"), true);
+    assert.equal(screen.getByRole("radio", { name: "Review later" }).matches(":disabled"), true);
+    assert.ok(screen.getByRole("status").textContent?.includes("Loading question bank"));
+    await expectNoAxeViolations(container);
+    const user = userEvent.setup();
+    await user.click(start);
+    assert.equal((await store.getPreferences()).practiceMode, "review-later");
+    await setAppHash("#/home");
+    await setAppHash("#/practice");
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement).disabled, true);
+    await act(async () => { releaseBank(testQuestions); });
+    await startDueReviewForQuestion(questionId);
+    assert.ok(screen.getByText("Question 1 of 1"));
+    assert.equal(screen.getByRole("radio", { name: "Review later" }).matches(":disabled"), false);
+    fireEvent.click(correctAnswerChoiceForCurrentQuestion());
+    const submit = screen.getByRole("button", { name: "Submit practice set" }) as HTMLButtonElement;
+    assert.equal(submit.disabled, false);
+    fireEvent.click(submit);
+    await waitFor(async () => assert.equal((await store.getQuestionProgress())[0]?.attempts, 2));
+    const progress = (await store.getQuestionProgress())[0]!;
+    assert.equal(progress.lastAnsweredWithHelp, false);
+  });
+
+  it("waits for the question bank before starting a due review", async () => {
+    const questionId = "B-005-004-002";
+    const store = createStore("late-bank-ready-due-review");
+    await store.putQuestionProgressMany(applyPracticeAnswer([], questionId, 1, fixedNow));
+    let releaseBank!: (questions: readonly Question[]) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((resolve) => { releaseBank = resolve; }));
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    const setup = vi.spyOn(userEvent, "setup");
+    const startReview = startDueReviewForQuestion(questionId);
+    const setupCallsBeforeLoad = setup.mock.calls.length;
+    await act(async () => { releaseBank(testQuestions); });
+    await startReview;
+    assert.equal(setupCallsBeforeLoad, 0);
+    assert.ok(screen.getByText("Question 1 of 1"));
+  });
+
+  it("keeps practice controls unavailable until the stored course bank loads", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    const store = createStore("late-stored-course-bank");
+    await store.putPreferences({ ...defaultPreferences, activeBankId: ADVANCED_BANK_ID, language: "fr" });
+    let releaseBasic!: (questions: readonly Question[]) => void;
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const basicBank = new Promise<readonly Question[]>((resolve) => { releaseBasic = resolve; });
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    const loadBank = vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : basicBank);
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} seedFactory={() => "late-stored-course-bank"} />);
+
+    await screen.findByRole("heading", { name: t("fr", "practiceTitle") });
+    await waitFor(() => assert.ok(loadBank.mock.calls.some(([id]) => id === ADVANCED_BANK_ID)));
+    await act(async () => { releaseBasic(testQuestions); });
+    assert.ok(screen.getByRole("status").textContent?.includes(t("fr", "loadingQuestionBank")));
+    assert.equal((screen.getByLabelText(t("fr", "practiceScope")) as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "practiceStartSet") }) as HTMLButtonElement).disabled, true);
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
+    assert.equal((screen.getByLabelText(t("fr", "practiceScope")) as HTMLSelectElement).disabled, false);
+  });
+
+  it("keeps the loading error visible and practice controls disabled when the bank fails", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    window.location.hash = "#/practice";
+    render(<App store={createStore("failed-practice-bank")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    fireEvent.click(screen.getByRole("button", { name: "Practice" }));
+    assert.ok(screen.getByText(t("en", "errorQuestionBankLoading")));
+    await act(async () => { rejectBank(new Error("simulated bank failure")); });
+    assert.match((await screen.findByRole("alert")).textContent ?? "", /simulated bank failure/u);
+    assert.equal(screen.queryByText(t("en", "errorQuestionBankLoading")) === null, true);
+    assert.equal(screen.queryByText("Loading question bank") === null, true);
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement).disabled, true);
+  });
+
+  it("preserves an early bank failure after stored preferences load", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    const store = new DelayedInitialPreferencesStore("early-bank-failure");
+    stores.push(store);
+    await store.putPreferences({ ...defaultPreferences, language: "fr" });
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} />);
+
+    await store.initialPreferencesReadStarted;
+    await act(async () => { rejectBank(new Error("early bank failure")); });
+    assert.match(screen.getByRole("alert").textContent ?? "", /early bank failure/u);
+    await act(async () => {
+      store.releaseInitialPreferences();
+      await store.initialPreferencesReturned;
+    });
+    await screen.findByRole("heading", { name: t("fr", "practiceTitle") });
+    assert.equal(screen.getByRole("alert").textContent, t("fr", "errorLoadQuestionBank", "early bank failure"));
+    assert.equal(screen.queryByText(t("fr", "loadingQuestionBank")) === null, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "practiceStartSet") }) as HTMLButtonElement).disabled, true);
+    await setAppHash("#/mock");
+    assert.equal(screen.queryByText(t("fr", "loadingQuestionBank")) === null, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "startMockExam") }) as HTMLButtonElement).disabled, true);
+    await setAppHash("#/learn/M1/L-001-01");
+    await screen.findByRole("heading", { name: "QZ-L-001-01-A" });
+    assert.equal(screen.queryByText(/se charge depuis la banque incluse/u) === null, true);
+    assert.equal(screen.getByRole("alert").textContent, t("fr", "errorLoadQuestionBank", "early bank failure"));
+  });
+
+  it("reports both storage and bank failures independently", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    const store = createStore("independent-storage-bank-errors");
+    vi.spyOn(store, "getQuestionProgress").mockRejectedValue(new Error("storage failure"));
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} />);
+
+    await screen.findByText(t("en", "errorOpenStorage", "storage failure"));
+    await act(async () => { rejectBank(new Error("bank failure")); });
+    assert.ok(screen.getByText(t("en", "errorOpenStorage", "storage failure")));
+    assert.ok(screen.getByText(t("en", "errorLoadQuestionBank", "bank failure")));
+    assert.equal(screen.queryByText("Loading question bank") === null, true);
+  });
+
+  it("clears the old bank failure when switching to another course", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : Promise.reject(new Error("basic bank failure")));
+    window.location.hash = "#/practice";
+    render(<App store={createStore("switch-from-failed-bank")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    await screen.findByText(t("en", "errorLoadQuestionBank", "basic bank failure"));
+    fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
+    await waitFor(() => assert.equal(screen.queryByText(t("en", "errorLoadQuestionBank", "basic bank failure")) === null, true));
+    assert.ok(screen.getByText("Loading question bank"));
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1 of/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, false);
+  });
+
+  it("ignores an old course bank failure after switching courses", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    let rejectBasic!: (error: Error) => void;
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const basicBank = new Promise<readonly Question[]>((_resolve, reject) => { rejectBasic = reject; });
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : basicBank);
+    window.location.hash = "#/practice";
+    render(<App store={createStore("cancelled-bank-failure")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
+    await act(async () => { rejectBasic(new Error("stale bank failure")); });
+    assert.equal(screen.queryByText(t("en", "errorLoadQuestionBank", "stale bank failure")) === null, true);
+    assert.ok(screen.getByText("Loading question bank"));
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1 of/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
+  });
+
   it("keeps helped state across the lesson link in review-later mode", async () => {
     const questionId = "B-005-004-002";
     const store = createStore("hint-lesson-link-review-later");
@@ -1759,6 +2026,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
       fireEvent.click(within(hintPanel).getByRole("button", { name: "Show Hint 1" }));
       fireEvent.click(within(hintPanel).getByRole("button", { name: "Show Hint 2" }));
       await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+      assert.match(screen.getByTestId("hint-live-status").textContent ?? "", /This answer will be recorded with help/u);
     } finally {
       vi.useRealTimers();
     }
@@ -1767,8 +2035,13 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
 
     fireEvent.click(screen.getByRole("button", { name: "Practice" }));
     await screen.findByText(new RegExp(questionId));
+    assert.ok(screen.getByText(/Scope: Due review/));
+    assert.ok(screen.getByText("Question 1 of 1"));
     fireEvent.click(correctAnswerChoiceForCurrentQuestion());
-    fireEvent.click(screen.getByRole("button", { name: "Submit practice set" }));
+    const submit = screen.getByRole("button", { name: "Submit practice set" }) as HTMLButtonElement;
+    assert.equal(submit.disabled, false);
+    fireEvent.click(submit);
+    await waitFor(async () => assert.equal((await store.getQuestionProgress()).find((record) => record.questionId === questionId)?.attempts, 2));
     await waitFor(async () => assert.equal((await store.getQuestionProgress()).find((record) => record.questionId === questionId)?.lastAnsweredWithHelp, true));
   });
 
@@ -2180,7 +2453,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.equal(screen.queryByText(referenceSheetNote), null);
 
     await user.click(screen.getByRole("button", { name: "Mock exam" }));
-    assert.match(screen.getByText(/Generate 50 Advanced questions/).textContent ?? "", /Generate 50 Advanced questions/);
+    assert.match(screen.getByText(/Each Advanced mock exam has 50 questions/).textContent ?? "", /Each Advanced mock exam has 50 questions/);
     assert.match(screen.getByText(/No ISED reference sheet/).textContent ?? "", /No ISED reference sheet/);
     await user.click(await screen.findByRole("button", { name: "Start mock exam" }));
     await screen.findByText(/Question 1 of 50/);
@@ -2230,7 +2503,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     fireEvent.click(screen.getByRole("radio", { name: "Advanced" }));
     fireEvent.click(within(await screen.findByRole("alertdialog", { name: "Switch course?" })).getByRole("button", { name: "Switch course" }));
     await screen.findByRole("heading", { name: "Mock exam" });
-    assert.match(screen.getByText(/Generate 50 Advanced questions/).textContent ?? "", /Generate 50 Advanced questions/);
+    assert.match(screen.getByText(/Each Advanced mock exam has 50 questions/).textContent ?? "", /Each Advanced mock exam has 50 questions/);
     assert.equal((await store.getPreferences()).activeBankId, ADVANCED_BANK_ID);
     await waitFor(() => assert.ok(document.activeElement === screen.getByRole("group", { name: "Course selection" }), "course switcher focused after Confirm"));
     await new Promise((resolve) => setTimeout(resolve, 20));
@@ -2473,16 +2746,16 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     const { container } = render(<App store={store} now={() => fixedNow} seedFactory={() => "results-seed"} />);
 
     await screen.findByRole("heading", { name: "Mock exam results" });
-    assert.match(screen.getByText(/Basic with Honours ready/).textContent ?? "", /Basic with Honours/);
+    assert.match(screen.getByText(/meets the 80% Basic with Honours threshold/).textContent ?? "", /Basic with Honours/);
     await expectNoAxeViolations(container);
   });
 
   it("shows Results boundary messages at 69, 70, 79, and 80 percent", async () => {
     const cases = [
-      { correct: 69, message: /Below pass threshold/ },
-      { correct: 70, message: /Pass achieved/ },
-      { correct: 79, message: /Pass achieved/ },
-      { correct: 80, message: /Basic with Honours ready/ },
+      { correct: 69, message: /below the pass threshold/ },
+      { correct: 70, message: /meets the pass threshold/ },
+      { correct: 79, message: /meets the pass threshold/ },
+      { correct: 80, message: /meets the 80% Basic with Honours threshold/ },
     ];
 
     for (const [index, testCase] of cases.entries()) {
@@ -2529,7 +2802,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.equal(questionBankSource.closest("a"), null);
     const rbr4Source = screen.getByText((text) => text.includes("RBR-4") && text.includes("ised-isde.canada.ca"));
     assert.equal(rbr4Source.closest("a"), null);
-    assert.ok(screen.getByText(/ISDE fournit la feuille de référence de l’examen de compétence de base/));
+    assert.ok(screen.getByText(/Selon la section 7\.2 de RIC-1, la feuille de référence approuvée par ISDE pour la compétence de base/));
     assert.ok(screen.getByText(/aucun compte, aucune analytique, aucune télémétrie, aucune publicité/));
     const attributionHeading = screen.getByRole("heading", { name: "Attribution" });
     assert.equal(attributionHeading.getAttribute("lang"), null);
@@ -3288,7 +3561,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     }
 
     render(<AppErrorBoundary store={store} now={() => fixedNow}><BrokenContent /></AppErrorBoundary>);
-    await screen.findByText(/The app could not render saved progress/);
+    await screen.findByText(/The app could not display your saved progress/);
     const skipLink = screen.getByRole("link", { name: "Skip to main content" });
     await user.click(skipLink);
 
@@ -3308,7 +3581,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     }
 
     render(<AppErrorBoundary store={store} now={() => fixedNow}><BrokenContent /></AppErrorBoundary>);
-    await screen.findByText(/The app could not render saved progress/);
+    await screen.findByText(/The app could not display your saved progress/);
     await user.click(screen.getByLabelText("Dark"));
     await screen.findByText(/Theme preference saved: Dark/);
 
@@ -3405,7 +3678,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     const fileInput = screen.getByLabelText("Import progress JSON");
     await user.upload(fileInput, new File(["{not json"], "bad.json", { type: "application/json" }));
     await screen.findByRole("alert");
-    assert.match(screen.getByRole("alert").textContent ?? "", /not valid JSON/);
+    assert.match(screen.getByRole("alert").textContent ?? "", /could not be read as valid JSON/);
 
     await user.upload(fileInput, new File([JSON.stringify(progressExport())], "progress.json", { type: "application/json" }));
     await screen.findByText(/Import file is valid/);
@@ -3425,6 +3698,74 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await screen.findByText(/All local progress was reset/);
     assert.equal((await store.getExamAttempts()).length, 0);
   });
+
+  for (const language of ["en", "fr"] as const) {
+    it(`summarizes invalid progress imports in ${language} and keeps validator details marked as English`, async () => {
+      window.location.hash = "#/settings";
+      const store = createStore(`settings-invalid-import-${language}`);
+      await store.putPreferences({ ...defaultPreferences, language });
+      window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+      const user = userEvent.setup();
+      render(<App store={store} now={() => fixedNow} seedFactory={() => "settings-invalid-import-seed"} />);
+
+      await screen.findByRole("heading", { name: t(language, "settingsTitle") });
+      await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["[]"], "array.json", { type: "application/json" }));
+      const alert = await screen.findByRole("alert");
+      const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
+      assert.equal(items[0]?.textContent, t(language, "importInvalid"));
+      assert.equal(items[0]?.getAttribute("lang"), null);
+      assert.equal(items[1]?.textContent, "Import file must be a JSON object.");
+      assert.equal(items[1]?.querySelector("span")?.getAttribute("lang"), language === "fr" ? "en" : null);
+      assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
+    });
+
+    it(`summarizes malformed JSON imports in ${language} without guessing the browser diagnostic language or changing data`, async () => {
+      window.location.hash = "#/settings";
+      const store = createStore(`settings-malformed-json-${language}`);
+      await store.putPreferences({ ...defaultPreferences, language });
+      await store.putExamAttempt(allCorrectAttempt("kept-attempt", "2026-01-03T01:00:00.000Z"));
+      window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+      const user = userEvent.setup();
+      render(<App store={store} now={() => fixedNow} seedFactory={() => "settings-malformed-json-seed"} />);
+
+      await screen.findByRole("heading", { name: t(language, "settingsTitle") });
+      await user.upload(screen.getByLabelText(t(language, "importProgress")), new File(["{not json"], "bad.json", { type: "application/json" }));
+      const alert = await screen.findByRole("alert");
+      const items = within(alert).getAllByRole("listitem");
+      assert.equal(items.length, 2);
+      assert.equal(items[0]?.textContent, t(language, "importUnreadable"));
+      assert.equal(items[0]?.getAttribute("lang"), null);
+      const detail = items[1]?.querySelector("span");
+      assert.ok(items[1]?.textContent?.startsWith(`${t(language, "importBrowserDetail")} `));
+      assert.ok((detail?.textContent ?? "").length > 0);
+      assert.equal(detail?.getAttribute("lang"), "");
+      assert.equal(screen.queryByRole("button", { name: t(language, "confirmImport") }), null);
+      assert.deepEqual((await store.getExamAttempts()).map((attempt) => attempt.seed), ["kept-attempt"]);
+    });
+  }
+
+  for (const language of ["en", "fr"] as const) {
+    for (const course of ["basic", "advanced"] as const) {
+      it(`explains the not-enough-data readiness state for the ${course} course in ${language}`, async () => {
+        const store = createStore(`home-not-enough-${course}-${language}`);
+        await store.putPreferences({ ...defaultPreferences, language, ...(course === "advanced" ? { activeBankId: ADVANCED_BANK_ID } : {}) });
+        window.localStorage.setItem(INTERFACE_LANGUAGE_STORAGE_KEY, language);
+        render(<App store={store} now={() => fixedNow} seedFactory={() => "home-not-enough-seed"} />);
+
+        await screen.findByText(t(language, "readinessNotEnoughData"));
+        const expected = t(language, course === "advanced" ? "advancedReadinessNotEnoughCopy" : "readinessNotEnoughCopy");
+        const panel = document.querySelector(".readiness-panel");
+        assert.ok(panel);
+        assert.ok(within(panel as HTMLElement).getByText(expected));
+        if (course === "advanced") {
+          assert.doesNotMatch(panel.textContent ?? "", language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        } else {
+          assert.match(expected, language === "fr" ? /ou à la distinction/ : /or earn Honours/);
+        }
+      });
+    }
+  }
 
   it("announces timer start, pause, and resume without making the visible timer live", async () => {
     window.location.hash = "#/mock";
@@ -3465,11 +3806,11 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await user.click(await screen.findByRole("button", { name: "Start mock exam" }));
     await user.click(screen.getAllByTestId("answer-choice")[0]!);
     await user.click(screen.getByRole("button", { name: "Submit exam" }));
-    assert.match(screen.getByText(/unanswered questions will be scored incorrect/).textContent ?? "", /99/);
+    assert.match(screen.getByText(/unanswered questions will be marked incorrect/).textContent ?? "", /99/);
     await user.click(screen.getByRole("button", { name: "Confirm submit" }));
 
     await screen.findByRole("heading", { name: "Mock exam results" }, { timeout: 5000 });
-    assert.match(screen.getByText(/Pass threshold is 70%; honours threshold is 80%/).textContent ?? "", /70%/);
+    assert.match(screen.getByText(/The pass threshold is 70%; the Honours threshold is 80%/).textContent ?? "", /70%/);
     assert.equal((await store.getExamAttempts()).length, 1);
     assert.equal(document.activeElement?.tagName, "MAIN");
 
@@ -3761,7 +4102,9 @@ describe("M1 lesson quiz rounds", { timeout: appFlowTestTimeoutMs }, () => {
         }
         const checkpoint = within(section).getByRole("heading", { name: t(language, "lessonQuizRoundCheckpoint", 1, quiz.rounds!.length + 1) });
         assert.equal(document.activeElement, checkpoint);
-        assert.ok(within(section).getByText(t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0)));
+        const expectedScore = t(language, "lessonQuizRoundScore", 0, round.officialQuestionIds.length, 0);
+        // Match exact textContent so French no-break spaces are checked rather than normalized away.
+        assert.ok(within(section).getByText((_, element) => element?.tagName === "P" && element.textContent === expectedScore));
         assert.equal(within(section).queryByTestId("answer-choice"), null);
         await expectNoAxeViolations(container);
         fireEvent.click(within(section).getByRole("button", { name: t(language, "previous") }));
