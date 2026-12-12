@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T04:29:52Z'
-updated_date: '2026-12-12T04:30:19Z'
+updated_date: '2026-12-12T04:30:48Z'
 labels:
   - ci
   - apple
@@ -24,8 +24,8 @@ Apple app-only changes currently skip Swift package tests even though main requi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 An apps/apple change, including a nested file deletion or rename, enables the existing Swift package test job; existing triggers keep working.
-- [ ] #2 Web-only and Backlog-only classification stays unchanged; all existing Swift commands, job and branch rules remain in force.
+- [x] #1 An apps/apple change, including a nested file deletion or rename, enables the existing Swift package test job; existing triggers keep working.
+- [x] #2 Web-only and Backlog-only classification stays unchanged; all existing Swift commands, job and branch rules remain in force.
 - [ ] #3 Actionlint and tests of the actual classifier pass, and the prerequisite PR runs all four Swift test steps successfully on its exact head.
 <!-- AC:END -->
 
@@ -36,3 +36,12 @@ Apple app-only changes currently skip Swift package tests even though main requi
 2. Run actionlint, exercise the YAML classifier against isolated synthetic Git commits, and check the diff.
 3. Record the local evidence and leave AC3 open for all four Swift test steps on the exact PR head.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+- Added only apps/apple/* to the existing Swift package path case in .github/workflows/ci.yml. The four Linux Swift test steps, job condition, workflow events, and existing path patterns are unchanged; no branch protection changes.
+- actionlint 1.7.12 on .github/workflows/ci.yml and git diff --check both exited 0 with no diagnostics.
+- Executed the YAML classify step in Bash against isolated synthetic Git commits: 16/16 cases passed, checking all three outputs. Nested Apple add, delete, rename out (Git R100), and Apple + Backlog enabled Swift; the four Swift package paths, fixtures, content, parity script, and CI workflow still enabled it. Web-only and Backlog-only kept Swift disabled; empty PR and push still ran full checks. Scratch was removed.
+- AC3 remains open: the prerequisite PR must run and pass all four Swift test steps on its exact head. No local Swift or Apple suites were run for this workflow-only edit.
+<!-- SECTION:NOTES:END -->
