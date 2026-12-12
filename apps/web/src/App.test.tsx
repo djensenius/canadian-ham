@@ -1821,7 +1821,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await waitFor(async () => assert.equal((await store.getQuestionProgress())[0]?.lastAnsweredWithHelp, true));
   });
 
-  it("reproduces a premature due-review start while the bank loads", async () => {
+  it("prevents a premature due-review start while the bank loads", async () => {
     const questionId = "B-005-004-002";
     const store = createStore("late-bank-due-review");
     await store.putPreferences({ ...defaultPreferences, practiceMode: "review-later" });
@@ -1829,23 +1829,34 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     let releaseBank!: (questions: readonly Question[]) => void;
     vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((resolve) => { releaseBank = resolve; }));
     window.location.hash = "#/practice";
-    render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
+    const { container } = render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
 
     await screen.findByRole("heading", { name: "Practice" });
+    const scope = screen.getByLabelText("Practice scope") as HTMLSelectElement;
+    const start = screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement;
+    assert.equal(scope.disabled, true);
+    assert.equal(start.disabled, true);
+    assert.equal(screen.getByRole("radio", { name: "Immediate feedback" }).matches(":disabled"), true);
+    assert.equal(screen.getByRole("radio", { name: "Review later" }).matches(":disabled"), true);
+    assert.ok(screen.getByRole("status").textContent?.includes("Loading question bank"));
+    await expectNoAxeViolations(container);
     const user = userEvent.setup();
-    await user.selectOptions(screen.getByLabelText("Practice scope"), "due");
-    await user.click(screen.getByRole("button", { name: "Start set" }));
-    assert.ok(screen.getByText(/No questions are available for this scope yet/));
+    await user.click(start);
+    assert.equal((await store.getPreferences()).practiceMode, "review-later");
+    await setAppHash("#/home");
+    await setAppHash("#/practice");
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement).disabled, true);
     await act(async () => { releaseBank(testQuestions); });
-    await screen.findByText(/Question 1 of 10/);
-    assert.equal(currentPracticeQuestionId(), questionId);
-    assert.ok(screen.getByText(/Scope: All questions/));
+    await startDueReviewForQuestion(questionId);
+    assert.ok(screen.getByText("Question 1 of 1"));
+    assert.equal(screen.getByRole("radio", { name: "Review later" }).matches(":disabled"), false);
     fireEvent.click(correctAnswerChoiceForCurrentQuestion());
     const submit = screen.getByRole("button", { name: "Submit practice set" }) as HTMLButtonElement;
-    assert.equal(submit.disabled, true);
+    assert.equal(submit.disabled, false);
     fireEvent.click(submit);
+    await waitFor(async () => assert.equal((await store.getQuestionProgress())[0]?.attempts, 2));
     const progress = (await store.getQuestionProgress())[0]!;
-    assert.equal(progress.attempts, 1);
     assert.equal(progress.lastAnsweredWithHelp, false);
   });
 
@@ -1866,6 +1877,44 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await startReview;
     assert.equal(setupCallsBeforeLoad, 0);
     assert.ok(screen.getByText("Question 1 of 1"));
+  });
+
+  it("keeps practice controls unavailable until the stored course bank loads", async () => {
+    const advancedQuestions = await loadQuestions(ADVANCED_BANK_ID);
+    const store = createStore("late-stored-course-bank");
+    await store.putPreferences({ ...defaultPreferences, activeBankId: ADVANCED_BANK_ID, language: "fr" });
+    let releaseBasic!: (questions: readonly Question[]) => void;
+    let releaseAdvanced!: (questions: readonly Question[]) => void;
+    const basicBank = new Promise<readonly Question[]>((resolve) => { releaseBasic = resolve; });
+    const advancedBank = new Promise<readonly Question[]>((resolve) => { releaseAdvanced = resolve; });
+    const loadBank = vi.spyOn(bankData, "loadQuestions").mockImplementation((id) => id === ADVANCED_BANK_ID ? advancedBank : basicBank);
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} seedFactory={() => "late-stored-course-bank"} />);
+
+    await screen.findByRole("heading", { name: t("fr", "practiceTitle") });
+    await waitFor(() => assert.ok(loadBank.mock.calls.some(([id]) => id === ADVANCED_BANK_ID)));
+    await act(async () => { releaseBasic(testQuestions); });
+    assert.ok(screen.getByRole("status").textContent?.includes(t("fr", "loadingQuestionBank")));
+    assert.equal((screen.getByLabelText(t("fr", "practiceScope")) as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: t("fr", "practiceStartSet") }) as HTMLButtonElement).disabled, true);
+    await act(async () => { releaseAdvanced(advancedQuestions); });
+    await screen.findByText(/Question 1/);
+    assert.match(document.querySelector(".question-meta")?.textContent ?? "", /A-\d{3}-\d{3}-\d{3}/u);
+    assert.equal((screen.getByLabelText(t("fr", "practiceScope")) as HTMLSelectElement).disabled, false);
+  });
+
+  it("keeps the loading error visible and practice controls disabled when the bank fails", async () => {
+    let rejectBank!: (error: Error) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((_resolve, reject) => { rejectBank = reject; }));
+    window.location.hash = "#/practice";
+    render(<App store={createStore("failed-practice-bank")} now={() => fixedNow} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    await act(async () => { rejectBank(new Error("simulated bank failure")); });
+    assert.match((await screen.findByRole("alert")).textContent ?? "", /simulated bank failure/u);
+    assert.ok(screen.getByRole("status").textContent?.includes("Loading question bank"));
+    assert.equal((screen.getByLabelText("Practice scope") as HTMLSelectElement).disabled, true);
+    assert.equal((screen.getByRole("button", { name: "Start set" }) as HTMLButtonElement).disabled, true);
   });
 
   it("keeps helped state across the lesson link in review-later mode", async () => {

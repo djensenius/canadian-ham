@@ -1534,6 +1534,7 @@ function Practice({
   const isAnswered = selectedSourceIndex !== undefined;
   const hintCanAffectCurrentAnswer = session !== null && !session.submitted && !(session.mode === "immediate" && isAnswered);
   const allAnswered = session !== null && session.items.every((item) => session.selectedByQuestionId.has(item.question.id));
+  const controlsDisabled = !bankReady || session === null;
 
   useEffect(() => {
     if (session === null && bankReady) {
@@ -1661,7 +1662,7 @@ function Practice({
       <div className="practice-topline">
         <label>
           {t(interfaceLanguage, "practiceScope")}
-          <select value={scopeKind} onChange={(event) => setScopeKind(event.currentTarget.value)}>
+          <select disabled={controlsDisabled} value={scopeKind} onChange={(event) => setScopeKind(event.currentTarget.value)}>
             <option value="all">{t(interfaceLanguage, "practiceScopeAll")}</option>
             <option value="category">{t(interfaceLanguage, "practiceScopeCategory")}</option>
             <option value="subsection">{t(interfaceLanguage, "practiceScopeSubsection")}</option>
@@ -1672,7 +1673,7 @@ function Practice({
         {scopeKind === "category" ? (
           <label>
             {t(interfaceLanguage, "category")}
-            <select value={categoryId} onChange={(event) => setCategoryId(event.currentTarget.value)}>
+            <select disabled={controlsDisabled} value={categoryId} onChange={(event) => setCategoryId(event.currentTarget.value)}>
               {activeBank.categories.map((category) => {
                 const name = localizedCategoryNameWithLanguage(category, interfaceLanguage);
                 return <option key={category.id} lang={languageTag(name.language)} value={category.id}>{name.text}</option>;
@@ -1683,20 +1684,24 @@ function Practice({
         {scopeKind === "subsection" ? (
           <label>
             {t(interfaceLanguage, "subsection")}
-            <select value={subsectionId} onChange={(event) => setSubsectionId(event.currentTarget.value)}>
+            <select disabled={controlsDisabled} value={subsectionId} onChange={(event) => setSubsectionId(event.currentTarget.value)}>
               {activeBank.subsections.map((subsection) => <option key={subsection.id} lang={englishTextLang(interfaceLanguage)} value={subsection.id}>{subsection.id}{colonSeparator(interfaceLanguage)}{subsectionTitle(subsection.id, activeBank)}</option>)}
             </select>
           </label>
         ) : null}
-        <fieldset className="segmented-control">
+        <fieldset className="segmented-control" disabled={controlsDisabled}>
           <legend>{t(interfaceLanguage, "feedbackMode")}</legend>
           <label><input type="radio" name="practice-mode" checked={preferences.practiceMode === "immediate"} onChange={() => restartWithControls("immediate")} /> {t(interfaceLanguage, "feedbackImmediate")}</label>
           <label><input type="radio" name="practice-mode" checked={preferences.practiceMode === "review-later"} onChange={() => restartWithControls("review-later")} /> {t(interfaceLanguage, "feedbackReviewLater")}</label>
         </fieldset>
-        <button type="button" className="primary-button" onClick={() => restartWithControls()}>{t(interfaceLanguage, "practiceStartSet")}</button>
+        <button type="button" className="primary-button" disabled={controlsDisabled} onClick={() => restartWithControls()}>{t(interfaceLanguage, "practiceStartSet")}</button>
       </div>
 
-      {session === null || currentItem === undefined ? (
+      {!bankReady ? (
+        <div className="empty-state" role="status">
+          <p>{t(interfaceLanguage, "loadingQuestionBank")}</p>
+        </div>
+      ) : session === null || currentItem === undefined ? (
         <div className="empty-state" role="status">
           <p>{t(interfaceLanguage, "practiceEmpty")}</p>
         </div>
