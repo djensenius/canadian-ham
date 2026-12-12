@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T13:36:15Z'
-updated_date: '2026-12-12T13:47:37Z'
+updated_date: '2026-12-12T14:01:18Z'
 labels:
   - web
   - ci
@@ -41,4 +41,6 @@ After the npm development update, exact-head PR CI and canonical local tests pas
 
 <!-- SECTION:NOTES:BEGIN -->
 The failed main-push job is retained as linked evidence. Later jsdom 31 PR and main runs passed, which does not establish the failure cause. Investigation continues against current main; preserve both the failure and passing evidence.
+
+Original jsdom 30 main CI failure: screenshot in log shows Scope: All questions, Question 1 of 10 and disabled Submit while the test expected a one-question Due review. A controlled delayed-bank scenario on current jsdom 31 reproduces that observable state, not the exact historical scheduling. A premature start previously failed before bank readiness and the later auto-start created an all-questions set; test helper now waits for the bank and verifies due scope and submission. Practice controls are unavailable while the active bank/session loads and a localized status is shown. Bank failures persist independently of storage errors, stop loading indicators and clear on course change; tests cover early failure, localization, storage errors, stale-bank cancellation and navigation. The full App suite initially failed the existing hint-availability test at Scope: Due review after controls were correctly disabled; its early-start setup was fixed to use the ready helper. On final source head 87836031eafb448387889320579e949ee2fe3abb App.test.tsx 145/145, full pnpm test, pnpm typecheck, pnpm build:web, and web URL/CSP audit passed. The two early focused error-regression trials were stopped at 120 s and 30 s; the latter reached ~25 GiB RSS while formatting a failed DOM assertion; the assertion was corrected. Intentional pre-fix regressions failed as expected. Test guard self-test and diff passed. Initial workspace typecheck lacked tsc in other packages; frozen install restored missing worktree dependencies, then the checks passed. No Apple suites: web-only change.
 <!-- SECTION:NOTES:END -->
