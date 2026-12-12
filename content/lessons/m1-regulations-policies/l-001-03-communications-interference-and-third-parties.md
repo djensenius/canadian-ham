@@ -46,7 +46,7 @@ No amateur owns a frequency. A secondary service may use a shared band only whil
 
 | Sharing situation | Rule | Why |
 |---|---|---|
-| Harmful interference | A transmission disturbs communication, seriously degrades a service, obstructs it or repeatedly interrupts it. | Harm is more than a preference for a clear channel. |
+| Harmful interference | Means a signal that disturbs communication, seriously degrades a service, obstructs it or repeatedly interrupts it. | Harm is more than a preference for a clear channel. |
 | Deliberate interference | Do not deliberately disrupt another amateur's communication. | Shared access requires restraint. |
 | Two amateurs seeking the same frequency | Neither has a greater right to that frequency. | Listen and cooperate rather than claim ownership. |
 | Amateur service is secondary | Protect the primary service from interference. | Permission to share comes with this condition. |
@@ -57,14 +57,14 @@ No amateur owns a frequency. A secondary service may use a shared band only whil
 
 ## Reference facts: Life safety has narrow exceptions
 
-Recall the distress procedures from L-002-03. An operator in distress, an operator answering distress, and an organized relief net have different permissions. A disaster does not turn every relief transmission into personal distress.
+Recall the distress procedures from L-002-03. Three situations have different permissions: your own station is in distress, you answer someone else's distress, or you take part in an organized relief net. A disaster does not turn every relief transmission into personal distress.
 
 | Situation | Rule | Why |
 |---|---|---|
 | Ordinary amateur communication | Communicate with other amateur stations. | This is the normal service boundary. |
 | Your own station is in distress | You may use any radiocommunication means, with no power limitation. | Immediate distress calls for the widest means of seeking help. |
+| Interfering with another station | Permitted only when your own station is directly involved in a distress situation. | The exception is tied to your own station's involvement. |
 | Unanswered distress on an amateur band beyond your privileges | You may answer and offer help. | This is a distress response, not general band access. |
-| Direct involvement of your own station in distress | This is the narrow exception permitting interference with another station's transmission. | Tie the exception to your station's distress involvement. |
 | Safety of life and property | Necessary safety communications may be broadcast. | This differs from routine broadcasts to the public. |
 | Organized disaster relief | Meet essential needs when normal systems are overloaded, damaged or disrupted; stay on amateur bands. | Relief work does not open other services' frequencies. |
 | Not part of an active relief net | Avoid needless transmissions on its frequency and nearby. | Leave room for relief traffic. |
@@ -72,7 +72,7 @@ Recall the distress procedures from L-002-03. An operator in distress, an operat
 
 ## Reference facts: Message handling stays unpaid
 
-An open amateur message is not the same as every non-broadcast message you can hear. Keep the disclosure rule separate from payment: lawful amateur traffic still must be unpaid.
+Two separate rules apply to messages. First, amateur message handling is never paid. Second, what you may repeat depends on the source: amateur traffic may be shared, but other non-broadcast traffic you happen to hear may not, except for specific lawful purposes.
 
 | Message handling | Rule | Why |
 |---|---|---|

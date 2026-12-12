@@ -26,9 +26,9 @@ status: draft
 ---
 # Authority, certificates, and exams
 
-Before you key a transmitter, you need authority to operate it. Start with three principles: named documents set the rules, qualifications define your permission, and responsibility continues after certification.
+Before you key a transmitter, you need authority to operate it. This lesson follows that authority from start to finish: the documents that create the rules, the exams that earn your qualifications, the records you keep afterwards, the conduct that keeps your certificate in good standing, and what to bring on exam day.
 
-The tables keep exact rules close to their purpose. For review, cover the Rule and Why columns, recall the rule from the left-hand label, then uncover both columns. The M1 numbers board near the end keeps similar-looking numbers attached to their different jobs.
+Each table pairs an exact rule with its purpose. For review, cover the Rule and Why columns, recall the rule from the left-hand label, then uncover both columns. The M1 numbers board near the end keeps similar-looking numbers attached to their different jobs.
 
 ## Learning objectives
 
@@ -37,24 +37,24 @@ By the end of this lesson, you can:
 - find the source of an operating rule;
 - describe the path from Basic to later qualifications;
 - keep your certificate and address records ready for inspection;
-- explain why honest signals and fair inspection procedures matter; and
+- explain why honest signals matter and how inspection and suspension rules protect the holder; and
 - prepare an exam desk with only permitted aids.
 
 ## Reference facts: Authority comes from named sources
 
-The Act grants legal powers. Regulations and technical standards serve different jobs under those powers; they are not steps in a ladder of qualifications.
+The rules come in layers, from the top down. The Radiocommunication Act sets the legal powers and penalties. The Radiocommunication Regulations, made under the Act, define the amateur service and require you to follow ISED's operating standards. RBR-4 is the standard that gives those technical operating rules. Your certificate and call sign apply this framework to you and your station. These are layers of authority, not steps in a ladder of qualifications.
 
 | Source | Rule | Why |
 |---|---|---|
 | Radiocommunication Act | Grants powers to make regulations and issue station standards; sets offences and penalties. | Start here for the legal authority. |
 | Radiocommunication Regulations | Define the amateur radio service in Canada. | A service definition sets the scope of the permission. |
 | Innovation, Science and Economic Development Canada (ISED) | Administers the Act. | The department carries out the federal radio program. |
-| RBR-4 | Gives the technical operating standards for amateur stations. | Use it for how the station may operate. |
+| RBR-4 | ISED's standard for operating amateur stations; it gives the technical operating rules. | Use it for how the station may operate. |
 | Certificate and call sign | Record the operator's qualifications and the station's identity. | Permission and identification work together. |
 
 ## Reference facts: Qualifications follow a learning path
 
-Basic comes first. Once the certificate is issued, later qualifications can follow in any order. Exam accommodations change how a candidate demonstrates knowledge, not which required parts count.
+Basic comes first. Once the certificate is issued, you can add other qualifications in any order. Each qualification belongs to the amateur service only.
 
 | Part of the path | Rule | Why |
 |---|---|---|
@@ -62,12 +62,19 @@ Basic comes first. Once the certificate is issued, later qualifications can foll
 | First certificate | Pass Basic before the amateur certificate is issued. | Basic is the foundation for later qualifications. |
 | Adding qualifications | After Basic certification, take later qualification exams in any order. | There is no fixed sequence after Basic. |
 | Morse qualification | Demonstrate sending and receiving at 5 words per minute. | Both directions are tested. |
-| Maritime certificate route | The Canadian Radiocommunication Operator General Certificate Maritime (RGMC) can lead to amateur certification. | Remember this named certificate route separately. |
+| Maritime certificate route | The Canadian Radiocommunication Operator General Certificate Maritime (RGMC) can lead to amateur certification. | Learn this certificate by its full name. |
 | Another radio service | Obtain that service's authority, even if you hold Advanced. | Amateur qualifications do not authorize other services. |
+
+### Exam fees, examiners and accommodations
+
+You can write an exam at an ISED office or with an accredited examiner, an amateur operator accredited by ISED to run exams. The venue changes the fee, not the qualification. Accommodations change how a candidate shows their knowledge, not which required parts count.
+
+| Exam arrangement | Rule | Why |
+|---|---|---|
 | ISED office exams | Qualification exams carry no charge. | Distinguish the venue from the qualification. |
 | Accredited examiner fees | The examiner may recover exam administration costs. | This is not an ISED qualification fee. |
 | Accredited examiner qualifications | The examiner holds Basic, Advanced and Morse. | The examiner needs the full qualification set. |
-| Disability accommodations | Oral or tailored delivery may be available, including exam segments. All required parts still apply. | Access can change without removing the assessment. |
+| Disability accommodations | The exam may be given orally or tailored to what the candidate can do. Every required part still applies. | Access can change without removing the assessment. |
 | Morse sending accommodation | A disabled candidate may be allowed to speak the Morse sounds of the exam text. | This changes the sending method. |
 | Medical evidence | The examiner may ask for evidence from a practising physician before adapting the test. | Arrange accommodations with the examiner. |
 | Reading or language difficulty | Oral delivery may follow a written failure caused by reading difficulty or by English or French not being the candidate's usual language. | Keep the prior-failure condition with this provision. |
@@ -75,7 +82,7 @@ Basic comes first. Once the certificate is issued, later qualifications can foll
 
 ## Reference facts: A lifetime certificate needs current records
 
-The certificate lasts, but the record must stay useful. Keep the certificate at the station and at the address held by ISED. A move changes your record duties, not your certificate's lifetime validity.
+The certificate lasts for life, but its record must stay current. A move changes your record duties, not your certificate's validity.
 
 | Record duty | Rule | Why |
 |---|---|---|
@@ -89,16 +96,23 @@ The certificate lasts, but the record must stay useful. Keep the certificate at 
 
 ## Reference facts: Trust needs honest signals and fair process
 
-A false distress call can divert help from a real emergency. Honest transmissions protect others; limits on inspection and suspension also protect the certificate holder.
+Other people act on what they hear. A false distress call, for example, can send help away from a real emergency. So the Act sets clear limits on what you may transmit and backs them with penalties.
 
-| Situation | Rule | Why |
+| What you transmit | Rule | Why |
 |---|---|---|
 | Operating outside amateur bands | Outside-band transmissions are prohibited; the control operator can face penalties. | Amateur authority has a defined scope. |
 | False information | Do not transmit false information. A distress call without an emergency is a false or fraudulent message. | Other people may act on what they hear. |
 | False distress, or unlawful interference or obstruction | Each can bring up to $5 000 in fines, up to a year in prison, or both. | These acts can disrupt communication and help. |
+
+Enforcement has limits too. Inspection and suspension follow set steps that protect the certificate holder.
+
+| Enforcement step | Rule | Why |
+|---|---|---|
 | Entry into a dwelling | The inspector needs consent or a warrant. | A home has specific entry protections. |
 | Warrant and force | A warrant may follow refused entry needed for inspection duties. Force needs warrant authorization and a peace officer. | Inspection powers have conditions. |
-| Certificate suspension | The process includes notice and a chance to make representations. | The holder has an opportunity to respond. |
+| After lawful entry | The person responsible for the dwelling must give the inspector the information requested. | Cooperation follows once entry is lawful. |
+| Grounds for suspension | The Minister responsible for the Act may suspend a certificate for breaking the Act, its regulations or the certificate's terms, for obtaining it by misrepresentation, or for unpaid fees or interest. | Suspension responds to specific conduct. |
+| Notice of suspension | Unless the holder consents, the Minister gives written notice. For a breach of the rules or misrepresentation, the holder also gets a reasonable chance to make representations, that is, to give their side, first. If the holder has not paid fees or interest after a request to pay, written notice alone is enough. | The steps depend on the reason for the suspension. |
 
 ## Reference facts: Exam aids support skills, not stored answers
 
@@ -112,9 +126,11 @@ Study with your notes, lessons and app. At the exam, put them away. The permitte
 | Virtual equipment | Prepare a computer, camera, microphone and stable internet. | The examiner must be able to supervise the exam. |
 | Virtual answer sheet | Print the blank sheet emailed by the examiner; write on it and follow submission instructions. | Prepare the paper before the session starts. |
 
-ISED provides the exam sheet. For practice, download the reference-material ZIP from https://ised-isde.canada.ca/site/amateur-radio-operator-certificate-services/en/downloads and choose the English unlabelled exam version, not the labelled training version.
+ISED publishes the sheet. For practice, download the reference-material ZIP from https://ised-isde.canada.ca/site/amateur-radio-operator-certificate-services/en/downloads and choose the English unlabelled exam version, not the labelled training version.
 
 Follow the examiner's identification instructions and ask about scrap paper in advance. For a virtual exam, be ready to show the room and workspace. Keep only allowed materials within reach and keep the camera and microphone on as instructed.
+
+Rehearse these conditions with the app's mock exams: one official item per subsection and no lesson notes. The optional timer starts off; turn it on only if you want it. It is a practice choice, not an ISED time limit.
 
 ::figure authority-records-exams
 Alt text: A stacked diagram of Canadian amateur radio authority, records, and exam pathways.
@@ -156,8 +172,6 @@ Attach each number to a job and a unit. Similar numbers do not create a shared r
 ## Radio connection
 
 Before emergency-support practice, check who is qualified and whether the station's records are current. Keep real distress separate from drills. Trustworthy messages and ready records make a station easier to rely on.
-
-Use mock exams to rehearse exam conditions: one official item per subsection, no lesson notes, and the optional timer off unless you choose it. A timer is a practice choice, not an ISED time limit.
 
 ## Illustration brief
 

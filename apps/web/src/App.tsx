@@ -35,7 +35,7 @@ import {
 } from "./data/bank";
 import { explanationForQuestion, mainExplanationText, parseChoiceNotes, type Explanation } from "./data/explanations";
 import { hintForQuestion, type QuestionHint } from "./data/hints";
-import { lessonNeighbors, lessonsById, lessonsByModuleId, modules, modulesById, type LessonMeta } from "./data/lessons";
+import { lessonNeighbors, lessonsById, lessonsByModuleId, modules, modulesById, resolveLessonSectionAnchor, type LessonMeta } from "./data/lessons";
 import { buildLessonQuizItems, lessonQuizRoundProgress, lessonQuizzesById, type ConceptCheck, type LessonQuiz, type LessonQuizItem } from "./data/quizzes";
 import { ReferenceSheetTool } from "./components/ReferenceSheetTool";
 import {
@@ -447,7 +447,7 @@ function AppContent({
   const routeSegments = hashSegments(locationHash);
   const currentModuleId = route === "module" || route === "lesson" ? routeSegments[1] : undefined;
   const currentLessonId = route === "lesson" ? routeSegments[2] : undefined;
-  const currentLessonAnchor = route === "lesson" ? routeSegments[3] : undefined;
+  const currentLessonAnchor = route === "lesson" ? resolveLessonSectionAnchor(currentLessonId, routeSegments[3]) : undefined;
 
   function updateRouteForHash(nextHash: string): void {
     setLocationHash(nextHash);
@@ -769,6 +769,7 @@ function AppContent({
             moduleId={currentModuleId ?? ""}
             now={now}
             targetAnchor={currentLessonAnchor}
+            targetFocusKey={locationHash}
             onLessonRead={(lesson) => void markLessonRead(lesson)}
             onOpenLesson={navigateToLesson}
             onOpenModule={navigateToModule}
@@ -1093,6 +1094,9 @@ interface LessonPageProps {
   readonly attempts: readonly LessonQuizAttempt[];
   readonly now: () => string;
   readonly targetAnchor?: string;
+  // The raw route hash. A legacy alias and its current anchor resolve to the same targetAnchor,
+  // so history moves between them must still refocus the section after route focus moves to <main>.
+  readonly targetFocusKey?: string;
   readonly quizSessions: ReadonlyMap<string, LessonQuizSession>;
   readonly onQuizSessionChange: (quizId: string, update: (current: LessonQuizSession | undefined) => LessonQuizSession) => void;
   readonly onOpenHintLesson: (lessonId: string, anchor?: string) => void;
@@ -1131,7 +1135,7 @@ function LessonPrerequisites({ interfaceLanguage, lesson, onOpenLesson }: { read
   );
 }
 
-function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankQuestionsById, progress, lessonProgress, attempts, now, targetAnchor, onLessonRead, onOpenModule, onOpenLesson, onQuizAttempt, quizSessions, onQuizSessionChange, onOpenHintLesson }: LessonPageProps) {
+function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankQuestionsById, progress, lessonProgress, attempts, now, targetAnchor, targetFocusKey, onLessonRead, onOpenModule, onOpenLesson, onQuizAttempt, quizSessions, onQuizSessionChange, onOpenHintLesson }: LessonPageProps) {
   const lesson = lessonsById.get(lessonId);
   const module = modulesById.get(moduleId) ?? (lesson !== undefined ? modulesById.get(lesson.moduleId) : undefined);
   useEffect(() => {
@@ -1142,7 +1146,7 @@ function LessonPage({ interfaceLanguage, moduleId, lessonId, language, bankQuest
       document.getElementById(targetAnchor)?.focus();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [lessonId, targetAnchor]);
+  }, [lessonId, targetAnchor, targetFocusKey]);
   if (lesson === undefined || module === undefined) {
     return (
       <section className="card lesson-page" aria-labelledby="lesson-title">
