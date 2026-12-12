@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-12T07:58:18Z'
+updated_date: '2026-12-12T08:07:37Z'
 labels:
   - apple
   - content
@@ -830,4 +830,6 @@ iOS contrast diagnosis, 2026-12-12: the isolated unchanged-main baseline (c93521
 Order control: unchanged train d726ea58524a261c21d985c1114eec31e8733697 passed the immediate-predecessor and dark-result-audit pair on a fresh iPhone 17 Pro/iOS 27.2 simulator, in full-run order (largest Dynamic Type 150.835 s, dark audit 76.475 s, 2 passed, 0 skipped/failed). Result iOS-contrast-predecessor.xcresult; owned device removed. This does not reproduce the full-run failure or implicate the preceding test. The failed app screenshot shows the quiz header at the top and only the top edge of the answer C chip visible; the passing result did not retain a comparable app screenshot. The final result audit remains unfiltered and the full-train failure remains open.
 
 Matched saved-result viewport probe on unchanged main c93521e2 and the exact train d726ea58: both dark audits passed (94.596 s and 92.572 s); two owned iPhones were removed. Controlled screenshots, captures.tsv, xbuild logs and xcresults are retained in iOS-{main,train}-viewport-probe. Both builds wrapped the introduction to four lines and landed the answer C row at the same pixel Y. In the failed full-train capture, the same quiz was 12 px (4 pt) farther up the viewport than the passing train; aligning the quiz pixels differs at most 1 RGB level (y 384–2599). The failed chip image has just 5 rendered rows of 126 and 96% black padding. The passing settled viewport shows no pixels of the chip; the chip’s unchanged sRGB tokens calculate to 11.41:1, not a measurement of the clipped glyph. The evidenced failure mechanism is near-edge positioning at a valid title/summary offset; the precise cause of the scroll offset variance is unknown.
+
+Result-scroll fix f13d48dbf6e8db7e1a08def2212bb54c2b926e47: the existing local test-only submit helper chooses the owning quiz scroll view and verifies two down gestures leave its visible title frame at the same settled natural edge (0.25 pt tolerance). Existing title/help visibility assertions and all three original audit invocations/handlers are unchanged. No filters, skips, app changes, or test-guard approval. Base Test guard self-test and full branch comparison passed; git diff --check passed. Retained focused iPhone 17 Pro/iOS 27.2 xbuild bundle `iOS-top-anchor-targeted/Targeted.xcresult`: 5 passed, 0 failed/skipped. Dark audit 89.405 s; French round-trip 76.940 s; light audit 74.495 s; one-level hint persisted after relaunch 56.256 s; post-choice hint does not change saved help 61.390 s. The owned simulator was removed. The failed pre-fix full iOS suite remains on record; corrected full iOS validation and exact-head reviews/checks are pending.
 <!-- SECTION:NOTES:END -->
