@@ -147,10 +147,14 @@ function correctAnswerChoiceForCurrentQuestion(): HTMLElement {
 }
 
 async function startDueReviewForQuestion(questionId: string): Promise<void> {
+  await screen.findByText(/Question 1 of/);
   const user = userEvent.setup();
   await user.selectOptions(screen.getByLabelText("Practice scope"), "due");
   await user.click(screen.getByRole("button", { name: "Start set" }));
-  await waitFor(() => assert.equal(currentPracticeQuestionId(), questionId));
+  await waitFor(() => {
+    assert.ok(screen.getByText(/Scope: Due review/));
+    assert.equal(currentPracticeQuestionId(), questionId);
+  });
 }
 
 function weakDueProgressRecord(questionId: string): QuestionProgressRecord {
@@ -1817,6 +1821,53 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     await waitFor(async () => assert.equal((await store.getQuestionProgress())[0]?.lastAnsweredWithHelp, true));
   });
 
+  it("reproduces a premature due-review start while the bank loads", async () => {
+    const questionId = "B-005-004-002";
+    const store = createStore("late-bank-due-review");
+    await store.putPreferences({ ...defaultPreferences, practiceMode: "review-later" });
+    await store.putQuestionProgressMany(applyPracticeAnswer([], questionId, 1, fixedNow));
+    let releaseBank!: (questions: readonly Question[]) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((resolve) => { releaseBank = resolve; }));
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    const user = userEvent.setup();
+    await user.selectOptions(screen.getByLabelText("Practice scope"), "due");
+    await user.click(screen.getByRole("button", { name: "Start set" }));
+    assert.ok(screen.getByText(/No questions are available for this scope yet/));
+    await act(async () => { releaseBank(testQuestions); });
+    await screen.findByText(/Question 1 of 10/);
+    assert.equal(currentPracticeQuestionId(), questionId);
+    assert.ok(screen.getByText(/Scope: All questions/));
+    fireEvent.click(correctAnswerChoiceForCurrentQuestion());
+    const submit = screen.getByRole("button", { name: "Submit practice set" }) as HTMLButtonElement;
+    assert.equal(submit.disabled, true);
+    fireEvent.click(submit);
+    const progress = (await store.getQuestionProgress())[0]!;
+    assert.equal(progress.attempts, 1);
+    assert.equal(progress.lastAnsweredWithHelp, false);
+  });
+
+  it("waits for the question bank before starting a due review", async () => {
+    const questionId = "B-005-004-002";
+    const store = createStore("late-bank-ready-due-review");
+    await store.putQuestionProgressMany(applyPracticeAnswer([], questionId, 1, fixedNow));
+    let releaseBank!: (questions: readonly Question[]) => void;
+    vi.spyOn(bankData, "loadQuestions").mockReturnValue(new Promise((resolve) => { releaseBank = resolve; }));
+    window.location.hash = "#/practice";
+    render(<App store={store} now={() => fixedNow} seedFactory={() => "hint-lesson-link-review-later"} />);
+
+    await screen.findByRole("heading", { name: "Practice" });
+    const setup = vi.spyOn(userEvent, "setup");
+    const startReview = startDueReviewForQuestion(questionId);
+    const setupCallsBeforeLoad = setup.mock.calls.length;
+    await act(async () => { releaseBank(testQuestions); });
+    await startReview;
+    assert.equal(setupCallsBeforeLoad, 0);
+    assert.ok(screen.getByText("Question 1 of 1"));
+  });
+
   it("keeps helped state across the lesson link in review-later mode", async () => {
     const questionId = "B-005-004-002";
     const store = createStore("hint-lesson-link-review-later");
@@ -1841,6 +1892,7 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
       fireEvent.click(within(hintPanel).getByRole("button", { name: "Show Hint 1" }));
       fireEvent.click(within(hintPanel).getByRole("button", { name: "Show Hint 2" }));
       await act(async () => { await vi.advanceTimersByTimeAsync(500); });
+      assert.match(screen.getByTestId("hint-live-status").textContent ?? "", /This answer will be recorded with help/u);
     } finally {
       vi.useRealTimers();
     }
@@ -1849,8 +1901,13 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
 
     fireEvent.click(screen.getByRole("button", { name: "Practice" }));
     await screen.findByText(new RegExp(questionId));
+    assert.ok(screen.getByText(/Scope: Due review/));
+    assert.ok(screen.getByText("Question 1 of 1"));
     fireEvent.click(correctAnswerChoiceForCurrentQuestion());
-    fireEvent.click(screen.getByRole("button", { name: "Submit practice set" }));
+    const submit = screen.getByRole("button", { name: "Submit practice set" }) as HTMLButtonElement;
+    assert.equal(submit.disabled, false);
+    fireEvent.click(submit);
+    await waitFor(async () => assert.equal((await store.getQuestionProgress()).find((record) => record.questionId === questionId)?.attempts, 2));
     await waitFor(async () => assert.equal((await store.getQuestionProgress()).find((record) => record.questionId === questionId)?.lastAnsweredWithHelp, true));
   });
 
