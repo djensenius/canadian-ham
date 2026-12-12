@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T04:29:52Z'
-updated_date: '2026-12-12T04:30:48Z'
+updated_date: '2026-12-12T04:31:36Z'
 labels:
   - ci
   - apple
@@ -35,6 +35,8 @@ Apple app-only changes currently skip Swift package tests even though main requi
 1. Add apps/apple/* to the existing Swift package path case in CI; leave the job, triggers, and all other paths unchanged.
 2. Run actionlint, exercise the YAML classifier against isolated synthetic Git commits, and check the diff.
 3. Record the local evidence and leave AC3 open for all four Swift test steps on the exact PR head.
+
+4. Address review: read NUL-delimited Git paths from a temporary file, preserve Git failures, and test unusual filenames and invalid refs in the actual classifier.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
