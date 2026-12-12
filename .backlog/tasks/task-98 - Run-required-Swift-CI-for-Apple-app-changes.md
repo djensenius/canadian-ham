@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T04:29:52Z'
-updated_date: '2026-12-12T04:31:36Z'
+updated_date: '2026-12-12T04:32:12Z'
 labels:
   - ci
   - apple
@@ -46,4 +46,8 @@ Apple app-only changes currently skip Swift package tests even though main requi
 - actionlint 1.7.12 on .github/workflows/ci.yml and git diff --check both exited 0 with no diagnostics.
 - Executed the YAML classify step in Bash against isolated synthetic Git commits: 16/16 cases passed, checking all three outputs. Nested Apple add, delete, rename out (Git R100), and Apple + Backlog enabled Swift; the four Swift package paths, fixtures, content, parity script, and CI workflow still enabled it. Web-only and Backlog-only kept Swift disabled; empty PR and push still ran full checks. Scratch was removed.
 - AC3 remains open: the prerequisite PR must run and pass all four Swift test steps on its exact head. No local Swift or Apple suites were run for this workflow-only edit.
+
+- Review fix: use NUL-delimited Git paths through a temporary file removed by an EXIT trap. Write the diff before checking its size or parsing it so Git failures propagate and an empty successful diff still runs full checks. Existing paths, triggers, and job remain unchanged.
+- actionlint 1.7.12 and git diff --check both exited 0 with no diagnostics. The actual YAML classifier passed 31/31 isolated Git fixtures, including Apple adds, deletes, and renames out with double quotes, non-ASCII, literal newlines and tabs, plus unusual Backlog-only names. Missing base and head refs each propagated Git exit 128 and wrote zero outputs. Temp cleanup was verified on success and failure; scratch was removed.
+- AC3 remains open pending all four real Swift test steps on the exact prerequisite PR head.
 <!-- SECTION:NOTES:END -->
