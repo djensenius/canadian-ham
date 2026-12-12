@@ -14,6 +14,28 @@ final class QuestionBankTests: XCTestCase {
         XCTAssertEqual(try bundledReadmePaths(in: Bundle.main), [], "App bundle must not contain README.md files")
     }
 
+    func testAppBankManifestRejectsNullChoiceIdentityButAllowsMissing() throws {
+        let manifest: [String: Any] = [
+            "bankId": "basic-2025-07-15",
+            "certificate": "canadian-amateur-basic",
+            "effectiveDate": "2025-07-15",
+            "source": ["path": "p", "sha256": "s", "url": "u", "encoding": "UTF-8", "lineEndings": "CRLF"],
+            "importer": ["name": "n", "version": "1"],
+            "counts": ["questions": 0, "categories": 0, "subsections": 0],
+        ]
+        func decode(_ object: [String: Any]) throws -> BankManifest {
+            try JSONDecoder().decode(BankManifest.self, from: JSONSerialization.data(withJSONObject: object))
+        }
+        XCTAssertNil(try decode(manifest).choiceIdentity)
+        var withIdentity = manifest
+        withIdentity["choiceIdentity"] = "basic-2025-07-15:en-source:1"
+        XCTAssertEqual(try decode(withIdentity).choiceIdentity, "basic-2025-07-15:en-source:1")
+        withIdentity["choiceIdentity"] = NSNull()
+        XCTAssertThrowsError(try decode(withIdentity))
+        withIdentity["choiceIdentity"] = 1
+        XCTAssertThrowsError(try decode(withIdentity))
+    }
+
     func testBundledJSONDecodesExpectedCounts() throws {
         let bank = try QuestionBankStore.load(from: Bundle(for: Self.self))
 

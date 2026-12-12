@@ -125,14 +125,44 @@ public struct BankManifest: Codable, Equatable, Sendable {
     public let source: BankManifestSource
     public let importer: BankManifestImporter
     public let counts: BankManifestCounts
+    /// TASK-96.20: `<bankId>:en-source:<revision>` once the bank pairs French choices by English
+    /// source index. Absent in current banks; nothing reads it at runtime yet.
+    public let choiceIdentity: String?
 
-    public init(bankId: String, certificate: String, effectiveDate: String, source: BankManifestSource, importer: BankManifestImporter, counts: BankManifestCounts) {
+    public init(bankId: String, certificate: String, effectiveDate: String, source: BankManifestSource, importer: BankManifestImporter, counts: BankManifestCounts, choiceIdentity: String? = nil) {
         self.bankId = bankId
         self.certificate = certificate
         self.effectiveDate = effectiveDate
         self.source = source
         self.importer = importer
         self.counts = counts
+        self.choiceIdentity = choiceIdentity
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case bankId, certificate, effectiveDate, source, importer, counts, choiceIdentity
+    }
+}
+
+extension BankManifest {
+    /// A missing `choiceIdentity` is allowed; an explicit `null` is rejected, matching the schema.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let choiceIdentity: String?
+        if container.contains(.choiceIdentity) {
+            choiceIdentity = try container.decode(String.self, forKey: .choiceIdentity)
+        } else {
+            choiceIdentity = nil
+        }
+        self.init(
+            bankId: try container.decode(String.self, forKey: .bankId),
+            certificate: try container.decode(String.self, forKey: .certificate),
+            effectiveDate: try container.decode(String.self, forKey: .effectiveDate),
+            source: try container.decode(BankManifestSource.self, forKey: .source),
+            importer: try container.decode(BankManifestImporter.self, forKey: .importer),
+            counts: try container.decode(BankManifestCounts.self, forKey: .counts),
+            choiceIdentity: choiceIdentity
+        )
     }
 }
 
