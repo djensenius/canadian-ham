@@ -1,11 +1,11 @@
 ---
 id: TASK-96.18
 title: Apple UI string clarity (EN/FR)
-status: In Progress
+status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-12T10:30:14Z'
+updated_date: '2026-12-12T13:14:08Z'
 labels:
   - apple
   - content
@@ -22,10 +22,10 @@ Owner request 2026-12-07 (TASK-96): review original Apple UI text (apps/apple/Ca
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 All English and French UI strings are reviewed; unclear, inconsistent or awkward wording is fixed and terms match the web app
-- [ ] #2 French follows docs/french-style.md
-- [ ] #3 pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts pass
-- [ ] #4 Affected Apple UI tests are updated and pass with targeted xbuild runs; results are recorded in the notes
+- [x] #1 All English and French UI strings are reviewed; unclear, inconsistent or awkward wording is fixed and terms match the web app
+- [x] #2 French follows docs/french-style.md
+- [x] #3 pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts pass
+- [x] #4 Affected Apple UI tests are updated and pass with targeted xbuild runs; results are recorded in the notes
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -834,4 +834,12 @@ Matched saved-result viewport probe on unchanged main c93521e2 and the exact tra
 Result-scroll fix f13d48dbf6e8db7e1a08def2212bb54c2b926e47: the existing local test-only submit helper chooses the owning quiz scroll view and verifies two down gestures leave its visible title frame at the same settled natural edge (0.25 pt tolerance). Existing title/help visibility assertions and all three original audit invocations/handlers are unchanged. No filters, skips, app changes, or test-guard approval. Base Test guard self-test and full branch comparison passed; git diff --check passed. Retained focused iPhone 17 Pro/iOS 27.2 xbuild bundle `iOS-top-anchor-targeted/Targeted.xcresult`: 5 passed, 0 failed/skipped. Dark audit 89.405 s; French round-trip 76.940 s; light audit 74.495 s; one-level hint persisted after relaunch 56.256 s; post-choice hint does not change saved help 61.390 s. The owned simulator was removed. The failed pre-fix full iOS suite remains on record; corrected full iOS validation and exact-head reviews/checks are pending.
 
 Corrected full iOS validation 2026-12-12: train 0c3bac01caf4ea7d677eba5c1456f6088d4e0700 tree matches reviewed PR head a11043caa86384d176efcf381329fa92b9024056. xbuild CanadianHamDefault on one fresh iPhone 17 Pro/iOS 27.2 simulator: 425 passed, 3 existing skips, 0 failed; the owned simulator was removed. Matched all 428 test IDs against the original full run. The only outcome change was CanadianHamExamToolsUITests/testLessonQuizHintsDarkAndFullAccessibilityAudits() from Failed (74.326 s) to Passed (77.931 s); light 75.996 s, French 76.292 s, one-level persistence 55.966 s, post-choice persistence 61.771 s. Identical skips: optional calculator evidence capture and the two iPad inspector tests. All 428 outcomes and timings are in the updated #1292 body and session train-20261212-apple-copy/iOS-per-test.tsv; original full-run outcomes and screenshot evidence are retained separately. XCTest printed a diagnostic-collection warning at teardown, after passing tests. Existing macOS 226, tvOS 26, visionOS 19 and watchOS 56 passes apply unchanged; only the iOS UI-test helper differs. Copilot exact-head review 6311859180 had no open code issues and asked for full runtime evidence plus human review of the original failure evidence. CI 48950637781 and Test guard 48950637783 passed. Human evidence review remains pending, so no merge or task finalization. This record is local and not pushed; do not invalidate the exact reviewed/tested head.
+
+Owner merged PR #1292 as c29ae81d7248da9a01d83198b71d0737472ebbfa. Canonical main post-merge pnpm typecheck, pnpm test, pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts all passed; unchanged status.md preserved. The full corrected iOS results and original failed evidence are recorded above and in the PR body. The earlier comment that human review was pending describes the pre-merge state; the owner subsequently chose to merge. No release build or upload was triggered.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Reviewed and clarified original English/French Apple UI copy and directly related tests while preserving official ISED text and offline behavior. The owner merged #1292. Localization checks and targeted tests passed; the corrected full iOS run passed 425 tests with three existing skips, and full macOS/tvOS/visionOS/watchOS runs passed 226/26/19/56 respectively. The original iOS audit failure and prior macOS runner hangs are retained in the evidence; their runtime causes are not proven.
+<!-- SECTION:FINAL_SUMMARY:END -->
