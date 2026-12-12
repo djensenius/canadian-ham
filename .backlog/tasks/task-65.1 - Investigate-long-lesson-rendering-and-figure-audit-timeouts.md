@@ -1,0 +1,53 @@
+---
+id: TASK-65.1
+title: Investigate long lesson rendering and figure audit timeouts
+status: In Progress
+assignee:
+  - '@copilot-worker'
+created_date: '2026-12-12T14:20:29Z'
+updated_date: '2026-12-12T14:36:58Z'
+labels:
+  - apple
+  - accessibility
+dependencies: []
+references:
+  - docs/testing/task-65-flakes.md
+  - https://github.com/djensenius/canadian-ham/issues/1257
+  - https://github.com/djensenius/canadian-ham/pull/1282
+  - https://github.com/djensenius/canadian-ham/pull/1286
+parent_task_id: TASK-65
+priority: high
+type: bug
+ordinal: 203000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner selected option 2: investigate long-lesson rendering before considering a Code=-56 audit retry. Existing M1 and M5 figure audits timed out once then passed in isolation; prior whole-application accessibility counts were 331 and 286 descendants with no duplicated figure controls. Eager lesson rendering is a hypothesis, not a proven cause. Preserve all original failures and do not weaken or retry audits.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Characterize current rendering and accessibility/navigation behavior using bounded, reproducible measurements on representative long lessons, distinguishing observed cost from an unproven timeout cause.
+- [ ] #2 Evaluate any proposed lazy-rendering approach against VoiceOver accessibility, offscreen navigation and anchors, figure text equivalents and state preservation; do not make a change without focused evidence that these behaviors are preserved.
+- [ ] #3 Record actual checks, findings, failed attempts, limitations, and a defensible decision on the next step; retain all existing audits, assertions and exception rules unchanged.
+<!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Map existing rendering, state, anchors and accessibility before choosing an experiment. 2. Compare representative lesson behavior and bounded structural measurements, including a candidate lazy container only if safely testable without weakening existing audits. 3. Record per-test evidence, limitations and a recommendation, preserving the original timeout failures.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Owner selected option 2 on 2026-12-12: investigate long-lesson rendering first. No Code=-56 retries, weakened accessibility audits, skips or new exceptions are authorized.
+
+Investigation on source 5cb57af7ffd83ffeccba9c79ef3a0477f050d4a2 retained the owner-approved eager reader, existing tests and all audits unchanged. Original M1/M5 figure runs had Code=-56 after 207.002/236.981 s whole method, then isolated passes at 226.006/226.017 s; failure followed the last logged geometry query by about 15 s, not a precisely measured audit duration. Max sampled one-minute host load was 319.27/122.99, with M5 samples about 7–9 near failure; neither load nor eager rendering was proven causal. Prior TASK-79 lazy prototype reduced top-of-lesson accessibility trees about fivefold but produced real Dynamic Type/contrast findings and height shifts; its app-side mitigations failed. Retain the existing eager reader.
+
+Optimized host probe uses actual content-swift parser/anchor sources and six current lesson bodies, three warmups and 15 iterations. Across 8,133–30,765 bytes and 30–126 blocks, follow-up median parse was 2.11–6.47 ms and anchor derivation 0.54–1.70 ms; host-only, not SwiftUI body frequency, layout, simulator or audit timings. Initial compile missed Models.swift and failed; adding the existing source corrected it. Reproducible harness, toolchain and results retained under session files/task-65.1/.
+
+One non-audit iPhone 17 Pro deep-link navigation test passed 53.981 s, while the SwiftUI xctrace template failed exit 2: Hitches unsupported; export failed exit 10. A single alternate Time Profiler with SwiftUI instrument ran the same non-audit test (pass 41.961 s); trace exited 0 but reported no SwiftUI data and exported zero update rows, not evidence of zero updates. CPU export contained 9,647 unsymbolicated samples; symbolication failed due to missing relevant dSYMs. Both exact commands, result bundles, traces, exports and errors are retained under session files/task-65.1/. No Code=-56 audits were repeated, no existing test/audit altered, no lazy implementation and no caching change made. Actual body-update frequency and audit CPU cost remain unmeasured; timeout cause remains unproven. Blocked: a valid SwiftUI update capture and matching simulator symbols are needed for further profiler-based causal analysis.
+<!-- SECTION:NOTES:END -->
