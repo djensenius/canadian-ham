@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:41:05Z'
-updated_date: '2026-12-08T06:24:42Z'
+updated_date: '2026-12-12T02:35:19Z'
 labels:
   - apple
   - content
@@ -50,4 +50,6 @@ Review fixes in 1d12bf67185dc6ed0f2eb8db40b1dd98778ec666. (1) Confirmed StudyVie
 Review fixes: verified the progress save paths. Immediate practice saves after each answer (StudyViews ~1024). Review later saves answered questions when 'Submit for review' is pressed (~1040–1054). Mock exam submission saves all questions, with unanswered ones as incorrect (~1764). Lesson quiz submission saves only the official questions that were answered; concept checks are not saved (LearnViews ~1082). The practice summary and its spoken label now use mode-specific text, and the due empty state names lesson quizzes, in EN and FR. Added French catalogue assertions. Other save-related copy checked and still accurate: 'Review complete. Practice progress was saved.', the quiz summary on concept checks, and the course-switch note. Checks: text-source self-test and run, git diff --check, catalogue parity (672, bad 0), swiftc -parse, and test guard passed. Apple tests still pending.
 
 Added CanadianHamPracticeUITests.testPracticeSaveSummaryMatchesModeInHeaderAnnouncement (commit 460e6b6df0ac488fde7c522b18422dd7f38ea1da). For both Immediate feedback and Review later modes it checks that the combined practice-category-title header label (the VoiceOver announcement) contains the due-review source sentence and that mode's save timing, and not the other mode's text. The visible practice-category-summary Text is accessibilityHidden, so XCUITest cannot query it directly. It shares the practiceSaveSummary property with the header label, so it can't diverge. Checks: swiftc -parse, text-source self-test and run, git diff --check, and test guard passed. Not run yet (build lock).
+
+2026-12-11 macOS hosted-XCTest diagnosis: retained first and retry testmanagerd logs show control-session invalidation and timeout before CanadianHam launches; the cause remains unproven. A separate minimal app-hosted test passed once unsigned, once ad-hoc-signed, and once with normal Xcode ad-hoc signing and sandbox test entitlements (1/1 each); this establishes only that hosted XCTest works on this host now, not why the December 8 runs failed. An intentionally stricter sandbox-only signature failed to connect because it removed Xcode testmanagerd exceptions; that artificial failure is not evidence of the CanadianHam cause. Result bundles and logs are retained in the session macos-hosted-control and macos-sandbox-control directories. CanadianHam macOS targeted tests and all required full platform suites remain pending; only about 5 GiB is free on the shared host. Do not launch the real app against user data or delete shared artifacts.
 <!-- SECTION:NOTES:END -->
