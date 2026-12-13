@@ -80,6 +80,8 @@ Practice-header layout evidence (crops of the practice screen showing the title,
 
 **AC1/AC2: structural verification done; listening check pending owner.** No agent listening result is claimed.
 
+> **2026-12-13: manual acceptance waived by the owner ([readiness](release/readiness.md)).** The listening check below was **not performed**; the owner assumes it acceptable unless bugs are reported, and TASK-29 closed on that waiver. No VoiceOver speech result exists and none is claimed: the structural evidence above is not listening evidence. A reported bug reopens the work. The text below is historical.
+
 The EN and FR UI tests focus Bank, Sources, Attribution, Disclaimer, and Privacy in order with one Down press per card. Each card is a single combined, remote-focusable `StaticText` element, not a button. Its label starts with the localized title and includes the body (including the complete English legal paragraphs in FR). Each test records the label and full `debugDescription` in a keepAlways `tvos-about-<en|fr>-<card>-accessibility` attachment. [Committed label/Attributes excerpts](evidence/tvos-about-card-accessibility.txt) record all ten focused captures from the Apple TV 4K (3rd generation), tvOS 27.0 simulator.
 
 | Card | EN title | FR title | Body in the combined label |

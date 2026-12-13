@@ -8,10 +8,12 @@ Xcode Cloud is preferred: the owner connects/configures it and triggers builds. 
 
 ## Gates
 
+> **Owner decisions of 2026-12-13 ([readiness](readiness.md)).** OWNER ATTESTATION replaces the proof demanded by the `task-1.1` and permission-scope items below: ISED permission is attested by the owner with no reference number, date or scope supplied or recorded, so those fields stay Pending and the attestation does not establish scope or satisfy the release-permission checker (TASK-103). HISTORY PURGE CANCELED: the `task-1.8` history purge is not performed and history is kept as an owner-accepted risk. MANUAL ACCEPTANCE WAIVED: the `task-29` listening check and the watch and iPhone Duo hardware checks are assumed acceptable unless the owner reports bugs; they were not performed. Automated suites, the release-candidate pass (`task-1.6`), the figure and title plans and every other unchecked item remain required. Items below that are marked superseded are no longer blockers; everything else is unchanged.
+
 Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signed-device iCloud, permission and visibility) are indexed in [owner gates](owner-gates.md).
 
 - [ ] Confirm the repository is still private before release work starts; public exposure remains blocked by [`docs/content-licensing.md` public-release gate](../content-licensing.md#public-release-gate).
-- [ ] Complete `task-1.1`: record the ISED written permission reference number, date, and exact scope in [`docs/content-licensing.md`](../content-licensing.md), including explicit permission to bundle verbatim EN/FR question text as web and Apple app data.
+- [ ] Superseded 2026-12-13 (owner attestation; no reference details supplied, none recorded) — originally: complete `task-1.1`: record the ISED written permission reference number, date, and exact scope in [`docs/content-licensing.md`](../content-licensing.md), including explicit permission to bundle verbatim EN/FR question text as web and Apple app data.
 - [ ] Confirm the permission scope covers every release artifact: generated question JSON, bundled Apple resources, web static assets/PWA cache, and any release notes or About text that mention ISED material.
 - [ ] Complete `task-1.2`: update [`docs/release/privacy-label-evidence.md`](privacy-label-evidence.md) with fresh release-commit evidence and check its release-commit follow-up commands.
 - [ ] Complete `task-1.3`: add static web deploy/CSP/host-log documentation in [`docs/release/web-deploy.md`](web-deploy.md) and the post-deploy offline smoke test in [`docs/release/web-offline-smoke-test.md`](web-offline-smoke-test.md).
@@ -19,7 +21,7 @@ Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signe
 - [ ] Complete `task-1.5`: keep this consolidated checklist current with the release evidence.
 - [ ] Complete `task-1.6`: run the release-candidate pass on one commit and record CI, Apple `xbuild`, consolidated checklist, and accepted-failure evidence.
 - [ ] Confirm `task-1.7` remains blocked until `task-1.1` and `task-1.6` are Done and the owner explicitly approves making the repository public.
-- [ ] Complete `task-29`: run and record the tvOS VoiceOver About-card checks in [`docs/accessibility.md`](../accessibility.md), including English-language reading of English legal text in the French UI.
+- [ ] Superseded 2026-12-13 (manual acceptance waived; listening check not performed) — originally: complete `task-29`: run and record the tvOS VoiceOver About-card checks in [`docs/accessibility.md`](../accessibility.md), including English-language reading of English legal text in the French UI.
 
 ## Content
 
@@ -53,7 +55,7 @@ Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signe
 - [ ] Run the separate **`CanadianHamLessonFigures`** plan on the same release-candidate commit, **only** via `scripts/run-figure-plan-quiet.sh` from the repository root. `CanadianHamDefault` excludes `CanadianHamLessonFiguresUITests` and `CanadianHamPracticeUITests.testOhmsLawLessonFiguresAndAccessibilityLight` / `testOhmsLawLessonFiguresAndAccessibilityDark`; a default-plan pass does not cover them. Run the full figure plan for the RC, without narrowing selections. The coordinator must start **no other Apple lanes during either the quiet-host wait or the run**; finish existing lanes before starting the runner. Retain its command, `figures.xcresult`, `xbuild.log`, `load.log`, `summary.txt` and exit status; review maximum load for contention from other projects that bypass `xbuild`. A wait timeout or missing run is not a pass.
 - [ ] Run the separate **`CanadianHamTitleSweeps`** plan on the same release-candidate commit: `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xbuild -project apps/apple/CanadianHam.xcodeproj -scheme CanadianHam -testPlan CanadianHamTitleSweeps -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test CODE_SIGNING_ALLOWED=NO`. This covers all four excluded `CanadianHamPracticeUITests.testCategoryTitles…` sweeps: English/French at default/largest accessibility sizes. Schedule it outside the figure runner's wait/run; a default-plan pass does not cover it.
 - [ ] Archive **per-test** results for every Apple platform suite and both separate plans in the task notes and RC evidence/PR body: test identifier, pass/fail/skip and failure details, command/plan, commit, device/runtime, and result-bundle/log location. Reconcile results against the selected tests (including every figure-class method, both Ohm's law audits and all four title sweeps), not just an overall success line. Record skipped platforms/tests and why, plus any explicitly approved accepted failures; a rehearsal, simulator-only result or unapproved skip does not close the manual/device, ISED or RC release gates.
-- [ ] Complete and record `task-29` tvOS VoiceOver checks in [`docs/accessibility.md`](../accessibility.md): each focusable About card title/body reads correctly and English legal text in the French UI is spoken with an English voice.
+- [ ] Superseded 2026-12-13 (manual acceptance waived; not performed) — originally: complete and record `task-29` tvOS VoiceOver checks in [`docs/accessibility.md`](../accessibility.md): each focusable About card title/body reads correctly and English legal text in the French UI is spoken with an English voice.
 - [ ] Confirm no UI change introduced remote fonts, remote assets, telemetry, analytics, or third-party runtime SDKs while satisfying accessibility requirements.
 
 ## Offline Apple
@@ -83,6 +85,8 @@ Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signe
 - [ ] Archive the completed Apple offline smoke-test notes and `xbuild` command results with the release evidence before submission.
 
 ## Public repo
+
+> 2026-12-13: the history purge (`task-1.8`) was canceled by the owner; history stays intact and the out-of-scope reference PDFs remain in it as an owner-accepted risk. The history-scan items below are not being pursued and are not satisfied. Visibility was not changed; approving or changing it still needs the owner and `task-1.7`.
 
 - [ ] Do not make `djensenius/canadian-ham` public until `task-1.7` is approved and all dependencies are Done.
 - [ ] Re-run the [`docs/content-licensing.md` public-release gate](../content-licensing.md#public-release-gate): verify repository history and release artifacts contain no ISED material outside the recorded permission scope.
