@@ -1,11 +1,11 @@
 ---
 id: TASK-96.2.1
 title: Remove answer-revealing detail from three B-001 recall hints
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T15:06:11Z'
-updated_date: '2026-12-13T19:28:58Z'
+updated_date: '2026-12-13T22:40:53Z'
 labels:
   - content
   - hints
@@ -28,7 +28,7 @@ Read-only TASK-96.2 discovery identified answer-revealing second-level hints for
 - [x] #1 For the three identified IDs, hints in EN/FR are equivalent neutral recall pointers that neither name/paraphrase the correct option nor eliminate options; use a justified single-level ladder where another hint would reveal the answer.
 - [x] #2 Where useful, the non-clipping/100-percent modulation rationale is retained or added only in the two original post-answer explanations; official text, quoted options, IDs, indices, source banks, and all lesson links/anchors remain unchanged.
 - [x] #3 Hints/explanations/schema/import/link and relevant tests pass, including macOS content-swift tests required for hint changes; exact changed fields and EN/FR equivalence are independently reviewed.
-- [ ] #4 The parent M1/full-review dependency and normal CI/Copilot/affected-platform merge-batch gates remain, manual QA is nonblocking, and no original audit/test is weakened or bypassed.
+- [x] #4 The parent M1/full-review dependency and normal CI/Copilot/affected-platform merge-batch gates remain, manual QA is nonblocking, and no original audit/test is weakened or bypassed.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -86,4 +86,12 @@ Coordinator approved this source for frozen three-PR batch d765f744bc40b2ec9212d
 Frozen batch d765f744bc40b2ec9212df921c55434785b47130 failed iOS default qualification: xbuild exit65,428 total=423passed+2failed+3existing source-level skips; all222 unit tests passed. Failures are unchanged CanadianHamExamToolsUITests/testM1QuizRoundsFrenchLargestTypeDarkAndFullAccessibilityAudits (43.998s) and Light counterpart (43.906s), both first-round accessibility audit Code=-56 Audit failed to complete in time. No new exception/skip/retry; cause is not established as baseline or regression. macOS/tvOS/visionOS/watchOS full lanes NOT RUN after stop. Pre-Apple combined web/content/static/localization checks and macOS content-swift27XCTest all passed. Complete428 per-test JSON/Markdown, public xbuild logs/xcresult retained privately under subagent-artifacts/runs/product-batch-20261213. Independent evidence review approved accurate failure record, NOT merge qualification. AC4 stays unchecked and merges held; coordinator is isolating cause with targeted baseline analysis per merge-batch policy, not repeating the full suite or waiving automated failures. Owned iOS simulator removed, post-list equals baseline; DD/results preserved for diagnosis.
 
 This source joins reduced About+Hints batch2fd7b615670c3ef68c5d8c4cf4637d2f94e86206; B005PR1472 held provisionally, not blamed as causal. Untested4fullplatforms first, then one iOS requalification on changed batch under normal policy, with unchanged fulltest/audit selection and no manualQA prerequisite. AC4 stays unchecked until valid complete automated results.
+
+QUALIFYING reduced batch2fd7b615 (1468+1473 only,1472 absent) passed all5fullplatforms: macOS226,tvOS26,visionOS19,watchOS56 passes; iOS425passes/3existing skips/0fail.755leafresults reconcile; independent evidence review no high/medium, all4diffpages/sourcepins/per-platformresults checked. Fullresults/durations/commands/xcresults retained privately; everyidentifier/status in PRbody. Noaudit/test/plan/exception/skipchanges ormanualQA gate. Originalfailedthree-PR batch preserved; no1472 causalproof. Code unchanged from approved headb7318b78; later tasknotes only. AC4 now supported; merge in order1468then1473, parentfullreview/M1anchorworkstillopen.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Fixed three independent B001recall hint leaks with neutral single-level EN/FR pointers and approvedreason; preserved modulation reasoning onlyafteranswer in2originalexplanations. Officialquotes/metadata/indices/frnull/links/anchors unchanged, parentM1/fullreviewnotclaimedDone. Content/web/schema/importchecks and macOScontent-swift27tests passed; internalreview/currentheadCopilotCI approved. Qualifyingreduced1468+1473 batchpassed all5fullplatforms,755total752PASS3unchangedskips; allresultsreviewed. No manual/hardware/legalreleaseclaim. FutureM1merge mustpreserveourhintbody/reasonandtakeonlynewanchors. Noauditweakening/releaseactions.
+<!-- SECTION:FINAL_SUMMARY:END -->
