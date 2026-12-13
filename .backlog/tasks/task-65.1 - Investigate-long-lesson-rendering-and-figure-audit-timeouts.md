@@ -5,10 +5,11 @@ status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-13T00:30:21Z'
+updated_date: '2026-12-13T02:48:46Z'
 labels:
   - apple
   - accessibility
+milestone: m-2
 dependencies: []
 references:
   - docs/testing/task-65-flakes.md

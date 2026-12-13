@@ -4,6 +4,8 @@ This runbook prepares `apps/web` for a future static deployment. It does not app
 
 ## Host choice and release gate
 
+> **2026-12-13:** the owner attested that ISED permission was obtained (TASK-1.1 closed on that attestation) but supplied no reference number, date or scope. The gate described below is unchanged and still fails closed, so deployment remains technically blocked until the gate is reconciled in TASK-103; see [readiness](readiness.md). This note does not approve a deployment.
+
 - Host for v1 preparation: GitHub Pages. A Pages site built from a private repository is still publicly reachable on standard GitHub plans; repository privacy does not make the Pages site private. The owner may redirect or change the public hostname later.
 - The repository-level rule in [`AGENTS.md`](../../AGENTS.md) still applies: nothing is deployed, distributed, or made public until the T-009/T-607 release gates and the ISED permission record allow it.
 - Deployment is blocked until task-1.1 records written ISED permission in [`docs/content-licensing.md`](../content-licensing.md) with exactly one `granted: yes` or `granted: YYYY-MM-DD` status part (an optional bracketed note may not contain denial, pending or revocation words), an ISED reference number, a valid permission date, a recorded permission scope, `Covers verbatim question text as app data` set to exactly `yes`, the covered source artifacts, the evidence storage location, and a release review status that starts with `Cleared` (for example `Cleared on YYYY-MM-DD against the recorded scope`) with no blocking, pending or negating words. Each field must appear exactly once.

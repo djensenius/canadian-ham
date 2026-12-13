@@ -5,11 +5,12 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-11-08T05:14:00Z'
-updated_date: '2026-11-08T06:45:00Z'
+updated_date: '2026-12-13T02:48:47Z'
 labels:
   - release
   - apple
   - owner-gate
+milestone: m-0
 dependencies:
   - TASK-94
 references:
@@ -88,6 +89,8 @@ Final continuation checks: the unchanged production ch_check_build_number helper
 Final cleanup/evidence: only owned TV/vision exports, the three new extraction trees, five continuation helpers and transient xcdistributionlogs were removed. Corrected Mac export directory /Users/david/Developer/canadian-ham/fastlane/builds/mac/202611080127 is intentionally retained with CanadianHam.pkg and ExportOptions.plist; final SHA-256 recheck remains b8077c4d170dfaf87460e9a8ceccf1f4a343a73bdff3db54f63eb12b4f3e4bb2. All 110 original archives plus all five TASK-95 archives remain (115 total), with all six TASK-95 dSYMs; no DerivedData/other-job cache removal. Credential/JWT evidence scan passed; main remains accepted SHA with pre-existing status.md only; 58.3 GiB free. Canonical final evidence: /Users/david/.copilot/session-state/42bab210-ecdc-4814-aef6-1c5b86a47bf0/files/task-95/resumed-summary.json. It preserves current successful states, all candidate/failed hashes and paths, mode inventories, retained Mac authorization gate, checks and cleanup; earlier continuation-summary.json remains dated historical evidence. AC1 is now proven by accepted iOS/watch plus signed/inspected TV, vision and corrected Mac exports from accepted main; this does not authorize or establish a Mac upload. AC4 remains proven. AC2 remains unchecked for the missing successful new Mac upload; AC3 remains unchecked pending the reviewed records PR. TASK-95 stays In Progress. No Mac retry, workflow/settings/tester/group change, external delivery, distribution upload, App Store submission, push, PR or merge occurred.
 
 2026-11-08: Local reviewer APPROVE on full non-Backlog diff at 29892dd6f3895bbb4f96b6f0435ff036e0110f6c. All four source-record files were reviewed; review_git was unavailable, so the complete Git diff and file context were read. Reviewer independently checked successful floor/evidence equality, next-number ordering, retained corrected Mac package SHA-256, whitespace and unchanged release gates. Records PR #1088 is open: https://github.com/djensenius/canadian-ham/pull/1088. AC3 is satisfied by the validated recorded floors/docs and this locally approved records PR; coordinator will wait for Copilot feedback and exact-head CI before normal merge. TASK-95 remains In Progress with AC2 unchecked: Mac retry authorization is absent, so corrected export 202611080127 must not be uploaded yet. Physical hardware and wider-distribution gates remain pending. A read-only repository visibility check returned PUBLIC, a pre-existing mismatch with the still-open public-release gate; no visibility change or permission-gate waiver was made. This PR adds only nonsecret release records, not app/content data or broader build distribution.
+
+TASK-102 2026-12-13: kept open and informative; no release action taken. Committed repository records (docs/release/owner-gates.md, docs/testing/task-14.6-watch-release.md) list the November 8 iOS/watch (202611080035), tvOS (202611080112) and visionOS (202611080120) builds as verified, and the Mac build as unresolved: upload 202611080047 failed (error 90255) and the corrected export-only Mac build 202611080127 was never uploaded, with explicit renewed upload permission pending. AC #2 (every inspected artifact uploaded and verified) is therefore still unmet for macOS. The owner decision of 2026-12-13 does not authorize a new upload, an Xcode Cloud trigger or an App Store Connect change, and TASK-102 did not access App Store Connect or credentials or check for newer builds. Decide separately whether to authorize a Mac upload or to close this task as partially delivered.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

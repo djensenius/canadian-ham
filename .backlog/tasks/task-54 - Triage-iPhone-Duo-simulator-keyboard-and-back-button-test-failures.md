@@ -1,16 +1,15 @@
 ---
 id: TASK-54
-title: >-
-  Verify hardware keyboard input and navigation back-button accessibility on
-  real iPhone Duo / iOS 27.1
+title: Triage iPhone Duo simulator keyboard and back-button test failures
 status: In Progress
 assignee:
   - '@coordinator'
-created_date: 2026-10-18 01:53
-updated_date: '2026-11-03T04:02:00Z'
+created_date: '2026-10-18T01:53:00Z'
+updated_date: '2026-12-13T02:56:58Z'
 labels:
   - apple
-  - owner-gate
+  - owner-waived
+milestone: m-2
 dependencies: []
 ordinal: 133000
 ---
@@ -18,18 +17,14 @@ ordinal: 133000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-TASK-15 part 1 found four iPhone Duo simulator failures that also reproduce on origin/main with the iOS 27.1 Duo runtime: calculator hardware-keyboard events do not reach the focusable/onKeyPress calculator path, and system NavigationBar back buttons are not exposed to XCTest after pushed destinations even though destination content appears. The simulator has no fold controls and only the Duo device type for iOS 27.1 on this host, so this needs confirmation on real hardware or a newer simulator before changing product behaviour.
+TASK-15 part 1 found four iPhone Duo simulator failures that also reproduce on origin/main with the iOS 27.1 Duo runtime: calculator hardware-keyboard events do not reach the focusable/onKeyPress calculator path, and system NavigationBar back buttons are not exposed to XCTest after pushed destinations even though destination content appears. The simulator has no fold controls and only the Duo device type for iOS 27.1 on this host. The iOS 27.2 re-run reproduced the same four failures on the Duo device type only. Owner decision 2026-12-13 (decision-1): the real-hardware confirmation was waived (not performed), so the remaining work is to classify or fix these automated failures from simulator evidence without weakening tests.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Re-run CanadianHamExamToolsUITests/testCalculatorAutoFocusesHardwareKeyboardOnOpen, testCalculatorKeyboardInputIsFocusScoped, testCalculatorValueResetsForNewMockExam and testHintToolLadderAndLessonLink on a real iPhone Duo or newer iOS 27.1+ simulator and record per-test results
-- [ ] #2 Verify with VoiceOver or Accessibility Inspector that the lesson/result back affordance is reachable and correctly labelled on iPhone Duo
-- [ ] #3 If the failures reproduce on real hardware, fix product code without weakening tests; if they do not, document the simulator limitation and keep TASK-15 tests unchanged
-- [ ] #4 Verify on a real iPhone Duo that unfolded landscape (about 951x669 pt) uses the side-by-side question plus exam-tools inspector layout, unfolded portrait (about 669x951 pt) stays on the compact sheet, and fold/unfold in both directions during practice preserves the current question, selected answer and calculator value
-- [ ] #5 Verify on a real iPhone Duo that the Hint 1 hinge peek triggers only in the implemented slight-open angle band (default 20–35° until hardware evidence says otherwise), and record the observed comfortable angle range.
-- [ ] #6 Verify on a real iPhone Duo that the slight-open posture must dwell stably for about 0.7 s before Hint 1 peeks, including small edge jitter, and record pass/fail evidence.
-- [ ] #7 Verify on a real iPhone Duo that a normal fold-to-unfold motion passing quickly through the peek band never reveals Hint 1.
+- [x] #2 Real iPhone Duo hardware checks (VoiceOver/Accessibility Inspector back-affordance label, unfolded layouts and fold/unfold state, hinge-peek angle band, 0.7 s dwell, quick-unfold non-peek, hardware run of the four tests) were NOT performed and are waived by the owner as accepted risk on 2026-12-13 (decision-1); no hardware result is claimed
+- [ ] #3 Each of the four failing Duo-simulator tests (iOS 27.1 and 27.2; same tests pass on iPhone 18 Pro and iPad Air) is classified with evidence: product code is fixed without weakening, skipping or retrying the tests, or a simulator-only limitation is documented and the TASK-15 tests stay unchanged
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -66,4 +61,8 @@ Back-button observation from the Duo failure UI hierarchy: the lesson reader's s
 The calculator failures have no hierarchy attachments (only synthesized events): typed hardware-keyboard keys do not reach the calculator display on the Duo simulator only.
 
 AC #1 is done (per-test results recorded on a newer iOS 27.1+ simulator). AC #3 still needs real hardware: if these reproduce on a real iPhone Duo, fix product code without weakening the tests; if not, document the simulator limitation. Tests are unchanged. ACs #2 and #4-#7 remain owner-gated on real hardware.
+
+TASK-102 2026-12-13 (decision-1): hardware items WAIVED, automated failures NOT waived. The owner waived the real iPhone Duo checks (original AC #2 back-affordance VoiceOver label, #4 unfolded layouts and fold/unfold state, #5 hinge-peek angle band, #6 dwell, #7 quick-unfold non-peek); they were not performed, were never checked, and no hardware result exists. Original AC #3 (if the failures reproduce on real hardware, fix product code; otherwise document the simulator limitation) could not be evaluated without hardware and is reworded as an engineering triage criterion: the four simulator test failures recorded above (iOS 27.1 and 27.2, Duo device type only; the same tests pass on iPhone 18 Pro and iPad Air 11-inch) stay open and must be classified or fixed without weakening, skipping or retrying tests or adding a simulator workaround. Retitled and moved to the Engineering complete milestone; assignee unchanged. TASK-63 still depends on this task.
+
+TASK-102 review fix 2026-12-13: AC renumbering map: old #1 -> #1; old #2 and #4-#7 (hardware) -> #2 (waiver, not performed); old #3 -> #3 (now simulator-failure triage). Earlier notes and docs/release/owner-gates.md saying "AC #2-#7 owner-gated" use the old numbers. See docs/release/readiness.md.
 <!-- SECTION:NOTES:END -->
