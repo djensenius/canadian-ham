@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-10-20T06:58:00Z'
-updated_date: '2026-12-13T18:09:27Z'
+updated_date: '2026-12-13T18:47:26Z'
 labels:
   - apple
   - testing
@@ -85,6 +85,8 @@ TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in
 TASK-102 2026-12-13 (decision-1): NOT closed. The manual-acceptance waiver does not cover these automated results: the sending-results heading-wait flake and the figure-audit Code=-56 timeouts remain unresolved, and the owner options recorded above (a one-retry timeout-only helper change; lazy long-lesson rendering) still need a decision. TASK-65.1 remains active and was not edited beyond milestone grouping. No audit retry, narrowing, skip or workaround was added. All three criteria here cover the investigation and evidence only, not a fix. Moved to the Engineering complete milestone.
 
 Frozen product batch iOS failure preserved:428 total423PASS2FAIL3existingSKIP, xbuild65; first audits in M1 FrenchLargest Light/Dark failCode56 before answer/hint/explanation. Other4fullplatform lanes not run. Read-only scout found no direct changed-code path but no baseline proof, so the fresh base-first diagnostic above is only for attribution, not merge clearance. Existing original figure/audit failures and owner retry-helper boundary are unchanged. No new task65.2 until evidence identifies distinct work.
+
+M1 quiz audit attribution 2026-12-13 (coordinator-authorized, one unchanged method testM1QuizRoundsFrenchLargestTypeLightAndFullAccessibilityAudits, CanadianHamDefault, iPhone 17 Pro iOS 27.2 build 24B8117 owned simulator, one xbuild invocation per checkpoint, max four). Point 1 base 60642b5e4b1dca9b778159138f4140868fba0887 (tree dfebafd6d5e23328f71a12272965713e4ce2347f): xbuild exit 0, 1 selected test PASSED 141.377 s (all original audits/assertions ran; wall 235 s incl. build). Failure NOT reproduced at base. Host load: pre-run 8.28/14.41/23.06; the run itself drove 1-min load to ~493 (self-induced simulator/test load, max sample 492.99; confound, not cause). Test file sha256 fd39187d..., default plan sha256 008977ed... recorded; no source change. SEQUENCE STOPPED before checkpoint d9438d4c: coordinator approved a bounded 900 s quiet wait before each remaining checkpoint, but the pre-start gate (5-min load <=15, started 13:31:27) read 15.39 at 900 s and only passed at 932 s (my gate was configured longer than the approved 900 s before the steering arrived), so the gate is treated as timed out and no further invocation was made. Invocations used: 1 of 4; d9438d4c, 4779c86a and d765f744 NOT tested. This is NOT attribution, NOT a fix and NOT batch qualification: the two original batch failures (French largest-type M1 round Light/Dark Code=-56 at first audit, ~44 s) remain unexplained and unqualified; no retry, no Dark run, no full suite. Owned simulator deleted and detached snapshot worktree removed; DerivedData/xcresult/logs retained privately under /Users/david/.pi/agent/sessions/--Users-david-Developer-canadian-ham--/subagent-artifacts/runs/quiz-audit-attribution-20261213. Report: subagent-artifacts/outputs/2b0b5d84-c31c-44b2-8811-a0cc879d1424/quiz-audit-attribution-report.md. Status stays In Progress; no acceptance criteria changed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
