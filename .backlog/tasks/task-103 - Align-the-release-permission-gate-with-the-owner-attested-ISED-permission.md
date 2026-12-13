@@ -1,11 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T03:40:25Z'
+updated_date: '2026-12-13T03:44:05Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [x] #2 The application of owner decision-1 (the accepted attestation) is recorded in Backlog (decision-2, a coordinator design decision under the owner's instruction to implement TASK-103, not a new owner decision) and docs/content-licensing.md, stating how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise
 - [x] #3 scripts/check-release-permission.mjs, its embedded self-test and docs/content-licensing.md are updated so a valid owner-attestation record passes, while pending, partial, malformed or unattested records still fail closed, with new negative and positive self-test cases and no change to the official-reference-sheet build exclusions
 - [x] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
-- [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
+- [x] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -52,4 +52,12 @@ Open: AC #5 independent review pending (coordinator). Task left In Progress unti
 
 Review hardening (worker, after independent review APPROVE WITH NOTES): (1) attestation cell, Permission holder and Request status are now pinned exactly to the decision-1 entry in the checker (no word-list heuristics); attestation mode allowlists table rows; case/spacing variant rows are rejected (also in written records). (2) Attestation-mode Release review status must be exactly "Cleared on YYYY-MM-DD for: <action>[, <action>]" with a real date and known distinct actions, and must name the checked action (default web-deploy, --action selects another) so a clearance for one action does not open the web deploy gate; the looser original predicate stays only for written-permission records and is documented as legacy. (3) Provenance: decision-2 and all derived 2A/public-gate statements are relabelled as the coordinator's application of decision-1 under the owner's instruction to implement TASK-103; no new owner decision, no distribution or official-sheet authorization. (4) Remaining checklist wording offers owner-approved attribution / explicit risk acceptance instead of recorded-scope matches; no app About copy changed. (5) Self-tests added: unknown/lowercase/near-duplicate rows, suffix injection, invented metadata, conditional/negated/homoglyph statements, review format and action binding, CLI exit codes through temporary fixtures. Live record unchanged in effect: review still Blocked, real gate exits 1.
 AC #2 reworded (old text: "An explicit owner decision, recorded in Backlog and docs/content-licensing.md, states how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and states that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise"). Reason: no new explicit owner decision exists beyond decision-1; the criterion now requires the recorded application of decision-1 (coordinator decision-2) and keeps the sheet exclusion. AC #5 independent re-review still pending.
+
+Coordinator sign-off 2026-12-13 on final independent review (56892ed3a3952758d999bf59f87ac0e4ce5ef8a1, APPROVE WITH NOTES, all eight diff pages read): the owner instruction to trust the permission attestation, followed by Do it for the Engineering milestone, authorizes TASK-103 implementation and the recorded AC #2 clarification. Decision-2 is a coordinator implementation/application of decision-1, not a new owner approval, inferred written scope, reference-sheet opt-in, or distribution authorization. Requiring new proof for an excluded official sheet would reinstate the explicitly superseded demand. Final RC and explicit per-action release approval remain required; live release review remains Blocked. Medium governance note N1 is answered by this confirmation. Low N2 is a header wording issue qualified by the explicit provenance paragraphs; low N3 concerns ignored Markdown table-header/separator/single-cell syntax, not an alternate attestation or clearance input, and cannot satisfy a missing required field or bypass Blocked review. Those nonblocking limitations are accepted for this narrowly scoped change; claims about unknown rows apply to parsed data fields. Optional date sanity bounds N4 are not required for this implementation; the decision date itself remains pinned and review dates must be real dates.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Independent review APPROVE WITH NOTES on 56892ed3a3952758d999bf59f87ac0e4ce5ef8a1 after all eight diff pages; coordinator confirmed owner authority for the AC #2 implementation clarification and answered the low parser/provenance notes. Exact attestation/holder/status matching, parsed-field allowlist and action-bound strict cleared review prevent the reviewed malformed/conditional input cases. Live release review remains Blocked; no release action authorized or performed.
+<!-- SECTION:FINAL_SUMMARY:END -->
