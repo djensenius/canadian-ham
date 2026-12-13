@@ -111,9 +111,11 @@ def main():
     say("installed UUIDs: " + repr(installed_uuids))
     say("dSYM UUIDs: " + repr(dsym_uuids))
     dsym_set = {value for value in dsym_uuids.values() if value}
-    required = [p for p in installed_uuids if p.endswith(("/CanadianHam", "/CanadianHam.debug.dylib")) or "CanadianHamContent" in p]
+    # The debug-dylib build's CanadianHam executable is a stub with no dSYM; its code and symbols live in
+    # CanadianHam.debug.dylib (CanadianHam.app.dSYM), so only the dylib and the content framework are required.
+    required = [p for p in installed_uuids if p.endswith("/CanadianHam.debug.dylib") or "CanadianHamContent" in p]
     missing = [p for p in required if installed_uuids[p] is None or installed_uuids[p] not in dsym_set]
-    if missing or len(required) < 3:
+    if missing or len(required) < 2:
         fail(f"UUID mismatch or missing binaries: {missing} (required {required})")
     say("symbol UUID match verified for: " + ", ".join(required))
 
