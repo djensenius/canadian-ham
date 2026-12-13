@@ -320,21 +320,21 @@ final class CanadianHamLessonFiguresUITests: XCTestCase {
         }
         mark("attach-gate-open")
 
-        func scrollUntilHittable(_ element: XCUIElement) {
+        func swipeUpUntilHittable(_ element: XCUIElement) {
             for _ in 0..<12 where !element.isHittable {
                 app.swipeUp()
             }
         }
         let openModule = app.buttons["Open module"].firstMatch
         XCTAssertTrue(openModule.waitForExistence(timeout: 10), "Expected the first (Module 5) Open module link")
-        scrollUntilHittable(openModule)
+        swipeUpUntilHittable(openModule)
         mark("open-module-tap")
         openModule.tap()
 
         let lessonRow = app.staticTexts[Self.task651M5LessonTitle].firstMatch
         XCTAssertTrue(lessonRow.waitForExistence(timeout: 10), "Expected the L-005-05 lesson row")
         mark("module-page-visible")
-        scrollUntilHittable(lessonRow)
+        swipeUpUntilHittable(lessonRow)
         mark("lesson-row-tap")
         lessonRow.tap()
 
