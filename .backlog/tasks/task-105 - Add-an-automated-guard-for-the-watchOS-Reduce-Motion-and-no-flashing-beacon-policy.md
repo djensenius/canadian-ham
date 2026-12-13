@@ -3,11 +3,11 @@ id: TASK-105
 title: >-
   Add an automated guard for the watchOS Reduce Motion and no-flashing-beacon
   policy
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:45:37Z'
+updated_date: '2026-12-13T05:47:33Z'
 labels:
   - apple
   - watchos
@@ -29,7 +29,7 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The watch sources are audited for ornamental animation, flashing or blinking output and Reduce Motion handling, and the findings are recorded in the task notes without claiming manual verification
-- [ ] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
+- [x] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
 - [x] #3 No existing audit, test or helper is weakened, skipped or given an exception handler, and the targeted watch tests run once via xbuild with per-test results recorded
 <!-- AC:END -->
 
@@ -74,6 +74,8 @@ Review low 2 fixed preemptively (commit a5e63cf704c1ab24b2c9971cde54f48b8d57c2db
 Coordinator final acceptance: independent APPROVE WITH NOTES on c74b6bf94bf9f02b07d033fe5a65d5f8b4a1fdb2 after all4 full-diff pages plus fix/post-review pages. Copilot4902596540 fixed by lexical code-only escaped-identifier normalization (7f902f3d), then raw identifiers with punctuation consumed atomically in a5e63cf7 so fake comment/string delimiters cannot hide following listed code. Positions/interpolation preserved, fixtures and mutation checks pass. No high/medium findings. Remaining accepted heuristic limitation: Swift regex literals are not parsed and adversarial regex contents may hide tokens; current watch sources contain no regex literals. This is not a Swift AST or security boundary, and reviewers must inspect unsupported syntax/indirection. No additional Apple tests required or run; earlier two cancellation tests remain2/2 with identical app/test sources.
 
 Copilot 4902648754 (thread PRRT_kwDOUxZq_M7DaUfK, medium) accepted and fixed in commit 43c0f33fa62ea1c81738810756c08b5ac2f6b0c0: the isolation rule now also covers WatchMorseOutput and the other types WatchMorsePlayback's initialiser accepts or returns (WatchMorseScheduler, WatchMorseScheduledWork, WatchMorseLiveScheduler, WatchMorseHapticCooldown); no type-graph analysis. Isolated fixtures: external WatchMorseOutput conformer, a WatchBeaconView with opacity holding the output, and the other injected types, each asserted to hit only the isolation rule (and to pass the previous rule); routing WatchMorseView, longer names, comments/strings and Morse-file conformers are accepted; removing WatchMorseOutput from the rule fails the self-test. Reran only guard live/self-test, diff --check, check:links, test guard; no Swift/app/project/test/audit change. AC 2 unchecked, In Progress pending review.
+
+Coordinator accepts independent APPROVE WITH NOTES on e3dcb8d35495781e945cd67216372fccc2a620ec (all4 full-diff pages, fix commit and notes diff). Copilot4902648754 fixed by43c0f33f: directly injected output/scheduler/work/cooldown infrastructure types included in isolation rule, isolated external conformer fixtures prove old rule missed them. Backtick/module-qualified references caught by existing lexical normalization. Routing WatchMorseView remains allowed, live sources pass, aliases/indirection remain explicitly unsupported (not a type graph/security boundary). No high/medium findings remain; all low notes answered by accepted bounded scope or cosmetic wording. Prior two watch cancellation passes retained; no Swift/project/test/audit changes or Apple reruns. Normal current-head CI/Copilot review required before merge.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -84,4 +86,6 @@ Final review APPROVE WITH NOTES on dc26091103ff211af5d907d76de629cd65fb72b2; all
 Trailing-closure fix53a2e556 resolves Copilot4902417338 across background/overlay/mask/scrollTransition and related listed modifiers, including spaced/newline/comment-separated forms with isolated fixtures. Independent review APPROVE WITH NOTES, no high/medium findings. Guard and links/test-guard checks pass; no Apple or unchanged web-suite rerun needed. Normal CI/Copilot merge gate still pending.
 
 Final escaped/raw identifier fixes7f902f3d/a5e63cf7 close Copilot4902596540 across all covered named modifier families without changing Swift app/tests/audits. Final independent review APPROVE WITH NOTES on c74b6bf9, all pages read, no high/medium findings. Guard self-test/live, links, diff and Test guard passed; two watch cancellation tests retained. Regex-literal parsing remains an explicitly accepted bounded-scanner limitation and will be tracked as post-v1 hardening rather than claiming universal coverage.
+
+Output-protocol isolation fix43c0f33f resolves Copilot4902648754 across the direct injection interfaces accepted/defaulted by WatchMorsePlayback. Isolated regression and positive routing/comment/prefix fixtures plus mutation check pass; independent final review APPROVE WITH NOTES on e3dcb8d3, all pages read, no high/medium findings. Guard/live/link/diff/Test guard pass, two prior Apple cancellation tests still applicable. Aliases/indirection and regex literals remain documented bounded-heuristic limits, not universal motion verification.
 <!-- SECTION:FINAL_SUMMARY:END -->
