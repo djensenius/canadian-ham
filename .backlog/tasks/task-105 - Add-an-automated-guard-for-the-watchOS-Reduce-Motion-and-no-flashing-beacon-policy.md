@@ -3,11 +3,11 @@ id: TASK-105
 title: >-
   Add an automated guard for the watchOS Reduce Motion and no-flashing-beacon
   policy
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:16:34Z'
+updated_date: '2026-12-13T05:21:23Z'
 labels:
   - apple
   - watchos
@@ -29,7 +29,7 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The watch sources are audited for ornamental animation, flashing or blinking output and Reduce Motion handling, and the findings are recorded in the task notes without claiming manual verification
-- [ ] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
+- [x] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
 - [x] #3 No existing audit, test or helper is weakened, skipped or given an exception handler, and the targeted watch tests run once via xbuild with per-test results recorded
 <!-- AC:END -->
 
@@ -57,10 +57,14 @@ Final review fix (commit 519274cc63efed40ab41550dd6159e2e01af0848): sources scan
 Coordinator final review acceptance 2026-12-13: APPROVE WITH NOTES on dc26091103ff211af5d907d76de629cd65fb72b2 after all three full-diff pages and the fix-only page; no high/medium findings. Blank/comment source-block holes and non-isolating motion fixtures fixed in519274cc. Remaining limitations accepted as bounded source-contract scope: XcodeGen templates/includes/duplicate source keys and resource-entry type changes are not fully modeled; none exists in the current target, and project membership changes still require review of regenerated project files. The guard is not a Swift AST, control-flow proof or universal flash detector. All three ACs supported; two targeted watch cancellation tests passed once (0.003s/0.001s), no Swift/project/test changes afterwards and no rerun needed. Normal CI/Copilot still required before merge; no app or audit changes, manual waiver unchanged.
 
 Reopened after PR #1460 Copilot MEDIUM finding 4902417338 (accepted): paren-only matching missed trailing-closure .background{}/.overlay{}/.mask{} in Morse files and .scrollTransition{} outside them. Fix commit 53a2e556bbca69bb722348c3f5bd0220d8a44e3d: modifier families match member name followed by ( or trailing { with whitespace/newlines around dot and bracket; rules run over whole stripped file; isolated fixtures per background/overlay/mask/opacity/foregroundStyle/hidden and per transition modifier (incl. non-Morse scrollTransition); longer names, key paths, comments and strings stay accepted; mutation-verified. AC 2 stays unchecked until the fix is reviewed. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test change, so the two watch cancellation test results (b49444c6) and the earlier full-workspace pnpm test result stand. Scope/heuristic limits unchanged.
+
+Coordinator accepts independent APPROVE WITH NOTES on892e6789c7236d0e7b7cec09ee86997c73e78a58 (all4 full-diff pages and fix commit read). Copilot4902417338 trailing-closure/whitespace forms now covered in all affected rule families; isolated rule-specific fixtures and12 mutation trials confirm regression detection. Current regex flags are gm and no rule has flags, so possible future flag preservation is nonblocking. Whole-file lexical matching may fail closed on field names resembling modifiers; this is accepted conservative behavior. Limitations outside listed tokens remain explicit, not a universal Swift parser claim. No Swift/project/test changes or Apple reruns; two existing cancellation passes remain applicable.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Final review APPROVE WITH NOTES on dc26091103ff211af5d907d76de629cd65fb72b2; all pages read, no high/medium findings. Motion/transaction/linear and YAML blank/comment regression fixtures are isolated and mutation-verified, live11-source guard passes; typecheck/full pnpm test/link checks from initial implementation retained with guard/link/test-guard reruns for subsequent script-only fixes. No Apple app/test target files changed; runtime cancellation results remain 2/2 on watchOS27.2. Remaining source-parser/Swift-heuristic limits are explicitly accepted, not a hardware or universal motion-safety claim.
+
+Trailing-closure fix53a2e556 resolves Copilot4902417338 across background/overlay/mask/scrollTransition and related listed modifiers, including spaced/newline/comment-separated forms with isolated fixtures. Independent review APPROVE WITH NOTES, no high/medium findings. Guard and links/test-guard checks pass; no Apple or unchanged web-suite rerun needed. Normal CI/Copilot merge gate still pending.
 <!-- SECTION:FINAL_SUMMARY:END -->
