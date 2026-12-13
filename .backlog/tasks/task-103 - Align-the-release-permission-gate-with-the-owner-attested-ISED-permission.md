@@ -1,11 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: Done
+status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T03:44:05Z'
+updated_date: '2026-12-13T03:48:15Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [x] #2 The application of owner decision-1 (the accepted attestation) is recorded in Backlog (decision-2, a coordinator design decision under the owner's instruction to implement TASK-103, not a new owner decision) and docs/content-licensing.md, stating how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise
 - [x] #3 scripts/check-release-permission.mjs, its embedded self-test and docs/content-licensing.md are updated so a valid owner-attestation record passes, while pending, partial, malformed or unattested records still fail closed, with new negative and positive self-test cases and no change to the official-reference-sheet build exclusions
 - [x] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
-- [x] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
+- [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -54,6 +54,8 @@ Review hardening (worker, after independent review APPROVE WITH NOTES): (1) atte
 AC #2 reworded (old text: "An explicit owner decision, recorded in Backlog and docs/content-licensing.md, states how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and states that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise"). Reason: no new explicit owner decision exists beyond decision-1; the criterion now requires the recorded application of decision-1 (coordinator decision-2) and keeps the sheet exclusion. AC #5 independent re-review still pending.
 
 Coordinator sign-off 2026-12-13 on final independent review (56892ed3a3952758d999bf59f87ac0e4ce5ef8a1, APPROVE WITH NOTES, all eight diff pages read): the owner instruction to trust the permission attestation, followed by Do it for the Engineering milestone, authorizes TASK-103 implementation and the recorded AC #2 clarification. Decision-2 is a coordinator implementation/application of decision-1, not a new owner approval, inferred written scope, reference-sheet opt-in, or distribution authorization. Requiring new proof for an excluded official sheet would reinstate the explicitly superseded demand. Final RC and explicit per-action release approval remain required; live release review remains Blocked. Medium governance note N1 is answered by this confirmation. Low N2 is a header wording issue qualified by the explicit provenance paragraphs; low N3 concerns ignored Markdown table-header/separator/single-cell syntax, not an alternate attestation or clearance input, and cannot satisfy a missing required field or bypass Blocked review. Those nonblocking limitations are accepted for this narrowly scoped change; claims about unknown rows apply to parsed data fields. Optional date sanity bounds N4 are not required for this implementation; the decision date itself remains pinned and review dates must be real dates.
+
+Copilot review on PR #1458 head587b97633192584b391e62d2ffb18a558b92cce9 found high-severity legacy written-mode validation gap: attestation placeholders Not supplied by owner / Not established by attestation are treated as concrete values after a record is switched to written mode. Accepted finding discussion_r4902122688; merge is blocked. Reopen AC5 pending placeholder rejection and regression fixtures plus re-review. Sole worker currently owns an independent bounded TASK65.1 profiling lane; schedule this fix after that worker finishes, preserving one-worker-at-a-time and no extra Apple lanes.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
