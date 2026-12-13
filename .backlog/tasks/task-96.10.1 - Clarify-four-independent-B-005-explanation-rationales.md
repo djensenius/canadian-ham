@@ -1,9 +1,11 @@
 ---
 id: TASK-96.10.1
 title: Clarify four independent B-005 explanation rationales
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T14:55:30Z'
+updated_date: '2026-12-13T14:58:00Z'
 labels:
   - content
 milestone: m-2
@@ -27,3 +29,13 @@ Read-only TASK-96.10 discovery identified four narrow English explanation issues
 - [ ] #3 Content schemas, explanation/verbatim-option checks, import check, relevant tests and link checks pass, with independent review of electrical/mathematical accuracy and no unsupported factual or scope claim.
 - [ ] #4 Normal CI/Copilot and any affected-platform merge-batch requirements remain; manual testing does not block this independent engineering fix, and parent M5/full-review completion is not falsely claimed.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify each of the four passages against content/generated/basic-2025-07-15/questions.json (question, options, sourceIndex) and recompute arithmetic with units.
+2. Targeted string replacement of only the identified sentence in body.en of b-005-011-010 (aluminum is not ferromagnetic), b-005-011-003 sourceIndex 2 (current steps up in the right direction but five times too much; 300 W vs 60 W input), b-005-001-011 sourceIndex 1 (ten times too large; divides by 100 instead of 1 000) and b-005-009-006 why-correct (dimensions set charge stored per volt). No JSON reformat, no hint/lesson/link/metadata changes.
+3. Verify against base 03557dc9 with a node script: all JSON fields except body.en identical, body.fr null, quoted option strings byte-identical, only the targeted sentence differs.
+4. Run check:explanations, check:schemas, import:check, check:links, check:hints, typecheck, pnpm test, build:web/URL audit as appropriate. No Apple builds/tests (data-only; affected-platform merge batch remains).
+5. Record notes, check only proven ACs; leave task In Progress pending independent review/CI; parent TASK-96.10 untouched.
+<!-- SECTION:PLAN:END -->
