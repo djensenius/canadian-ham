@@ -3,9 +3,11 @@ id: TASK-105
 title: >-
   Add an automated guard for the watchOS Reduce Motion and no-flashing-beacon
   policy
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T02:55:40Z'
+updated_date: '2026-12-13T04:19:41Z'
 labels:
   - apple
   - watchos
