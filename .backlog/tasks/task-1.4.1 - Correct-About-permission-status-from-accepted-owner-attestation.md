@@ -1,11 +1,11 @@
 ---
 id: TASK-1.4.1
 title: Correct About permission status from accepted owner attestation
-status: In Progress
+status: Done
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T19:28:54Z'
+updated_date: '2026-12-13T22:40:52Z'
 labels:
   - apple
   - web
@@ -30,7 +30,7 @@ About screens still state that ISED permission has not been granted, contradicti
 - [x] #1 Web and shared iOS/macOS, tvOS and visionOS About status accurately reports that the project owner confirmed ISED permission, with no false not-granted/request-pending claim or fabricated reference/date/scope.
 - [x] #2 Existing attribution/disclaimer and their draft/final-review distinction, English legal copy in French UI, language/accessibility tagging, bank/source/privacy fields and all existing audit calls remain intact.
 - [x] #3 Relevant web tests, typecheck/build/URL checks, Apple localization/text-source checks and targeted affected-platform tests pass with actual per-test results recorded; no manual or legal acceptance is claimed and no release action occurs.
-- [ ] #4 The change is independently reviewed and follows normal CI/Copilot and affected-platform merge-batch gates without weakening/skipping automated checks or waiting for manual device QA.
+- [x] #4 The change is independently reviewed and follows normal CI/Copilot and affected-platform merge-batch gates without weakening/skipping automated checks or waiting for manual device QA.
 - [x] #5 The web footer ISED notice no longer claims written permission is pending or a private-development build, states the owner confirmation and that public distribution stays subject to final review and separate approval, keeps English-in-French lang behaviour, and tests prevent contradictory claims on About.
 <!-- AC:END -->
 
@@ -63,4 +63,12 @@ Approved automated merge batch frozen on train-20261213-status-content commit d7
 Frozen batch d765f744bc40b2ec9212df921c55434785b47130 failed iOS default qualification: xbuild exit65,428 total=423passed+2failed+3existing source-level skips; all222 unit tests passed. Failures are unchanged CanadianHamExamToolsUITests/testM1QuizRoundsFrenchLargestTypeDarkAndFullAccessibilityAudits (43.998s) and Light counterpart (43.906s), both first-round accessibility audit Code=-56 Audit failed to complete in time. No new exception/skip/retry; cause is not established as baseline or regression. macOS/tvOS/visionOS/watchOS full lanes NOT RUN after stop. Pre-Apple combined web/content/static/localization checks and macOS content-swift27XCTest all passed. Complete428 per-test JSON/Markdown, public xbuild logs/xcresult retained privately under subagent-artifacts/runs/product-batch-20261213. Independent evidence review approved accurate failure record, NOT merge qualification. AC4 stays unchecked and merges held; coordinator is isolating cause with targeted baseline analysis per merge-batch policy, not repeating the full suite or waiving automated failures. Owned iOS simulator removed, post-list equals baseline; DD/results preserved for diagnosis.
 
 Coordinator reduced qualification batch: train-20261213-about-hints frozen2fd7b615670c3ef68c5d8c4cf4637d2f94e86206 frommain60642b5e, includes only approved1468=3cb4383d and1473=b7318b78. PR1472 provisionally withheld by standing batch-failure procedure after a one-sample association, not proven cause. Full macOS unit/tvOS/visionOS/watchOS lanes have not run before and will run once first; then iOS fullDefault is requalified once on this changed reduced batch (only previously failed platform rerun). All existing tests/audits/plans/assertions unchanged; no originalfigure/title scope, no manualQA or release gate waiver. Stop on any failure, oldfailed428-test batch remains evidence.
+
+QUALIFYING reduced batch2fd7b615670c3ef68c5d8c4cf4637d2f94e86206 (1468+1473 only, no1472) passed all5fullplatforms serially: macOS226/226,tvOS26/26,visionOS19/19,watchOS56/56,iOS425PASS+3unchangedSKIP of428; no failures/retries. Public per-test leaves755 reconcile with summaries. Independent evidence review approved all4diff pages/source identity and complete outcomes, no high/medium findings. macOS incompatible iOSUI exclusion and unchanged iOS figure/title plan exclusions recorded; no RC/manual/hardware/legal signoff. Two priorfailed M1 audits pass in reducedsource, not a causal1472 verdict. Full per-test JSON/durations/commands/xcresults retained in subagent-artifacts/runs/reduced-batch-about-hints-20261213, compactall-results in PRbody. Reused exactinput Darwin27tests/localization evidence identified; localization uses xbuild, not report mistaken directxcodebuild wording. Complete code source matches approved pins; later changes onlyBacklog notes. Allowned devicesdeleted, no otherresourcesaffected. AC4 now satisfied by reviewed qualifyingbatch and exactheadCI/Copilot; normalmerges next.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Corrected stale About status consistently on web/iOS/macOS/tvOS/visionOS and the web footer using accepted owner attestation, preserving exact attribution/disclaimer, English legal tags in French UI and all original audits. Targeted tests/static/web checks passed; internalreview and exactheadCopilotCI approved. Reduced1468+1473 batch2fd7b615 passed all5fullplatforms with755total752PASS3existingSKIP, independent resultreview approved. No manual/legal/release acceptance claimed; parent1.4/RCremainopen. Oldthree-PR failures preserved and1472held separately. Allownedtestsimulatorscleaned; taskworktree removed aftermerge/checks.
+<!-- SECTION:FINAL_SUMMARY:END -->
