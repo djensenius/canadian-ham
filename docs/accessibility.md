@@ -88,7 +88,7 @@ The EN and FR UI tests focus Bank, Sources, Attribution, Disclaimer, and Privacy
 | --- | --- | --- | --- |
 | Bank | Bank | Banque | Active Basic bank/version/date and question/category/subsection counts |
 | Sources | Sources | Sources | Bank/date, question-bank source URL, RBR-4 title/URL, reference-PDF note |
-| Attribution | Attribution | Attribution | English draft/pending-permission warning, then English ISED attribution |
+| Attribution | Attribution | Attribution | English draft-attribution status (owner-confirmed permission, final release review pending), then English ISED attribution |
 | Disclaimer | Disclaimer | Avis de non-responsabilité | English independent-study-tool/non-endorsement disclaimer |
 | Privacy | Privacy | Confidentialité | Localized offline/no-data copy, including in-memory-only practice sessions |
 

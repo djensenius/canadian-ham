@@ -102,7 +102,7 @@ Short form for app settings or about page, subject to the same review:
 
 Internal documentation and manifests must not claim that written permission has been granted or cite a reference number, date or scope: the only recorded basis is the owner attestation (decision-1).
 
-Release item (task-1.4): the app's About-page legal status still reads "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release." That app copy predates the owner attestation and is out of scope for TASK-103; it needs separate legal/owner review before public release and must not gain a permission reference number, date, or scope that was never supplied.
+Release item (task-1.4): the About screens (web, shared iOS/macOS, tvOS, visionOS) show the status "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained." (TASK-1.4.1). It states only the accepted owner attestation (decision-1): it does not claim written permission, a reference number, date or scope, legal review, localization approval, official-sheet coverage or release authorization. The attribution and disclaimer remain a draft for the final release/legal wording review (TASK-1.4 AC #4), and the legal text stays English-only in the French UI until then.
 
 ## Disclaimer
 
