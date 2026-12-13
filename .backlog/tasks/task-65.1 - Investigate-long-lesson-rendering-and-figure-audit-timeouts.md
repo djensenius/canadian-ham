@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-13T04:16:37Z'
+updated_date: '2026-12-13T06:00:00Z'
 labels:
   - apple
   - accessibility
@@ -43,6 +43,8 @@ Owner selected option 2: investigate long-lesson rendering before considering a 
 Enable explicit owned simulator UUID selection in the quiet figure runner, preserving its default and quiet gate; verify the runner with fake xbuild tests before collecting any non-audit profile.
 
 Pre-entry Time Profiler measurement (coordinator-authorized, one attempt): add temporary opt-in non-audit UI-test method testTask651ProfileM5L00505 (launch Learn, readiness marker, wait for host attach-confirmation gate file, navigate Learn > Open module (M5) > L-005-05, scroll to figure, no audit); host watcher finds app PID via ps on the owned simulator UDID, verifies installed app/framework UUIDs against dSYMs, records xctrace Time Profiler --device <owned UDID> --attach <pid> --notify-tracing-started and writes the gate file only after the start notification. Run once through scripts/run-figure-plan-quiet.sh (--wait-timeout 900, --simulator-id, XBUILD_KEEP_SIMS=1, isolated derivedDataPath + dwarf-with-dsym). Revert the diagnostic method afterwards; keep docs + Backlog net diff; offline analysis separates parse/render/navigation/scroll windows. No audits, retries or fallback.
+
+2026-12-13 NEW coordinator authorization (coordinator decision under 'Do it for Engineering', NOT an owner waiver; the prior invalid attempt remains a recorded failure): ONE freshly preflighted non-audit attempt on branch task-65.1-preflighted-profile (baseline 3a61c9c5a7ddb930920430737b69a1ef14b0a7fd). Steps: (1) rewrite the host watcher as a testable module and cover every prior first-use failure with offline fixtures (launch-arg ps lines, app vs xctrunner, no stub dSYM, debug-dylib+content UUID match, fresh marker root, notifier before start, SIGINT wait/reap/cleanup) before any live use; (2) wait at most ONCE up to 900 s for unchanged five-minute load <=15 before any preflight; if never quiet, stop and record a blocked note; (3) one 10-15 s Time Profiler transport preflight on one new owned iPhone 17 Pro (iOS 27.2) using the cached idle Learn app via simctl install/launch, no xbuild; stop with no improvisation on any failure; (4) only if the preflight and tracer cleanup are clean: one temporary standalone non-audit M5 L-005-05 method with a new unique marker path, one run through scripts/run-figure-plan-quiet.sh (unchanged threshold, owned UUID, fresh out, isolated dSYMs, -only-testing exact method) and one <=180 s recording; revert the method; (5) offline analysis separating parser/render/navigation/scroll windows only if matching symbols exist; sampled CPU only, no audit/M1/causal claims.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
