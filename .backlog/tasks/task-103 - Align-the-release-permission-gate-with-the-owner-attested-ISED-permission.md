@@ -1,11 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T04:33:32Z'
+updated_date: '2026-12-13T04:39:19Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [x] #2 The application of owner decision-1 (the accepted attestation) is recorded in Backlog (decision-2, a coordinator design decision under the owner's instruction to implement TASK-103, not a new owner decision) and docs/content-licensing.md, stating how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise
 - [x] #3 scripts/check-release-permission.mjs, its embedded self-test and docs/content-licensing.md are updated so a valid owner-attestation record passes, while pending, partial, malformed or unattested records still fail closed, with new negative and positive self-test cases and no change to the official-reference-sheet build exclusions
 - [x] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
-- [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
+- [x] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -62,10 +62,14 @@ Copilot review on PR #1458 head587b97633192584b391e62d2ffb18a558b92cce9 found hi
 PR 1458 Copilot high finding (discussion_r4902122688) fixed in 691191ed: written-permission isConcreteValue accepted "Not supplied by owner" / "Not established by attestation" as a concrete reference, scope, artifacts and evidence. isConcreteValue now normalises (NFKC, zero-width removal, case, spacing) and rejects blank values, pending/TBD-style words, the attestation sentinels and equivalents (not supplied/established/provided/available/specified, unknown, placeholder, N/A, none, nil, bare punctuation, bare "attestation"); genuine values containing marker words still pass. Attestation branch values are unchanged and still exact. Regression runWrittenPlaceholderSelfTest converts a valid attestation fixture to written mode (drops attestation rows; granted status, valid date, app-data yes, cleared review) and asserts all four placeholders fail, each field independently across 28 placeholder variants, plus a positive control; verified it fails against the previous predicate. Low parser finding: docs/comment narrowed to parsed data rows (header and separator lines are skipped, other text ignored). Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate still exits 1. AC #5 remains unchecked/In Progress pending independent review.
 
 Placeholder follow-ups (da3bfc35, after review of 029ccac8 and Copilot finding 4902298900): isConcreteValue now matches supplied/established/specified/determined only with a not/un prefix (plain "as specified in the ISED letter" or "supplied by ISED" are concrete); invisible characters (zero-width, BOM, soft hyphen) and underscores are checked both removed and replaced by a space so they neither join not+supplied / not+recorded / fill+in nor hide an intra-word split; added positive written records and negative variants, plus an explicit "Permission basis: written-permission" conversion fixture alongside the missing-basis one. The filter is documented as best-effort, not authentication. Docs now state exactly which lines the parser skips (first cell "Field" in any case, hyphen-only first cell, single-cell lines) and the stray test comment was moved. Attestation exactness, action-bound review, live Blocked record and official-sheet exclusion unchanged. Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate exits 1. AC #5 pending independent review; status In Progress.
+
+Final coordinator review acceptance: independent APPROVE WITH NOTES on da3bfc351a8b089a92f05871c17db1129a9948a5, all nine full-diff pages plus both incremental pages reviewed; no high/medium findings. Copilot placeholder regression fixed by691191ed and affirmative-word false positives fixed byda3bfc35. Positive supplied/specified/established/determined fixtures, dual invisible-character canonical forms and explicit written-permission mode regression preserve compatibility and fail-closed common placeholders. Self-test, full pnpm test (253 content-tools/23 Morse/127 calculator/314 web), links, Test guard and clean working-tree diff check passed; actual live checker intentionally exits1 on Blocked review. Residual best-effort written free-text authenticity and a stale parser code comment are nonblocking documented limitations; exact live attestation mode unaffected. No Apple suites or release actions.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Independent review APPROVE WITH NOTES on 56892ed3a3952758d999bf59f87ac0e4ce5ef8a1; coordinator confirmed owner authority for the AC #2 implementation clarification. Exact attestation/holder/status matching, parsed-field allowlist and action-bound strict cleared review block the reviewed malformed/conditional inputs. Follow-up PR 1458 review rounds hardened the written-permission placeholder filter (attestation sentinels and equivalents rejected, un-prefix and invisible-character handling, best-effort only) and narrowed parser docs; independent re-review of the latest commit is pending (AC #5). Live release review remains Blocked, the real gate exits 1; no release action authorized or performed.
+
+Final compatibility fix da3bfc35 resolves Copilot4902298900 and the earlier invisible-character join issue; independent final review APPROVE WITH NOTES with no high/medium findings. All required script/workspace/link/test-guard checks pass; live review remains Blocked. PR1458 still requires updated Copilot review and exact-head CI before merge.
 <!-- SECTION:FINAL_SUMMARY:END -->
