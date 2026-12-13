@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T15:06:11Z'
-updated_date: '2026-12-13T18:02:35Z'
+updated_date: '2026-12-13T19:28:58Z'
 labels:
   - content
   - hints
@@ -84,4 +84,6 @@ Independent review APPROVE WITH NOTES on df41a11d3bf4abf4175c6a59ed9e049647fa7f1
 Coordinator approved this source for frozen three-PR batch d765f744bc40b2ec9212df921c55434785b47130 (About1468, B0051472, this1473), all exact-head CI/Copilot green. Full five-platform suites once; Darwin content-swift27XCTest already passed. No figure/title scope change or manual QA gate. Future M1 parent integration preserves neutral single-level body/reason when taking new anchors.
 
 Frozen batch d765f744bc40b2ec9212df921c55434785b47130 failed iOS default qualification: xbuild exit65,428 total=423passed+2failed+3existing source-level skips; all222 unit tests passed. Failures are unchanged CanadianHamExamToolsUITests/testM1QuizRoundsFrenchLargestTypeDarkAndFullAccessibilityAudits (43.998s) and Light counterpart (43.906s), both first-round accessibility audit Code=-56 Audit failed to complete in time. No new exception/skip/retry; cause is not established as baseline or regression. macOS/tvOS/visionOS/watchOS full lanes NOT RUN after stop. Pre-Apple combined web/content/static/localization checks and macOS content-swift27XCTest all passed. Complete428 per-test JSON/Markdown, public xbuild logs/xcresult retained privately under subagent-artifacts/runs/product-batch-20261213. Independent evidence review approved accurate failure record, NOT merge qualification. AC4 stays unchecked and merges held; coordinator is isolating cause with targeted baseline analysis per merge-batch policy, not repeating the full suite or waiving automated failures. Owned iOS simulator removed, post-list equals baseline; DD/results preserved for diagnosis.
+
+This source joins reduced About+Hints batch2fd7b615670c3ef68c5d8c4cf4637d2f94e86206; B005PR1472 held provisionally, not blamed as causal. Untested4fullplatforms first, then one iOS requalification on changed batch under normal policy, with unchanged fulltest/audit selection and no manualQA prerequisite. AC4 stays unchecked until valid complete automated results.
 <!-- SECTION:NOTES:END -->
