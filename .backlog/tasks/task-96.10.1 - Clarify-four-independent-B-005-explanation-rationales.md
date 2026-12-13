@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T14:55:30Z'
-updated_date: '2026-12-13T14:58:00Z'
+updated_date: '2026-12-13T14:59:49Z'
 labels:
   - content
 milestone: m-2
@@ -24,8 +24,8 @@ Read-only TASK-96.10 discovery identified four narrow English explanation issues
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Verify and correct only the four identified English rationale passages using the official question/options as unchanged context: aluminum magnetism, transformer current/power, millihenry scale and capacitance as charge per volt.
-- [ ] #2 Official quoted question/answer text, sourceIndex pairing, body.fr null state, IDs, metadata, hints, lesson links/anchors, generated banks and source artifacts remain byte-for-byte unchanged outside those original rationale passages.
+- [x] #1 Verify and correct only the four identified English rationale passages using the official question/options as unchanged context: aluminum magnetism, transformer current/power, millihenry scale and capacitance as charge per volt.
+- [x] #2 Official quoted question/answer text, sourceIndex pairing, body.fr null state, IDs, metadata, hints, lesson links/anchors, generated banks and source artifacts remain byte-for-byte unchanged outside those original rationale passages.
 - [ ] #3 Content schemas, explanation/verbatim-option checks, import check, relevant tests and link checks pass, with independent review of electrical/mathematical accuracy and no unsupported factual or scope claim.
 - [ ] #4 Normal CI/Copilot and any affected-platform merge-batch requirements remain; manual testing does not block this independent engineering fix, and parent M5/full-review completion is not falsely claimed.
 <!-- AC:END -->
@@ -39,3 +39,15 @@ Read-only TASK-96.10 discovery identified four narrow English explanation issues
 4. Run check:explanations, check:schemas, import:check, check:links, check:hints, typecheck, pnpm test, build:web/URL audit as appropriate. No Apple builds/tests (data-only; affected-platform merge batch remains).
 5. Record notes, check only proven ACs; leave task In Progress pending independent review/CI; parent TASK-96.10 untouched.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit d8b4614fdd6106d6cc325798a2cbd68710932e88 changes one sentence in body.en of each of four files; official options re-read from content/generated/basic-2025-07-15/questions.json.
+- B-005-011-010 sourceIndex 2 "aluminum": 'not the usual ferromagnetic material used to hold' -> 'Aluminum is not ferromagnetic, so it cannot hold a permanent magnetic field.'
+- B-005-011-003 sourceIndex 2 "25 amperes": 'multiplies in the wrong direction too far' -> current step-up is the right direction but five times too much; 25 A x 12 V = 300 W = 5 x the 60 W primary (120 V x 0.5 A).
+- B-005-001-011 sourceIndex 1 "100 millihenries": 'wrong scale' -> ten times too large; 10 000 uH / 100 = 100 mH instead of / 1 000 = 10 mH.
+- B-005-009-006 why-correct: 'how much electric field can be stored' -> 'how much charge the capacitor stores for each volt applied' (C = Q / E; consistent with existing sourceIndex 3 note).
+Verbatim protection: node script vs base 03557dc9 confirmed raw file = base with only the targeted sentence replaced, all non-body.en JSON fields identical, body.fr null, quoted sourceIndex strings identical to base and to questions.json answer text. Hints, lessons, links, generated banks and sources untouched.
+Checks (pnpm install --frozen-lockfile --offline, no lockfile change): check:explanations 984/984, check:schemas 61 pass, import:check, check:links, check:hints 984, check:quizzes, lesson coverage, pnpm typecheck, pnpm test (all suites pass), pnpm build:web + audit:urls pass. No Apple builds/tests run (data-only; compiled-asset validation joins the affected-platform merge batch). Pending: independent electrical/math review, CI/Copilot, merge batch. Parent TASK-96.10 not touched; its M5-dependent full review remains open.
+<!-- SECTION:NOTES:END -->
