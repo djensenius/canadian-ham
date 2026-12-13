@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T04:17:40Z'
+updated_date: '2026-12-13T04:33:32Z'
 labels:
   - release
   - tooling
@@ -40,6 +40,8 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 3. Add positive and negative self-tests, including live-record invariant (live record keeps review Blocked so the real gate fails closed).
 4. Update docs/content-licensing.md (record, gate prose, 2A, release checklist), web-deploy, release-checklist, readiness and decision-2 to describe exact behaviour; no workflow, sheet switch or build exclusion changes.
 5. Run self-test, pnpm test, pnpm check:links, guard checks; record evidence, check ACs, commit.
+
+6. PR 1458 review rounds (Copilot placeholder findings): reject attestation placeholders in written mode, require un-prefix for unsupplied/unestablished/unspecified/undetermined, check invisible characters both removed and spaced, explicit written-basis conversion fixture, document the parser's skipped lines exactly; independent re-review before AC #5.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -58,10 +60,12 @@ Coordinator sign-off 2026-12-13 on final independent review (56892ed3a3952758d99
 Copilot review on PR #1458 head587b97633192584b391e62d2ffb18a558b92cce9 found high-severity legacy written-mode validation gap: attestation placeholders Not supplied by owner / Not established by attestation are treated as concrete values after a record is switched to written mode. Accepted finding discussion_r4902122688; merge is blocked. Reopen AC5 pending placeholder rejection and regression fixtures plus re-review. Sole worker currently owns an independent bounded TASK65.1 profiling lane; schedule this fix after that worker finishes, preserving one-worker-at-a-time and no extra Apple lanes.
 
 PR 1458 Copilot high finding (discussion_r4902122688) fixed in 691191ed: written-permission isConcreteValue accepted "Not supplied by owner" / "Not established by attestation" as a concrete reference, scope, artifacts and evidence. isConcreteValue now normalises (NFKC, zero-width removal, case, spacing) and rejects blank values, pending/TBD-style words, the attestation sentinels and equivalents (not supplied/established/provided/available/specified, unknown, placeholder, N/A, none, nil, bare punctuation, bare "attestation"); genuine values containing marker words still pass. Attestation branch values are unchanged and still exact. Regression runWrittenPlaceholderSelfTest converts a valid attestation fixture to written mode (drops attestation rows; granted status, valid date, app-data yes, cleared review) and asserts all four placeholders fail, each field independently across 28 placeholder variants, plus a positive control; verified it fails against the previous predicate. Low parser finding: docs/comment narrowed to parsed data rows (header and separator lines are skipped, other text ignored). Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate still exits 1. AC #5 remains unchecked/In Progress pending independent review.
+
+Placeholder follow-ups (da3bfc35, after review of 029ccac8 and Copilot finding 4902298900): isConcreteValue now matches supplied/established/specified/determined only with a not/un prefix (plain "as specified in the ISED letter" or "supplied by ISED" are concrete); invisible characters (zero-width, BOM, soft hyphen) and underscores are checked both removed and replaced by a space so they neither join not+supplied / not+recorded / fill+in nor hide an intra-word split; added positive written records and negative variants, plus an explicit "Permission basis: written-permission" conversion fixture alongside the missing-basis one. The filter is documented as best-effort, not authentication. Docs now state exactly which lines the parser skips (first cell "Field" in any case, hyphen-only first cell, single-cell lines) and the stray test comment was moved. Attestation exactness, action-bound review, live Blocked record and official-sheet exclusion unchanged. Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate exits 1. AC #5 pending independent review; status In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Independent review APPROVE WITH NOTES on 56892ed3a3952758d999bf59f87ac0e4ce5ef8a1 after all eight diff pages; coordinator confirmed owner authority for the AC #2 implementation clarification and answered the low parser/provenance notes. Exact attestation/holder/status matching, parsed-field allowlist and action-bound strict cleared review prevent the reviewed malformed/conditional input cases. Live release review remains Blocked; no release action authorized or performed.
+Independent review APPROVE WITH NOTES on 56892ed3a3952758d999bf59f87ac0e4ce5ef8a1; coordinator confirmed owner authority for the AC #2 implementation clarification. Exact attestation/holder/status matching, parsed-field allowlist and action-bound strict cleared review block the reviewed malformed/conditional inputs. Follow-up PR 1458 review rounds hardened the written-permission placeholder filter (attestation sentinels and equivalents rejected, un-prefix and invisible-character handling, best-effort only) and narrowed parser docs; independent re-review of the latest commit is pending (AC #5). Live release review remains Blocked, the real gate exits 1; no release action authorized or performed.
 <!-- SECTION:FINAL_SUMMARY:END -->
