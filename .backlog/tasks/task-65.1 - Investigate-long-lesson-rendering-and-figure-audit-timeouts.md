@@ -3,9 +3,9 @@ id: TASK-65.1
 title: Investigate long lesson rendering and figure audit timeouts
 status: In Progress
 assignee:
-  - '@worker'
+  - '@coordinator'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-13T13:54:50Z'
+updated_date: '2026-12-13T14:07:14Z'
 labels:
   - apple
   - accessibility
@@ -79,4 +79,6 @@ Coordinator disposition 2026-12-13 (not an owner waiver) after independent revie
 2026-12-13 docs consistency: docs/release/readiness.md refreshed (decision-1 owner vs decision-2 coordinator application; area-status table now includes completed TASK-103/TASK-105 rows; TASK-54 and TASK-65/65.1 stay open; content path M1 #1282 / M5 #1286 then B-001/B-005; draft #1434 policy-blocked, untouched; TASK-104 external repair not performed). No Apple, profiling or test commands. Task stays In Progress, all ACs unchecked.
 
 Coordinator accepts final independent APPROVE WITH NOTES on8118f8d3febfea14ea5090ea4ef223a1261ff8d1; both net-diff pages and commit log reviewed. No high/medium findings. Final tree is concise blocked README, readiness summary and this task only; the unrun Python prototype remains only in normal Git history/private backups and is explicitly not ready for live use. No budget extension or new attempt is scheduled. Source-of-truth dependency check confirms TASK96.2 depends96.1 and TASK96.10 depends96.9; readiness links their active lesson PRs. Minor pronoun/portability notes do not change owner authority, release gates or evidence. Status InProgress and all ACs unchecked: no rendering characterization or audit fix was produced.
+
+Coordinator stop 2026-12-13 after owner emphasized feature-complete engineering: the fresh private harness fixture suite timed out after300s before any simulator/preflight/xbuild/xctrace began. Worker started another fixture command despite the queued stop and used broad process-name cleanup patterns; this is recorded as a procedure deviation, not valid profiling progress. Coordinator interrupted the worker/workflow, verified the partial worktree was clean except this CLI task plan, and cleaned one remaining fixture process group only after exact working-directory/UID/group ownership verification. No measurement or app change exists. Private harness files remain under /var/tmp/task-65.1-measured-profile/harness; no further live phase or rerun is scheduled/authorized by this note. All ACs remain unchecked and task InProgress. Freeing the sole implementation-worker slot for independent v1 product work; manual acceptance is not an engineering blocker.
 <!-- SECTION:NOTES:END -->
