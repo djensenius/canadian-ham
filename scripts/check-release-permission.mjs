@@ -328,23 +328,29 @@ function isLeapYear(year) {
 // A written-permission value is concrete only if it is not blank and not a placeholder. Placeholders
 // include the owner-attestation sentinels ("Not supplied by owner", "Not established by
 // attestation"): they say the opposite of a recorded fact, so they must never satisfy the written path.
-// Matching is case-, spacing- and Unicode-compatibility-insensitive (NFKC, zero-width characters removed).
+// This is a best-effort placeholder filter, not authentication of the value: the written path still
+// takes free text, and its real safeguards are the granted status, the date and the cleared review.
+// Matching ignores case, spacing, underscores and Unicode compatibility forms (NFKC). Invisible
+// characters (zero-width, BOM, soft hyphen) are checked both removed and replaced by a space, so they
+// can neither hide a word split inside a word nor join two words ("not" + "supplied").
 function isConcreteValue(value) {
-  const normalized = value
-    .normalize("NFKC")
-    .replace(/[\u200b-\u200d\u2060\ufeff]/gu, "")
-    .trim()
-    .toLowerCase()
-    .replace(/\s+/gu, " ");
+  const base = value.normalize("NFKC").toLowerCase().replace(/_/gu, " ");
+  return [" ", ""].every((replacement) => isConcreteNormalized(
+    base.replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/gu, replacement).replace(/\s+/gu, " ").trim(),
+  ));
+}
+
+function isConcreteNormalized(normalized) {
   if (normalized.length === 0) {
     return false;
   }
-  // Placeholder phrases anywhere in the value.
-  if (/\b(pending|todo|tbd|fill in|not recorded|not (?:yet )?(?:supplied|established|provided|available|specified|known|determined|confirmed|applicable|given|stated)|(?:un)?(?:supplied|established|specified|determined)|unknown|placeholder|to be (?:determined|confirmed|supplied|provided))\b/u.test(normalized)) {
+  // Placeholder phrases anywhere in the value. The plain words "supplied", "specified", "established"
+  // and "determined" are ordinary and only count with a "not"/"un" prefix.
+  if (/\b(pending|todo|tbd|fill in|not recorded|not (?:yet )?(?:supplied|established|provided|available|specified|known|determined|confirmed|applicable|given|stated)|un(?:supplied|established|specified|determined)|unknown|placeholder|to be (?:determined|confirmed|supplied|provided))\b/u.test(normalized)) {
     return false;
   }
   // Values that are only a "nothing here" marker; a genuine value may still contain these words.
-  const marker = normalized.replace(/[\s.,;:()[\]{}"'`*_-]+/gu, " ").trim();
+  const marker = normalized.replace(/[\s.,;:()[\]{}"'`*-]+/gu, " ").trim();
   return !["", "n/a", "n a", "na", "none", "nil", "null", "no", "empty", "blank", "attestation", "owner attestation", "attested"].includes(marker)
     && !/^[\p{P}\p{S}\s]*$/u.test(normalized);
 }
@@ -813,7 +819,6 @@ function runOwnerAttestationSelfTest() {
   assert.deepEqual(partial.errors, [STATUS_ERROR, unsuppliedError("Permission date"), ATTESTATION_REVIEW_ERROR]);
 }
 
-// Case or spacing variants of recognised field names are rejected in written-permission records too.
 // Regression (PR 1458 review): the owner-attestation sentinels are placeholders, not concrete values.
 // Turning a valid attestation record into a written-permission record by dropping the attestation
 // rows and adding a grant, valid date, app-data yes and a cleared review must still fail on every
@@ -831,9 +836,10 @@ function runWrittenPlaceholderSelfTest() {
     "Covered source artifacts": "Covered source artifacts must be recorded.",
     "Storage location for permission evidence": "Storage location for permission evidence must be recorded.",
   };
-  const asWritten = (overrides) => attestationRecord({
-    omit: ["Owner attestation", "Permission basis"],
+  const asWritten = (overrides, { explicitBasis = false } = {}) => attestationRecord({
+    omit: explicitBasis ? ["Owner attestation"] : ["Owner attestation", "Permission basis"],
     overrides: {
+      ...(explicitBasis ? { "Permission basis": WRITTEN_PERMISSION_BASIS } : {}),
       "Request status": "Granted: yes (written permission received)",
       "Permission date": VALID_PERMISSION_DATE,
       "Covers verbatim question text as app data": "yes",
@@ -846,6 +852,15 @@ function runWrittenPlaceholderSelfTest() {
   assert.deepEqual(checkReleasePermission(asWritten({})), { ok: false, errors: Object.values(MESSAGES) });
   // With every placeholder replaced by genuine values the same record passes (positive control).
   assert.deepEqual(checkReleasePermission(asWritten(CONCRETE)), { ok: true, errors: [] });
+  // Same conversion with an explicit written-permission basis row instead of a missing basis row.
+  assert.deepEqual(checkReleasePermission(asWritten({}, { explicitBasis: true })), { ok: false, errors: Object.values(MESSAGES) });
+  assert.deepEqual(checkReleasePermission(asWritten(CONCRETE, { explicitBasis: true })), { ok: true, errors: [] });
+  for (const field of Object.keys(CONCRETE)) {
+    assert.deepEqual(
+      checkReleasePermission(asWritten({ ...CONCRETE, [field]: ATTESTATION_NOT_SUPPLIED }, { explicitBasis: true })),
+      { ok: false, errors: [MESSAGES[field]] },
+    );
+  }
 
   const placeholders = [
     ATTESTATION_NOT_SUPPLIED,
@@ -876,6 +891,26 @@ function runWrittenPlaceholderSelfTest() {
     "—",
     "attestation",
     "Owner attestation",
+    "Unsupplied",
+    "UNESTABLISHED",
+    "Undetermined",
+    "Unspecified by the owner",
+    "Not_supplied_by_owner",
+    // Invisible characters at word boundaries, inside words and around the other placeholder phrases.
+    "Not\u200bsupplied by owner",
+    "Not\ufeffsupplied by owner",
+    "Not\u200b supplied by owner",
+    "Not sup\u200bplied by owner",
+    "Not supplied\u2060by owner",
+    "Not\u00adsupplied by owner",
+    "Not\u200dsupplied by owner",
+    "not\u200brecorded",
+    "not\ufeffrecorded",
+    "fill\u200bin",
+    "fill\ufeffin",
+    "fi\u200bll in",
+    "p\u200bending",
+    "T\u200bBD",
   ];
   for (const field of Object.keys(CONCRETE)) {
     for (const placeholder of placeholders) {
@@ -887,6 +922,18 @@ function runWrittenPlaceholderSelfTest() {
     }
   }
 
+  // Ordinary words that the placeholder filter must not reject without a "not"/"un" prefix.
+  for (const [field, value] of [
+    ["Permission scope", "Reproduction as specified in the ISED clearance letter"],
+    ["Storage location for permission evidence", "Letter supplied by ISED, stored in the owner's private records"],
+    ["Covered source artifacts", "Basic 2025 question bank, as established by the ISED letter"],
+    ["Permission scope", "Scope determined by ISED in its letter of 2026-10-02"],
+    ["ISED reference number", "ISED-ABC-12345 (supplied by ISED)"],
+    ["Storage location for permission evidence", "Owner's private records\u200b (letter on file)"],
+  ]) {
+    assert.deepEqual(checkReleasePermission(asWritten({ ...CONCRETE, [field]: value })), { ok: true, errors: [] }, `${field} = '${value}'`);
+  }
+
   // Genuine values that merely contain a marker word still count as concrete.
   assert.deepEqual(checkReleasePermission(asWritten({
     ...CONCRETE,
@@ -895,6 +942,7 @@ function runWrittenPlaceholderSelfTest() {
   })), { ok: true, errors: [] });
 }
 
+// Case or spacing variants of recognised field names are rejected in written-permission records too.
 function runWrittenVariantRowSelfTest() {
   const written = { status: "Granted: yes", reference: VALID_REFERENCE, date: VALID_PERMISSION_DATE };
   for (const name of ["permission basis", "Owner Attestation", "release review status", "Request Status"]) {
