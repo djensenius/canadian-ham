@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T04:36:19Z'
+updated_date: '2026-12-13T04:40:24Z'
 labels:
   - apple
   - watchos
@@ -51,4 +51,6 @@ Implemented scripts/check-watch-motion-policy.mjs (host-side Node, no Apple targ
 Validation at commit b49444c6812600f61b567b7d517f1b77abf856ab: pnpm test:watch-motion-policy (self-test: 16 motion, 8 beacon, lifecycle, comment/string, scope fixtures; live: 11 watch sources) passed; manual mutation of the live view confirmed failure; pnpm typecheck, pnpm check:links, pnpm test (314 web tests etc.), test-guard (no guarded changes) passed. One targeted xbuild run on watchOS 27.2 simulator 94837FC8-7DDD-4AF9-B800-3D6692356516 (only 27.2 runtime installed; destination by UUID): WatchMorseTests/testCancelBeforeStartAndMidSequenceInvalidatesEvenStaleCallbacks passed (0.003s); WatchMorseTests/testVoiceOverStartDelayAppliesToBothOutputsAndCanBeCancelled passed (0.001s); xcresult /tmp/task105-watch.xcresult, log /tmp/task105-watch-xbuild.log. No full Apple suites run; iOS/macOS/tvOS/visionOS unaffected (no Swift/project changes). Independent review pending.
 
 Review hardening (commit f4cbce4fff3481659facf27afdda5a1bbb607d3e): motion rules now reject any .animation/.transaction member (calls, trailing closures, assignments), Transaction, and .linear curves; scope parser rejects every CanadianHamWatch source entry that is not the "- path:" form (shorthand, flow mapping, quoted path); repo root uses fileURLToPath; docs wording corrected (visual-state rules apply to WatchMorse* files only). Documented as heuristic limits, not fixed: dead/conditional branches inside lifecycle hooks and conditional Text driven by new playback state (script header + docs/accessibility.md); the guard is a token scan, not a Swift AST. Self-test now 21 motion fixtures. Reran only guard self-test/live, check:links, test guard. The Apple per-test results recorded above were for source b49444c6812600f61b567b7d517f1b77abf856ab (watchOS 27.2 sim 94837FC8-7DDD-4AF9-B800-3D6692356516, left Shutdown) and remain valid: no Swift, project or test files changed since.
+
+Final review fix (commit 519274cc63efed40ab41550dd6159e2e01af0848): sources scan now continues across blank/comment lines until the next non-comment line indented <=4 (isolated shorthand fixtures after blank, comment and indented-comment lines; resource entries with indented options still pass live); added isolated motion fixtures (.transaction closure, Transaction(), .linear) verified by mutation; quoted-path comment corrected. Reran only guard self-test/live, diff --check, check:links, test guard; Apple results for b49444c6812600f61b567b7d517f1b77abf856ab stand (no Swift change). Status remains In Progress pending review.
 <!-- SECTION:NOTES:END -->
