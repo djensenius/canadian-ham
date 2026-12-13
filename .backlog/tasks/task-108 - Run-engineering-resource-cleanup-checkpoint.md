@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-13T14:45:05Z'
-updated_date: '2026-12-13T14:50:31Z'
+updated_date: '2026-12-13T14:54:15Z'
 labels:
   - tooling
   - cleanup
@@ -44,4 +44,6 @@ Owner requested regular cleanup of obsolete worktrees, owned simulators and old 
 2026-12-13 cleanup checkpoint: retired six clean inactive checkouts: pr-1080-integrate, task-101-jsdom30-evidence, train-20261208-reference, train-20261209-timer-reference, train-20261211-apple-copy and train-20261212-apple-copy. Before removal, Git status was clean, no open user-process handles/cwd were inside them, no xcresult/xcarchive/trace/DerivedData/TestResults bundles were present, and ignored non-cache .swiftpm state was copied and hash-verified privately. All six branch refs still point to original40-character SHAs; a verified incremental Git bundle and JSON manifests are retained under /Users/david/.pi/agent/artifacts/canadian-ham-cleanup/2026-12-13T14-47-22-613Z/. No branch or history was deleted. Approximately736096KiB was allocated across those checkouts before removal; filesystem free space changed23GiB to70GiB during concurrent activity, so that difference is not attributed to this cleanup alone. Active main/About/lesson/mapping/checkpoint worktrees remain.
 
 Simulator checkpoint: the three completed TASK1.4.1-owned iPhone/TV/Vision simulator UUIDs were verified absent via read-only simctl inventory; the worker had already shut down/deleted them. No unrelated simulator or global shutdown/delete was touched. DerivedData: public xbuild cleanup-derived-data --dry-run waited for the shared build lock and exited0. WOULD DELETE0, KEEP27 (13 existing workspaces,6 missing metadata,5 ambiguous/missing workspace path components,3 shared/unrecognized). No --delete was run and no DerivedData space is claimed reclaimed. Release archives, symbols, active caches and test evidence were preserved. Full dry-run output/status retained privately in scout artifacts; no tool/source/daemon change or background deletion job.
+
+Additional normal task checkpoint: after PR1467 merged and canonical main quick checks passed, the completed interrupted-profile checkpoint worktree canadian-ham-task-65.1-profile was removed. Its commits/branch remain in Git, private unvalidated harness artifacts remain outside the checkout, and no source/evidence was discarded. This is in addition to the six obsolete checkout removals above.
 <!-- SECTION:NOTES:END -->
