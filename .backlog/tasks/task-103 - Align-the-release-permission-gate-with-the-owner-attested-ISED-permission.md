@@ -1,11 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T05:12:06Z'
+updated_date: '2026-12-13T05:21:14Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [x] #2 The application of owner decision-1 (the accepted attestation) is recorded in Backlog (decision-2, a coordinator design decision under the owner's instruction to implement TASK-103, not a new owner decision) and docs/content-licensing.md, stating how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise
 - [x] #3 scripts/check-release-permission.mjs, its embedded self-test and docs/content-licensing.md are updated so a valid owner-attestation record passes, while pending, partial, malformed or unattested records still fail closed, with new negative and positive self-test cases and no change to the official-reference-sheet build exclusions
 - [x] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
-- [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
+- [x] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -70,10 +70,14 @@ Final coordinator review acceptance: independent APPROVE WITH NOTES on da3bfc351
 Latest Copilot review on b75214fe raises high4902387650 / PRRT_kwDOUxZq_M7DZtpA: mixed word-boundary and intra-word invisible placements evade both whole-string normalization variants (Not\\u200bsup\\u200bplied or Not sup\\u200bplied\\u2060by). Accepted; merge blocked again. Next worker should remove the combinatorial-normalization weakness by requiring visible, unambiguous written metadata: reject Unicode default-ignorable/format controls in written concrete fields up front, while preserving ordinary Unicode EN/FR letters and ordinary spacing, exact owner-attestation semantics and live Blocked review. Update the previous invisible-positive fixture to the explicit stricter visible-metadata contract and add the exact mixed-placement cases plus systematic placement regressions; no new proof demand. Sole active worker is independent TASK54 controlled diagnostic, so source fix waits for it to finish under one-worker rule.
 
 Visible-metadata fix (b0670a57, Copilot high 4902387650 / PRRT_kwDOUxZq_M7DZtpA): mixed invisible placements (Not\u200bsup\u200bplied by owner, Not sup\u200bplied\u2060by owner) evaded both whole-string normalisations. Structural fix: isConcreteValue now rejects the whole value up front if it contains any Unicode Default_Ignorable_Code_Point, Cc (except tab), Cf, Co, Cn, Cs, Zl or Zp code point (verified in Node 26.15 property escapes), before NFKC/word matching; the dual-normalisation logic is removed. Visible EN/FR letters (precomposed and combining marks), punctuation, spaces, tabs and no-break spaces remain concrete. Documented as a visible-metadata contract: text pasted with hidden controls must be cleaned by the editor, not repaired or authenticated; the placeholder filter stays best-effort (no lookalike-script or natural-language claim) and real written records still need human metadata review. The old positive fixture carrying a zero-width space is now an honest rejection. Tests: the two reported cases in every required field, 24 hidden/control characters in several placements, a systematic two-character any-pair/any-position sweep over six placeholder strings, French/EN positive controls; verified the reported cases were accepted by the previous predicate. Attestation path, action-bound review, Blocked live record, official-sheet exclusion unchanged. Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate exits 1. AC #5 pending independent review; status In Progress.
+
+Coordinator accepts independent APPROVE WITH NOTES on b0670a57a755d96347d804c75bb3f26c64d2280a (all10 full-diff pages, incremental2 and show2 read). Copilot4902387650 exact mixed-placement cases are structurally rejected before normalization through the visible-metadata character-class contract, with systematic mixed-placement/ordinary EN-FR positive tests. Self-test, full pnpm test, links and Test guard passed; real gate still exits1 on Blocked review. Low residuals accepted: best-effort legacy free-text filter is not proof of authenticity or all possible visual lookalikes; parser edge trimming may remove surrounding whitespace/BOM before value validation. Findings on untouched legacy grant/review predicates are separate follow-up scope, not a reason to alter live exact attestation/action clearance. A separate follow-up will preserve that unchanged-code observation. No release or Apple action.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Independent review APPROVE WITH NOTES through da3bfc35. Copilot high 4902387650 (mixed invisible placements) fixed structurally in b0670a57 by rejecting hidden/format/control characters in written concrete metadata up front instead of combinatorial normalisation; documented as a best-effort visible-metadata contract that still needs human review of real written records. Attestation exactness, action-bound review, Blocked live record and official-sheet exclusion are unchanged; no release action authorized or performed. Independent re-review of the latest commit (AC #5) and updated Copilot review plus exact-head CI remain pending.
+
+Latest fix b0670a57 resolves the mixed-invisible Copilot high by rejecting hidden/control/private/unassigned/surrogate code points before placeholder checks; systematic regressions and ordinary visible EN/FR positives pass. Final independent review APPROVE WITH NOTES, all pages read. Live owner-attestation review stays Blocked; no proof requested or release enabled. Pending updated Copilot/CI before merge.
 <!-- SECTION:FINAL_SUMMARY:END -->
