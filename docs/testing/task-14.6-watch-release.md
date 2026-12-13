@@ -391,7 +391,7 @@ Every row below is from `watch-full.log` and the same result bundle; no exclusio
 
 ## Owner upload and physical-watch results (pending)
 
-> **2026-12-13: physical-watch checks waived by the owner ([readiness](../release/readiness.md)).** The physical install and the checks in this section were **not performed**; the owner assumes them acceptable unless bugs are reported. The processed internal-only uploads recorded here (TASK-94, TASK-95) are historical repository evidence and were not re-verified against App Store Connect by this note. TASK-14.6 closed on that basis; no upload or distribution is authorized by it. The "Pending owner" rows below are historical.
+> **2026-12-13: physical-watch checks waived by the owner ([readiness](../release/readiness.md)).** The physical install and the checks in this section were **not performed**; the owner assumes them acceptable unless bugs are reported. The processed internal-only uploads recorded here (TASK-94, TASK-95) are historical repository evidence and were not re-verified against App Store Connect by this note. TASK-14.6 closed on that basis; no upload or distribution is authorized by it. The "Pending owner" rows below are historical. **AC numbers changed:** see the [renumbering map](../release/readiness.md#acceptance-criteria-renumbering-historical-notes-and-docs-use-the-old-numbers); the AC numbers named in this document are the old ones.
 
 **Physical-watch checks not performed.** No invitation, physical install,
 VoiceOver listening or tactile validation was done by an agent, and the

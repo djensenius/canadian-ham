@@ -12,9 +12,9 @@ Xcode Cloud is preferred: the owner connects/configures it and triggers builds. 
 
 Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signed-device iCloud, permission and visibility) are indexed in [owner gates](owner-gates.md).
 
-- [ ] Confirm the repository is still private before release work starts; public exposure remains blocked by [`docs/content-licensing.md` public-release gate](../content-licensing.md#public-release-gate).
+- [ ] Superseded 2026-12-13 (stale: the TASK-1.7 notes record GitHub reporting the repository public on 2026-11-03; agents must not change visibility) — originally: confirm the repository is still private before release work starts; public exposure remains blocked by [`docs/content-licensing.md` public-release gate](../content-licensing.md#public-release-gate).
 - [ ] Superseded 2026-12-13 (owner attestation; no reference details supplied, none recorded) — originally: complete `task-1.1`: record the ISED written permission reference number, date, and exact scope in [`docs/content-licensing.md`](../content-licensing.md), including explicit permission to bundle verbatim EN/FR question text as web and Apple app data.
-- [ ] Confirm the permission scope covers every release artifact: generated question JSON, bundled Apple resources, web static assets/PWA cache, and any release notes or About text that mention ISED material.
+- [ ] Owner-accepted risk 2026-12-13 (attestation; no scope recorded, so coverage cannot be verified here; disposition is the TASK-1.6 AC #4 owner acceptance, and reference-sheet coverage stays governed by decision 2A) — originally: confirm the permission scope covers every release artifact: generated question JSON, bundled Apple resources, web static assets/PWA cache, and any release notes or About text that mention ISED material.
 - [ ] Complete `task-1.2`: update [`docs/release/privacy-label-evidence.md`](privacy-label-evidence.md) with fresh release-commit evidence and check its release-commit follow-up commands.
 - [ ] Complete `task-1.3`: add static web deploy/CSP/host-log documentation in [`docs/release/web-deploy.md`](web-deploy.md) and the post-deploy offline smoke test in [`docs/release/web-offline-smoke-test.md`](web-offline-smoke-test.md).
 - [ ] Complete `task-1.4`: replace all draft/pending About-page attribution with the exact wording approved by the recorded ISED permission, and resolve or document legal-review/French-translation status.
@@ -86,7 +86,7 @@ Owner-only device checks and decisions (Apple Watch, Apple TV, iPhone Duo, signe
 
 ## Public repo
 
-> 2026-12-13: the history purge (`task-1.8`) was canceled by the owner; history stays intact and the out-of-scope reference PDFs remain in it as an owner-accepted risk. The history-scan items below are not being pursued and are not satisfied. Visibility was not changed; approving or changing it still needs the owner and `task-1.7`.
+> 2026-12-13: the history purge (`task-1.8`) was canceled by the owner; history stays intact and the out-of-scope reference PDFs remain in it as an **owner-accepted risk**, so the history-scan and "no out-of-scope source artifacts in history" items below are recorded as owner-accepted risk in the release-candidate evidence (TASK-1.6 AC #4), not as unmet purge gates. Release artifacts (web and Apple builds) must still contain no reference PDFs, and the official reference sheet stays excluded from public builds. Visibility was not changed; approving or changing it still needs the owner and `task-1.7`.
 
 - [ ] Do not make `djensenius/canadian-ham` public until `task-1.7` is approved and all dependencies are Done.
 - [ ] Re-run the [`docs/content-licensing.md` public-release gate](../content-licensing.md#public-release-gate): verify repository history and release artifacts contain no ISED material outside the recorded permission scope.

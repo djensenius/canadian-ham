@@ -1,6 +1,6 @@
 # TASK-14.3 — watchOS Morse practice
 
-> **2026-12-13: manual acceptance waived by the owner ([readiness](../release/readiness.md)).** AC2 (physical-watch haptic fidelity) was **not performed**; the owner assumes it acceptable unless bugs are reported, and TASK-14.3 closed on that waiver. No hardware observation exists, simulator tests are not tactile evidence, and the default Style 1 is unchanged. A reported bug reopens the work. The status text below is historical.
+> **2026-12-13: manual acceptance waived by the owner ([readiness](../release/readiness.md)).** AC2 (physical-watch haptic fidelity) was **not performed**; the owner assumes it acceptable unless bugs are reported, and TASK-14.3 closed on that waiver. No hardware observation exists, simulator tests are not tactile evidence, and the default Style 1 is unchanged. A reported bug reopens the work. The status text below is historical. **AC numbers changed:** see the [renumbering map](../release/readiness.md#acceptance-criteria-renumbering-historical-notes-and-docs-use-the-old-numbers); the AC numbers named in this document are the old ones.
 
 ## Status and scope
 

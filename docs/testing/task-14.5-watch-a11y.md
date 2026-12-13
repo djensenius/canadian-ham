@@ -1,6 +1,6 @@
 # TASK-14.5 — watchOS EN/FR and accessibility
 
-> **2026-12-13: manual acceptance waived by the owner ([readiness](../release/readiness.md)).** AC4's manual VoiceOver and Reduce Motion checks and physical-watch observations were **not performed**; the owner assumes them acceptable unless bugs are reported, and TASK-14.5 closed on that waiver. The automated audit and test evidence below is unchanged and is the only evidence. A reported bug reopens the work. The pending/blocked wording below is historical.
+> **2026-12-13: manual acceptance waived by the owner ([readiness](../release/readiness.md)).** AC4's manual VoiceOver and Reduce Motion checks and physical-watch observations were **not performed**; the owner assumes them acceptable unless bugs are reported, and TASK-14.5 closed on that waiver. The automated audit and test evidence below is unchanged and is the only evidence. A reported bug reopens the work. The pending/blocked wording below is historical. **AC numbers changed:** see the [renumbering map](../release/readiness.md#acceptance-criteria-renumbering-historical-notes-and-docs-use-the-old-numbers); the AC numbers named in this document are the old ones.
 
 2026-10-25. Branch `task-14.5-watch-a11y`. Implementation and automated evidence,
 **not a completed owner listening/hardware check**. TASK-14.5 remains In Progress;

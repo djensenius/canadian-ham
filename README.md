@@ -2,9 +2,9 @@
 
 `canadian-ham` is a Canadian Amateur Radio Operator Certificate, Basic Qualification learning system. The planned product is a static web app plus an offline Apple app for iPhone, iPad, Mac, Apple TV, and Apple Vision Pro with OS 27 minimums. Both apps use the same platform-neutral lessons, question data, explanations, schemas, and fixtures.
 
-## Private repository notice
+## Release status notice
 
-This repository is private because it will contain ISED question-bank and reference material for private development. Do not redistribute the repository, publish the web app, or distribute app builds until the public-release gate is satisfied and permission is recorded in [docs/content-licensing.md](docs/content-licensing.md).
+This repository contains ISED question-bank and reference material. Per the TASK-1.7 notes, GitHub reported it as public on 2026-11-03; agents must not change visibility. Publishing the web app, distributing app builds and any other release step stay gated: see [release readiness](docs/release/readiness.md) for the dated owner decisions of 2026-12-13 (owner attestation of ISED permission, history kept, manual device checks waived) and the open gates, and [docs/content-licensing.md](docs/content-licensing.md) for the permission record and public-release gate.
 
 ## Layout
 
@@ -48,7 +48,7 @@ Use `xbuild` for all Apple builds and tests. Never call `xcodebuild` directly.
 
 ## Continuous integration
 
-GitHub Actions CI for the private `djensenius/canadian-ham` repository runs on Ubuntu for pushes to `main` and pull requests. For pull requests that change only `.backlog/` task-tracking files, the Node and content checks take a fast success path after change classification; otherwise that job installs the pinned pnpm workspace on Node 26, then runs workspace typechecks, package tests, engine fixture generation checks, design-token contrast and generation checks, content checkers, web build, URL audit, Apple SwiftUI text-source checks, and the Apple no-network grep checks. After successful change classification, the separate required "Swift package tests" job runs on every pull request and push to `main`, regardless of which files changed. It runs `swift test` for `packages/content-swift`, `engine-swift` (including the Swift half of `scripts/check-engine-parity.sh`), `morse-swift` and `calculator-swift` in the official Swift Linux container. The Apple-Foundation Markdown renderer tests in `content-swift` (`MarkdownLessonContentTests` and the heading-anchor tests) are Darwin-only and run locally. Apple suites via `xbuild` and `scripts/check-apple-localizations.sh` stay local-only because they require Xcode/Xcode simulator tooling.
+GitHub Actions CI for the `djensenius/canadian-ham` repository runs on Ubuntu for pushes to `main` and pull requests. For pull requests that change only `.backlog/` task-tracking files, the Node and content checks take a fast success path after change classification; otherwise that job installs the pinned pnpm workspace on Node 26, then runs workspace typechecks, package tests, engine fixture generation checks, design-token contrast and generation checks, content checkers, web build, URL audit, Apple SwiftUI text-source checks, and the Apple no-network grep checks. After successful change classification, the separate required "Swift package tests" job runs on every pull request and push to `main`, regardless of which files changed. It runs `swift test` for `packages/content-swift`, `engine-swift` (including the Swift half of `scripts/check-engine-parity.sh`), `morse-swift` and `calculator-swift` in the official Swift Linux container. The Apple-Foundation Markdown renderer tests in `content-swift` (`MarkdownLessonContentTests` and the heading-anchor tests) are Darwin-only and run locally. Apple suites via `xbuild` and `scripts/check-apple-localizations.sh` stay local-only because they require Xcode/Xcode simulator tooling.
 
 ## Commands
 
