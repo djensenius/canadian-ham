@@ -3,9 +3,9 @@ id: TASK-65.1
 title: Investigate long lesson rendering and figure audit timeouts
 status: In Progress
 assignee:
-  - '@copilot-worker'
+  - '@worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-13T02:48:46Z'
+updated_date: '2026-12-13T04:03:46Z'
 labels:
   - apple
   - accessibility
@@ -41,6 +41,8 @@ Owner selected option 2: investigate long-lesson rendering before considering a 
 1. Map existing rendering, state, anchors and accessibility before choosing an experiment. 2. Compare representative lesson behavior and bounded structural measurements, including a candidate lazy container only if safely testable without weakening existing audits. 3. Record per-test evidence, limitations and a recommendation, preserving the original timeout failures.
 
 Enable explicit owned simulator UUID selection in the quiet figure runner, preserving its default and quiet gate; verify the runner with fake xbuild tests before collecting any non-audit profile.
+
+Pre-entry Time Profiler measurement (coordinator-authorized, one attempt): add temporary opt-in non-audit UI-test method testTask651ProfileM5L00505 (launch Learn, readiness marker, wait for host attach-confirmation gate file, navigate Learn > Open module (M5) > L-005-05, scroll to figure, no audit); host watcher finds app PID via ps on the owned simulator UDID, verifies installed app/framework UUIDs against dSYMs, records xctrace Time Profiler --device <owned UDID> --attach <pid> --notify-tracing-started and writes the gate file only after the start notification. Run once through scripts/run-figure-plan-quiet.sh (--wait-timeout 900, --simulator-id, XBUILD_KEEP_SIMS=1, isolated derivedDataPath + dwarf-with-dsym). Revert the diagnostic method afterwards; keep docs + Backlog net diff; offline analysis separates parse/render/navigation/scroll windows. No audits, retries or fallback.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
