@@ -24,6 +24,11 @@
 //     phase/keyframe animators, scroll transitions, TimelineView, Canvas,
 //     Animatable/animatableData, Timer, Core Animation/CADisplayLink, UIKit-style
 //     animate(withDuration:), SpriteKit/SceneKit views.
+//   Modifier families (transition/effect modifiers and the Morse style modifiers) match
+//     the member name followed by `(` or a trailing `{`, with whitespace or newlines
+//     allowed around the dot and before the bracket, so `.background { ... }` and
+//     `.scrollTransition { ... }` are caught while longer names such as
+//     `.backgroundColorName` or key paths such as `\.offset` are not.
 //   Visual beacon, WatchMorse*.swift: colour/opacity/shape/overlay/brightness
 //     style modifiers, Color, shapes, Image and Canvas, so Morse state cannot drive
 //     a visible blink. Other files may not reference the Morse playback or output
@@ -150,19 +155,19 @@ export function stripSwift(source) {
 }
 
 const MOTION_RULES = [
-  ["SwiftUI animation call", /\b(?:withAnimation|withTransaction|Transaction)\b|\.(?:animation|transaction)\b/],
-  ["Animation value or curve", /\bAnimation\b|\.(?:repeatForever|repeatCount|linear|easeIn|easeOut|easeInOut|spring|bouncy|snappy|smooth|interpolatingSpring|interactiveSpring|timingCurve)\b/],
-  ["transition or effect modifier", /\bAnyTransition\b|\.(?:transition|contentTransition|symbolEffect|matchedGeometryEffect|phaseAnimator|keyframeAnimator|scrollTransition|navigationTransition)\s*\(/],
+  ["SwiftUI animation call", /\b(?:withAnimation|withTransaction|Transaction)\b|\.\s*(?:animation|transaction)\b/],
+  ["Animation value or curve", /\bAnimation\b|\.\s*(?:repeatForever|repeatCount|linear|easeIn|easeOut|easeInOut|spring|bouncy|snappy|smooth|interpolatingSpring|interactiveSpring|timingCurve)\b/],
+  ["transition or effect modifier", /\bAnyTransition\b|\.\s*(?:transition|contentTransition|symbolEffect|matchedGeometryEffect|phaseAnimator|keyframeAnimator|scrollTransition|navigationTransition)\s*[({]/],
   ["animator or timeline view", /\b(?:PhaseAnimator|KeyframeAnimator|TimelineView|TimelineSchedule|Canvas)\b/],
   ["animatable shape or data", /\b(?:Animatable|animatableData|AnimatablePair)\b/],
   ["timer-driven updates", /\bTimer\b/],
-  ["Core Animation or display link", /\b(?:CAAnimation|CABasicAnimation|CAKeyframeAnimation|CASpringAnimation|CAAnimationGroup|CATransition|CADisplayLink|CAEmitterLayer|CAReplicatorLayer|CAMediaTimingFunction)\b|\.animate\s*\(/],
+  ["Core Animation or display link", /\b(?:CAAnimation|CABasicAnimation|CAKeyframeAnimation|CASpringAnimation|CAAnimationGroup|CATransition|CADisplayLink|CAEmitterLayer|CAReplicatorLayer|CAMediaTimingFunction)\b|\.\s*animate\s*[({]/],
   ["SpriteKit or SceneKit view", /\b(?:SKView|SKScene|SKAction|SCNView|SCNScene|SCNAction)\b/],
   ["disabled code block", /^\s*#if\s+(?:false|0)\b/],
 ];
 
 const MORSE_VISUAL_RULES = [
-  ["visual style modifier in Morse code", /\.(?:opacity|background|foregroundColor|foregroundStyle|tint|overlay|border|colorMultiply|brightness|contrast|saturation|hueRotation|colorInvert|blur|hidden|shadow|scaleEffect|rotationEffect|offset|clipShape|mask|compositingGroup)\s*\(/],
+  ["visual style modifier in Morse code", /\.\s*(?:opacity|background|foregroundColor|foregroundStyle|tint|overlay|border|colorMultiply|brightness|contrast|saturation|hueRotation|colorInvert|blur|hidden|shadow|scaleEffect|rotationEffect|offset|clipShape|mask|compositingGroup)\s*[({]/],
   ["colour, shape or image in Morse code", /\b(?:Color|UIColor|Circle|Rectangle|RoundedRectangle|Capsule|Ellipse|Path|Shape|Image|Canvas)\b/],
 ];
 
@@ -193,9 +198,17 @@ const LIFECYCLE_HOOKS = [
   ["settings change must cancel playback", /\.onChange\s*\(\s*of:\s*settings\s*\)\s*\{/, [CANCEL_CALL]],
 ];
 
+// Rules run over the whole stripped file so that `\s` also covers a newline between a
+// member and its call parentheses or trailing closure. A finding is reported at the
+// first non-blank character of the match.
 function lineViolations(file, code, rules) {
-  return code.split("\n").flatMap((line, index) =>
-    rules.filter(([, pattern]) => pattern.test(line)).map(([name]) => `${file}:${index + 1}: ${name}: ${line.trim()}`));
+  const lines = code.split("\n");
+  return rules.flatMap(([name, pattern]) =>
+    [...code.matchAll(new RegExp(pattern.source, "gm"))].map((match) => {
+      const at = match.index + match[0].length - match[0].trimStart().length;
+      const line = code.slice(0, at).split("\n").length;
+      return `${file}:${line}: ${name}: ${lines[line - 1].trim()}`;
+    }));
 }
 
 // Lines after `start` that belong to the block opened at `indent`: blank and comment
@@ -339,6 +352,30 @@ function selfTest(files, projectYml) {
     "Text(\"x\").brightness(1)",
     "Text(\"x\").hidden()",
   ];
+  // Each modifier alone (no other blocked token) in call, spaced, trailing-closure and
+  // newline-separated forms.
+  const modifierForms = ["opacity", "background", "overlay", "mask", "foregroundStyle", "hidden"].flatMap((name) => [
+    `Text("x").${name}(1)`,
+    `Text("x").${name} (1)`,
+    `Text("x").${name} { Text("y") }`,
+    `Text("x")\n  .${name}\n  { Text("y") }`,
+    `Text("x")\n  . ${name} { Text("y") }`,
+    `view?.${name} { Text("y") }`,
+  ]);
+  for (const snippet of modifierForms) {
+    rejects(`style modifier in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\nlet v = ${snippet}\n`), /visual style modifier/);
+    rejects(`style modifier in Morse driver: ${snippet}`, mutate("WatchMorseOutputDriver.swift", "import", `let v = ${snippet}\nimport`), /visual style modifier/);
+  }
+  const transitionForms = ["scrollTransition", "transition", "contentTransition", "symbolEffect", "matchedGeometryEffect", "phaseAnimator", "keyframeAnimator", "navigationTransition"].flatMap((name) => [
+    `Text("x").${name}(1)`,
+    `Text("x").${name} { content, phase in content }`,
+    `Text("x")\n  .${name}\n  { content in content }`,
+    `Text("x")\n  . ${name} { content in content }`,
+  ]);
+  for (const snippet of transitionForms) {
+    rejects(`transition modifier in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\nlet v = ${snippet}\n}\n`), /transition or effect modifier/);
+    rejects(`transition modifier in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\nlet v = ${snippet}\n`), /transition or effect modifier/);
+  }
   for (const snippet of beacon) {
     rejects(`beacon in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\n${snippet}\n`), /visual style|colour, shape or image/);
     rejects(`beacon in Morse driver: ${snippet}`, mutate("WatchMorseOutputDriver.swift", "import", `${snippet}\nimport`), /visual style|colour, shape or image/);
@@ -354,6 +391,23 @@ function selfTest(files, projectYml) {
     "",
   ].join("\n")));
   accepts("forbidden tokens in Morse comments and strings", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}\n// Color.white .opacity(0) Image(systemName: "x")\nlet text = "Circle() .background(Color.red)"\n`));
+  accepts("longer member names, key paths and comments/strings around the modifier families", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}
+let a = x.backgroundName { 1 }
+let b = x.maskLayer(1)
+let c = x.overlayCount { 1 }
+let d = x.opacityLevel(2)
+let e = ForEach(items, id: \\.offset) { $0 }
+// .background { } .overlay { } .mask { } .opacity(1)
+let f = "x.background { } .overlay { } .mask { }"
+`));
+  accepts("longer member names and comments/strings around transition modifiers", withFile("WatchHomeView.swift", `struct V {
+let a = x.scrollTransitionPhase { 1 }
+let b = x.transitionName(1)
+let c = x.symbolEffectCount { 1 }
+// .scrollTransition { } .transition(.slide)
+let d = ".scrollTransition { } .transition { }"
+}
+`));
   rejects("onDisappear cancel only in a comment", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", ".onDisappear { /* playback?.cancel() */ }"), /onDisappear must cancel/);
   rejects("onDisappear cancel only in a string", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", '.onDisappear { _ = "playback?.cancel()" }'), /onDisappear must cancel/);
 
