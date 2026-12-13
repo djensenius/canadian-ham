@@ -28,6 +28,8 @@ becomes first responder. The test taps only "Open probe", waits for the diagnost
 calls the SDK key-synthesis API `app.typeKey("7", modifierFlags: [])`. It never taps the responder
 or forces focus. A focus value of `true` is recorded as an observation and is not treated as proof
 that a key arrives. The key is XCTest-synthesized, not physical hardware input.
+"Window attached" means a `didMoveToWindow` callback reported a non-nil window; the probe never checks
+the key window, and app state, focus and attachment are sampled before the key is sent, not at delivery.
 
 Before the first `xbuild` invocation the sources were typechecked with
 `swiftc -typecheck -swift-version 6` against the iphonesimulator 27.2 SDK (app and UI tests, zero
@@ -82,14 +84,19 @@ failures are the probe's assertions and are recorded as data, not retried.
 
 ### Keyboard
 
-On both devices every precondition the probe measures held before the key was sent: sheet presented,
-window attached, app active, focus requested, and focus reported `true` immediately and after the
-settle (SwiftUI `@FocusState`; UIKit `becomeFirstResponder()` returned `true` and `isFirstResponder`
-stayed `true`). After `app.typeKey("7", …)` the control's app code received the key in both
+On both devices the probe's stored diagnostics, read once the focus sequence had settled and **before**
+the key was sent, showed: sheet presented, a window attachment reported by `didMoveToWindow`, app state
+`active` (sampled once, 300 ms after the sheet appeared), focus requested, and focus reported `true`
+immediately and after a 0.7 s settle (SwiftUI `@FocusState`; UIKit `becomeFirstResponder()` returned
+`true` at the one request and `isFirstResponder` read `true` at the settle sample). Those are the
+exact observations: one successful focus request per probe, and states sampled before delivery.
+They are stored values, not a measurement taken at the moment of key delivery; the probe did not
+observe the key window, and did not re-sample window, app state or first responder at delivery. After `app.typeKey("7", …)` the control's app code received the key in both
 mechanisms (the control run proves the probe can receive keys). On the Duo, after the identical
 sequence and identical reported focus state, neither `onKeyPress` nor `pressesBegan` was ever called:
-`pressCount=0` in both. Focus acquisition did not fail, so an activation or window-attachment lifecycle
-problem is not what the Duo run shows. What was measured is narrower than "keys never reach apps": no
+`pressCount=0` in both. Focus acquisition did not fail at the sampled points, but this does **not** rule
+out an activation, key-window or window-attachment lifecycle problem at delivery time: that state was not
+observed then. What was measured is narrower than "keys never reach apps": no
 synthesized key reached **this presented sheet's** app code under this runtime.
 
 **Presentation confound.** The hierarchies differ in how the sheet is presented. On the Duo both
@@ -118,8 +125,11 @@ exposed control (`toolbars.buttons.firstMatch`): the only Duo failure in that te
    CanadianHam calculator code; not a proven cause for all three tests.** An independent minimal app, with
    no CanadianHam code, using the same SwiftUI and UIKit mechanisms and reporting a true first-responder
    state, receives the key on the iPhone 18 Pro control and receives none in its presented sheet on the
-   Duo, with the same binary (see the presentation confound above). The first-responder request already
-   waits for window attachment in the app, so no additional lifecycle hook is indicated.
+   Duo, with the same binary (see the presentation confound above). The shipped calculator already has a
+   `didMoveToWindow` hook that requests focus asynchronously; that is a fact about the source, not proof
+   that focus, key window or activation are correct at the moment a key arrives. The probe sampled
+   those states only before delivery, so an activation or key-window lifecycle cause is not ruled out
+   and no lifecycle conclusion is drawn either way.
    - Only `testCalculatorAutoFocusesHardwareKeyboardOnOpen` sends the key the way the probe does
      (`app.typeKey`). `testCalculatorKeyboardInputIsFocusScoped` and
      `testCalculatorValueResetsForNewMockExam` send keys through `typeCalculatorKeys`, which calls
@@ -144,6 +154,8 @@ Limits:
 - Same binary, but the Duo ran on the special `iPhone19-4` runtime build (24B91016s) and the control on
   the general build (24B8117). Both are "27.2", so device type and runtime build cannot be separated;
   the earlier 27.1 Duo and iPad Air results in the TASK-54 notes are consistent with either.
+- Activation, key-window, window-attachment and first-responder state were sampled before the key was
+  sent, never at delivery, and the key window was not observed; a lifecycle cause is not ruled out.
 - The presentation confound above: the probe cannot tell a Duo-wide event drop from a drop specific to
   the popover-style sheet.
 - The probe runs outside the app's lesson, sheet-detent and exam-tool context. It reproduces a failing
