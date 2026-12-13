@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:45:22Z'
+updated_date: '2026-12-13T05:45:23Z'
 labels:
   - apple
   - watchos
@@ -46,6 +46,8 @@ Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped memb
 5. Plan: normalise escaped-identifier backticks in stripSwift code scanning (blank the delimiters in code only; comments/strings already stripped, interpolation code kept, line numbers preserved) so every existing rule family sees `x.`name`` as `x. name `; add isolated fixtures per animation/background/overlay/mask/scrollTransition/transaction (call, trailing closure, newline, space), plus accepted fixtures for backticks in comments/strings, longer identifier prefixes and key paths; mutation-check; rerun guard self-test/live, links, diff, test guard only. No Swift/app/project/test/audit changes; AC2 stays unchecked until review.
 
 6. Preemptive lexical fix (review low 2): in stripSwift scanCode consume a backtick-delimited identifier atomically up to its closing backtick on the same line (Swift 6.4.2 swiftc -parse confirms punctuation such as /*, */, quotes and // is allowed inside, newline and backslash are not). Plain names stay visible for rule matching; punctuation content is blanked; an unterminated or newline-broken backtick is blanked alone so the rest of the source is still scanned. Add isolated fixtures and rerun guard checks only. AC2 stays unchecked pending review.
+
+7. Reopened for PR #1460 accepted Copilot finding 4902648754 (thread PRRT_kwDOUxZq_M7DaUfK, medium): MORSE_ISOLATION_RULE omits the WatchMorseOutput protocol, so an external conformer (for example a WatchBeaconView-backed output) could render playback state outside WatchMorse files. Plan: add WatchMorseOutput plus the other injected types the WatchMorsePlayback initialiser accepts or returns (WatchMorseScheduler, WatchMorseScheduledWork, WatchMorseLiveScheduler, WatchMorseHapticCooldown) to the isolation family, nothing wider (no type-graph analysis); keep WatchMorseView routing allowed; add isolated external-conformer fixtures asserting the isolation rule that the old rule passed, plus comment/string and longer-name positives; rerun guard live/self-test, links, diff, test guard only. AC2 stays unchecked pending review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
