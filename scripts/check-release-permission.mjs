@@ -325,19 +325,29 @@ function isLeapYear(year) {
   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 }
 
-// A written-permission value is concrete only if it is not blank and not a placeholder. Placeholders
-// include the owner-attestation sentinels ("Not supplied by owner", "Not established by
-// attestation"): they say the opposite of a recorded fact, so they must never satisfy the written path.
-// This is a best-effort placeholder filter, not authentication of the value: the written path still
-// takes free text, and its real safeguards are the granted status, the date and the cleared review.
-// Matching ignores case, spacing, underscores and Unicode compatibility forms (NFKC). Invisible
-// characters (zero-width, BOM, soft hyphen) are checked both removed and replaced by a space, so they
-// can neither hide a word split inside a word nor join two words ("not" + "supplied").
+// A written-permission value is concrete only if it is visible, not blank and not a placeholder.
+//
+// Visible-metadata contract: written reference numbers, scopes, covered artifacts and evidence
+// locations must be plain visible text. Before any normalisation or word matching, a value containing
+// a Unicode Default_Ignorable_Code_Point (zero-width characters, BOM, soft hyphen, variation selectors,
+// fillers, ...), a format character (Cf: bidi and tag controls), a control character other than a tab
+// (Cc), a line or paragraph separator, a private-use, unassigned or surrogate code point is rejected.
+// Ordinary visible text is kept: letters with accents or combining marks (EN/FR), punctuation, digits,
+// spaces, tabs and other space separators such as the no-break space. Text copied with hidden format
+// controls must be cleaned by whoever edits the record; the checker never "repairs" it, because
+// stripping or spacing such characters in every possible placement cannot be made reliable.
+//
+// After that, matching ignores case, underscores and Unicode compatibility forms (NFKC). The placeholder
+// word list is a best-effort filter, not authentication: it does not detect lookalike letters from other
+// scripts or claim the text is natural language. A real written-permission record still needs a human
+// review of the actual metadata; the checker only refuses the known placeholder shapes.
+const HIDDEN_OR_CONTROL_CHARACTERS = /[\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}\p{Zl}\p{Zp}]/u;
+
 function isConcreteValue(value) {
-  const base = value.normalize("NFKC").toLowerCase().replace(/_/gu, " ");
-  return [" ", ""].every((replacement) => isConcreteNormalized(
-    base.replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/gu, replacement).replace(/\s+/gu, " ").trim(),
-  ));
+  if (HIDDEN_OR_CONTROL_CHARACTERS.test(value.replace(/\t/gu, " "))) {
+    return false;
+  }
+  return isConcreteNormalized(value.normalize("NFKC").toLowerCase().replace(/_/gu, " ").replace(/\s+/gu, " ").trim());
 }
 
 function isConcreteNormalized(normalized) {
@@ -929,9 +939,65 @@ function runWrittenPlaceholderSelfTest() {
     ["Covered source artifacts", "Basic 2025 question bank, as established by the ISED letter"],
     ["Permission scope", "Scope determined by ISED in its letter of 2026-10-02"],
     ["ISED reference number", "ISED-ABC-12345 (supplied by ISED)"],
-    ["Storage location for permission evidence", "Owner's private records\u200b (letter on file)"],
+    // Visible text: EN/FR letters with accents, precomposed and decomposed, ordinary and no-break spaces, tabs.
+    ["Permission scope", "Reproduction autorisée de la banque de questions de base (français et anglais), œuvre d'ISDE – précisée dans la lettre"],
+    ["Permission scope", "Re\u0301production autorise\u0301e de la banque de questions, a\u0300 l'e\u0301chelle nationale"],
+    ["ISED reference number", "Réf.\u00a0ISDE-2026-0042"],
+    ["Storage location for permission evidence", "Dossiers privés du propriétaire\t(lettre au dossier)"],
+    ["Covered source artifacts", "Banque de questions de base 2025 (TXT et PDF), Basic 2025 question bank (TXT and PDF)"],
   ]) {
     assert.deepEqual(checkReleasePermission(asWritten({ ...CONCRETE, [field]: value })), { ok: true, errors: [] }, `${field} = '${value}'`);
+  }
+
+  // Hidden and control characters: the whole value is rejected before any word matching, whatever the
+  // placement. Exact reported mixed placements first, in every required field.
+  const reported = [
+    "Not\u200bsup\u200bplied by owner",
+    "Not sup\u200bplied\u2060by owner",
+  ];
+  for (const field of Object.keys(CONCRETE)) {
+    for (const value of reported) {
+      assert.deepEqual(
+        checkReleasePermission(asWritten({ ...CONCRETE, [field]: value })),
+        { ok: false, errors: [MESSAGES[field]] },
+        `${field} = ${JSON.stringify(value)}`,
+      );
+    }
+  }
+  // The same hidden characters inside otherwise genuine text are rejected too: no cleaning, no authentication.
+  const hiddenCharacters = [
+    "\u200b", "\u200c", "\u200d", "\u2060", "\ufeff", "\u00ad", "\u180e", "\u034f", "\ufe0f", "\u3164",
+    "\u115f", "\u202e", "\u2066", "\u2028", "\u2029", "\u0007", "\u0000", "\u007f", "\u0085", "\ue000",
+    "\u0378", "\ud800", "\u{e0041}", "\u{1d173}",
+  ];
+  for (const hidden of hiddenCharacters) {
+    for (const value of [`Owner's private records${hidden}`, `${hidden}Owner's private records`, `Owner's${hidden}private records`, `Réf.${hidden}ISDE-2026-0042`]) {
+      assert.equal(isConcreteValue(value), false, `${JSON.stringify(value)} must be rejected`);
+    }
+    assert.deepEqual(
+      checkReleasePermission(asWritten({ ...CONCRETE, "Covered source artifacts": `Basic 2025 question bank${hidden}TXT` })),
+      { ok: false, errors: [MESSAGES["Covered source artifacts"]] },
+      `hidden ${JSON.stringify(hidden)} in genuine text`,
+    );
+  }
+  // Systematic multi-placement: two hidden characters (any pair) at any two positions of each sentinel.
+  const sentinels = [ATTESTATION_NOT_SUPPLIED, ATTESTATION_NOT_ESTABLISHED, "not recorded", "fill in", "pending", "tbd"];
+  const invisibles = ["\u200b", "\u2060", "\ufeff", "\u00ad", "\u3164"];
+  for (const sentinel of sentinels) {
+    for (const first of invisibles) {
+      for (const second of invisibles) {
+        for (let i = 0; i <= sentinel.length; i += 1) {
+          for (let j = i; j <= sentinel.length; j += 1) {
+            const value = `${sentinel.slice(0, i)}${first}${sentinel.slice(i, j)}${second}${sentinel.slice(j)}`;
+            assert.equal(isConcreteValue(value), false, JSON.stringify(value));
+          }
+        }
+      }
+    }
+  }
+  // Visible controls of the contract: plain text with ordinary whitespace stays concrete.
+  for (const value of ["ISED-ABC-12345", "Owner's private records", "A\tB", "Basic\u00a02025", "Écrit à Ottawa"]) {
+    assert.equal(isConcreteValue(value), true, JSON.stringify(value));
   }
 
   // Genuine values that merely contain a marker word still count as concrete.
