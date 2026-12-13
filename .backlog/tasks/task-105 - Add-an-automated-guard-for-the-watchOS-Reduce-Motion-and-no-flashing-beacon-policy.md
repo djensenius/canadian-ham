@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:16:33Z'
+updated_date: '2026-12-13T05:16:34Z'
 labels:
   - apple
   - watchos
@@ -55,6 +55,8 @@ Review hardening (commit f4cbce4fff3481659facf27afdda5a1bbb607d3e): motion rules
 Final review fix (commit 519274cc63efed40ab41550dd6159e2e01af0848): sources scan now continues across blank/comment lines until the next non-comment line indented <=4 (isolated shorthand fixtures after blank, comment and indented-comment lines; resource entries with indented options still pass live); added isolated motion fixtures (.transaction closure, Transaction(), .linear) verified by mutation; quoted-path comment corrected. Reran only guard self-test/live, diff --check, check:links, test guard; Apple results for b49444c6812600f61b567b7d517f1b77abf856ab stand (no Swift change). Status remains In Progress pending review.
 
 Coordinator final review acceptance 2026-12-13: APPROVE WITH NOTES on dc26091103ff211af5d907d76de629cd65fb72b2 after all three full-diff pages and the fix-only page; no high/medium findings. Blank/comment source-block holes and non-isolating motion fixtures fixed in519274cc. Remaining limitations accepted as bounded source-contract scope: XcodeGen templates/includes/duplicate source keys and resource-entry type changes are not fully modeled; none exists in the current target, and project membership changes still require review of regenerated project files. The guard is not a Swift AST, control-flow proof or universal flash detector. All three ACs supported; two targeted watch cancellation tests passed once (0.003s/0.001s), no Swift/project/test changes afterwards and no rerun needed. Normal CI/Copilot still required before merge; no app or audit changes, manual waiver unchanged.
+
+Reopened after PR #1460 Copilot MEDIUM finding 4902417338 (accepted): paren-only matching missed trailing-closure .background{}/.overlay{}/.mask{} in Morse files and .scrollTransition{} outside them. Fix commit 53a2e556bbca69bb722348c3f5bd0220d8a44e3d: modifier families match member name followed by ( or trailing { with whitespace/newlines around dot and bracket; rules run over whole stripped file; isolated fixtures per background/overlay/mask/opacity/foregroundStyle/hidden and per transition modifier (incl. non-Morse scrollTransition); longer names, key paths, comments and strings stay accepted; mutation-verified. AC 2 stays unchecked until the fix is reviewed. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test change, so the two watch cancellation test results (b49444c6) and the earlier full-workspace pnpm test result stand. Scope/heuristic limits unchanged.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
