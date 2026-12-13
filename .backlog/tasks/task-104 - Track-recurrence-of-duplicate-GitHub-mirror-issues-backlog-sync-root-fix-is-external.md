@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:46Z'
-updated_date: '2026-12-13T05:33:29Z'
+updated_date: '2026-12-13T05:35:55Z'
 labels:
   - tooling
   - github
@@ -56,4 +56,6 @@ AC2 evidence (read-only; snapshot, not transactional; GitHub data can change bet
 - 972 issues carry no exact first-line marker. They are excluded: no title-based duplicate guesses were made. Retired duplicates and legacy issues may be unmarked, per TASK-83.
 
 Status and boundary: AC3 stays unchecked and the task stays In Progress, Blocked: waiting on the external root fix (backlog-sync#114, open) or an explicit owner-authorized repair that reuses the TASK-83 dry-run/count-check/paced resumable/verify procedure. No repair, issue close, Project edit, sync run, daemon action, tool install/update or external-repo change was made. Until then Backlog.md remains the source of truth over mirrored issue statuses. This board noise is NOT a v1 app-release prerequisite: nothing here establishes that the app release depends on it, and no owner-proof request was added.
+
+Coordinator review APPROVE WITH NOTES on7480f598eb2235e9978b8e69c2dc3ccce807d76f, complete1-page diff/log reviewed. Precision: issue and Project inventories each also form105 exact-marker groups; equal counts do not claim task-ID membership sets were independently compared. Upstream#114 remainsopen, so the configured0.1.0 build does not contain the proposed guard (not a claim an implemented guard exists). Snapshot complete-pagination arithmetic retained; unmarked972 issues excluded. AC3 unchecked, repair not performed or authorized, task stays InProgress/blockedexternal. Not a v1app-release prerequisite.
 <!-- SECTION:NOTES:END -->
