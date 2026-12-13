@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:46Z'
-updated_date: '2026-12-13T05:33:19Z'
+updated_date: '2026-12-13T05:33:20Z'
 labels:
   - tooling
   - github
@@ -32,3 +32,12 @@ TASK-83 repaired the duplicate GitHub issues and Project #8 items on 2026-11-03 
 - [ ] #2 Current duplicates are measured read-only with the TASK-83 planner approach and the result is recorded in the task notes
 - [ ] #3 A repair run, if needed, happens only after explicit owner authorization and reuses the TASK-83 dry-run/verify/resumable procedure; no other backlog-sync change is made from this repository, and until then Backlog.md stays the source of truth over mirrored issue statuses
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Record read-only evidence for AC1 (upstream #114 state, sync version run by the configured launchd job) from the 2026-12-13 read-only scout.
+2. Record read-only duplicate counts for AC2 using the exact first-line marker method from TASK-83.
+3. Check AC1 and AC2 only. Leave AC3 unchecked and the task In Progress, blocked on the external root fix or an owner-authorized repair.
+4. Make no repair, Project change, sync invocation, install/update or external-repository change. Validate with backlog doctor, task readback and git diff.
+<!-- SECTION:PLAN:END -->
