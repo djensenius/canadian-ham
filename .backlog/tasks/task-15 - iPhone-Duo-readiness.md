@@ -1,14 +1,14 @@
 ---
 id: TASK-15
 title: iPhone Duo readiness
-status: In Progress
+status: Done
 assignee:
   - '@worker'
-created_date: '2026-10-01 02:27'
-updated_date: '2026-10-18 19:59'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:48:05Z'
 labels:
   - apple
-  - 'legacy:T-706'
+  - legacy:T-706
 milestone: m-1
 dependencies:
   - TASK-44.3
@@ -99,10 +99,12 @@ PR #292 review fixes continued 2026-10-18: fixed dwell re-check with the last sa
 Final PR #292 Copilot follow-up 2026-10-18: head 01011f9b6bd188791557624fdedea490bca7e384 preserves dismissal suppression across transient unavailable/nil-hinge samples; only closed or fully-open resets clear it. Added HintSessionStateTests coverage. Validation: HintSessionStateTests passed 24/0 (/tmp/task15-peek-hint-unit-final2-20261018152103.log); NO_HINGE_API build passed again at final head (/tmp/task15-peek-no-hinge-api-build-final2-20261018152234.log). The question-change sample-clearing behavior is intentional per coordinator decision: a new question requires a fresh dwell or leaving/re-entering rather than reusing the previous question sample.
 
 PR #292 follow-up 2026-10-18: preserved HingeHintPeekPresentationState across lesson disappear/reappear while clearing only callback, posture candidate and dwell recheck; provider current samples are processed at receipt time so reappearing restarts dwell from appear time; DEBUG simulated hinge playback now continues on an absolute timeline across detach/reattach and exposes playback progress for UI tests. Peek announcements now post only when Hint 1 visibility actually increases, activeQuestionID was removed, and reducer/UI coverage was updated for lifecycle suppression, no-reset dismissal, and reset-enabled re-peek. Validation: macOS unit tests passed 176/0 (/tmp/task15-peek-macos-unit-followup-final-20261018155827.log); iPhone 17 Pro targeted hint+peek CanadianHamExamToolsUITests passed 8/0 (/tmp/task15-peek-iphone17-hint-peek-followup-final-20261018154942.log); iPhone Duo targeted run passed HintSessionStateTests 26/0 and 4/5 peek UI tests, with only the known TASK-54 Duo simulator navigation-back exposure failure in testSimulatedHingePeekStillWorksAfterHintLessonRoundTrip (/tmp/task15-peek-duo-hinge-hint-followup-20261018155548.log); git diff --check passed.
+
+TASK-102 2026-12-13 (decision-1): closed as engineering scope only. All eight acceptance criteria were already checked from simulator, unit and UI evidence. Done does NOT mean the Duo was accepted on real hardware (those checks were waived by the owner, not performed) and does NOT mean the Duo simulator suite passes: four iPhone Duo simulator tests still fail on iOS 27.1 and 27.2 and are tracked by TASK-54, which stays open. Follow-on TASK-63 and TASK-56-style layout work are tracked separately.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-TASK-15 remains in progress for PR #292 review fixes. Part 1 delivered Duo simulator readiness and unfolded width-driven exam-tool split/inspector layout; part 2 adds the gated iOS 27.1+ hinge peek for Hint 1 in practice/review only, but review found dwell/presentation/lifecycle gaps that are being corrected. Current simulator/unit evidence proves the guarded route and qualifying gates; real-device posture calibration, angle band, dwell, and normal-unfold/non-peek verification remain pending TASK-54 AC5–7.
+Engineering scope for iPhone Duo readiness is complete: adaptive and unfolded layouts, state preservation, hinge-peek posture provider and dwell/visibility rules, with the SDK-gated build, per the checked criteria and the notes from PRs #286 and #292. Hardware acceptance on a real iPhone Duo was waived by the owner (decision-1, 2026-12-13) and never performed. Known open engineering item: four Duo-simulator UI test failures (iOS 27.1 and 27.2), tracked in TASK-54.
 <!-- SECTION:FINAL_SUMMARY:END -->

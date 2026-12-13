@@ -1,16 +1,15 @@
 ---
 id: TASK-1.1
 title: Record ISED permission (reference number, date, scope)
-status: In Progress
+status: Done
 assignee:
   - '@djensenius'
-created_date: 2026-10-01 02:27
-updated_date: '2026-11-04T03:32:00Z'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:46:32Z'
 labels:
   - release
-  - blocked
   - legacy:T-007
-  - owner-gate
+  - owner-attested
 milestone: m-0
 dependencies: []
 parent_task_id: TASK-1
@@ -27,8 +26,8 @@ Owner task. The ISED Crown copyright clearance request (Basic and Advanced banks
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The permission request has been sent to ISED
-- [ ] #2 The written permission reference number, date and scope are recorded in docs/content-licensing.md
-- [ ] #3 The recorded scope explicitly covers bundling verbatim EN/FR question text in the web and Apple apps
+- [x] #2 Owner attestation of 2026-12-13 (decision-1) that ISED permission was obtained, accepted without further proof, is recorded in docs/content-licensing.md and docs/release/readiness.md without inventing a reference number, date or scope
+- [x] #3 Superseded, not satisfied: the written permission reference number, date, scope and explicit coverage of bundling verbatim EN/FR question text were not supplied and are not recorded; permission-record fields stay Pending and the release-permission gate is unchanged (TASK-103)
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -48,4 +47,12 @@ AC #1 evidence: Owner reported submitting the permission request through ISED's 
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 1: owner decisions; AC#2-#3 permission record). The guide restates and links these criteria without changing them.
 
 Owner update 2026-11-03: "Please push. ISED is done." Treat this as confirmation that ISED permission has been obtained and explicit authorization for the requested new App Store-eligible TestFlight build, not App Store submission. Receipt is no longer an unanswered owner question. The reference number, permission date and exact granted scope were not provided in this message, so do not invent them or mark the documentation criteria complete. Release-candidate and other distribution gates remain separate.
+
+Owner decision 2026-12-13 UTC (decision-1; conversation began 2026-12-12 local), recorded by TASK-102: OWNER ATTESTATION. The owner attests that ISED permission was obtained and asked that it be accepted without further proof. The reference number, permission date, exact scope and evidence location were NOT supplied; none is recorded and none was invented. Original AC #2 (record reference number, date and scope in docs/content-licensing.md) and AC #3 (recorded scope explicitly covers bundling verbatim EN/FR question text) were NOT performed and are superseded by the owner decision; they were not checked. This is not a written-permission record and does not establish scope for the official reference sheet, the Advanced bank, public release or any artifact. The executable gate (scripts/check-release-permission.mjs, run by deploy-web.yml) and the permission-record table are unchanged and still fail closed: deployment remains technically blocked until TASK-103 reconciles the gate. Closing this task does not enable deployment, publication or distribution.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Closed on OWNER ATTESTATION (decision-1, 2026-12-13): the owner confirms ISED permission was obtained and accepts it without a reference number, date or scope. Nothing about the permission details is recorded or invented; the original written-record criteria are superseded, not satisfied. Dated notes were added to docs/content-licensing.md, docs/release/owner-gates.md, docs/release/release-checklist.md, docs/release/web-deploy.md, docs/release/app-store/submission-notes.md and the new docs/release/readiness.md. The executable permission gate is unchanged and still fails closed; TASK-103 tracks reconciling it, and deployment stays technically blocked until then.
+<!-- SECTION:FINAL_SUMMARY:END -->

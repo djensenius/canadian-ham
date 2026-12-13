@@ -1,16 +1,16 @@
 ---
 id: TASK-29
 title: Check VoiceOver reading of focusable tvOS About cards
-status: In Progress
+status: Done
 assignee:
   - '@pi-worker'
-created_date: 2026-10-02 08:06
-updated_date: '2026-11-03T02:54:00Z'
+created_date: '2026-10-02T08:06:00Z'
+updated_date: '2026-12-13T02:47:18Z'
 labels:
   - apple
   - tvos
   - accessibility
-  - owner-gate
+  - owner-waived
 milestone: m-0
 dependencies: []
 priority: low
@@ -25,9 +25,9 @@ Why: task-1.4 made each tvOS About card (attribution, disclaimer, privacy, sourc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 With VoiceOver on tvOS, each About card reads its title as a heading and its body as normal text, verified and recorded in docs/accessibility.md
-- [ ] #2 In the French UI, the English legal text in the attribution and disclaimer cards is spoken with an English voice
-- [ ] #3 If either fails, the header trait or language tag is moved to the right element and the tvOS suite, including accessibility audits, passes via xbuild
+- [x] #1 Manual VoiceOver listening check (title heading speech; English voice for legal text in the French UI) was NOT performed and is waived by the owner as accepted risk on 2026-12-13 (decision-1); no speech result is claimed
+- [x] #2 Structural EN/FR evidence and the owner listening steps are recorded in docs/accessibility.md and labelled as not listening evidence
+- [x] #3 The tvOS suite, including the unmodified accessibility audits, passed 26/26 via xbuild with the structural change (per-test results in the task notes; merged in PR #1030)
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -89,10 +89,12 @@ AC1/AC2 remain unchecked: structural verification done; listening check pending 
 Review notes applied (coordinator): legal paragraphs tagged en-CA via BankLanguage.english.accessibilityLanguageCode (matches the project's convention); the UI Header check is commented as evidence only (the baseline showed no Header either); listening steps now say a physical Apple TV is required (VoiceOver isn't in the tvOS Simulator), add the Back triple-click shortcut and the correct Language menu path, and give the expected speech plus what each outcome means. AC3 is unticked: the change was made pre-emptively (tvOS suite 26/26); whether VoiceOver honours the inline heading level is an untested bet that the owner's listening check settles. If no heading is spoken anywhere, the coordinator decides whether to add a separate heading element.
 
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 3: Apple TV; AC#1-#2 VoiceOver listening check). The guide restates and links these criteria without changing them.
+
+TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED. Original AC #1 (VoiceOver reads each About card title as a heading and the body as normal text) and AC #2 (English voice for English legal text in the French UI) were NOT performed: no physical Apple TV listening check happened and no speech result exists. The owner assumes the behaviour is acceptable unless bugs are reported; a reported bug reopens this work as a new task. Original AC #3 was a conditional fix-and-suite criterion; its evidence (full CanadianHamTV suite 26/26) is recorded above and is now AC #3. The structural captures are not listening evidence. docs/accessibility.md carries the dated waiver note.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Implemented one attributed accessibility label per tvOS About card, with title-only heading metadata, normal body runs, English legal-body language tags, and no aggregate Header trait. Existing focus/visual layout and audits remain intact; no guarded modifiers. Full tvOS suite 26/26, targeted About/metadata 7/7, and final EN/FR structural tests 2/2 pass; localization/text-source/no-network/test-guard checks pass. Structural evidence and owner listening steps are recorded in docs/accessibility.md. AC3 checked; AC1/AC2 and Done deliberately withheld pending owner VoiceOver listening.
+Closed as OWNER-WAIVED (decision-1, 2026-12-13), not as a passed listening check. Delivered the tvOS About-card structural change (one attributed label per card, title-only heading metadata, English legal-body runs) with tvOS suite 26/26 and EN/FR structural evidence. The VoiceOver listening check was never performed and its result is unknown; the owner accepted that risk. Follow-up only if the owner reports a bug.
 <!-- SECTION:FINAL_SUMMARY:END -->

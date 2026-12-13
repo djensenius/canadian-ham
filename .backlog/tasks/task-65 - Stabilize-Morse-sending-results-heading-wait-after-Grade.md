@@ -4,12 +4,13 @@ title: Investigate residual iOS heading-wait and single-figure audit flakes
 status: In Progress
 assignee:
   - '@worker'
-created_date: 2026-10-20 06:58
-updated_date: '2026-11-03T02:54:00Z'
+created_date: '2026-10-20T06:58:00Z'
+updated_date: '2026-12-13T02:48:46Z'
 labels:
   - apple
   - testing
   - owner-gate
+milestone: m-2
 dependencies: []
 references:
   - docs/testing/task-33-ios-results.md
@@ -77,6 +78,8 @@ macOS build-for-testing PASS exit0 (outer3451s incl lock wait). Text-source chec
 AC1-3 evidence covers investigation, unchanged coverage and honest targeted results, NOT resolution. Keep In Progress. Owner options: (a) approve timeout-only Code=-56 one FULL-audit retry in shared helper, failing any real finding; (b) separately evaluate lazy long lessons given331/286 descendants. Additional open sending question (not a third option): is120s auto-grade fixture too short for loaded UI tests? No further mitigation implemented.
 
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 1: owner decisions; Code=-56 retry and lazy long-lessons follow-up). The guide restates and links these criteria without changing them.
+
+TASK-102 2026-12-13 (decision-1): NOT closed. The manual-acceptance waiver does not cover these automated results: the sending-results heading-wait flake and the figure-audit Code=-56 timeouts remain unresolved, and the owner options recorded above (a one-retry timeout-only helper change; lazy long-lesson rendering) still need a decision. TASK-65.1 remains active and was not edited beyond milestone grouping. No audit retry, narrowing, skip or workaround was added. All three criteria here cover the investigation and evidence only, not a fix. Moved to the Engineering complete milestone.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

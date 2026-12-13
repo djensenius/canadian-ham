@@ -3,12 +3,13 @@ id: TASK-34
 title: Signed-device iCloud account-change checks
 status: To Do
 assignee: []
-created_date: 2026-10-09 07:36
-updated_date: '2026-11-03T02:54:00Z'
+created_date: '2026-10-09T07:36:00Z'
+updated_date: '2026-12-13T02:48:53Z'
 labels:
   - apple
   - privacy
   - owner-gate
+milestone: m-1
 dependencies:
   - TASK-13.4
 ordinal: 72000
@@ -36,4 +37,6 @@ The opt-in iCloud gate can unit-test local handlers and default-build entitlemen
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 5: signed-device iCloud with DebugCloudKit only, plus Sitting 1 decisions for AC#6-#8). The guide restates and links these criteria without changing them.
+
+TASK-102 2026-12-13: assigned to Post-v1. This signed-device iCloud task (DebugCloudKit builds only; v1 builds have no iCloud) is not closed or waived by decision-1, which names the Apple TV, Apple Watch, watch install and iPhone Duo hardware checks. If the owner wants it waived too, record that explicitly.
 <!-- SECTION:NOTES:END -->

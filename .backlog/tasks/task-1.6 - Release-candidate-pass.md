@@ -3,11 +3,11 @@ id: TASK-1.6
 title: Release candidate pass
 status: To Do
 assignee: []
-created_date: '2026-10-01 02:27'
-updated_date: '2026-10-01 02:34'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:46:59Z'
 labels:
   - release
-  - 'legacy:T-607'
+  - legacy:T-607
 milestone: m-0
 dependencies:
   - TASK-1.2
@@ -31,3 +31,9 @@ Release readiness is spread across CI (Linux checks), local-only Apple suites ru
 - [ ] #3 The consolidated release checklist is completed and its results recorded
 - [ ] #4 Any failures are fixed or explicitly accepted by the owner
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-102 2026-12-13 (decision-1): the owner waived manual physical-device acceptance (Apple TV VoiceOver, watch haptics/VoiceOver/install, iPhone Duo hardware) as accepted risk, and accepted the ISED confirmation by attestation. Waived checks are recorded as waived, not passed, in the release evidence. No automated criterion changed: CI, the four Apple xbuild suites, the CanadianHamLessonFigures and CanadianHamTitleSweeps plans and the checklist items still need their own results on the release-candidate commit, and known failures (TASK-54 Duo simulator tests, TASK-65/65.1) must be fixed or explicitly accepted under AC #4. See docs/release/readiness.md.
+<!-- SECTION:NOTES:END -->

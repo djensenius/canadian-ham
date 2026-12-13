@@ -3,7 +3,8 @@ id: TASK-1
 title: v1 release
 status: To Do
 assignee: []
-created_date: '2026-10-01 02:26'
+created_date: '2026-10-01T02:26:00Z'
+updated_date: '2026-12-13T02:47:06Z'
 labels:
   - release
 milestone: m-0
@@ -23,3 +24,9 @@ Umbrella task for everything required to publicly release the static web app and
 - [ ] #1 All v1 release subtasks are Done
 - [ ] #2 The web app is deployed and both Apple app builds have passed the release candidate pass
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-102 2026-12-13 (decision-1): TASK-1.1 closed on owner attestation, TASK-1.8 canceled (history kept), manual device checks waived; see docs/release/readiness.md. TASK-1 stays To Do: TASK-1.2, 1.3, 1.4, 1.6 and 1.7 remain, the release-candidate pass and web deployment have not happened, and deployment is technically blocked until TASK-103 aligns the permission gate. Milestone m-0 is now "Release qualification and delivery".
+<!-- SECTION:NOTES:END -->

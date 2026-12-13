@@ -6,16 +6,17 @@ title: >-
 status: In Progress
 assignee:
   - '@pi-worker'
-created_date: '2026-10-01 02:27'
-updated_date: '2026-10-16 08:04'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:46:57Z'
 labels:
   - release
   - web
-  - 'legacy:T-604'
-  - 'legacy:T-313'
+  - legacy:T-604
+  - legacy:T-313
 milestone: m-0
 dependencies:
   - TASK-1.1
+  - TASK-103
 parent_task_id: TASK-1
 ordinal: 4000
 ---
@@ -62,6 +63,8 @@ Validation passed: pnpm typecheck; pnpm test; pnpm build:web; pnpm --filter @can
 Coordinator follow-up from review: the gate now requires exactly one ';'-separated status part that is wholly 'granted: yes' or 'granted: YYYY-MM-DD' (optional bracketed note), rejects revocation words, and validates the permission date as a real calendar date; self-test covers the bypass wordings. Realistic future records still pass; today's record still fails.
 
 Blocked (2026-10-16): the remaining criteria run on the release commit or need the recorded ISED permission (task-1.1). Nothing to do until permission arrives.
+
+TASK-102 2026-12-13: TASK-1.1 is closed on the owner attestation (no reference number, date or scope). The deploy-web permission gate (scripts/check-release-permission.mjs) is unchanged and still fails closed, so no deployment is possible until TASK-103 reconciles it; TASK-103 is now a dependency. AC #3 still needs a real deployment and a separate explicit authorization.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

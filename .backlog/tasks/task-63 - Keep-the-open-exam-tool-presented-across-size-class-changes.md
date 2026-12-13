@@ -3,9 +3,11 @@ id: TASK-63
 title: Keep the open exam tool presented across size-class changes
 status: To Do
 assignee: []
-created_date: '2026-10-20 01:34'
+created_date: '2026-10-20T01:34:00Z'
+updated_date: '2026-12-13T02:48:36Z'
 labels:
   - apple
+milestone: m-1
 dependencies:
   - TASK-54
 priority: low
@@ -24,7 +26,13 @@ Approaches to assess after real hardware evidence: (1) a two-phase native presen
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Use TASK-54 real-device findings to document the actual fold/unfold presentation behavior and approve a restoration approach before implementation
+- [ ] #1 Document the actual fold/unfold presentation behavior from available evidence (TASK-54 simulator triage; real-device findings were waived by the owner on 2026-12-13 and not collected) and approve a restoration approach before implementation
 - [ ] #2 An open calculator or hint continues across compact-to-split and split-to-compact changes without a native render loop, preserving calculator value and revealed hint levels
 - [ ] #3 Strict transition coverage does not reopen a missing tool and leaves existing navigation, accessibility and exception helpers unchanged
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-102 2026-12-13: AC #1 reworded because the real-device Duo findings it depended on were waived by the owner (decision-1) and will not be collected unless bugs are reported. Still depends on TASK-54 triage. Assigned to Post-v1 as a low-priority enhancement.
+<!-- SECTION:NOTES:END -->

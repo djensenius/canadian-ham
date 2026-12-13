@@ -1,16 +1,16 @@
 ---
 id: TASK-14.5
 title: watchOS EN-FR and accessibility polish with audits
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-10-25T17:02:00Z'
-updated_date: '2026-11-03T02:54:00Z'
+updated_date: '2026-12-13T02:47:45Z'
 labels:
   - apple
   - watchos
   - accessibility
-  - owner-gate
+  - owner-waived
 milestone: m-1
 dependencies:
   - TASK-14.4
@@ -32,9 +32,9 @@ After the practice, Morse and reference flows exist, polish the complete watch e
 - [x] #1 All watch interface strings, errors, settings, feedback and accessibility labels are localized EN/FR and follow system language with a session-only Settings override; official EN/FR question/answer text is unchanged, and English-only explanation fallback is labelled and correctly language-tagged.
 - [x] #2 Quick practice, Morse, reference and Settings support largest Dynamic Type and the smallest supported watch layout without truncating question/answer text or hiding controls; Crown and tap paths, selection and textual correctness feedback remain operable.
 - [x] #3 VoiceOver order, adjustable Crown/alternative tap controls, labels, selected state and feedback announcements are verified without revealing Morse answers early; haptics and optional tones have a usable non-flashing text alternative.
-- [ ] #4 Reduce Motion removes ornamental animation, Morse never requires a flashing beacon, and output stops on inactivity/navigation; manual VoiceOver/Reduce Motion checks and physical-watch output observations are recorded with device/OS.
-- [x] #5 Targeted EN/FR watch UI tests and full performAccessibilityAudit calls on supported home/practice/feedback/Morse/reference/settings states pass via xbuild. Actual unsupported audit/runtime behaviour is documented and escalated with a manual audit record, not silently skipped or covered by new exception handlers.
-- [x] #6 pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts pass with watch source/catalogue membership covered; targeted watch unit/UI per-test results are recorded and no existing platform audit is weakened.
+- [x] #4 Targeted EN/FR watch UI tests and full performAccessibilityAudit calls on supported home/practice/feedback/Morse/reference/settings states pass via xbuild. Actual unsupported audit/runtime behaviour is documented and escalated with a manual audit record, not silently skipped or covered by new exception handlers.
+- [x] #5 pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts pass with watch source/catalogue membership covered; targeted watch unit/UI per-test results are recorded and no existing platform audit is weakened.
+- [x] #6 Manual VoiceOver and Reduce Motion checks and physical-watch output observations (with device/OS) were NOT performed and are waived by the owner as accepted risk on 2026-12-13 (decision-1); only the automated evidence in the other criteria applies and no manual result is claimed
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -63,10 +63,14 @@ Automated implementation complete; evidence docs/testing/task-14.5-watch-a11y.md
 Coordinator rerun at the final source: WatchAccessibilityUITests 19/19 on the SE 3 40mm and 19/19 on the Series 12 42mm, after a test-only reveal fix (lazy home list scrolled on Back). The review's listening points (double 'Selected', the title revisit after a language switch) are added to the owner walkthrough. AC4 is still pending the owner.
 
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 2: Apple Watch; AC#4 manual checks). The guide restates and links these criteria without changing them.
+
+TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED. Original AC #4 (Reduce Motion removes ornamental animation; Morse never requires a flashing beacon; output stops on inactivity/navigation; manual VoiceOver/Reduce Motion checks and physical-watch output observations recorded with device/OS) was NOT performed as a manual check and was never checked. It is replaced by an explicit waiver criterion (now #6, checked only as a recorded waiver). The owner assumes the behaviour is acceptable unless bugs are reported; a bug report reopens this work as a new task. The automated evidence (all 16 EN/FR default audits, 29 unit and 27 UI tests, smallest-watch runs) is unchanged and is the only evidence; cancellation behaviour is covered by the TASK-14.3 unit tests, not by a Reduce Motion or flashing-beacon manual observation.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Implemented in-memory watch language Settings and explicit bundle localization; aligned French dah vocabulary with the iOS app (Tiret), comma-separated patterns, Letter labels, choice announcements, post-dismissal Crown feedback, selected traits and a cancellable 1.5-second VoiceOver playback lead-in. Added AX EN/FR full default audits and smallest-watch coverage, isolated cold-load probes and added the alphabet guard self-test. Automated evidence is green after documented targeted fixes, including a real live Settings-title localization regression. AC1/2/3/5/6 verified by unit/UI/bundle/audit/build checks; AC4 remains Blocked: owner manual check. Task remains In Progress pending owner listening, Reduce Motion and physical output observations.
+
+2026-12-13 closure: closed as OWNER-WAIVED (decision-1), not as a passed manual check. VoiceOver listening, Reduce Motion and physical-watch observations were never performed.
 <!-- SECTION:FINAL_SUMMARY:END -->

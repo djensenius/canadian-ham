@@ -3,8 +3,10 @@ id: TASK-35
 title: Update About attribution for Advanced bank after permission
 status: To Do
 assignee: []
-created_date: '2026-10-10 04:14'
+created_date: '2026-10-10T04:14:00Z'
+updated_date: '2026-12-13T02:48:54Z'
 labels: []
+milestone: m-1
 dependencies:
   - TASK-1.4
 ordinal: 74000
