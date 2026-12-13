@@ -3,11 +3,11 @@ id: TASK-105
 title: >-
   Add an automated guard for the watchOS Reduce Motion and no-flashing-beacon
   policy
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:36:34Z'
+updated_date: '2026-12-13T05:39:54Z'
 labels:
   - apple
   - watchos
@@ -29,7 +29,7 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The watch sources are audited for ornamental animation, flashing or blinking output and Reduce Motion handling, and the findings are recorded in the task notes without claiming manual verification
-- [ ] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
+- [x] #2 An automated guard (unit test, source-level check or targeted UI test) fails if the watch app adds animation that ignores Reduce Motion or a visual flashing Morse output, and an existing test or new one covers cancellation of output on exit/inactivity
 - [x] #3 No existing audit, test or helper is weakened, skipped or given an exception handler, and the targeted watch tests run once via xbuild with per-test results recorded
 <!-- AC:END -->
 
@@ -68,6 +68,8 @@ Coordinator accepts independent APPROVE WITH NOTES on892e6789c7236d0e7b7cec09ee8
 Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped member names bypassed the guard). Fix commit 7f902f3d3d4ab44a61ca1e2c3b2c1314749a4495: stripSwift now blanks the backticks of escaped identifiers in code only (comments/strings already stripped, interpolation code kept, positions and line numbers preserved), so every existing rule family sees x.`name` as x. name; isolated fixtures for escaped animation/transaction (non-Morse), background/overlay/mask (Morse), scrollTransition (non-Morse) in call, spaced, trailing-closure, newline and spaced-dot forms, escaped names in string interpolation, plus accepted fixtures for backticks in comments/strings, longer escaped names and key paths; mutation-checked. Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change, so the two watch cancellation results (b49444c6) and the earlier full-workspace result stand. AC 2 unchecked, status In Progress pending review.
 
 Review low 2 fixed preemptively (commit a5e63cf704c1ab24b2c9971cde54f48b8d57c2db): swiftc 6.4.2 -parse (parse-only, no build) confirmed raw identifiers may contain /*, */, //, quotes and spaces but not newline or backslash. scanCode now consumes a backtick identifier as one same-line token before reading its punctuation as comment/string/bracket syntax; plain names stay visible to rules, punctuation content and delimiters are blanked, positions preserved; an unterminated or newline/backslash-broken backtick is blanked alone so the rest of the source is scanned. Isolated fixtures: seven punctuation raw identifiers adjacent to real animation/scrollTransition/background calls (four layouts each), unterminated-backtick and interpolation cases, innocuous raw identifiers, comments and strings accepted; five mutation runs failed as intended (one after adding a missing newline fixture). Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change; AC 2 unchecked, In Progress pending review.
+
+Coordinator final acceptance: independent APPROVE WITH NOTES on c74b6bf94bf9f02b07d033fe5a65d5f8b4a1fdb2 after all4 full-diff pages plus fix/post-review pages. Copilot4902596540 fixed by lexical code-only escaped-identifier normalization (7f902f3d), then raw identifiers with punctuation consumed atomically in a5e63cf7 so fake comment/string delimiters cannot hide following listed code. Positions/interpolation preserved, fixtures and mutation checks pass. No high/medium findings. Remaining accepted heuristic limitation: Swift regex literals are not parsed and adversarial regex contents may hide tokens; current watch sources contain no regex literals. This is not a Swift AST or security boundary, and reviewers must inspect unsupported syntax/indirection. No additional Apple tests required or run; earlier two cancellation tests remain2/2 with identical app/test sources.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -76,4 +78,6 @@ Review low 2 fixed preemptively (commit a5e63cf704c1ab24b2c9971cde54f48b8d57c2db
 Final review APPROVE WITH NOTES on dc26091103ff211af5d907d76de629cd65fb72b2; all pages read, no high/medium findings. Motion/transaction/linear and YAML blank/comment regression fixtures are isolated and mutation-verified, live11-source guard passes; typecheck/full pnpm test/link checks from initial implementation retained with guard/link/test-guard reruns for subsequent script-only fixes. No Apple app/test target files changed; runtime cancellation results remain 2/2 on watchOS27.2. Remaining source-parser/Swift-heuristic limits are explicitly accepted, not a hardware or universal motion-safety claim.
 
 Trailing-closure fix53a2e556 resolves Copilot4902417338 across background/overlay/mask/scrollTransition and related listed modifiers, including spaced/newline/comment-separated forms with isolated fixtures. Independent review APPROVE WITH NOTES, no high/medium findings. Guard and links/test-guard checks pass; no Apple or unchanged web-suite rerun needed. Normal CI/Copilot merge gate still pending.
+
+Final escaped/raw identifier fixes7f902f3d/a5e63cf7 close Copilot4902596540 across all covered named modifier families without changing Swift app/tests/audits. Final independent review APPROVE WITH NOTES on c74b6bf9, all pages read, no high/medium findings. Guard self-test/live, links, diff and Test guard passed; two watch cancellation tests retained. Regex-literal parsing remains an explicitly accepted bounded-scanner limitation and will be tracked as post-v1 hardening rather than claiming universal coverage.
 <!-- SECTION:FINAL_SUMMARY:END -->
