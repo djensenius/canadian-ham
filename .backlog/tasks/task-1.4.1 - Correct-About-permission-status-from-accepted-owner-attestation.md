@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T18:02:33Z'
+updated_date: '2026-12-13T19:28:54Z'
 labels:
   - apple
   - web
@@ -61,4 +61,6 @@ Coordinator accepts independent final APPROVE WITH NOTES on bda44c9495f20313a5b4
 Approved automated merge batch frozen on train-20261213-status-content commit d765f744bc40b2ec9212df921c55434785b47130 from current main60642b5e. Order: PR1468 sourcehead3cb4383dd111d62d71de67ad5352cc05e6157247, PR1472 f840376697409e080536d1e4e47c9170dc3eb2a6, PR1473 b7318b78c7879e12416bbe39aa08464ef2960d24. All current-head CI/Copilot approvals and internal reviews green before staging. Run full iOS default/macOS unit/tvOS/visionOS/watchOS suites once each, serial via xbuild on owned destinations (watch included for shared compiled catalogue). No figure/title plan required by these changes; this is not the RC pass or resolution of old Code56. Manual/device/legal qualification is separate and does not block engineering. No source edits while batch runs.
 
 Frozen batch d765f744bc40b2ec9212df921c55434785b47130 failed iOS default qualification: xbuild exit65,428 total=423passed+2failed+3existing source-level skips; all222 unit tests passed. Failures are unchanged CanadianHamExamToolsUITests/testM1QuizRoundsFrenchLargestTypeDarkAndFullAccessibilityAudits (43.998s) and Light counterpart (43.906s), both first-round accessibility audit Code=-56 Audit failed to complete in time. No new exception/skip/retry; cause is not established as baseline or regression. macOS/tvOS/visionOS/watchOS full lanes NOT RUN after stop. Pre-Apple combined web/content/static/localization checks and macOS content-swift27XCTest all passed. Complete428 per-test JSON/Markdown, public xbuild logs/xcresult retained privately under subagent-artifacts/runs/product-batch-20261213. Independent evidence review approved accurate failure record, NOT merge qualification. AC4 stays unchecked and merges held; coordinator is isolating cause with targeted baseline analysis per merge-batch policy, not repeating the full suite or waiving automated failures. Owned iOS simulator removed, post-list equals baseline; DD/results preserved for diagnosis.
+
+Coordinator reduced qualification batch: train-20261213-about-hints frozen2fd7b615670c3ef68c5d8c4cf4637d2f94e86206 frommain60642b5e, includes only approved1468=3cb4383d and1473=b7318b78. PR1472 provisionally withheld by standing batch-failure procedure after a one-sample association, not proven cause. Full macOS unit/tvOS/visionOS/watchOS lanes have not run before and will run once first; then iOS fullDefault is requalified once on this changed reduced batch (only previously failed platform rerun). All existing tests/audits/plans/assertions unchanged; no originalfigure/title scope, no manualQA or release gate waiver. Stop on any failure, oldfailed428-test batch remains evidence.
 <!-- SECTION:NOTES:END -->
