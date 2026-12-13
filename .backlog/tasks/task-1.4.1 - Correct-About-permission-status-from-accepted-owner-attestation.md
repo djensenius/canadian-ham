@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T14:45:45Z'
+updated_date: '2026-12-13T14:50:34Z'
 labels:
   - apple
   - web
@@ -55,4 +55,6 @@ Source commit 179bd860 (tree identical to tested working-tree diff sha 14b8cd9b1
 Coordinator approved (2026-12-13) folding the web footer contradiction (reviewer medium finding) into this task as new AC #5 (existing ACs not renumbered). Merge-batch decision recorded: CanadianHamWatch compiles the shared Localizable.xcstrings resource, so the eventual full merge batch conservatively includes watchOS alongside iOS/macOS/tvOS/visionOS; no full suite now during review. Owned simulators T141 (iOS/tvOS/visionOS) confirmed deleted; worktree, caches and result bundles kept for the batch.
 
 AC #5 evidence (commit fc454596337c1e12bdce44c84f3489d4da696388, web/docs only): footerISED now ends 'The project owner confirms that ISED permission was obtained; public distribution remains subject to final review and separate approval.' (en and fr alias, lang=en kept). i18n.test.ts and the About test in App.test.tsx assert the exact sentence, footer lang=en, and that document text has no 'permission is pending|private-development|not yet been granted|has been requested|not in effect'; both fail against the old string (mutation check, exit 1) and pass now. Checks (pipefail, exit 0): vitest i18n+About 3 passed; pnpm typecheck; pnpm test (web 314/314); pnpm build:web; web audit:urls; check:links; test-guard self-test and vs main. Also refreshed submission-notes paragraph (owner attestation / final wording review, no ASC paste or release authorization) and marked the historical tvOS capture as predating TASK-1.4.1 (artifact unchanged). No Apple Swift/catalog/project/test change in this round; Apple/l10n not rerun (prior 8 targeted UI passes and macOS build stand). AC #4 remains pending independent review, CI/Copilot and merge batch (full suites for iOS, macOS, tvOS, visionOS and, per coordinator, watchOS).
+
+Coordinator accepts independent final APPROVE WITH NOTES on bda44c9495f20313a5b454db86ff9eaa5c544b8f: complete3-page full diff plus incremental page read. The medium contradictory footer is fixed in the approved scope, stale submission-note proof demand is corrected, and historical TV capture is labeled. Prior Apple source/catalog/test files unchanged by footer fix, so iOS2/2, tvOS4/4, visionOS2/2 and macOS build evidence remain valid; no repeated Apple checks. Full approved merge batch conservatively includes all five platforms because the catalogue is compiled as a shared resource. CI/Copilot and that batch are still pending under AC4; manual/device QA is not a blocker. Cleanup checkpoint verified all three owned simulators absent, active About worktree/results/current caches kept for batch.
 <!-- SECTION:NOTES:END -->
