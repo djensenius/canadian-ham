@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T03:48:15Z'
+updated_date: '2026-12-13T04:17:40Z'
 labels:
   - release
   - tooling
@@ -56,6 +56,8 @@ AC #2 reworded (old text: "An explicit owner decision, recorded in Backlog and d
 Coordinator sign-off 2026-12-13 on final independent review (56892ed3a3952758d999bf59f87ac0e4ce5ef8a1, APPROVE WITH NOTES, all eight diff pages read): the owner instruction to trust the permission attestation, followed by Do it for the Engineering milestone, authorizes TASK-103 implementation and the recorded AC #2 clarification. Decision-2 is a coordinator implementation/application of decision-1, not a new owner approval, inferred written scope, reference-sheet opt-in, or distribution authorization. Requiring new proof for an excluded official sheet would reinstate the explicitly superseded demand. Final RC and explicit per-action release approval remain required; live release review remains Blocked. Medium governance note N1 is answered by this confirmation. Low N2 is a header wording issue qualified by the explicit provenance paragraphs; low N3 concerns ignored Markdown table-header/separator/single-cell syntax, not an alternate attestation or clearance input, and cannot satisfy a missing required field or bypass Blocked review. Those nonblocking limitations are accepted for this narrowly scoped change; claims about unknown rows apply to parsed data fields. Optional date sanity bounds N4 are not required for this implementation; the decision date itself remains pinned and review dates must be real dates.
 
 Copilot review on PR #1458 head587b97633192584b391e62d2ffb18a558b92cce9 found high-severity legacy written-mode validation gap: attestation placeholders Not supplied by owner / Not established by attestation are treated as concrete values after a record is switched to written mode. Accepted finding discussion_r4902122688; merge is blocked. Reopen AC5 pending placeholder rejection and regression fixtures plus re-review. Sole worker currently owns an independent bounded TASK65.1 profiling lane; schedule this fix after that worker finishes, preserving one-worker-at-a-time and no extra Apple lanes.
+
+PR 1458 Copilot high finding (discussion_r4902122688) fixed in 691191ed: written-permission isConcreteValue accepted "Not supplied by owner" / "Not established by attestation" as a concrete reference, scope, artifacts and evidence. isConcreteValue now normalises (NFKC, zero-width removal, case, spacing) and rejects blank values, pending/TBD-style words, the attestation sentinels and equivalents (not supplied/established/provided/available/specified, unknown, placeholder, N/A, none, nil, bare punctuation, bare "attestation"); genuine values containing marker words still pass. Attestation branch values are unchanged and still exact. Regression runWrittenPlaceholderSelfTest converts a valid attestation fixture to written mode (drops attestation rows; granted status, valid date, app-data yes, cleared review) and asserts all four placeholders fail, each field independently across 28 placeholder variants, plus a positive control; verified it fails against the previous predicate. Low parser finding: docs/comment narrowed to parsed data rows (header and separator lines are skipped, other text ignored). Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate still exits 1. AC #5 remains unchecked/In Progress pending independent review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
