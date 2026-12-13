@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T22:51:53Z'
-updated_date: '2026-12-13T22:52:44Z'
+updated_date: '2026-12-13T22:53:45Z'
 labels:
   - content
 milestone: m-2
@@ -29,3 +29,9 @@ Read-only full B-001 distractor review identified three narrow misleading ration
 - [ ] #3 Explanation/verbatim-option/schema/import/link and relevant Node/web checks pass, with independent rationale/accuracy review and no parent M1/full-review completion claim.
 - [ ] #4 Normal CI/Copilot/affected-platform merge-batch requirements remain, manual QA is nonblocking, and no automated test/audit/helper is weakened or bypassed.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify the three named distractor sentences against the official question/options and the merged L-001-01/02/03 lesson facts. 2. Replace only the note body after each quoted option: 022-005 si2 (oral exam after written failure is a supported accommodation, true statement, no interpreter framing), 013-006 si1 (shorter than maximum, allowed, not longest), 007-007 si2 (blanket ban too restrictive; quoted monitoring reason untouched). 3. Run an out-of-checkout raw-text/metadata/verbatim-quote protection script. 4. Run explanations, hints, links, schemas, import:check, typecheck, pnpm test, build:web and URL/CSP checks once. 5. Check proven AC1/AC2 only; leave AC3/AC4 for independent review and merge batch.
+<!-- SECTION:PLAN:END -->
