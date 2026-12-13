@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:36:05Z'
+updated_date: '2026-12-13T05:36:34Z'
 labels:
   - apple
   - watchos
@@ -66,6 +66,8 @@ Reopened after PR #1460 Copilot MEDIUM finding 4902417338 (accepted): paren-only
 Coordinator accepts independent APPROVE WITH NOTES on892e6789c7236d0e7b7cec09ee86997c73e78a58 (all4 full-diff pages and fix commit read). Copilot4902417338 trailing-closure/whitespace forms now covered in all affected rule families; isolated rule-specific fixtures and12 mutation trials confirm regression detection. Current regex flags are gm and no rule has flags, so possible future flag preservation is nonblocking. Whole-file lexical matching may fail closed on field names resembling modifiers; this is accepted conservative behavior. Limitations outside listed tokens remain explicit, not a universal Swift parser claim. No Swift/project/test changes or Apple reruns; two existing cancellation passes remain applicable.
 
 Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped member names bypassed the guard). Fix commit 7f902f3d3d4ab44a61ca1e2c3b2c1314749a4495: stripSwift now blanks the backticks of escaped identifiers in code only (comments/strings already stripped, interpolation code kept, positions and line numbers preserved), so every existing rule family sees x.`name` as x. name; isolated fixtures for escaped animation/transaction (non-Morse), background/overlay/mask (Morse), scrollTransition (non-Morse) in call, spaced, trailing-closure, newline and spaced-dot forms, escaped names in string interpolation, plus accepted fixtures for backticks in comments/strings, longer escaped names and key paths; mutation-checked. Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change, so the two watch cancellation results (b49444c6) and the earlier full-workspace result stand. AC 2 unchecked, status In Progress pending review.
+
+Review low 2 fixed preemptively (commit a5e63cf704c1ab24b2c9971cde54f48b8d57c2db): swiftc 6.4.2 -parse (parse-only, no build) confirmed raw identifiers may contain /*, */, //, quotes and spaces but not newline or backslash. scanCode now consumes a backtick identifier as one same-line token before reading its punctuation as comment/string/bracket syntax; plain names stay visible to rules, punctuation content and delimiters are blanked, positions preserved; an unterminated or newline/backslash-broken backtick is blanked alone so the rest of the source is scanned. Isolated fixtures: seven punctuation raw identifiers adjacent to real animation/scrollTransition/background calls (four layouts each), unterminated-backtick and interpolation cases, innocuous raw identifiers, comments and strings accepted; five mutation runs failed as intended (one after adding a missing newline fixture). Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change; AC 2 unchecked, In Progress pending review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
