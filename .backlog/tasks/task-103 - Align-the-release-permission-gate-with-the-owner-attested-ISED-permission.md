@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T03:27:52Z'
+updated_date: '2026-12-13T03:32:45Z'
 labels:
   - release
   - tooling
@@ -41,3 +41,12 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 4. Update docs/content-licensing.md (record, gate prose, 2A, release checklist), web-deploy, release-checklist, readiness and decision-2 to describe exact behaviour; no workflow, sheet switch or build exclusion changes.
 5. Run self-test, pnpm test, pnpm check:links, guard checks; record evidence, check ACs, commit.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation (worker): scripts/check-release-permission.mjs gains an explicit "Permission basis" row (written-permission | owner-attestation; no basis row = legacy written path) with a strict, structured "Owner attestation" row (attested by = Permission holder; accepted decision-1 dated 2026-12-13 from a closed list; explicit statement attesting ISED permission was obtained, no negating/conditional wording). Attestation records require exact "Not supplied by owner" (reference, permission date, scope, evidence location) and "Not established by attestation" (artifacts, app-data, official-sheet coverage), and a Request status starting "Owner attestation accepted (decision-N)" with no written grant. Release review status is independent and must still be Cleared. Design and application of decision-1 recorded in decision-2 (no new owner approval invented; the owner is not asked for proof).
+Live record in docs/content-licensing.md now uses the owner-attestation basis; Release review status stays Blocked, so the real gate fails closed (exit 1, only "Release review status must be recorded as cleared, not blocked."). Self-test adds written-basis, attestation positive/negative, partial, duplicate, mixed, unknown-basis and live-record invariant cases (the live record can fail only on review; passes with a cleared fixture review). Workflows, official-sheet build switches/exclusions, app/UI untouched.
+Checks (all in worktree, commit 1b5f3b57): node scripts/check-release-permission.mjs --self-test PASS; pnpm test exit 0 (content-tools 253, morse 23, calculator 127, web 314, release-permission self-test); pnpm check:links PASS; git diff --check clean; test-guard self-test PASS. Expected real-gate result: node scripts/check-release-permission.mjs exits 1 (blocked-release, intended). No Apple suites (docs/script-only).
+Open: AC #5 independent review pending (coordinator). Task left In Progress until review.
+<!-- SECTION:NOTES:END -->
