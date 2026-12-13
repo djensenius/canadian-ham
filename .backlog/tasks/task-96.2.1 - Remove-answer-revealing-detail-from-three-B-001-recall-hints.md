@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T15:06:11Z'
-updated_date: '2026-12-13T15:09:31Z'
+updated_date: '2026-12-13T15:12:00Z'
 labels:
   - content
   - hints
@@ -40,3 +40,42 @@ Read-only TASK-96.2 discovery identified answer-revealing second-level hints for
 4. Verify outside-field identity by script, run self-test against all four options in EN/FR, then run check:hints (+self-test), check:explanations, check:schemas, import:check, check:links, content-tools tests, typecheck, pnpm test, build:web/URL audit as appropriate, and macOS swift test for packages/content-swift.
 5. Record notes incl. parent TASK-96.2/96.1 integration caution; commit on task branch; leave review/CI/batch ACs unchecked.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation commit c2bbdb3f11b2a6d6838a5d09a95034cc1923833d (content only; Backlog metadata commits are separate).
+
+Changed fields only:
+- content/hints/b-001/b-001-019-004.json and -006.json: hints 2 levels -> 1. New level 1 EN "Review the modulation requirements that apply to voice transmissions from amateur stations." / FR "Revoyez les exigences de modulation qui s’appliquent aux émissions vocales des stations de radioamateur." Added singleLevelReason.
+- content/hints/b-001/b-001-019-005.json: hints 2 levels -> 1. New level 1 EN "Review the general technical requirements for amateur stations." / FR "Revoyez les exigences techniques générales des stations de radioamateur." Added singleLevelReason.
+- singleLevelReason in all three is the README-endorsed B-001 shape already used by 162 B-001 files: "Pure recall: any content hint identifies or eliminates an option; topic pointer and lesson link only." It is valid because the previous Hint 2 (and the 004/006 Hint 1 envelope-cutoff wording) named the frequency measurement or defined the 100% non-clipping depth. Any useful second hint would identify or eliminate an option.
+- content/explanations/b-001/b-001-019-004.json and -006.json: only the "Why the correct answer is right" paragraph gained the reason. At 100% the RF envelope low points just reach zero; driving harder clips the envelope, distorting speech and spreading energy into nearby channels. This matches the L-001-04 Overmodulation/Voice modulation rows.
+
+Self-test, checked against all four actual options:
+- 004 (100/75/50/90) and 006 (100/90/75/50): the pointer names no value, limit, direction, ceiling or full-depth idea.
+- 005 (Frequency/RF power/SWR/Modulation): the pointer contains none of those terms or synonyms, and no measure/band/location wording.
+- EN and FR are equivalent.
+- The FR text has no colon or percent sign, so no U+00A0 is needed. It uses the U+2019 apostrophe, consistent with neighbouring files.
+
+A node script verified that every hint field other than hints/singleLevelReason is JSON-identical to base: id, questionId, bankId, status, lessonLink, referenceSheetSection and licenseClass. In the explanation files, every field except body.en is identical, body.fr stays null, and in body.en only the correct-answer paragraph changed. The distractor notes and their official quoted options are unchanged. The lessonLink lines do not appear in any diff hunk. 019-005 explanation unchanged.
+
+Checks, all exit 0:
+- pnpm install --frozen-lockfile --offline (no lockfile change)
+- pnpm check:hints (984 files)
+- pnpm check:hints:self-test
+- check:explanations (984 files, 2952 notes)
+- pnpm check:schemas
+- pnpm import:check
+- pnpm check:links
+- check-lesson-coverage (100/100)
+- pnpm typecheck
+- pnpm test (content-tools 253, web 314, others pass)
+- pnpm build:web plus the official-sheet gate
+- web audit:urls (dist URL and CSP audit passed)
+- DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path packages/content-swift: 27 XCTest passed, 0 failed, including MarkdownLessonContentTests (Darwin renderer)
+
+No xbuild, simulator, or full Apple suite was run. Full affected-platform qualification joins the approved merge batch with the About fix and the four B-005 fixes.
+
+Parent integration caution: when TASK-96.2 / TASK-96.1 (PR #1282) relinks B-001-019-004/005/006 lessonLink.sectionAnchor (expected reference-facts-repeaters-and-signal-quality), change only the anchor. Preserve this branch's non-revealing single-level hints body and singleLevelReason; do not reintroduce the old level-2 entries from either side of a merge. The parent worktree was not edited. Parent dependency on TASK-96.1 and the full B-001 review remain open.
+<!-- SECTION:NOTES:END -->
