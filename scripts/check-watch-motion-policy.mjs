@@ -16,8 +16,10 @@
 // string interpolations is kept), so neither can hide or fake a finding.
 //
 // Coverage (heuristic token scan, not a proof):
-//   Motion, all watch sources: SwiftUI withAnimation/withTransaction, .animation,
-//     .transaction, Animation values and curves, repeatForever/repeatCount,
+//   Motion, all watch sources: SwiftUI withAnimation/withTransaction, any .animation
+//     or .transaction member (call, trailing closure or assignment such as
+//     `$0.animation = ...`), Transaction/Animation values and curves (including
+//     .linear), repeatForever/repeatCount,
 //     transitions, content transitions, symbol effects, matchedGeometryEffect,
 //     phase/keyframe animators, scroll transitions, TimelineView, Canvas,
 //     Animatable/animatableData, Timer, Core Animation/CADisplayLink, UIKit-style
@@ -37,12 +39,19 @@
 // indeterminate ProgressView), custom drawing that avoids the listed tokens, Swift
 // package code, animation built by indirection (aliases, extensions, string-keyed
 // APIs), repeated updates driven by Task.sleep loops, and conditional compilation
-// other than literal `#if false`. Reviewers remain responsible for those.
+// other than literal `#if false`. The scan is token-based, not a Swift AST or
+// control-flow analysis: a lifecycle hook is accepted when its body contains the
+// required tokens, so dead or conditional branches inside a hook (`if false { ... }`,
+// an `else` arm) are not detected, and only the first matching hook in
+// WatchMorseView.swift is inspected. Likewise conditional text or layout driven by
+// new playback state (for example `Text(flag ? "x" : " ")`) uses no listed visual
+// token and is not detected. Reviewers remain responsible for those.
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../", import.meta.url));
 const WATCH_SOURCE_DIR = "apps/apple/Platforms/watchOS";
 const PROJECT_YML = "apps/apple/project.yml";
 const MORSE_VIEW = "WatchMorseView.swift";
@@ -141,8 +150,8 @@ export function stripSwift(source) {
 }
 
 const MOTION_RULES = [
-  ["SwiftUI animation call", /\b(?:withAnimation|withTransaction)\b|\.(?:animation|transaction)\s*\(/],
-  ["Animation value or curve", /\bAnimation\b|\.(?:repeatForever|repeatCount|easeIn|easeOut|easeInOut|spring|bouncy|snappy|smooth|interpolatingSpring|interactiveSpring|timingCurve)\b/],
+  ["SwiftUI animation call", /\b(?:withAnimation|withTransaction|Transaction)\b|\.(?:animation|transaction)\b/],
+  ["Animation value or curve", /\bAnimation\b|\.(?:repeatForever|repeatCount|linear|easeIn|easeOut|easeInOut|spring|bouncy|snappy|smooth|interpolatingSpring|interactiveSpring|timingCurve)\b/],
   ["transition or effect modifier", /\bAnyTransition\b|\.(?:transition|contentTransition|symbolEffect|matchedGeometryEffect|phaseAnimator|keyframeAnimator|scrollTransition|navigationTransition)\s*\(/],
   ["animator or timeline view", /\b(?:PhaseAnimator|KeyframeAnimator|TimelineView|TimelineSchedule|Canvas)\b/],
   ["animatable shape or data", /\b(?:Animatable|animatableData|AnimatablePair)\b/],
@@ -194,8 +203,15 @@ function checkTargetSources(projectYml) {
   if (!block) return ["project.yml: CanadianHamWatch target not found"];
   const sources = block.match(/^ {4}sources:\r?\n((?: {6}[^\n]*\r?\n)+)/m)?.[1];
   if (!sources) return ["project.yml: CanadianHamWatch sources not found"];
-  const paths = [...sources.matchAll(/^ {6}- path: (\S+)\s*$/gm)].map(([, path]) => path);
   const problems = [];
+  const paths = [];
+  // Only the `- path: <value>` block form is understood; any other entry form
+  // (string shorthand, flow mapping, quoted path) could add Swift sources unseen.
+  for (const entry of sources.split(/\r?\n/).filter((line) => /^ {6}-/.test(line))) {
+    const path = entry.match(/^ {6}- path: (\S+)\s*$/)?.[1];
+    if (path === undefined) problems.push(`project.yml: unsupported CanadianHamWatch source entry "${entry.trim()}"; use the "- path:" form or extend this guard`);
+    else paths.push(path);
+  }
   if (!paths.includes("Platforms/watchOS")) problems.push("project.yml: CanadianHamWatch no longer compiles Platforms/watchOS");
   for (const path of paths.filter((entry) => !ALLOWED_TARGET_SOURCE_PATHS.includes(entry))) {
     problems.push(`project.yml: CanadianHamWatch source ${path} is not covered by this guard; extend the guard before adding it`);
@@ -283,6 +299,11 @@ function selfTest(files, projectYml) {
     "#if false\nlet x = 1\n#endif",
     "Text(\"\\(withAnimation { 1 })\")",
     "x.contentTransition(.numericText())",
+    "x.transaction { $0.animation = .linear(duration: 0.3) }",
+    "var t = Transaction(); t.animation = .default",
+    "x.animation = nil",
+    "let curve: Animation = .linear(duration: 1)",
+    "withTransaction(t) { value.toggle() }",
   ];
   for (const snippet of motion) {
     rejects(`motion in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\n${snippet}\n}\n`), /WatchHomeView\.swift:\d+: /);
@@ -331,6 +352,15 @@ function selfTest(files, projectYml) {
   rejects("Morse view missing", renamed, /WatchMorseView\.swift: expected watch source is missing/);
   const extra = projectYml.replace("      - path: Platforms/watchOS\n", "      - path: Platforms/watchOS\n      - path: Shared/Settings.swift\n");
   assert.notEqual(extra, projectYml, "Fixture must add a source path");
+  for (const [name, entry] of [
+    ["string shorthand", "      - Shared\n"],
+    ["flow mapping", "      - {path: Shared/Settings.swift}\n"],
+    ["quoted path", '      - path: "Shared/Settings.swift"\n'],
+  ]) {
+    const shorthand = projectYml.replace("      - path: Platforms/watchOS\n", `      - path: Platforms/watchOS\n${entry}`);
+    assert.notEqual(shorthand, projectYml, "Fixture must add a source entry");
+    rejects(`${name} source entry added to the watch target`, files, /unsupported CanadianHamWatch source entry|is not covered/, shorthand);
+  }
   rejects("shared Swift source added to the watch target", files, /Shared\/Settings\.swift is not covered/, extra);
   const dropped = projectYml.replace("      - path: Platforms/watchOS\n", "");
   rejects("Platforms/watchOS dropped from the watch target", files, /no longer compiles Platforms\/watchOS/, dropped);
