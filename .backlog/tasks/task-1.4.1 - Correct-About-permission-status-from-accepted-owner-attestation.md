@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T14:10:35Z'
+updated_date: '2026-12-13T14:10:36Z'
 labels:
   - apple
   - web
@@ -32,3 +32,12 @@ About screens still state that ISED permission has not been granted, contradicti
 - [ ] #3 Relevant web tests, typecheck/build/URL checks, Apple localization/text-source checks and targeted affected-platform tests pass with actual per-test results recorded; no manual or legal acceptance is claimed and no release action occurs.
 - [ ] #4 The change is independently reviewed and follows normal CI/Copilot and affected-platform merge-batch gates without weakening/skipping automated checks or waiting for manual device QA.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Replace stale not-granted/pending About status with 'Draft attribution pending final release review. The project owner confirms that ISED permission was obtained.' in web i18n, shared iOS/macOS AboutView, tvOS, visionOS and Localizable.xcstrings; keep attribution/disclaimer, English legal tagging unchanged.
+2. Update web/iOS/tvOS/visionOS About tests for exact new status and absence of old claim.
+3. Fix stale docs note outside pinned permission record.
+4. Validate: web About tests, typecheck/test/build:web/URL audit, Apple l10n/text-source/network checks, serial targeted xbuild per platform (iOS UI x2, tvOS, visionOS, macOS compile).
+<!-- SECTION:PLAN:END -->
