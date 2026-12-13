@@ -4,8 +4,10 @@ title: 'Explanation and hint clarity: B-001'
 status: To Do
 assignee: []
 created_date: '2026-12-08T02:40:17Z'
+updated_date: '2026-12-13T02:56:48Z'
 labels:
   - content
+milestone: m-2
 dependencies:
   - TASK-96.1
 parent_task_id: TASK-96

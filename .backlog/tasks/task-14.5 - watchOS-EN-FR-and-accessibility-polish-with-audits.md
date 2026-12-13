@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@worker'
 created_date: '2026-10-25T17:02:00Z'
-updated_date: '2026-12-13T02:47:45Z'
+updated_date: '2026-12-13T02:56:55Z'
 labels:
   - apple
   - watchos
@@ -35,6 +35,7 @@ After the practice, Morse and reference flows exist, polish the complete watch e
 - [x] #4 Targeted EN/FR watch UI tests and full performAccessibilityAudit calls on supported home/practice/feedback/Morse/reference/settings states pass via xbuild. Actual unsupported audit/runtime behaviour is documented and escalated with a manual audit record, not silently skipped or covered by new exception handlers.
 - [x] #5 pnpm check:apple-l10n and node scripts/check-apple-text-sources.ts pass with watch source/catalogue membership covered; targeted watch unit/UI per-test results are recorded and no existing platform audit is weakened.
 - [x] #6 Manual VoiceOver and Reduce Motion checks and physical-watch output observations (with device/OS) were NOT performed and are waived by the owner as accepted risk on 2026-12-13 (decision-1); only the automated evidence in the other criteria applies and no manual result is claimed
+- [x] #7 Product policy preserved (only manual verification was waived): Reduce Motion removes ornamental animation, Morse never requires a flashing beacon, and output stops on exit/inactivity, as documented in docs/proposals/watchos-companion.md and docs/accessibility.md; automated coverage of this policy is tracked in TASK-105 and no verification is claimed here
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -65,6 +66,8 @@ Coordinator rerun at the final source: WatchAccessibilityUITests 19/19 on the SE
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 2: Apple Watch; AC#4 manual checks). The guide restates and links these criteria without changing them.
 
 TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED. Original AC #4 (Reduce Motion removes ornamental animation; Morse never requires a flashing beacon; output stops on inactivity/navigation; manual VoiceOver/Reduce Motion checks and physical-watch output observations recorded with device/OS) was NOT performed as a manual check and was never checked. It is replaced by an explicit waiver criterion (now #6, checked only as a recorded waiver). The owner assumes the behaviour is acceptable unless bugs are reported; a bug report reopens this work as a new task. The automated evidence (all 16 EN/FR default audits, 29 unit and 27 UI tests, smallest-watch runs) is unchanged and is the only evidence; cancellation behaviour is covered by the TASK-14.3 unit tests, not by a Reduce Motion or flashing-beacon manual observation.
+
+TASK-102 review fix 2026-12-13: the waiver criterion (#6) covers only the manual checks. The objective requirements from the original AC #4 (Reduce Motion removes ornamental animation; Morse never requires a flashing beacon; output stops on exit/inactivity) remain product policy and are now recorded as criterion #7 (a recorded policy statement, not a verification); a source grep found no automated test of Reduce Motion or flashing, so TASK-105 tracks real coverage. AC renumbering map: old #4 -> removed/replaced by #6; old #5 -> #4; old #6 -> #5 (docs/release/readiness.md).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@pi-worker'
 created_date: '2026-10-02T08:06:00Z'
-updated_date: '2026-12-13T02:47:18Z'
+updated_date: '2026-12-13T02:56:57Z'
 labels:
   - apple
   - tvos
@@ -91,6 +91,8 @@ Review notes applied (coordinator): legal paragraphs tagged en-CA via BankLangua
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 3: Apple TV; AC#1-#2 VoiceOver listening check). The guide restates and links these criteria without changing them.
 
 TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED. Original AC #1 (VoiceOver reads each About card title as a heading and the body as normal text) and AC #2 (English voice for English legal text in the French UI) were NOT performed: no physical Apple TV listening check happened and no speech result exists. The owner assumes the behaviour is acceptable unless bugs are reported; a reported bug reopens this work as a new task. Original AC #3 was a conditional fix-and-suite criterion; its evidence (full CanadianHamTV suite 26/26) is recorded above and is now AC #3. The structural captures are not listening evidence. docs/accessibility.md carries the dated waiver note.
+
+TASK-102 review fix 2026-12-13: AC renumbering map: old #1 and #2 (listening) -> new #1 (waiver, not performed); new #2 is the structural-evidence documentation; old #3 evidence -> new #3. Earlier notes saying "AC1/AC2 pending" use the old numbers. See docs/release/readiness.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

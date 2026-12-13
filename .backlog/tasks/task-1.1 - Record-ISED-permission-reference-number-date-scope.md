@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@djensenius'
 created_date: '2026-10-01T02:27:00Z'
-updated_date: '2026-12-13T02:46:32Z'
+updated_date: '2026-12-13T02:56:53Z'
 labels:
   - release
   - legacy:T-007
@@ -49,6 +49,8 @@ TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in
 Owner update 2026-11-03: "Please push. ISED is done." Treat this as confirmation that ISED permission has been obtained and explicit authorization for the requested new App Store-eligible TestFlight build, not App Store submission. Receipt is no longer an unanswered owner question. The reference number, permission date and exact granted scope were not provided in this message, so do not invent them or mark the documentation criteria complete. Release-candidate and other distribution gates remain separate.
 
 Owner decision 2026-12-13 UTC (decision-1; conversation began 2026-12-12 local), recorded by TASK-102: OWNER ATTESTATION. The owner attests that ISED permission was obtained and asked that it be accepted without further proof. The reference number, permission date, exact scope and evidence location were NOT supplied; none is recorded and none was invented. Original AC #2 (record reference number, date and scope in docs/content-licensing.md) and AC #3 (recorded scope explicitly covers bundling verbatim EN/FR question text) were NOT performed and are superseded by the owner decision; they were not checked. This is not a written-permission record and does not establish scope for the official reference sheet, the Advanced bank, public release or any artifact. The executable gate (scripts/check-release-permission.mjs, run by deploy-web.yml) and the permission-record table are unchanged and still fail closed: deployment remains technically blocked until TASK-103 reconciles the gate. Closing this task does not enable deployment, publication or distribution.
+
+TASK-102 review fix 2026-12-13: AC #3 is checked only as a recorded fact that the original scope criterion is superseded and not satisfied; a 3/3 count on mirrors does not mean the original criteria passed. The attestation is accepted as sufficient for the old proof requirement and is not new permission metadata; decision 2A, the public-release gate prose and the reference-sheet condition remain open under TASK-103. AC renumbering map: docs/release/readiness.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

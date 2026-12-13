@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@worker'
 created_date: '2026-10-25T17:02:00Z'
-updated_date: '2026-12-13T02:47:57Z'
+updated_date: '2026-12-13T02:56:56Z'
 labels:
   - apple
   - watchos
@@ -61,6 +61,8 @@ From the TASK-14.2 review: the decoded Basic bank stays resident for the app's l
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 2: Apple Watch; AC#4 physical-watch results). The guide restates and links these criteria without changing them.
 
 TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED for the physical-watch half of original AC #4 (install on a physical watch and verify quick practice, Morse, reference and EN/FR without the phone app or network, with results and build IDs recorded). That install and those observations were NOT performed and no results exist; the owner assumes acceptable unless bugs are reported. The processed internal-only upload half rests only on committed repository records (TASK-94 iOS/watch 202611050831; TASK-95 iOS/watch 202611080035, VALID, INTERNAL_ONLY), which TASK-102 did not re-verify and did not repeat or extend. No upload, Xcode Cloud trigger, external group or App Store action was taken. Reworded AC #5 (formerly #4 position) is checked only as a recorded waiver plus those committed records.
+
+TASK-102 review fix 2026-12-13: AC renumbering map: old #5 (docs and checklists) is now #4; old #4 (processed upload plus physical install) is replaced by #5 (committed upload records plus waiver of the physical install). Earlier notes saying "AC4 remains unchecked" or "AC1/2/3/5 proven" use the old numbers. See docs/release/readiness.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

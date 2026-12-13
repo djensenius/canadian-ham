@@ -1,8 +1,9 @@
 ---
+updated_date: '2026-12-13T02:56:29Z'
 id: decision-1
 title: Owner release-gate decisions of 2026-12-13
 date: '2026-12-13T02:43:34Z'
-status: proposed
+status: accepted
 ---
 ## Context
 
@@ -22,7 +23,7 @@ The owner (conversation began 2026-12-12 local; decision recorded 2026-12-13 UTC
 ## Consequences
 
 <!-- SECTION:CONSEQUENCES:BEGIN -->
-Tasks whose only remaining scope was owner proof or device observation can close with an explicit owner-waived disposition. Known automated failures (TASK-54 Duo simulator tests, TASK-65/65.1 flakes and timeouts), the release-candidate pass (TASK-1.6), TASK-1.7, the permission checker (scripts/check-release-permission.mjs and the deploy-web workflow, unchanged here), no-network rules, distribution restrictions and the need for separate explicit authorization of any upload, deployment, visibility change or App Store submission all stay in force. Web deployment remains technically blocked until the permission gate is reconciled with this attestation in its own reviewed engineering task.
+Tasks whose only remaining scope was owner proof or device observation can close with an explicit owner-waived disposition. The owner's attestation is accepted as sufficient for the old proof gate and the owner is not asked for new proof; it is not new permission metadata, and no blanket reference-sheet or public-distribution authorization is inferred. Decision 2A, the public-release gate prose, the "Release review status" field and the unchanged executable checker (scripts/check-release-permission.mjs, deploy-web.yml) stay in force and fail closed until TASK-103 reconciles them through an explicit owner decision; the official reference sheet stays excluded from public/default builds. Known automated failures (TASK-54 Duo simulator tests, TASK-65/65.1 flakes and timeouts), the release-candidate pass (TASK-1.6), TASK-1.7, the no-network and internal-testers-only rules, the product policy for Reduce Motion and no flashing Morse beacon (automated coverage tracked in TASK-105), and the need for separate explicit authorization of any upload, deployment, visibility change or App Store submission all stay in force. Web deployment remains technically blocked until TASK-103 lands.
 <!-- SECTION:CONSEQUENCES:END -->
 
 ## Alternatives

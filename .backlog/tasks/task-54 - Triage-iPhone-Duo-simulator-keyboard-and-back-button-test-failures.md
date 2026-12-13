@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-10-18T01:53:00Z'
-updated_date: '2026-12-13T02:48:23Z'
+updated_date: '2026-12-13T02:56:58Z'
 labels:
   - apple
   - owner-waived
@@ -63,4 +63,6 @@ The calculator failures have no hierarchy attachments (only synthesized events):
 AC #1 is done (per-test results recorded on a newer iOS 27.1+ simulator). AC #3 still needs real hardware: if these reproduce on a real iPhone Duo, fix product code without weakening the tests; if not, document the simulator limitation. Tests are unchanged. ACs #2 and #4-#7 remain owner-gated on real hardware.
 
 TASK-102 2026-12-13 (decision-1): hardware items WAIVED, automated failures NOT waived. The owner waived the real iPhone Duo checks (original AC #2 back-affordance VoiceOver label, #4 unfolded layouts and fold/unfold state, #5 hinge-peek angle band, #6 dwell, #7 quick-unfold non-peek); they were not performed, were never checked, and no hardware result exists. Original AC #3 (if the failures reproduce on real hardware, fix product code; otherwise document the simulator limitation) could not be evaluated without hardware and is reworded as an engineering triage criterion: the four simulator test failures recorded above (iOS 27.1 and 27.2, Duo device type only; the same tests pass on iPhone 18 Pro and iPad Air 11-inch) stay open and must be classified or fixed without weakening, skipping or retrying tests or adding a simulator workaround. Retitled and moved to the Engineering complete milestone; assignee unchanged. TASK-63 still depends on this task.
+
+TASK-102 review fix 2026-12-13: AC renumbering map: old #1 -> #1; old #2 and #4-#7 (hardware) -> #2 (waiver, not performed); old #3 -> #3 (now simulator-failure triage). Earlier notes and docs/release/owner-gates.md saying "AC #2-#7 owner-gated" use the old numbers. See docs/release/readiness.md.
 <!-- SECTION:NOTES:END -->

@@ -5,11 +5,12 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-10-20T06:58:00Z'
-updated_date: '2026-12-13T02:48:46Z'
+updated_date: '2026-12-13T02:56:45Z'
 labels:
   - apple
   - testing
   - owner-gate
+  - epic
 milestone: m-2
 dependencies: []
 references:
