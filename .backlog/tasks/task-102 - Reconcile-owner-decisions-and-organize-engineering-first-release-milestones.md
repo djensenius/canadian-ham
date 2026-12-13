@@ -1,11 +1,11 @@
 ---
 id: TASK-102
 title: Reconcile owner decisions and organize engineering-first release milestones
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:37:23Z'
-updated_date: '2026-12-13T02:57:17Z'
+updated_date: '2026-12-13T03:00:52Z'
 labels: []
 milestone: m-0
 dependencies: []
@@ -25,7 +25,7 @@ The owner accepted their ISED confirmation without further proof, directed keepi
 - [x] #1 Record the dated owner decisions and superseded requirements without inventing permission reference details or manual test results; close only completed or explicitly waived/canceled scope.
 - [x] #2 Remaining engineering, release qualification/delivery, and post-v1 work are grouped into clear milestones and epic-style parents using Backlog CLI, preserving existing task IDs, dependencies, active task branches and known blockers.
 - [x] #3 Release/status documentation distinguishes accepted owner risk from automated validation and unperformed publication, with remaining engineering work clearly prioritized.
-- [ ] #4 Documentation links and Backlog structure validate; changes receive independent review and are delivered through the normal PR workflow; no upload, deployment, visibility change, history rewrite, policy-block workaround or Apple suite is performed.
+- [x] #4 Documentation links and Backlog structure validate; changes receive independent review and are delivered through the normal PR workflow; no upload, deployment, visibility change, history rewrite, policy-block workaround or Apple suite is performed.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -55,10 +55,14 @@ Independent review 2026-12-13 of 381b83681f903a88839d2ed6272485757a8ba0d5: APPRO
 - Low: release-checklist scope/history items are marked owner-accepted risk (TASK-1.6 AC #4 disposition) and the stale "still private" item is marked superseded; decision-1 status set to accepted via the CLI; readiness no longer says dependencies are unchanged; a prominent AC-renumbering map was added to readiness with pointers from the affected docs and per-task notes; TASK-14.5 gained criterion #7 preserving the Reduce Motion / no-flashing-beacon / stop-on-exit product policy, and TASK-105 tracks the real automated coverage gap (a source grep found no watch Reduce Motion handling or test); README no longer asserts the repository is private and AGENTS.md has one narrow dated bullet that keeps every upload, distribution, audit and no-network rule; epic-style parents (label epic) are TASK-1, 11, 65 and 96, with m-2 described as a milestone, not an epic; TASK-96, 96.2 and 96.10 moved to m-2 while TASK-96.1, 96.9 and 96.20 (active branches) were not touched and are mapped to the engineering stage in readiness for assignment on integration.
 - CLI capability verified: task edit has no parent option and milestone commands cannot edit a description, so the natural hierarchy is kept and the stale m-0 description is superseded by its title and docs/release/readiness.md. decision edit supports status, so that was done through the CLI.
 No build, upload, ASC or credential access; no newer-build claims. AC #4 stays unchecked: coordinator review of this round, PR and CI remain.
+
+Coordinator 2026-12-13: final independent review APPROVE WITH NOTES on 23d1703708551481642388c7a082eed076739744; every committed-diff page was reviewed (9/9), no high or medium findings remain. Reviewed implementation delivered as PR #1454: https://github.com/djensenius/canadian-ham/pull/1454. Nonblocking notes: TASK-103 explicitly owns the transitional gate-prose contradiction; minor Markdown delimiter/source-citation polish remains. Worker checks were worktree checks: coordinator base-to-head git diff --check additionally reports a CLI-generated blank line at EOF in decision-1. This is a whitespace-only CLI serialization note, not a false clean committed-diff claim; no direct Backlog file edit was made. CI and Copilot review are still required before merge. No Apple suites or release actions performed.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Reconciled tracking with the owner decisions of 2026-12-13 (decision-1): OWNER ATTESTATION of ISED permission (no reference, date or scope recorded), HISTORY PURGE CANCELED (history kept), MANUAL ACCEPTANCE WAIVED (not performed). Closed TASK-1.1, 29, 14.3, 14.5, 14.6 and 15 with explicit owner-waived or engineering-only dispositions, canceled and archived TASK-1.8, and kept the release umbrella, RC pass, TASK-1.7, TASK-54 simulator failures, TASK-65/65.1 timeouts and TASK-95 open. Added TASK-103 (reconcile the unchanged release-permission gate; deployment stays technically blocked until then) and TASK-104 (external mirror-duplicate recurrence). Organized three milestones, engineering first, and added docs/release/readiness.md plus dated supersession notes. Validation: link check, diff check, backlog doctor and readbacks; no Apple suites. Pending: independent review and PR delivery (AC #4).
+
+Final reviewed result also includes TASK-105 (preserved watch accessibility policy coverage gap), the accepted decision status, epic labels, TASK-96/main leaf engineering milestone assignments, explicit dependency changes and the AC-renumbering map. PR #1454 delivers the independently approved branch; normal CI/Copilot merge gates remain. Committed-diff whitespace check notes a CLI-generated decision-file EOF blank line.
 <!-- SECTION:FINAL_SUMMARY:END -->
