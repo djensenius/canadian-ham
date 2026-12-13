@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:29:12Z'
+updated_date: '2026-12-13T05:36:05Z'
 labels:
   - apple
   - watchos
@@ -44,6 +44,8 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 
 Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped member names bypass the guard):
 5. Plan: normalise escaped-identifier backticks in stripSwift code scanning (blank the delimiters in code only; comments/strings already stripped, interpolation code kept, line numbers preserved) so every existing rule family sees `x.`name`` as `x. name `; add isolated fixtures per animation/background/overlay/mask/scrollTransition/transaction (call, trailing closure, newline, space), plus accepted fixtures for backticks in comments/strings, longer identifier prefixes and key paths; mutation-check; rerun guard self-test/live, links, diff, test guard only. No Swift/app/project/test/audit changes; AC2 stays unchecked until review.
+
+6. Preemptive lexical fix (review low 2): in stripSwift scanCode consume a backtick-delimited identifier atomically up to its closing backtick on the same line (Swift 6.4.2 swiftc -parse confirms punctuation such as /*, */, quotes and // is allowed inside, newline and backslash are not). Plain names stay visible for rule matching; punctuation content is blanked; an unterminated or newline-broken backtick is blanked alone so the rest of the source is still scanned. Add isolated fixtures and rerun guard checks only. AC2 stays unchecked pending review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
