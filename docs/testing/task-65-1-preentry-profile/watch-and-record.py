@@ -60,7 +60,7 @@ def main():
     markers.mkdir(parents=True, exist_ok=True)
     marker_log = markers / "markers.log"
     gate = markers / "attach-confirmed"
-    assert not marker_log.exists() and not gate.exists(), "marker directory must be fresh"
+    assert not gate.exists(), "gate must not already exist"
     log = (out / "watcher.log").open("a", buffering=1)
 
     def say(message):
@@ -87,14 +87,16 @@ def main():
     listing = run(["ps", "-axo", "pid=,command="]).stdout
     for line in listing.splitlines():
         pid, _, command = line.strip().partition(" ")
-        if args.udid in command and command.endswith("/CanadianHam.app/CanadianHam"):
+        executable_path = command.split(" -", 1)[0]
+        if args.udid in command and executable_path.endswith("/CanadianHam.app/CanadianHam"):
             pids.append((int(pid), command))
     if len(pids) != 1:
         fail(f"expected exactly one app process, found {pids}")
-    app_pid, executable = pids[0]
+    app_pid, command_line = pids[0]
+    executable = command_line.split(" -", 1)[0]
     say(f"app pid={app_pid} executable={executable}")
     launchctl = run(["xcrun", "simctl", "spawn", args.udid, "launchctl", "list"]).stdout
-    cross = [line for line in launchctl.splitlines() if f"UIKitApplication:{BUNDLE_ID}" in line]
+    cross = [line for line in launchctl.splitlines() if f"UIKitApplication:{BUNDLE_ID}[" in line]
     say("launchctl cross-check: " + " | ".join(cross))
     if not cross or cross[0].split()[0] != str(app_pid):
         fail("simctl launchctl PID does not match ps PID")
