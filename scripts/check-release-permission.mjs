@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,9 +14,19 @@ const DEFAULT_PERMISSION_PATH = "docs/content-licensing.md";
 const WRITTEN_PERMISSION_BASIS = "written-permission";
 const OWNER_ATTESTATION_BASIS = "owner-attestation";
 
-// Owner attestations the checker accepts, by Backlog decision id and decision date (not an ISED
-// permission date). Accepting another attestation needs a reviewed change to this list.
-const ACCEPTED_OWNER_ATTESTATIONS = [{ decision: "decision-1", date: "2026-12-13" }];
+// Owner attestations the checker accepts. Each entry pins the exact owner attestation cell and the
+// exact request status for one Backlog decision (the date is the owner decision date, not an ISED
+// permission date). Anything else, including a reworded statement or an appended status note, fails;
+// accepting another attestation needs a reviewed change to this list.
+const ACCEPTED_OWNER_ATTESTATIONS = [
+  {
+    decision: "decision-1",
+    date: "2026-12-13",
+    holder: "Owner / project maintainer",
+    statement: "The owner attests that ISED permission was obtained and asks that it be accepted without further proof.",
+    requestStatus: "Owner attestation accepted (decision-1); no written ISED permission record exists in this repository.",
+  },
+];
 
 // Exact cell values for an owner-attestation record. The attestation supplies no permission
 // metadata and establishes no scope, so these rows must say so and nothing else.
@@ -31,10 +43,32 @@ const ATTESTATION_NOT_ESTABLISHED_FIELDS = [
   "Covers verbatim question text as app data",
   "Covers official reference sheet in app tools",
 ];
-const ATTESTATION_KEYS = ["attested by", "decision", "decision date", "statement"];
-const RELEASE_REVIEW_ERROR = "Release review status must be recorded as cleared, not blocked.";
+// The only rows an owner-attestation record may have; any other row (including case variants) fails.
+const ATTESTATION_ALLOWED_FIELDS = new Set([
+  "Permission holder",
+  "Permission basis",
+  "Owner attestation",
+  "Request status",
+  ...ATTESTATION_NOT_SUPPLIED_FIELDS,
+  ...ATTESTATION_NOT_ESTABLISHED_FIELDS,
+  "Release review status",
+]);
+// Field names a written-permission record may use; case or spacing variants of these are rejected.
+const WRITTEN_KNOWN_FIELDS = new Set([...ATTESTATION_ALLOWED_FIELDS]);
 
-// Words that negate, delay or undo a grant or a release review wherever they appear.
+// Release actions an owner-attested review can clear, one per gated action. The checker is run by
+// deploy-web.yml with the default action, so only a review that names web-deploy opens that gate.
+const RELEASE_ACTIONS = ["web-deploy", "repository-public", "external-testflight", "app-store-submission"];
+const DEFAULT_RELEASE_ACTION = "web-deploy";
+
+// Legacy (written-permission) release review predicate: a status that starts with "Cleared" and has
+// no negating word. It is deliberately loose and is kept only for written-permission records; the
+// owner-attestation basis uses the strict syntax below.
+const RELEASE_REVIEW_ERROR = "Release review status must be recorded as cleared, not blocked.";
+const ATTESTATION_REVIEW_FORMAT = `Cleared on YYYY-MM-DD for: <action>[, <action>] (actions: ${RELEASE_ACTIONS.join(", ")})`;
+const ATTESTATION_REVIEW_ERROR = `Release review status must be recorded as cleared, not blocked: '${ATTESTATION_REVIEW_FORMAT}' with a real calendar date.`;
+
+// Words that negate, delay or undo a grant or a legacy release review wherever they appear.
 const NEGATING_WORDS = /\b(blocked|not|no|denied|refused|rejected|declined|pending|conditional|partial|revoked|withdrawn|rescinded|cancell?ed|expired|suspended)\b/iu;
 
 export function extractPermissionRecord(markdown) {
@@ -69,14 +103,17 @@ export function extractPermissionRecord(markdown) {
   return fields;
 }
 
-export function checkReleasePermission(markdown) {
-  const { ok, errors } = evaluateReleasePermission(markdown);
+export function checkReleasePermission(markdown, options) {
+  const { ok, errors } = evaluateReleasePermission(markdown, options);
   return { ok, errors };
 }
 
 // Returns the checker result plus the permission basis the record was evaluated under
 // (undefined when the basis itself is missing, unknown or ambiguous).
-export function evaluateReleasePermission(markdown) {
+export function evaluateReleasePermission(markdown, { action = DEFAULT_RELEASE_ACTION } = {}) {
+  if (!RELEASE_ACTIONS.includes(action)) {
+    return { ok: false, errors: [`Unknown release action '${action}'; use one of: ${RELEASE_ACTIONS.join(", ")}.`], basis: undefined };
+  }
   let fields;
   try {
     fields = extractPermissionRecord(markdown);
@@ -103,8 +140,10 @@ export function evaluateReleasePermission(markdown) {
     };
   }
 
-  const errors = basis === OWNER_ATTESTATION_BASIS ? attestationErrors(fields) : writtenPermissionErrors(fields, hasAttestationRow);
-  errors.push(...releaseReviewErrors(fields.get("Release review status") ?? ""));
+  const releaseReview = fields.get("Release review status") ?? "";
+  const errors = basis === OWNER_ATTESTATION_BASIS
+    ? [...attestationErrors(fields), ...attestationReviewErrors(releaseReview, action)]
+    : [...writtenPermissionErrors(fields, hasAttestationRow), ...legacyReleaseReviewErrors(releaseReview)];
   return { ok: errors.length === 0, errors, basis };
 }
 
@@ -120,6 +159,11 @@ function writtenPermissionErrors(fields, hasAttestationRow) {
   const errors = [];
   if (hasAttestationRow) {
     errors.push(`A '${WRITTEN_PERMISSION_BASIS}' record must not include an 'Owner attestation' row.`);
+  }
+  for (const field of fields.keys()) {
+    if (isFieldNameVariant(field)) {
+      errors.push(`Row '${field}' is a case or spacing variant of a recognised field; use the exact field name.`);
+    }
   }
   if (!isGrantedStatus(requestStatus)) {
     errors.push("Request status must record ISED permission as granted.");
@@ -146,21 +190,40 @@ function writtenPermissionErrors(fields, hasAttestationRow) {
   return errors;
 }
 
+function isFieldNameVariant(field) {
+  const lowered = field.trim().replace(/\s+/gu, " ").toLowerCase();
+  return !WRITTEN_KNOWN_FIELDS.has(field) && [...WRITTEN_KNOWN_FIELDS].some((known) => known.toLowerCase() === lowered);
+}
+
 function attestationErrors(fields) {
   const errors = [];
-  const attestation = parseOwnerAttestation(fields.get("Owner attestation"), fields.get("Permission holder") ?? "");
-  errors.push(...attestation.errors);
+  for (const field of fields.keys()) {
+    if (!ATTESTATION_ALLOWED_FIELDS.has(field)) {
+      errors.push(`Unexpected row '${field}' in an owner-attestation record; an attestation supplies no further permission details.`);
+    }
+  }
 
-  const requestStatus = fields.get("Request status") ?? "";
-  const statusMatch = requestStatus.trim().match(/^Owner attestation accepted \((decision-\d+)\)/u);
-  if (
-    statusMatch === null
-    || isGrantedStatus(requestStatus)
-    || (attestation.decision !== undefined && statusMatch[1] !== attestation.decision)
-  ) {
-    errors.push(
-      "Request status must start with 'Owner attestation accepted (decision-N)' for the attested decision and must not record a written grant.",
-    );
+  // The attestation cell and the request status must match one accepted owner attestation exactly.
+  const attestation = fields.get("Owner attestation");
+  const accepted = attestation === undefined
+    ? undefined
+    : ACCEPTED_OWNER_ATTESTATIONS.find((entry) => attestation.trim() === expectedAttestationCell(entry));
+  if (attestation === undefined) {
+    errors.push("An 'Owner attestation' row must be recorded for the owner-attestation basis.");
+  } else if (accepted === undefined) {
+    const expected = ACCEPTED_OWNER_ATTESTATIONS.map((entry) => `'${expectedAttestationCell(entry)}'`).join(" or ");
+    errors.push(`Owner attestation must exactly match an accepted owner attestation: ${expected}.`);
+  }
+  if (accepted !== undefined && (fields.get("Permission holder") ?? "").trim() !== accepted.holder) {
+    errors.push(`'Permission holder' must be exactly '${accepted.holder}' for the accepted owner attestation.`);
+  }
+
+  const requestStatus = (fields.get("Request status") ?? "").trim();
+  const statusAccepted = accepted === undefined
+    ? ACCEPTED_OWNER_ATTESTATIONS.some((entry) => requestStatus === entry.requestStatus)
+    : requestStatus === accepted.requestStatus;
+  if (!statusAccepted || isGrantedStatus(requestStatus)) {
+    errors.push("Request status must be exactly the accepted owner attestation status for the attested decision and must not record a written grant.");
   }
 
   for (const field of ATTESTATION_NOT_SUPPLIED_FIELDS) {
@@ -176,44 +239,29 @@ function attestationErrors(fields) {
   return errors;
 }
 
-// Expected cell: "attested by: <owner>; decision: decision-N; decision date: YYYY-MM-DD; statement: <text>".
-function parseOwnerAttestation(value, permissionHolder) {
-  const invalid = (message) => ({ errors: [message], decision: undefined });
-  if (value === undefined) {
-    return invalid("An 'Owner attestation' row must be recorded for the owner-attestation basis.");
-  }
-  const format = "'attested by: <owner>; decision: decision-N; decision date: YYYY-MM-DD; statement: <text>'";
-  for (const key of ATTESTATION_KEYS) {
-    const occurrences = value.match(new RegExp(`\\b${key}\\s*:`, "giu")) ?? [];
-    if (occurrences.length !== 1) {
-      return invalid(`Owner attestation must contain exactly one '${key}:' part, in the form ${format}.`);
-    }
-  }
-  const match = value.trim().match(/^attested by\s*:\s*([^;]+?)\s*;\s*decision\s*:\s*([^;]+?)\s*;\s*decision date\s*:\s*([^;]+?)\s*;\s*statement\s*:\s*(.+)$/iu);
-  if (match === null) {
-    return invalid(`Owner attestation must have the form ${format}.`);
-  }
-  const [, attestedBy, decision, decisionDate, statement] = match;
-  const errors = [];
-  if (!isConcreteValue(attestedBy) || attestedBy.trim() !== permissionHolder.trim()) {
-    errors.push("Owner attestation 'attested by' must identify the owner and equal the 'Permission holder' row.");
-  }
-  const decisionAccepted = ACCEPTED_OWNER_ATTESTATIONS.some((accepted) => accepted.decision === decision && accepted.date === decisionDate);
-  if (!decisionAccepted) {
-    const accepted = ACCEPTED_OWNER_ATTESTATIONS.map((entry) => `${entry.decision} on ${entry.date}`).join(", ");
-    errors.push(`Owner attestation must cite an accepted owner decision and its decision date (${accepted}).`);
-  }
-  if (
-    statement.trim().length < 20
-    || !/\battests?\s+that\s+ISED\s+permission\s+(?:was|has\s+been)\s+obtained\b/iu.test(statement)
-    || NEGATING_WORDS.test(statement)
-  ) {
-    errors.push("Owner attestation statement must explicitly attest that ISED permission was obtained, without negating or conditional wording.");
-  }
-  return { errors, decision: decisionAccepted ? decision : undefined };
+function expectedAttestationCell(entry) {
+  return `attested by: ${entry.holder}; decision: ${entry.decision}; decision date: ${entry.date}; statement: ${entry.statement}`;
 }
 
-function releaseReviewErrors(releaseReview) {
+// Owner-attestation review syntax: "Cleared on YYYY-MM-DD for: <action>[, <action>]", a real calendar
+// date and distinct actions from RELEASE_ACTIONS. It must name the action being checked, so a review
+// cleared for one release action does not open the gate for another.
+function attestationReviewErrors(releaseReview, action) {
+  const match = releaseReview.trim().match(/^Cleared on (\d{4}-\d{2}-\d{2}) for: ([a-z-]+(?:, [a-z-]+)*)$/u);
+  if (match === null || !isValidIsoDate(match[1])) {
+    return [ATTESTATION_REVIEW_ERROR];
+  }
+  const actions = match[2].split(", ");
+  if (actions.some((name) => !RELEASE_ACTIONS.includes(name)) || new Set(actions).size !== actions.length) {
+    return [ATTESTATION_REVIEW_ERROR];
+  }
+  if (!actions.includes(action)) {
+    return [`Release review status does not clear the '${action}' action (cleared: ${actions.join(", ")}).`];
+  }
+  return [];
+}
+
+function legacyReleaseReviewErrors(releaseReview) {
   if (!/^cleared\b/iu.test(releaseReview.trim()) || NEGATING_WORDS.test(releaseReview)) {
     return [RELEASE_REVIEW_ERROR];
   }
@@ -280,6 +328,9 @@ function isConcreteValue(value) {
   return normalized.length > 0 && !/\b(pending|todo|tbd|fill\s+in|not\s+recorded)\b/u.test(normalized);
 }
 
+// Usage: check-release-permission.mjs [path] [--action <name>] | --self-test
+// The action defaults to web-deploy, the only caller (deploy-web.yml); it matters only for an
+// owner-attestation record, whose release review must name the action being checked.
 async function runCli(argv) {
   if (argv.includes("--self-test")) {
     runSelfTest();
@@ -287,9 +338,22 @@ async function runCli(argv) {
     return 0;
   }
 
-  const target = argv.find((arg) => !arg.startsWith("-")) ?? DEFAULT_PERMISSION_PATH;
+  let action = DEFAULT_RELEASE_ACTION;
+  const positional = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === "--action") {
+      action = argv[index + 1] ?? "";
+      index += 1;
+    } else if (arg.startsWith("--action=")) {
+      action = arg.slice("--action=".length);
+    } else if (!arg.startsWith("-")) {
+      positional.push(arg);
+    }
+  }
+  const target = positional[0] ?? DEFAULT_PERMISSION_PATH;
   const markdown = await readFile(path.resolve(process.cwd(), target), "utf8");
-  const result = evaluateReleasePermission(markdown);
+  const result = evaluateReleasePermission(markdown, { action });
   if (!result.ok) {
     console.error("release permission gate failed:");
     for (const error of result.errors) {
@@ -298,7 +362,7 @@ async function runCli(argv) {
     return 1;
   }
   const basisSummary = result.basis === OWNER_ATTESTATION_BASIS
-    ? "the owner attestation is recorded (no reference number, date or scope) and the release review is cleared"
+    ? `the owner attestation is recorded (no reference number, date or scope) and the release review clears '${action}'`
     : "written ISED permission is recorded with a reference number and date and the release review is cleared";
   console.log(`release permission gate passed: ${basisSummary}. This does not authorize any deployment, upload or release by itself.`);
   return 0;
@@ -415,6 +479,8 @@ function runSelfTest() {
 
   runWrittenBasisSelfTest();
   runOwnerAttestationSelfTest();
+  runWrittenVariantRowSelfTest();
+  runCliSelfTest();
   runLiveRecordSelfTest();
 }
 
@@ -451,9 +517,12 @@ function recordFromRows(rows) {
   return `# Content licensing and attribution plan\n\n## Permission record\n\n| Field | Value |\n|---|---|\n${table}\n\n## Interim private-development policy\n`;
 }
 
-const VALID_ATTESTATION_STATEMENT = "The owner attests that ISED permission was obtained and asks that it be accepted without further proof.";
-const VALID_OWNER_ATTESTATION = `attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`;
-const VALID_ATTESTATION_REVIEW = "Cleared on 2027-01-15 after the release-candidate pass and owner release approval";
+const ACCEPTED_ATTESTATION = ACCEPTED_OWNER_ATTESTATIONS[0];
+const VALID_ATTESTATION_STATEMENT = ACCEPTED_ATTESTATION.statement;
+const VALID_OWNER_ATTESTATION = expectedAttestationCell(ACCEPTED_ATTESTATION);
+const VALID_ATTESTATION_STATUS = ACCEPTED_ATTESTATION.requestStatus;
+// Fixture-only: the live record is never cleared by this self-test.
+const VALID_ATTESTATION_REVIEW = "Cleared on 2027-01-15 for: web-deploy";
 
 // Rows of a valid owner-attestation record; `overrides` replace a row's value, `omit` drops rows,
 // `extraRows` append (possibly duplicate) rows.
@@ -462,7 +531,7 @@ function attestationRecord({ overrides = {}, omit = [], extraRows = [] } = {}) {
     ["Permission holder", "Owner / project maintainer"],
     ["Permission basis", OWNER_ATTESTATION_BASIS],
     ["Owner attestation", VALID_OWNER_ATTESTATION],
-    ["Request status", "Owner attestation accepted (decision-1); no written ISED permission record exists"],
+    ["Request status", VALID_ATTESTATION_STATUS],
     ["ISED reference number", ATTESTATION_NOT_SUPPLIED],
     ["Permission date", ATTESTATION_NOT_SUPPLIED],
     ["Permission scope", ATTESTATION_NOT_SUPPLIED],
@@ -512,34 +581,63 @@ function runWrittenBasisSelfTest() {
 function runOwnerAttestationSelfTest() {
   assert.deepEqual(evaluateReleasePermission(attestationRecord()), { ok: true, errors: [], basis: OWNER_ATTESTATION_BASIS });
   assert.deepEqual(checkReleasePermission(attestationRecord()), { ok: true, errors: [] });
-  // A long, historical request status is fine as long as it starts with the acceptance and claims no grant.
-  assert.equal(checkReleasePermission(attestationRecord({
-    overrides: {
-      "Request status": "Owner attestation accepted (decision-1); no written ISED permission record exists. History: request sent 2026-10-02; granted: pending",
-    },
-  })).ok, true);
 
-  // The attestation never clears the release review: every non-cleared review still fails.
+  // The review uses strict syntax: a real date and named, distinct, known approved actions. Only a
+  // review that names the action being checked (web-deploy by default) opens that gate.
+  for (const review of [
+    "Cleared on 2027-01-15 for: web-deploy, repository-public",
+    "Cleared on 2028-02-29 for: app-store-submission, external-testflight, web-deploy",
+  ]) {
+    assert.equal(checkReleasePermission(attestationRecord({ overrides: { "Release review status": review } })).ok, true, review);
+  }
   for (const review of [
     "Blocked until the release-candidate pass and explicit owner release approval",
     "Pending",
     "Not cleared",
-    "Ready pending approval",
-    "Cleared pending legal review",
-    "Cleared on 2027-01-15; later revoked",
     "Uncleared",
+    "Cleared",
+    "Cleared-ish",
+    "Cleared on 2027-01-15",
+    "Cleared on 2027-01-15 against the recorded scope",
+    "Cleared on 2027-01-15 for: web-deploy; except for the Mac build",
+    "Cleared on 2027-01-15 for: web-deploy, never approved",
+    "Cleared on 2027-01-15 for: web-deploy unless the owner objects",
+    "Cleared on 2027-01-15 for: web-deploy only",
+    "Cleared on 2027-01-15 for: web-deploy, web-deploy",
+    "Cleared on 2027-01-15 for: web-deploy,repository-public",
+    "Cleared on 2027-01-15 for: everything",
+    "Cleared on 2027-01-15 for: web-deploy, everything",
+    "Cleared on 2027-02-30 for: web-deploy",
+    "Cleared on 2027-13-01 for: web-deploy",
+    "Cleared on 2027-1-5 for: web-deploy",
+    "cleared on 2027-01-15 for: web-deploy",
+    "Cleared on 2027-01-15 for: web-deploy (withdrawn)",
+    " Cleared on 2027-01-15 for: Web-Deploy",
     "",
   ]) {
     assert.deepEqual(
       checkReleasePermission(attestationRecord({ overrides: { "Release review status": review } })),
-      { ok: false, errors: [RELEASE_REVIEW_ERROR] },
+      { ok: false, errors: [ATTESTATION_REVIEW_ERROR] },
       `attested record with review '${review}' should fail`,
     );
   }
   assert.deepEqual(
     checkReleasePermission(attestationRecord({ omit: ["Release review status"] })),
-    { ok: false, errors: [RELEASE_REVIEW_ERROR] },
+    { ok: false, errors: [ATTESTATION_REVIEW_ERROR] },
   );
+
+  // Action binding: a review cleared for one action does not clear another.
+  const storeOnly = attestationRecord({ overrides: { "Release review status": "Cleared on 2027-01-15 for: app-store-submission" } });
+  assert.deepEqual(checkReleasePermission(storeOnly), {
+    ok: false,
+    errors: ["Release review status does not clear the 'web-deploy' action (cleared: app-store-submission)."],
+  });
+  assert.deepEqual(checkReleasePermission(storeOnly, { action: "app-store-submission" }), { ok: true, errors: [] });
+  assert.equal(checkReleasePermission(storeOnly, { action: "repository-public" }).ok, false);
+  assert.deepEqual(checkReleasePermission(attestationRecord(), { action: "everything" }), {
+    ok: false,
+    errors: [`Unknown release action 'everything'; use one of: ${RELEASE_ACTIONS.join(", ")}.`],
+  });
 
   // Unknown, missing or ambiguous basis and attestation rows fail closed.
   assert.equal(checkReleasePermission(attestationRecord({ overrides: { "Permission basis": "owner attestation" } })).ok, false);
@@ -556,7 +654,7 @@ function runOwnerAttestationSelfTest() {
   for (const duplicate of [
     ["Permission basis", OWNER_ATTESTATION_BASIS],
     ["Owner attestation", VALID_OWNER_ATTESTATION],
-    ["Request status", "Owner attestation accepted (decision-1)"],
+    ["Request status", VALID_ATTESTATION_STATUS],
     ["Permission date", ATTESTATION_NOT_SUPPLIED],
     ["Release review status", VALID_ATTESTATION_REVIEW],
   ]) {
@@ -565,39 +663,71 @@ function runOwnerAttestationSelfTest() {
     assert.match(result.errors.join("\n"), new RegExp(`duplicate '${duplicate[0]}' row`, "u"));
   }
 
-  // The attestation must identify the owner, an accepted decision, its date and an explicit statement.
-  const attestation = (parts) => ({ "Owner attestation": parts });
-  const OWNER_ERROR = "Owner attestation 'attested by' must identify the owner and equal the 'Permission holder' row.";
-  const DECISION_ERROR = "Owner attestation must cite an accepted owner decision and its decision date (decision-1 on 2026-12-13).";
-  const STATEMENT_ERROR = "Owner attestation statement must explicitly attest that ISED permission was obtained, without negating or conditional wording.";
-  const FORMAT_ERROR = "Owner attestation must have the form 'attested by: <owner>; decision: decision-N; decision date: YYYY-MM-DD; statement: <text>'.";
-  const cases = [
-    ["a different holder", `attested by: Someone Else; decision: decision-1; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`, [OWNER_ERROR]],
-    ["a blank owner", `attested by: ; decision: decision-1; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`, [OWNER_ERROR]],
-    ["an unknown decision", `attested by: Owner / project maintainer; decision: decision-9; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`, [DECISION_ERROR]],
-    ["a malformed decision", `attested by: Owner / project maintainer; decision: the owner decided; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`, [DECISION_ERROR]],
-    ["a wrong date", `attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-10-02; statement: ${VALID_ATTESTATION_STATEMENT}`, [DECISION_ERROR]],
-    ["an invalid date", `attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-02-30; statement: ${VALID_ATTESTATION_STATEMENT}`, [DECISION_ERROR]],
-    ["a missing date", `attested by: Owner / project maintainer; decision: decision-1; statement: ${VALID_ATTESTATION_STATEMENT}`, null],
-    ["a missing statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13", null],
-    ["an empty statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement:", [FORMAT_ERROR]],
-    ["a vague statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: owner attestation", [STATEMENT_ERROR]],
-    ["a negated statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: The owner attests that ISED permission was not obtained.", [STATEMENT_ERROR]],
-    ["a conditional statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: The owner attests that ISED permission was obtained, pending ISED confirmation.", [STATEMENT_ERROR]],
-    ["a statement about something else", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: The owner accepts the risk of the history purge being canceled.", [STATEMENT_ERROR]],
-    ["a bare magic phrase", "Owner attestation accepted (decision-1) 2026-12-13", null],
-    ["reordered parts", `decision: decision-1; attested by: Owner / project maintainer; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`, [FORMAT_ERROR]],
-    ["a duplicate key", `attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT} decision: decision-2`, [
-      "Owner attestation must contain exactly one 'decision:' part, in the form 'attested by: <owner>; decision: decision-N; decision date: YYYY-MM-DD; statement: <text>'.",
-    ]],
-  ];
-  for (const [name, value, expected] of cases) {
-    const result = checkReleasePermission(attestationRecord({ overrides: attestation(value) }));
-    assert.equal(result.ok, false, `attestation with ${name} should fail`);
-    if (expected !== null) {
-      assert.deepEqual(result.errors, expected, `attestation with ${name}`);
-    }
+  // Unknown rows and near-duplicate (case, spacing, lookalike) rows fail in attestation mode.
+  for (const [name, value] of [
+    ["Additional scope", "all artifacts and the reference sheet"],
+    ["Permission scope notes", "see attached"],
+    ["permission basis", OWNER_ATTESTATION_BASIS],
+    ["Permission  basis", OWNER_ATTESTATION_BASIS],
+    ["owner attestation", VALID_OWNER_ATTESTATION],
+    ["release review status", VALID_ATTESTATION_REVIEW],
+    ["Release review status ", VALID_ATTESTATION_REVIEW],
+    ["Pеrmission date", "2026-10-02"],
+  ]) {
+    const result = checkReleasePermission(attestationRecord({ extraRows: [[name, value]] }));
+    assert.equal(result.ok, false, `extra row '${name}' should fail`);
+    assert.ok(
+      result.errors.some((error) => error.startsWith("Unexpected row") || error.includes("duplicate")),
+      `extra row '${name}' should be reported: ${result.errors.join(" | ")}`,
+    );
   }
+
+  // The owner attestation cell is pinned exactly: reworded, extended, conditional, negated, lookalike
+  // and invented-metadata statements all fail, as do wrong owner, decision or date.
+  const EXACT_ERROR = `Owner attestation must exactly match an accepted owner attestation: '${VALID_OWNER_ATTESTATION}'.`;
+  const withStatement = (statement) => `attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13; statement: ${statement}`;
+  const attestationVariants = [
+    ["a different holder", VALID_OWNER_ATTESTATION.replace("attested by: Owner / project maintainer", "attested by: Someone Else")],
+    ["a blank owner", VALID_OWNER_ATTESTATION.replace("attested by: Owner / project maintainer", "attested by: ")],
+    ["an unknown decision", VALID_OWNER_ATTESTATION.replace("decision: decision-1", "decision: decision-9")],
+    ["a wrong date", VALID_OWNER_ATTESTATION.replace("2026-12-13", "2026-10-02")],
+    ["an invalid date", VALID_OWNER_ATTESTATION.replace("2026-12-13", "2026-02-30")],
+    ["a missing date", VALID_OWNER_ATTESTATION.replace(" decision date: 2026-12-13;", "")],
+    ["a missing statement", "attested by: Owner / project maintainer; decision: decision-1; decision date: 2026-12-13"],
+    ["an empty statement", withStatement("")],
+    ["a bare magic phrase", "Owner attestation accepted (decision-1) 2026-12-13"],
+    ["reordered parts", `decision: decision-1; attested by: Owner / project maintainer; decision date: 2026-12-13; statement: ${VALID_ATTESTATION_STATEMENT}`],
+    ["a duplicate key", `${VALID_OWNER_ATTESTATION} decision: decision-2`],
+    ["a negated statement", withStatement("The owner attests that ISED permission was not obtained.")],
+    ["a never statement", withStatement("The owner never attests that ISED permission was obtained.")],
+    ["a conditional if", withStatement(`${VALID_ATTESTATION_STATEMENT.slice(0, -1)} if ISED confirms.`)],
+    ["a conditional unless", withStatement(`${VALID_ATTESTATION_STATEMENT.slice(0, -1)} unless ISED objects.`)],
+    ["a subject-to statement", withStatement("The owner attests that ISED permission was obtained, subject to ISED confirmation.")],
+    ["an only statement", withStatement("The owner attests that ISED permission was obtained only for internal builds.")],
+    ["a statement with an invented reference", withStatement(`${VALID_ATTESTATION_STATEMENT.slice(0, -1)} under reference ISED-12345.`)],
+    ["a statement with invented scope", withStatement(`${VALID_ATTESTATION_STATEMENT.slice(0, -1)}, covering the official reference sheet and public release.`)],
+    ["a statement with a permission date", withStatement(`${VALID_ATTESTATION_STATEMENT.slice(0, -1)} on 2026-10-02.`)],
+    ["a homoglyph statement", withStatement(VALID_ATTESTATION_STATEMENT.replace("attests", "attеsts"))],
+    ["a homoglyph negation", withStatement(VALID_ATTESTATION_STATEMENT.replace("accepted", "nоt accepted"))],
+    ["a lowercase statement", withStatement(VALID_ATTESTATION_STATEMENT.toLowerCase())],
+    ["trailing text", `${VALID_OWNER_ATTESTATION} Also covers the Advanced bank.`],
+  ];
+  for (const [name, value] of attestationVariants) {
+    assert.deepEqual(
+      checkReleasePermission(attestationRecord({ overrides: { "Owner attestation": value } })),
+      { ok: false, errors: [EXACT_ERROR] },
+      `attestation with ${name} should fail`,
+    );
+  }
+  assert.equal(
+    checkReleasePermission(attestationRecord({ overrides: { "Permission holder": "Someone Else" } })).ok,
+    false,
+  );
+  assert.deepEqual(
+    checkReleasePermission(attestationRecord({ overrides: { "Permission holder": "Someone Else" } })).errors,
+    ["'Permission holder' must be exactly 'Owner / project maintainer' for the accepted owner attestation."],
+  );
+  assert.equal(checkReleasePermission(attestationRecord({ omit: ["Permission holder"] })).ok, false);
 
   // The attestation date is the owner decision date and cannot be passed off as a permission date,
   // and no permission metadata or scope may be invented or inferred.
@@ -624,16 +754,22 @@ function runOwnerAttestationSelfTest() {
     assert.deepEqual(checkReleasePermission(attestationRecord({ omit: [field] })), { ok: false, errors: [unestablishedError(field)] });
   }
 
-  // The attestation is not a written grant, and the request status must name the same decision.
-  const STATUS_ERROR = "Request status must start with 'Owner attestation accepted (decision-N)' for the attested decision and must not record a written grant.";
+  // The request status is pinned exactly: no written grant, no other decision, no appended text.
+  const STATUS_ERROR = "Request status must be exactly the accepted owner attestation status for the attested decision and must not record a written grant.";
   for (const status of [
     "Granted: yes",
     "Granted: 2026-12-13",
-    "Owner attestation accepted (decision-1); granted: yes",
-    "Owner attestation accepted (decision-2)",
+    `${VALID_ATTESTATION_STATUS} granted: yes`,
+    `${VALID_ATTESTATION_STATUS} Written ISED permission granted 2026-11-01, ref ISED-123, covers reference sheet`,
+    `${VALID_ATTESTATION_STATUS}; granted: yes`,
+    `${VALID_ATTESTATION_STATUS} History: request sent 2026-10-02.`,
+    VALID_ATTESTATION_STATUS.replace("decision-1", "decision-2"),
+    VALID_ATTESTATION_STATUS.replace("Owner attestation accepted (decision-1); ", ""),
+    "Owner attestation accepted (decision-1)",
     "Owner attestation accepted",
     "Owner attestation pending (decision-1)",
     "Drafted; sent: 2026-10-02; granted: pending",
+    VALID_ATTESTATION_STATUS.toLowerCase(),
     "",
   ]) {
     assert.deepEqual(
@@ -643,7 +779,6 @@ function runOwnerAttestationSelfTest() {
     );
   }
   assert.equal(checkReleasePermission(attestationRecord({ omit: ["Request status"] })).ok, false);
-  assert.equal(checkReleasePermission(attestationRecord({ omit: ["Permission holder"] })).ok, false);
 
   // Several faults are all reported.
   const partial = checkReleasePermission(attestationRecord({
@@ -653,30 +788,72 @@ function runOwnerAttestationSelfTest() {
       "Release review status": "Blocked",
     },
   }));
-  assert.deepEqual(partial.errors, [STATUS_ERROR, unsuppliedError("Permission date"), RELEASE_REVIEW_ERROR]);
+  assert.deepEqual(partial.errors, [STATUS_ERROR, unsuppliedError("Permission date"), ATTESTATION_REVIEW_ERROR]);
+}
+
+// Case or spacing variants of recognised field names are rejected in written-permission records too.
+function runWrittenVariantRowSelfTest() {
+  const written = { status: "Granted: yes", reference: VALID_REFERENCE, date: VALID_PERMISSION_DATE };
+  for (const name of ["permission basis", "Owner Attestation", "release review status", "Request Status"]) {
+    const result = checkReleasePermission(permissionRecord({ ...written, extraRows: [[name, "owner-attestation"]] }));
+    assert.deepEqual(result, {
+      ok: false,
+      errors: [`Row '${name}' is a case or spacing variant of a recognised field; use the exact field name.`],
+    });
+  }
+  // Unrelated extra rows keep working for written-permission records (compatibility).
+  assert.equal(checkReleasePermission(permissionRecord({ ...written, extraRows: [["Notes", "anything"]] })).ok, true);
+}
+
+// The CLI exit code is the contract deploy-web.yml relies on: run the script on temporary records.
+function runCliSelfTest() {
+  const directory = mkdtempSync(path.join(tmpdir(), "release-permission-"));
+  try {
+    const run = (markdown, extraArgs = []) => {
+      const file = path.join(directory, "record.md");
+      writeFileSync(file, markdown);
+      const result = spawnSync(process.execPath, [fileURLToPath(import.meta.url), file, ...extraArgs], { encoding: "utf8" });
+      return { status: result.status, stdout: result.stdout, stderr: result.stderr };
+    };
+
+    const passed = run(attestationRecord());
+    assert.equal(passed.status, 0, passed.stderr);
+    assert.match(passed.stdout, /clears 'web-deploy'.*does not authorize/u);
+    assert.equal(run(attestationRecord({ overrides: { "Release review status": "Blocked" } })).status, 1);
+    assert.equal(run(attestationRecord({ overrides: { "Release review status": "Cleared on 2027-01-15 for: app-store-submission" } })).status, 1);
+    assert.equal(run(attestationRecord({ overrides: { "Release review status": "Cleared on 2027-01-15 for: app-store-submission" } }), ["--action", "app-store-submission"]).status, 0);
+    assert.equal(run(attestationRecord(), ["--action=everything"]).status, 1);
+    assert.equal(run(attestationRecord({ extraRows: [["Additional scope", "everything"]] })).status, 1);
+    assert.equal(run(attestationRecord({ overrides: { "Request status": `${VALID_ATTESTATION_STATUS} granted: yes` } })).status, 1);
+    assert.equal(run(permissionRecord({ status: "Granted: yes", reference: VALID_REFERENCE, date: VALID_PERMISSION_DATE })).status, 0);
+    assert.equal(run(permissionRecord({ status: "Granted: pending", reference: VALID_REFERENCE, date: VALID_PERMISSION_DATE })).status, 1);
+    assert.equal(run("# no permission record\n").status, 1);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 }
 
 // The live record in docs/content-licensing.md: its owner-attestation basis must be well formed, and
 // the only thing that may stop the real gate is the release review status, which stays Blocked until
-// the release-candidate pass and the owner's explicit release approval.
+// the release-candidate pass and the owner's explicit approval of the specific action.
 function runLiveRecordSelfTest() {
   const livePath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", DEFAULT_PERMISSION_PATH);
   const live = readFileSync(livePath, "utf8");
   const result = evaluateReleasePermission(live);
   assert.equal(result.basis, OWNER_ATTESTATION_BASIS, "the live permission record must use the owner-attestation basis");
   assert.deepEqual(
-    result.errors.filter((error) => error !== RELEASE_REVIEW_ERROR),
+    result.errors.filter((error) => error !== ATTESTATION_REVIEW_ERROR),
     [],
     "the live permission record may only fail on its release review status",
   );
 
-  // The live record passes once, and only once, a cleared release review is substituted.
+  // The live record passes once, and only once, a cleared review naming the action is substituted.
   const reviewRow = /^\|\s*Release review status\s*\|.*$/mu;
   assert.match(live, reviewRow);
   const cleared = live.replace(reviewRow, `| Release review status | ${VALID_ATTESTATION_REVIEW} |`);
   assert.deepEqual(evaluateReleasePermission(cleared), { ok: true, errors: [], basis: OWNER_ATTESTATION_BASIS });
   const blocked = live.replace(reviewRow, "| Release review status | Blocked |");
-  assert.deepEqual(checkReleasePermission(blocked), { ok: false, errors: [RELEASE_REVIEW_ERROR] });
+  assert.deepEqual(checkReleasePermission(blocked), { ok: false, errors: [ATTESTATION_REVIEW_ERROR] });
 }
 
 function isDirectCliInvocation() {
