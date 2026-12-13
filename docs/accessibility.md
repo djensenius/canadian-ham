@@ -137,6 +137,7 @@ VoiceOver isn't available in the tvOS Simulator, so this check needs a physical 
 - Honour `prefers-reduced-motion: reduce` on web and Reduce Motion on Apple.
 - Remove parallax, decorative brush animations, spring bounces, and timer ticking animations when reduced motion is enabled.
 - State changes still need immediate non-animated feedback.
+- The watch app has no ornamental animation and Morse is never a flashing beacon (haptics, tone and a text pattern only). `pnpm test:watch-motion-policy` (`scripts/check-watch-motion-policy.mjs`, run by `pnpm test` and CI) rejects known animation, timer and visual-state constructs in the watch sources and checks that Morse playback is cancelled on exit and inactivity. It is a conservative token scan, not proof that no custom drawing can flash; the deterministic `WatchMorseTests` cancellation tests cover the controller, and Reduce Motion, VoiceOver and hardware checks remain unperformed (owner waiver, decision-1). Adding animation requires an explicit Reduce Motion policy in the script and these docs.
 
 ## Colour independence and contrast
 

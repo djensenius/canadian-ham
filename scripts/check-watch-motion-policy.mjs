@@ -1,0 +1,357 @@
+#!/usr/bin/env node
+// Source-level guard for the watchOS companion's motion and Morse output policy
+// (docs/proposals/watchos-companion.md, docs/accessibility.md "Reduced motion"):
+//   * Reduce Motion removes ornamental animation;
+//   * Morse never needs a flashing beacon (haptics, tone and text only);
+//   * Morse output is cancelled on exit and inactivity.
+//
+// The watch app currently has no animation and no Reduce Motion branch, so the
+// guard is deliberately conservative: it rejects the known animation, loop and
+// visual-state constructs listed below in every Swift file of the CanadianHamWatch
+// target until an explicit Reduce Motion policy is designed and added to this
+// checker together with fixtures. A Reduce Motion reference does not exempt a
+// construct.
+//
+// Comments and string-literal text are removed before matching (code inside
+// string interpolations is kept), so neither can hide or fake a finding.
+//
+// Coverage (heuristic token scan, not a proof):
+//   Motion, all watch sources: SwiftUI withAnimation/withTransaction, .animation,
+//     .transaction, Animation values and curves, repeatForever/repeatCount,
+//     transitions, content transitions, symbol effects, matchedGeometryEffect,
+//     phase/keyframe animators, scroll transitions, TimelineView, Canvas,
+//     Animatable/animatableData, Timer, Core Animation/CADisplayLink, UIKit-style
+//     animate(withDuration:), SpriteKit/SceneKit views.
+//   Visual beacon, WatchMorse*.swift: colour/opacity/shape/overlay/brightness
+//     style modifiers, Color, shapes, Image and Canvas, so Morse state cannot drive
+//     a visible blink. Other files may not reference the Morse playback or output
+//     types, so playback state cannot be rendered elsewhere.
+//   Lifecycle: WatchMorseView must call playback.cancel() from onDisappear, from the
+//     scenePhase change when the phase is not .active, and from the settings change.
+//     The controller behaviour itself is covered by the deterministic WatchMorseTests
+//     cancellation tests, which this script does not replace.
+//   Scope: the guard reads the CanadianHamWatch sources in apps/apple/project.yml and
+//     fails if a Swift source outside Platforms/watchOS is added to the target.
+//
+// Not covered: system-provided animation inside stock controls (for example the
+// indeterminate ProgressView), custom drawing that avoids the listed tokens, Swift
+// package code, animation built by indirection (aliases, extensions, string-keyed
+// APIs), repeated updates driven by Task.sleep loops, and conditional compilation
+// other than literal `#if false`. Reviewers remain responsible for those.
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+
+const root = new URL("../", import.meta.url).pathname;
+const WATCH_SOURCE_DIR = "apps/apple/Platforms/watchOS";
+const PROJECT_YML = "apps/apple/project.yml";
+const MORSE_VIEW = "WatchMorseView.swift";
+const REQUIRED_FILES = [MORSE_VIEW, "WatchMorsePlayback.swift", "WatchMorseOutputDriver.swift", "WatchMorseDrill.swift"];
+const ALLOWED_TARGET_SOURCE_PATHS = [
+  "Platforms/watchOS",
+  "../../content/generated/basic-2025-07-15",
+  "../../content/explanations",
+  "CanadianHam/Resources/Localizable.xcstrings",
+];
+
+// Removes comments and string literal text; keeps newlines, quotes and
+// interpolation code. Handles nested block comments, raw (#"..."#) and
+// multi-line strings.
+export function stripSwift(source) {
+  let out = "";
+  let i = 0;
+
+  function blank(text) {
+    return text.replace(/[^\n]/g, " ");
+  }
+
+  function scanString(hashes, multiline) {
+    const closing = (multiline ? '"""' : '"') + "#".repeat(hashes);
+    const escape = "\\" + "#".repeat(hashes);
+    while (i < source.length) {
+      if (source.startsWith(closing, i)) {
+        out += closing;
+        i += closing.length;
+        return;
+      }
+      if (source.startsWith(escape, i)) {
+        if (source[i + escape.length] === "(") {
+          out += blank(escape) + "(";
+          i += escape.length + 1;
+          scanCode(true);
+        } else {
+          out += blank(source.slice(i, i + escape.length + 1));
+          i += escape.length + 1;
+        }
+        continue;
+      }
+      if (!multiline && source[i] === "\n") return;
+      out += source[i] === "\n" ? "\n" : " ";
+      i += 1;
+    }
+  }
+
+  function scanCode(interpolation) {
+    let depth = 1;
+    while (i < source.length) {
+      const c = source[i];
+      if (source.startsWith("//", i)) {
+        const end = source.indexOf("\n", i);
+        const stop = end === -1 ? source.length : end;
+        out += blank(source.slice(i, stop));
+        i = stop;
+      } else if (source.startsWith("/*", i)) {
+        let level = 0;
+        const start = i;
+        do {
+          if (source.startsWith("/*", i)) { level += 1; i += 2; }
+          else if (source.startsWith("*/", i)) { level -= 1; i += 2; }
+          else i += 1;
+        } while (level > 0 && i < source.length);
+        out += blank(source.slice(start, i));
+      } else if (c === '"' || c === "#") {
+        let hashes = 0;
+        while (source[i + hashes] === "#") hashes += 1;
+        if (source[i + hashes] === '"') {
+          const multiline = source.startsWith('"""', i + hashes);
+          const opening = "#".repeat(hashes) + (multiline ? '"""' : '"');
+          out += opening;
+          i += opening.length;
+          scanString(hashes, multiline);
+        } else {
+          out += c;
+          i += 1;
+        }
+      } else {
+        if (interpolation) {
+          if (c === "(") depth += 1;
+          if (c === ")") {
+            depth -= 1;
+            if (depth === 0) { out += c; i += 1; return; }
+          }
+        }
+        out += c;
+        i += 1;
+      }
+    }
+  }
+
+  scanCode(false);
+  return out;
+}
+
+const MOTION_RULES = [
+  ["SwiftUI animation call", /\b(?:withAnimation|withTransaction)\b|\.(?:animation|transaction)\s*\(/],
+  ["Animation value or curve", /\bAnimation\b|\.(?:repeatForever|repeatCount|easeIn|easeOut|easeInOut|spring|bouncy|snappy|smooth|interpolatingSpring|interactiveSpring|timingCurve)\b/],
+  ["transition or effect modifier", /\bAnyTransition\b|\.(?:transition|contentTransition|symbolEffect|matchedGeometryEffect|phaseAnimator|keyframeAnimator|scrollTransition|navigationTransition)\s*\(/],
+  ["animator or timeline view", /\b(?:PhaseAnimator|KeyframeAnimator|TimelineView|TimelineSchedule|Canvas)\b/],
+  ["animatable shape or data", /\b(?:Animatable|animatableData|AnimatablePair)\b/],
+  ["timer-driven updates", /\bTimer\b/],
+  ["Core Animation or display link", /\b(?:CAAnimation|CABasicAnimation|CAKeyframeAnimation|CASpringAnimation|CAAnimationGroup|CATransition|CADisplayLink|CAEmitterLayer|CAReplicatorLayer|CAMediaTimingFunction)\b|\.animate\s*\(/],
+  ["SpriteKit or SceneKit view", /\b(?:SKView|SKScene|SKAction|SCNView|SCNScene|SCNAction)\b/],
+  ["disabled code block", /^\s*#if\s+(?:false|0)\b/],
+];
+
+const MORSE_VISUAL_RULES = [
+  ["visual style modifier in Morse code", /\.(?:opacity|background|foregroundColor|foregroundStyle|tint|overlay|border|colorMultiply|brightness|contrast|saturation|hueRotation|colorInvert|blur|hidden|shadow|scaleEffect|rotationEffect|offset|clipShape|mask|compositingGroup)\s*\(/],
+  ["colour, shape or image in Morse code", /\b(?:Color|UIColor|Circle|Rectangle|RoundedRectangle|Capsule|Ellipse|Path|Shape|Image|Canvas)\b/],
+];
+
+const MORSE_ISOLATION_RULE = ["Morse playback or output type used outside WatchMorse files", /\b(?:WatchMorsePlayback|WatchMorseOutputDriver)\b/];
+
+// Returns the text between the braces that open at `source[open]`.
+function balancedBody(source, open) {
+  let depth = 0;
+  for (let i = open; i < source.length; i += 1) {
+    if (source[i] === "{") depth += 1;
+    if (source[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return source.slice(open + 1, i);
+    }
+  }
+  return undefined;
+}
+
+function hookBody(code, opening) {
+  const match = opening.exec(code);
+  return match ? balancedBody(code, match.index + match[0].length - 1) : undefined;
+}
+
+const CANCEL_CALL = /\bplayback\s*\??\s*\.cancel\s*\(\s*\)/;
+const LIFECYCLE_HOOKS = [
+  ["exit: onDisappear must cancel playback", /\.onDisappear\s*\{/, [CANCEL_CALL]],
+  ["inactivity: onChange(of: scenePhase) must cancel playback when the phase is not .active", /\.onChange\s*\(\s*of:\s*scenePhase\s*\)\s*\{/, [/\bphase\s*!=\s*\.active\b/, CANCEL_CALL]],
+  ["settings change must cancel playback", /\.onChange\s*\(\s*of:\s*settings\s*\)\s*\{/, [CANCEL_CALL]],
+];
+
+function lineViolations(file, code, rules) {
+  return code.split("\n").flatMap((line, index) =>
+    rules.filter(([, pattern]) => pattern.test(line)).map(([name]) => `${file}:${index + 1}: ${name}: ${line.trim()}`));
+}
+
+function checkTargetSources(projectYml) {
+  const block = projectYml.match(/^ {2}CanadianHamWatch:\r?\n([\s\S]*?)(?=^ {2}\S)/m)?.[1];
+  if (!block) return ["project.yml: CanadianHamWatch target not found"];
+  const sources = block.match(/^ {4}sources:\r?\n((?: {6}[^\n]*\r?\n)+)/m)?.[1];
+  if (!sources) return ["project.yml: CanadianHamWatch sources not found"];
+  const paths = [...sources.matchAll(/^ {6}- path: (\S+)\s*$/gm)].map(([, path]) => path);
+  const problems = [];
+  if (!paths.includes("Platforms/watchOS")) problems.push("project.yml: CanadianHamWatch no longer compiles Platforms/watchOS");
+  for (const path of paths.filter((entry) => !ALLOWED_TARGET_SOURCE_PATHS.includes(entry))) {
+    problems.push(`project.yml: CanadianHamWatch source ${path} is not covered by this guard; extend the guard before adding it`);
+  }
+  return problems;
+}
+
+// files: Map of file name -> Swift source for the CanadianHamWatch target.
+export function checkWatchSources(files, projectYml) {
+  const problems = checkTargetSources(projectYml);
+  for (const name of REQUIRED_FILES) {
+    if (!files.has(name)) problems.push(`${name}: expected watch source is missing; update this guard if it was renamed`);
+  }
+  const stripped = new Map([...files].map(([name, source]) => [name, stripSwift(source)]));
+  for (const [name, code] of stripped) {
+    const isMorse = basename(name).startsWith("WatchMorse");
+    problems.push(...lineViolations(name, code, MOTION_RULES));
+    problems.push(...lineViolations(name, code, isMorse ? MORSE_VISUAL_RULES : [MORSE_ISOLATION_RULE]));
+  }
+  const view = stripped.get(MORSE_VIEW);
+  if (view !== undefined) {
+    for (const [description, opening, requirements] of LIFECYCLE_HOOKS) {
+      const body = hookBody(view, opening);
+      if (body === undefined) problems.push(`${MORSE_VIEW}: missing hook, ${description}`);
+      else if (!requirements.every((pattern) => pattern.test(body))) problems.push(`${MORSE_VIEW}: hook does not satisfy policy, ${description}`);
+    }
+  }
+  return problems;
+}
+
+function loadFiles() {
+  const dir = join(root, WATCH_SOURCE_DIR);
+  assert.ok(existsSync(dir), `${WATCH_SOURCE_DIR} must exist`);
+  const files = new Map();
+  const walk = (current, prefix) => {
+    for (const entry of readdirSync(current, { withFileTypes: true })) {
+      if (entry.isDirectory()) walk(join(current, entry.name), `${prefix}${entry.name}/`);
+      else if (entry.name.endsWith(".swift")) files.set(`${prefix}${entry.name}`, readFileSync(join(current, entry.name), "utf8"));
+    }
+  };
+  walk(dir, "");
+  return files;
+}
+
+function selfTest(files, projectYml) {
+  const live = checkWatchSources(files, projectYml);
+  assert.deepEqual(live, [], `live sources must pass before fixtures run: ${live.join("; ")}`);
+  const view = files.get(MORSE_VIEW);
+  const withFile = (name, source) => new Map([...files, [name, source]]);
+  const mutate = (name, from, to) => {
+    const source = files.get(name);
+    assert.ok(source.includes(from), `Fixture anchor missing in ${name}: ${from}`);
+    return withFile(name, source.replace(from, to));
+  };
+  const rejects = (name, candidate, expected, yml = projectYml) => {
+    const result = checkWatchSources(candidate, yml);
+    assert.ok(result.some((problem) => expected.test(problem)), `${name}: expected ${expected} in ${JSON.stringify(result)}`);
+  };
+  const accepts = (name, candidate) => {
+    assert.deepEqual(checkWatchSources(candidate, projectYml), [], name);
+  };
+
+  // Stripping: comments and strings are inert, interpolation code is not.
+  assert.ok(!/withAnimation|x/.test(stripSwift('let a = "x" // withAnimation\n')) && stripSwift('let a = "x"').startsWith('let a = "'));
+  assert.ok(!/Animation/.test(stripSwift('/* outer /* withAnimation */ still comment */ let a = 1')));
+  assert.ok(!/Animation/.test(stripSwift('let a = #"raw "quoted" withAnimation"# + """\nmulti withAnimation\n"""')));
+  assert.ok(/withAnimation/.test(stripSwift('Text("\\(withAnimation { 1 })")')));
+  assert.equal(stripSwift('a\n"""\nb\n"""\nc').split("\n").length, 5, "Line numbers survive multi-line strings");
+
+  // Motion: each construct is rejected in a non-Morse file and in the Morse view.
+  const motion = [
+    "withAnimation(.default) { value.toggle() }",
+    "Text(\"x\").animation(.default, value: value)",
+    "let curve = Animation.linear",
+    "Text(\"x\").transition(.slide)",
+    "Text(\"x\").symbolEffect(.pulse)",
+    "x.repeatForever(autoreverses: true)",
+    "TimelineView(.animation) { _ in Text(\"x\") }",
+    "Canvas { _, _ in }",
+    "let t = Timer.publish(every: 0.5, on: .main, in: .common)",
+    "let a = CABasicAnimation(keyPath: \"opacity\")",
+    "UIView.animate(withDuration: 0.3) {}",
+    "var animatableData: Double",
+    "let s = SKScene()",
+    "#if false\nlet x = 1\n#endif",
+    "Text(\"\\(withAnimation { 1 })\")",
+    "x.contentTransition(.numericText())",
+  ];
+  for (const snippet of motion) {
+    rejects(`motion in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\n${snippet}\n}\n`), /WatchHomeView\.swift:\d+: /);
+    rejects(`motion in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\n${snippet}\n`), new RegExp(`${MORSE_VIEW}:\\d+: `));
+  }
+
+  // Visual beacon: Morse files may not drive visible state.
+  const beacon = [
+    "Text(\"x\").opacity(playback.isPlaying ? 1 : 0)",
+    "Text(\"x\").background(playback.isPlaying ? Color.white : Color.black)",
+    "Text(\"x\").foregroundStyle(.white)",
+    "Circle().fill(.white)",
+    "Image(systemName: \"circle.fill\")",
+    "Text(\"x\").overlay(Rectangle())",
+    "Text(\"x\").brightness(1)",
+    "Text(\"x\").hidden()",
+  ];
+  for (const snippet of beacon) {
+    rejects(`beacon in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\n${snippet}\n`), /visual style|colour, shape or image/);
+    rejects(`beacon in Morse driver: ${snippet}`, mutate("WatchMorseOutputDriver.swift", "import", `${snippet}\nimport`), /visual style|colour, shape or image/);
+  }
+  rejects("Morse playback used by another view", withFile("WatchHomeView.swift", "let p = WatchMorsePlayback(output: o)\n"), /outside WatchMorse files/);
+
+  // Comments and string text alone neither trigger nor satisfy the guard.
+  accepts("forbidden tokens in comments and strings", withFile("WatchHomeView.swift", [
+    "// withAnimation(.default) { } and .animation(.easeIn)",
+    "/* TimelineView Canvas Timer CABasicAnimation */",
+    'let a = "withAnimation .repeatForever Circle() .opacity(0)"',
+    'let b = """\nTimelineView\n#if false\n"""',
+    "",
+  ].join("\n")));
+  accepts("forbidden tokens in Morse comments and strings", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}\n// Color.white .opacity(0) Image(systemName: "x")\nlet text = "Circle() .background(Color.red)"\n`));
+  rejects("onDisappear cancel only in a comment", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", ".onDisappear { /* playback?.cancel() */ }"), /onDisappear must cancel/);
+  rejects("onDisappear cancel only in a string", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", '.onDisappear { _ = "playback?.cancel()" }'), /onDisappear must cancel/);
+
+  // Lifecycle hooks: removal and weakening are rejected.
+  rejects("onDisappear hook removed", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", ""), /missing hook, exit/);
+  rejects("onDisappear no longer cancels", mutate(MORSE_VIEW, ".onDisappear { playback?.cancel() }", ".onDisappear { textRequested = false }"), /onDisappear must cancel/);
+  rejects("scenePhase hook removed", mutate(MORSE_VIEW, "if phase != .active { playback?.cancel() }", ""), /inactivity: onChange\(of: scenePhase\)/);
+  rejects("scenePhase cancels only when active", mutate(MORSE_VIEW, "if phase != .active", "if phase == .active"), /inactivity: onChange\(of: scenePhase\)/);
+  rejects("scenePhase observer removed", mutate(MORSE_VIEW, ".onChange(of: scenePhase)", ".onChange(of: locale)"), /missing hook, inactivity/);
+  rejects("settings change no longer cancels", mutate(MORSE_VIEW, "            playback?.cancel()\n            if settings.hasOutput", "            if settings.hasOutput"), /settings change must cancel/);
+
+  // Scope: a renamed Morse file or a new Swift source outside the scanned folder cannot bypass the guard.
+  const renamed = new Map([...files].filter(([name]) => name !== MORSE_VIEW));
+  rejects("Morse view missing", renamed, /WatchMorseView\.swift: expected watch source is missing/);
+  const extra = projectYml.replace("      - path: Platforms/watchOS\n", "      - path: Platforms/watchOS\n      - path: Shared/Settings.swift\n");
+  assert.notEqual(extra, projectYml, "Fixture must add a source path");
+  rejects("shared Swift source added to the watch target", files, /Shared\/Settings\.swift is not covered/, extra);
+  const dropped = projectYml.replace("      - path: Platforms/watchOS\n", "");
+  rejects("Platforms/watchOS dropped from the watch target", files, /no longer compiles Platforms\/watchOS/, dropped);
+
+  console.log(`Watch motion policy self-test passed (${motion.length} motion, ${beacon.length} beacon, lifecycle, comment/string and scope fixtures).`);
+}
+
+if (process.argv.includes("--self-test") || process.argv.length <= 2) {
+  const files = loadFiles();
+  const projectYml = readFileSync(join(root, PROJECT_YML), "utf8");
+  if (process.argv.includes("--self-test")) selfTest(files, projectYml);
+  else {
+    const problems = checkWatchSources(files, projectYml);
+    if (problems.length > 0) {
+      console.error(`Watch motion policy violations:\n${problems.map((problem) => `  ${problem}`).join("\n")}`);
+      console.error("Animation needs an explicit Reduce Motion policy and Morse must stay non-flashing; update docs and this guard together.");
+      process.exit(1);
+    }
+    console.log(`Watch motion policy holds for ${files.size} watch sources (no listed animation or visual-flash constructs; Morse lifecycle cancellation hooks present).`);
+  }
+} else {
+  console.error("Usage: check-watch-motion-policy.mjs [--self-test]");
+  process.exit(2);
+}
