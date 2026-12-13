@@ -1,7 +1,8 @@
 # TASK-54: standalone iPhone Duo keyboard and back-button isolation probe
 
-**Status: TASK-54 stays In Progress.** AC #3 is not checked here; the coordinator decides after
-review whether this evidence satisfies it. Nothing in this document is real-hardware evidence
+**Status: TASK-54 stays In Progress.** AC #3 is not checked here. This probe narrows the
+question; it does not give a complete explanation of the four failures, and the coordinator or owner
+decides whether it is enough. Nothing in this document is real-hardware evidence
 (the hardware checks are owner-waived and were not performed, `decision-1`). Nothing in the app, in
 the four existing tests, in any audit or in any shared helper changed, and the four existing
 tests were not rerun.
@@ -88,7 +89,16 @@ stayed `true`). After `app.typeKey("7", …)` the control's app code received th
 mechanisms (the control run proves the probe can receive keys). On the Duo, after the identical
 sequence and identical reported focus state, neither `onKeyPress` nor `pressesBegan` was ever called:
 `pressCount=0` in both. Focus acquisition did not fail, so an activation or window-attachment lifecycle
-problem is not what the Duo run shows; the key never reached app code.
+problem is not what the Duo run shows. What was measured is narrower than "keys never reach apps": no
+synthesized key reached **this presented sheet's** app code under this runtime.
+
+**Presentation confound.** The hierarchies differ in how the sheet is presented. On the Duo both
+keyboard probes show the content in a popover-style card inset at `{{8, 8}, {450, 670}}` inside a
+466 × 678 window, behind a full-size `PopoverDismissRegion` ("dismiss popup", frame
+`{{-466, -678}, {1398, 2034}}`). On the control the same sheet is a normal page sheet from y = 62
+across the full 402 pt width. The probe has no key target outside a sheet, so it cannot separate "the
+Duo simulator drops synthesized keys" from "keys do not reach content presented in this popover-style
+card". The result is evidence for the second, narrower statement only.
 
 ### Back control
 
@@ -104,39 +114,59 @@ exposed control (`toolbars.buttons.firstMatch`): the only Duo failure in that te
 
 ## Classification and confidence
 
-1. **Keyboard (the three calculator tests): observed Duo-simulator limitation for XCTest-synthesized
-   hardware-keyboard events, not a CanadianHam calculator defect.** An independent minimal app, with no
-   CanadianHam code, using the same SwiftUI and UIKit mechanisms and reporting a true first-responder
-   state, receives the key on the iPhone 18 Pro control and receives none on the Duo, on the same binary.
-   This also fits the recorded app failures (display `0` instead of `7`, `2` instead of `23`). The
-   first-responder request already waits for window attachment in the app, so no additional lifecycle
-   hook is indicated. Confidence: medium-high that the cause is outside the app; limits below.
-   `testCalculatorValueResetsForNewMockExam` fails before it reaches the reset step (its first keyboard
-   assertion), so the probe explains that test's recorded failure only through the shared key-delivery
-   path; the reset logic itself was not exercised on the Duo.
+1. **Keyboard (the three calculator tests): a Duo-simulator observation that points away from
+   CanadianHam calculator code; not a proven cause for all three tests.** An independent minimal app, with
+   no CanadianHam code, using the same SwiftUI and UIKit mechanisms and reporting a true first-responder
+   state, receives the key on the iPhone 18 Pro control and receives none in its presented sheet on the
+   Duo, with the same binary (see the presentation confound above). The first-responder request already
+   waits for window attachment in the app, so no additional lifecycle hook is indicated.
+   - Only `testCalculatorAutoFocusesHardwareKeyboardOnOpen` sends the key the way the probe does
+     (`app.typeKey`). `testCalculatorKeyboardInputIsFocusScoped` and
+     `testCalculatorValueResetsForNewMockExam` send keys through `typeCalculatorKeys`, which calls
+     `typeKey` on the `calculator-keyboard-focus-target` element. For those two, a shared key-delivery
+     failure is an **inference**, not a direct reproduction; the element-targeted path was not probed.
+   - `testCalculatorValueResetsForNewMockExam` fails at its first keyboard assertion, before the
+     reset step, so the reset logic was not exercised on the Duo.
+   - The recorded app failures (display `0` instead of `7`, `2` instead of `23`) are consistent with
+     this explanation, which does not prove it.
 2. **Back button (`testHintToolLadderAndLessonLink`): observed Duo-simulator hierarchy-exposure
-   difference, not an app navigation defect.** A plain `NavigationStack` with the default back item shows
+   difference; the probe shows no app navigation defect is needed to reproduce it.** A plain `NavigationStack` with the default back item shows
    the identical exposure as the lesson reader: the back control is outside `NavigationBar`, under
    `Toolbar`, unlabeled, and the test helper (`tapNavigationBack`) queries only `navigationBars.buttons`.
-   Navigation itself works when the exposed control is tapped. Confidence: high for the exposure
+   Navigation itself works when the exposed control is tapped, so exposure (the hierarchy
+   `navigationBars` query) and function (the tap returns to the root) are separate results: only
+   the exposure differs. Confidence: high for the exposure
    difference on this runtime; the probe says nothing about the label real VoiceOver reads (the
    simulator exposes none) or the on-device position (hardware waived, not performed).
 
-Limits: one run per device and one key (`7`); synthesized events only; the Duo ran on the special
-`iPhone19-4` runtime build and the control on the general build, so device-type and runtime-build
-effects cannot be separated (the earlier 27.1 Duo and iPad Air controls in the TASK-54 notes also fit);
-the probe runs outside the app's lesson, sheet-detent and exam-tool context; the four existing tests were
-deliberately not rerun, and this is neither a hardware result nor a waiver of the quiet-host or audit
-rules. No test was relaxed, skipped or retried, and no simulator workaround was added to the app.
+Limits:
+- One run per device and one key (`7`); synthesized events only; no repeat to check stability.
+- Same binary, but the Duo ran on the special `iPhone19-4` runtime build (24B91016s) and the control on
+  the general build (24B8117). Both are "27.2", so device type and runtime build cannot be separated;
+  the earlier 27.1 Duo and iPad Air results in the TASK-54 notes are consistent with either.
+- The presentation confound above: the probe cannot tell a Duo-wide event drop from a drop specific to
+  the popover-style sheet.
+- The probe runs outside the app's lesson, sheet-detent and exam-tool context. It reproduces a failing
+  condition without CanadianHam code, which shows the app code is not required for the failure. It does
+  not prove the app has no bug of its own, and it does not show the limitation is simulator-only: real
+  hardware was waived and not performed, and a presentation-specific routing problem could in principle
+  also affect physical hardware. "Simulator-only" is therefore not established.
+- The four existing tests were deliberately not rerun, and this is neither a hardware result nor a
+  waiver of the quiet-host or audit rules. No test was relaxed, skipped or retried, and no simulator
+  workaround was added to the app. Their recorded failures are unaltered.
 
 ## Recommended next step
 
-No product fix is indicated by this evidence. If the coordinator accepts these as classified simulator
-limitations, TASK-54 AC #3 can be checked with this document as evidence and the TASK-15 tests stay
-unchanged. Whether a test-helper change (for example also querying `toolbars.buttons` for the back control)
-would count as weakening is a decision for the coordinator or owner; none was made here. If the
-coordinator wants a runtime-versus-device-type split, the one cheap extra measurement is the same probe on
-a Duo device created on the general `iOS-27-2` runtime, if the type accepts it.
+No product fix is indicated by this evidence, but AC #3 is not closed by it: the keyboard explanation is
+partly inferred (see the two element-targeted tests above) and the simulator-only claim is not shown.
+AC #3 stays unchecked and TASK-54 stays In Progress. The coordinator or owner decides whether this
+narrowing is enough, or whether more qualification is wanted first. Whether a test-helper change (for
+example also querying `toolbars.buttons` for the back control) would count as weakening is likewise a
+coordinator or owner decision; none was made here. If more evidence is wanted, in order of cost:
+(a) the same probe with the key sent through `typeKey` on a focusable element, as
+`typeCalculatorKeys` does; (b) a probe key target outside any sheet on the Duo, to separate the
+presentation confound; (c) the same probe on a Duo created on the general `iOS-27-2` runtime, if the type
+accepts it, to separate device type from runtime build. None of these was run in this phase.
 
 ## Reproduce
 
