@@ -1,9 +1,11 @@
 ---
 id: TASK-1.4.1
 title: Correct About permission status from accepted owner attestation
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
+updated_date: '2026-12-13T14:10:35Z'
 labels:
   - apple
   - web
