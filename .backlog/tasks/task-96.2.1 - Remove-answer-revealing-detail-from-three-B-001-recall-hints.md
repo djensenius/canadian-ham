@@ -1,9 +1,11 @@
 ---
 id: TASK-96.2.1
 title: Remove answer-revealing detail from three B-001 recall hints
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T15:06:11Z'
+updated_date: '2026-12-13T15:08:35Z'
 labels:
   - content
   - hints
