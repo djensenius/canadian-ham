@@ -277,6 +277,84 @@ final class CanadianHamLessonFiguresUITests: XCTestCase {
         }
     }
 
+    // TASK-65.1 temporary, opt-in, non-audit diagnostic. It is selected only by an explicit -only-testing
+    // argument and performs no accessibility audit. The host watcher in docs/testing/task-65-1-preentry-profile/
+    // must open the gate file after a verified Time Profiler attach; without it the method fails before lesson entry.
+    private static let task651ProfileDirectory = "/var/tmp/task-65.1-m5-profile-20261213-markers"
+    private static let task651M5LessonTitle = "Capacitors, inductors, reactance, and resonance"
+
+    func testTask651ProfileM5L00505() throws {
+        let directory = URL(fileURLWithPath: Self.task651ProfileDirectory, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let markerLog = directory.appendingPathComponent("markers.log")
+        let timestampFormatter = ISO8601DateFormatter()
+        timestampFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        func mark(_ label: String) {
+            let line = "\(timestampFormatter.string(from: Date())) \(label)\n"
+            if let handle = try? FileHandle(forWritingTo: markerLog) {
+                handle.seekToEndOfFile()
+                handle.write(Data(line.utf8))
+                try? handle.close()
+            } else {
+                try? line.write(to: markerLog, atomically: true, encoding: .utf8)
+            }
+        }
+        mark("test-start")
+
+        XCUIDevice.shared.appearance = .light
+        let app = XCUIApplication()
+        app.launchArguments = ["-CanadianHamResetDataOnLaunch", "-CanadianHamInitialScreen", "learn"] + TestAppearance.light.launchArguments
+        app.launch()
+        XCTAssertTrue(app.staticTexts["Learn"].firstMatch.waitForExistence(timeout: 30), "Expected the Learn landing screen")
+        mark("learn-landing-ready")
+
+        let gate = directory.appendingPathComponent("attach-confirmed")
+        let gateDeadline = Date().addingTimeInterval(240)
+        while !FileManager.default.fileExists(atPath: gate.path), Date() < gateDeadline {
+            waitBriefly(0.5)
+        }
+        guard FileManager.default.fileExists(atPath: gate.path) else {
+            mark("attach-gate-timeout")
+            XCTFail("Profiler attach was not confirmed before lesson entry; the measurement is invalid.")
+            return
+        }
+        mark("attach-gate-open")
+
+        func scrollUntilHittable(_ element: XCUIElement) {
+            for _ in 0..<12 where !element.isHittable {
+                app.swipeUp()
+            }
+        }
+        let openModule = app.buttons["Open module"].firstMatch
+        XCTAssertTrue(openModule.waitForExistence(timeout: 10), "Expected the first (Module 5) Open module link")
+        scrollUntilHittable(openModule)
+        mark("open-module-tap")
+        openModule.tap()
+
+        let lessonRow = app.staticTexts[Self.task651M5LessonTitle].firstMatch
+        XCTAssertTrue(lessonRow.waitForExistence(timeout: 10), "Expected the L-005-05 lesson row")
+        mark("module-page-visible")
+        scrollUntilHittable(lessonRow)
+        mark("lesson-row-tap")
+        lessonRow.tap()
+
+        let title = app.descendants(matching: .any)["lesson-reader-title"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 60), "Expected the lesson reader")
+        mark("reader-title-visible")
+        XCTAssertEqual(title.label, Self.task651M5LessonTitle)
+
+        let figureElement = app.descendants(matching: .any)["lesson-figure-parallel-lc-resonance"].firstMatch
+        mark("scroll-to-figure-start")
+        scrollUntilPartiallyVisible(figureElement, in: app, maxSwipes: 80)
+        mark("scroll-to-figure-end")
+        XCTAssertTrue(figureElement.waitForExistence(timeout: 5), "Expected parallel-lc-resonance in L-005-05")
+        positionLessonFigureForOpaqueNavigationBarAudit(figureElement, in: app, context: "task-65.1 profile L-005-05")
+        mark("figure-positioned")
+        waitBriefly(3)
+        mark("profile-done")
+        waitBriefly(5)
+    }
+
     private func verifyLessonRange(
         _ lessons: [LessonSpec],
         _ range: Range<Int>,
