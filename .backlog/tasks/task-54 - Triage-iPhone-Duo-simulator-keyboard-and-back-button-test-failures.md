@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-10-18T01:53:00Z'
-updated_date: '2026-12-13T04:43:23Z'
+updated_date: '2026-12-13T05:06:01Z'
 labels:
   - apple
   - owner-waived
@@ -76,4 +76,9 @@ AC #1 is done (per-test results recorded on a newer iOS 27.1+ simulator). AC #3 
 TASK-102 2026-12-13 (decision-1): hardware items WAIVED, automated failures NOT waived. The owner waived the real iPhone Duo checks (original AC #2 back-affordance VoiceOver label, #4 unfolded layouts and fold/unfold state, #5 hinge-peek angle band, #6 dwell, #7 quick-unfold non-peek); they were not performed, were never checked, and no hardware result exists. Original AC #3 (if the failures reproduce on real hardware, fix product code; otherwise document the simulator limitation) could not be evaluated without hardware and is reworded as an engineering triage criterion: the four simulator test failures recorded above (iOS 27.1 and 27.2, Duo device type only; the same tests pass on iPhone 18 Pro and iPad Air 11-inch) stay open and must be classified or fixed without weakening, skipping or retrying tests or adding a simulator workaround. Retitled and moved to the Engineering complete milestone; assignee unchanged. TASK-63 still depends on this task.
 
 TASK-102 review fix 2026-12-13: AC renumbering map: old #1 -> #1; old #2 and #4-#7 (hardware) -> #2 (waiver, not performed); old #3 -> #3 (now simulator-failure triage). Earlier notes and docs/release/owner-gates.md saying "AC #2-#7 owner-gated" use the old numbers. See docs/release/readiness.md.
+
+Worker 2026-12-13 (branch task-54-duo-input-isolation, base e01efede): standalone Duo-vs-control isolation probe run. Evidence and per-test results: docs/testing/task-54-duo-input-isolation.md and docs/evidence/task-54/. Probe = tiny app + UI-test bundle outside the repo (no CanadianHam code); 3 methods (SwiftUI sheet focusable/onKeyPress, UIKit responder with didMoveToWindow/async becomeFirstResponder/pressesBegan, default NavigationStack back inventory). One xbuild test invocation each, same sources and identical app/runner binary hashes.
+Control iPhone 18 Pro, general iOS 27.2 (24B8117), D9930D82-5037-4B2C-9521-4497D816ECF6: 3/3 passed (nav 17.530 s, SwiftUI 16.221 s, UIKit 14.272 s); app received the key (pressCount=1, keyCode 36) and default back sat under NavigationBar.
+Duo, iOS 27.2 iPhone19-4 runtime (24B91016s), 76525C17-9738-45BC-9FF9-C5835BD087DF: 0/3 passed, 5 assertion failures recorded as data (nav 13.608 s, SwiftUI 19.499 s, UIKit 15.930 s). Focus reported true and becomeFirstResponder()=true, window attached, app active, yet pressCount=0 in both SwiftUI onKeyPress and UIKit pressesBegan after app.typeKey. Back item: navigationBars.buttons=0; unlabeled BackButton at {{399,179},{38,38}} under Toolbar (same as the lesson reader), tapping it returned to root.
+Classification (medium-high confidence, limits in the doc): the keyboard and back failures reproduce in an independent minimal app, so they are observed Duo-simulator/XCTest limitations, not CanadianHam product defects; no product fix indicated; not hardware evidence. Caveat: control and Duo ran different 27.2 runtime builds, so device type vs runtime build is not separable. The four existing tests were not rerun or changed. AC #3 left unchecked and the task In Progress pending coordinator review. Owned simulators deleted; probe dir and xcresults kept at /private/tmp/task54-isolation.SGCGcv.
 <!-- SECTION:NOTES:END -->
