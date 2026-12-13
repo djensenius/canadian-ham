@@ -1,9 +1,11 @@
 ---
 id: TASK-96.2.2
 title: Clarify three independent B-001 distractor rationales
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T22:51:53Z'
+updated_date: '2026-12-13T22:52:44Z'
 labels:
   - content
 milestone: m-2
