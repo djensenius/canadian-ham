@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T03:27:47Z'
+updated_date: '2026-12-13T03:27:52Z'
 labels:
   - release
   - tooling
@@ -31,3 +31,13 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [ ] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
 - [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Research (done): checker accepts only written-grant fields; decision-1 supplies owner attestation (owner, 2026-12-13, no reference/date/scope/evidence).
+2. Add explicit Permission basis (written-permission | owner-attestation) to the permission record; absent basis keeps the legacy written path. Attestation basis requires a strict structured Owner attestation row (attested by = Permission holder, accepted decision-1, decision date 2026-12-13, explicit statement), exact unknown-metadata sentinels for reference/date/scope/evidence, "Not established by attestation" for artifacts/app-data/official-sheet coverage, and a non-granted status; Release review status stays independent and must be Cleared.
+3. Add positive and negative self-tests, including live-record invariant (live record keeps review Blocked so the real gate fails closed).
+4. Update docs/content-licensing.md (record, gate prose, 2A, release checklist), web-deploy, release-checklist, readiness and decision-2 to describe exact behaviour; no workflow, sheet switch or build exclusion changes.
+5. Run self-test, pnpm test, pnpm check:links, guard checks; record evidence, check ACs, commit.
+<!-- SECTION:PLAN:END -->
