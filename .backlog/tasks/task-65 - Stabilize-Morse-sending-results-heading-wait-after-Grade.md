@@ -3,9 +3,9 @@ id: TASK-65
 title: Investigate residual iOS heading-wait and single-figure audit flakes
 status: In Progress
 assignee:
-  - '@worker'
+  - '@coordinator'
 created_date: '2026-10-20T06:58:00Z'
-updated_date: '2026-12-13T02:56:45Z'
+updated_date: '2026-12-13T18:09:27Z'
 labels:
   - apple
   - testing
@@ -42,6 +42,8 @@ TASK-33 required iPhone 17 Pro runs exposed three unchanged test flakes. (1) tes
 3. Validate two approved Grade-preparation attempts, reject their new failures and restore the entire sending test file byte-for-byte to main. No sending fix claimed.
 4. Add the approved one-launch-per-lesson structural regression; after first invocation is killed before startup, run the single approved identical rerun; record retained tree/count attachments. Run macOS build-for-testing and text-source/test-guard checks.
 5. Record results and owner options in docs/testing/task-65-flakes.md; check investigation/coverage evidence, leave In Progress because both flakes remain unresolved; commit/push without a PR.
+
+NEW coordinator authorization 2026-12-13 under the standing merge-batch attribution rule and owner keep-going instruction, NOT an audit waiver or automatic retry: diagnose new default-plan M1 quiz failures from frozen batch d765f744. One unchanged method only, testM1QuizRoundsFrenchLargestTypeLightAndFullAccessibilityAudits, at source checkpoints base60642b5e, then only if passed after1468 d9438d4c, after1472 4779c86a, after1473 d765f744; at most one invocation per checkpoint, four total, stop at first failure or invalid environment. Fresh source/test snapshot exact revisions, same owned iPhone17Pro general27.2 sequential, same arguments, isolated result/DD per revision, actual per-test/load evidence. No original figure tests, audit/helper/plan changes, exceptions, skips, retry mechanism, or claim a later pass fixes/qualifies the failed batch. If baseline fails, stop without blaming a batch PR; if all pass, failure not reproduced and batch still not qualified. Quiet five-minute ceiling15 on10CPUs, one bounded900s wait if needed; no other coordinator Apple lane, never stop another build. Existing consumed TASK65.1 profiler budgets remain closed.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -81,6 +83,8 @@ AC1-3 evidence covers investigation, unchanged coverage and honest targeted resu
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 1: owner decisions; Code=-56 retry and lazy long-lessons follow-up). The guide restates and links these criteria without changing them.
 
 TASK-102 2026-12-13 (decision-1): NOT closed. The manual-acceptance waiver does not cover these automated results: the sending-results heading-wait flake and the figure-audit Code=-56 timeouts remain unresolved, and the owner options recorded above (a one-retry timeout-only helper change; lazy long-lesson rendering) still need a decision. TASK-65.1 remains active and was not edited beyond milestone grouping. No audit retry, narrowing, skip or workaround was added. All three criteria here cover the investigation and evidence only, not a fix. Moved to the Engineering complete milestone.
+
+Frozen product batch iOS failure preserved:428 total423PASS2FAIL3existingSKIP, xbuild65; first audits in M1 FrenchLargest Light/Dark failCode56 before answer/hint/explanation. Other4fullplatform lanes not run. Read-only scout found no direct changed-code path but no baseline proof, so the fresh base-first diagnostic above is only for attribution, not merge clearance. Existing original figure/audit failures and owner retry-helper boundary are unchanged. No new task65.2 until evidence identifies distinct work.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
