@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T14:10:36Z'
+updated_date: '2026-12-13T14:23:12Z'
 labels:
   - apple
   - web
@@ -41,3 +41,9 @@ About screens still state that ISED permission has not been granted, contradicti
 3. Fix stale docs note outside pinned permission record.
 4. Validate: web About tests, typecheck/test/build:web/URL audit, Apple l10n/text-source/network checks, serial targeted xbuild per platform (iOS UI x2, tvOS, visionOS, macOS compile).
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Start 2026-12-13T14:23:12Z: base 5ffaf399 (main d69b972c). Edited About status copy in web i18n, AboutView, tvOS, visionOS, Localizable.xcstrings (single key replaced, 3 locales English-only), tests on web/iOS/tvOS/visionOS, docs/content-licensing.md release item and docs/accessibility.md row. Web checks passed: vitest About test; pnpm typecheck; pnpm test (exit 0, web 314/314 tests, 19 files); pnpm build:web; audit:urls; check:links. Apple text-source self-test and check passed. Owned simulators created for targeted lanes (runtime iOS/tvOS/visionOS 27.2): see worker report. Apple l10n compile script waiting on shared xbuild lock held by another project.
+<!-- SECTION:NOTES:END -->
