@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Break the dB increase into repeated basic doubling steps.",
-      "fr": "Décomposez l'augmentation en dB en étapes de doublement de base répétées."
+      "en": "Break the dB increase into repeated steps that each double the power.",
+      "fr": "Décomposez l'augmentation en dB en étapes répétées qui doublent chacune la puissance."
     },
     {
       "level": 2,
-      "en": "The stated increase is two basic positive steps, so apply the doubling shortcut twice to the original power.",
-      "fr": "L'augmentation indiquée contient deux petits pas positifs; appliquez donc deux fois le raccourci de doublement à la puissance d'origine."
+      "en": "Recall how many decibels make one doubling of power, count how many doublings fit in the stated increase, then double the original power that many times.",
+      "fr": "Rappelez-vous combien de décibels correspondent à un doublement de la puissance, comptez combien de doublements tiennent dans l'augmentation indiquée, puis doublez la puissance d'origine autant de fois."
     }
   ],
   "lessonLink": {

@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Break the line loss into repeated basic halving steps, then apply them to the transmitter power.",
-      "fr": "Décomposez la perte de ligne en étapes de réduction de moitié répétées, puis appliquez-les à la puissance de l'émetteur."
+      "en": "Break the line loss into repeated steps that each halve the power, then apply them to the transmitter power.",
+      "fr": "Décomposez la perte de ligne en étapes répétées qui réduisent chacune la puissance de moitié, puis appliquez-les à la puissance de l'émetteur."
     },
     {
       "level": 2,
-      "en": "The stated loss is two basic negative steps, so start with 100 W and halve it twice.",
-      "fr": "La perte indiquée contient deux petits pas négatifs; partez donc de 100 W et réduisez cette valeur de moitié deux fois."
+      "en": "Recall how many decibels make one halving of power, count how many halvings fit in the stated loss, then start with 100 W and halve it that many times.",
+      "fr": "Rappelez-vous combien de décibels correspondent à une réduction de moitié de la puissance, comptez combien de réductions de moitié tiennent dans la perte indiquée, puis partez de 100 W et réduisez cette valeur de moitié autant de fois."
     }
   ],
   "lessonLink": {
