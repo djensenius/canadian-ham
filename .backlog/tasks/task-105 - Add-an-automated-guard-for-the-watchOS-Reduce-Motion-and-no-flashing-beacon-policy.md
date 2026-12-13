@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T04:28:18Z'
+updated_date: '2026-12-13T04:28:19Z'
 labels:
   - apple
   - watchos
@@ -42,3 +42,11 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 4. Validate: self-test, live check, typecheck, pnpm test, test guard; run existing deterministic watch cancellation tests once via xbuild with per-test results.
 (Plan recorded after the audit/design draft but before the first commit; no Apple source or test changes planned.)
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Audit (source reading + grep of apps/apple/Platforms/watchOS, CanadianHamWatchTests, CanadianHamWatchUITests; no manual, Reduce Motion, VoiceOver or hardware verification claimed): no withAnimation/.animation/transition/symbolEffect/TimelineView/Canvas/Timer/Core Animation use, no accessibilityReduceMotion reference, no colour/opacity/shape/image styling in WatchMorse*.swift. Morse output = WatchKit haptic presets + generated tone + text pattern. Only system-provided motion is the stock indeterminate ProgressView in WatchPracticeView (not covered by the guard). WatchMorseView cancels playback on onDisappear, on scenePhase != .active, on settings change, answer submit, Output settings, audio interruption and media-services reset.
+Implemented scripts/check-watch-motion-policy.mjs (host-side Node, no Apple target changes): strips comments/strings, rejects listed animation/timer/Core Animation/SpriteKit tokens in all watch sources, visual-state modifiers/Color/shapes/Image in WatchMorse*.swift, Morse playback types outside WatchMorse files, #if false; requires playback.cancel() in onDisappear, scenePhase (phase != .active) and settings onChange hooks; fails if the CanadianHamWatch target compiles an unlisted Swift source path. Limits are documented in the script header and docs/accessibility.md. Wired as pnpm test:watch-motion-policy inside pnpm test (CI runs pnpm test).
+Validation at commit b49444c6812600f61b567b7d517f1b77abf856ab: pnpm test:watch-motion-policy (self-test: 16 motion, 8 beacon, lifecycle, comment/string, scope fixtures; live: 11 watch sources) passed; manual mutation of the live view confirmed failure; pnpm typecheck, pnpm check:links, pnpm test (314 web tests etc.), test-guard (no guarded changes) passed. One targeted xbuild run on watchOS 27.2 simulator 94837FC8-7DDD-4AF9-B800-3D6692356516 (only 27.2 runtime installed; destination by UUID): WatchMorseTests/testCancelBeforeStartAndMidSequenceInvalidatesEvenStaleCallbacks passed (0.003s); WatchMorseTests/testVoiceOverStartDelayAppliesToBothOutputsAndCanBeCancelled passed (0.001s); xcresult /tmp/task105-watch.xcresult, log /tmp/task105-watch-xbuild.log. No full Apple suites run; iOS/macOS/tvOS/visionOS unaffected (no Swift/project changes). Independent review pending.
+<!-- SECTION:NOTES:END -->
