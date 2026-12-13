@@ -3,9 +3,9 @@ id: TASK-54
 title: Triage iPhone Duo simulator keyboard and back-button test failures
 status: In Progress
 assignee:
-  - '@worker'
+  - '@coordinator'
 created_date: '2026-10-18T01:53:00Z'
-updated_date: '2026-12-13T05:06:01Z'
+updated_date: '2026-12-13T05:19:03Z'
 labels:
   - apple
   - owner-waived
@@ -81,4 +81,6 @@ Worker 2026-12-13 (branch task-54-duo-input-isolation, base e01efede): standalon
 Control iPhone 18 Pro, general iOS 27.2 (24B8117), D9930D82-5037-4B2C-9521-4497D816ECF6: 3/3 passed (nav 17.530 s, SwiftUI 16.221 s, UIKit 14.272 s); app received the key (pressCount=1, keyCode 36) and default back sat under NavigationBar.
 Duo, iOS 27.2 iPhone19-4 runtime (24B91016s), 76525C17-9738-45BC-9FF9-C5835BD087DF: 0/3 passed, 5 assertion failures recorded as data (nav 13.608 s, SwiftUI 19.499 s, UIKit 15.930 s). Focus reported true and becomeFirstResponder()=true, window attached, app active, yet pressCount=0 in both SwiftUI onKeyPress and UIKit pressesBegan after app.typeKey. Back item: navigationBars.buttons=0; unlabeled BackButton at {{399,179},{38,38}} under Toolbar (same as the lesson reader), tapping it returned to root.
 Classification (medium-high confidence, limits in the doc): the keyboard and back failures reproduce in an independent minimal app, so they are observed Duo-simulator/XCTest limitations, not CanadianHam product defects; no product fix indicated; not hardware evidence. Caveat: control and Duo ran different 27.2 runtime builds, so device type vs runtime build is not separable. The four existing tests were not rerun or changed. AC #3 left unchecked and the task In Progress pending coordinator review. Owned simulators deleted; probe dir and xcresults kept at /private/tmp/task54-isolation.SGCGcv.
+
+Precision correction 2026-12-13 (after review of the isolation probe; docs/testing/task-54-duo-input-isolation.md updated, no new runs): (1) only testCalculatorAutoFocusesHardwareKeyboardOnOpen sends the key via app.typeKey like the probe; testCalculatorKeyboardInputIsFocusScoped and testCalculatorValueResetsForNewMockExam use calculator-element typeKey (typeCalculatorKeys), so a shared key-delivery cause for those two is an inference, not a direct reproduction, and the reset test never reached its reset step. (2) Confound: on the Duo the probe sheet was a popover-style card {{8,8},{450,670}} behind a PopoverDismissRegion, on the iPhone 18 Pro control a normal page sheet; what was measured is that no synthesized key reached this presented sheet under this runtime, not that no app receives input anywhere on the Duo simulator. (3) Same binary but different 27.2 runtime builds (24B8117 vs 24B91016s), so device type and runtime build are not separable. (4) Reproducing without CanadianHam code shows app code is not required for the failure; it does not prove the app has no bug, and it does not establish simulator-only (hardware waived, not performed). (5) Back-button exposure (navigationBars empty, unlabeled BackButton under Toolbar) and function (tap returned to root) remain separate results. AC #3 stays unchecked, task In Progress; no criterion was rewritten. Original four failures unaltered; assignee returned to @coordinator.
 <!-- SECTION:NOTES:END -->
