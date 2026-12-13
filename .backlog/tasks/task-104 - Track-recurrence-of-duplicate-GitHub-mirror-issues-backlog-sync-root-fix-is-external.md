@@ -28,8 +28,8 @@ TASK-83 repaired the duplicate GitHub issues and Project #8 items on 2026-11-03 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The state of djensenius/backlog-sync#114 (open, fixed or superseded) is recorded read-only, together with the sync version this repository's launchd job runs
-- [ ] #2 Current duplicates are measured read-only with the TASK-83 planner approach and the result is recorded in the task notes
+- [x] #1 The state of djensenius/backlog-sync#114 (open, fixed or superseded) is recorded read-only, together with the sync version this repository's launchd job runs
+- [x] #2 Current duplicates are measured read-only with the TASK-83 planner approach and the result is recorded in the task notes
 - [ ] #3 A repair run, if needed, happens only after explicit owner authorization and reuses the TASK-83 dry-run/verify/resumable procedure; no other backlog-sync change is made from this repository, and until then Backlog.md stays the source of truth over mirrored issue statuses
 <!-- AC:END -->
 
