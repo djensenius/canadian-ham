@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T04:45:11Z'
+updated_date: '2026-12-13T05:12:06Z'
 labels:
   - release
   - tooling
@@ -42,6 +42,8 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 5. Run self-test, pnpm test, pnpm check:links, guard checks; record evidence, check ACs, commit.
 
 6. PR 1458 review rounds (Copilot placeholder findings): reject attestation placeholders in written mode, require un-prefix for unsupplied/unestablished/unspecified/undetermined, check invisible characters both removed and spaced, explicit written-basis conversion fixture, document the parser's skipped lines exactly; independent re-review before AC #5.
+
+7. PR 1458 Copilot high 4902387650: replace combinatorial invisible-character normalisation with an up-front visible-metadata contract (reject default-ignorable, format, control, private-use, unassigned, surrogate code points) for written concrete fields; document it as best-effort placeholder filtering plus human review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -66,12 +68,12 @@ Placeholder follow-ups (da3bfc35, after review of 029ccac8 and Copilot finding 4
 Final coordinator review acceptance: independent APPROVE WITH NOTES on da3bfc351a8b089a92f05871c17db1129a9948a5, all nine full-diff pages plus both incremental pages reviewed; no high/medium findings. Copilot placeholder regression fixed by691191ed and affirmative-word false positives fixed byda3bfc35. Positive supplied/specified/established/determined fixtures, dual invisible-character canonical forms and explicit written-permission mode regression preserve compatibility and fail-closed common placeholders. Self-test, full pnpm test (253 content-tools/23 Morse/127 calculator/314 web), links, Test guard and clean working-tree diff check passed; actual live checker intentionally exits1 on Blocked review. Residual best-effort written free-text authenticity and a stale parser code comment are nonblocking documented limitations; exact live attestation mode unaffected. No Apple suites or release actions.
 
 Latest Copilot review on b75214fe raises high4902387650 / PRRT_kwDOUxZq_M7DZtpA: mixed word-boundary and intra-word invisible placements evade both whole-string normalization variants (Not\\u200bsup\\u200bplied or Not sup\\u200bplied\\u2060by). Accepted; merge blocked again. Next worker should remove the combinatorial-normalization weakness by requiring visible, unambiguous written metadata: reject Unicode default-ignorable/format controls in written concrete fields up front, while preserving ordinary Unicode EN/FR letters and ordinary spacing, exact owner-attestation semantics and live Blocked review. Update the previous invisible-positive fixture to the explicit stricter visible-metadata contract and add the exact mixed-placement cases plus systematic placement regressions; no new proof demand. Sole active worker is independent TASK54 controlled diagnostic, so source fix waits for it to finish under one-worker rule.
+
+Visible-metadata fix (b0670a57, Copilot high 4902387650 / PRRT_kwDOUxZq_M7DZtpA): mixed invisible placements (Not\u200bsup\u200bplied by owner, Not sup\u200bplied\u2060by owner) evaded both whole-string normalisations. Structural fix: isConcreteValue now rejects the whole value up front if it contains any Unicode Default_Ignorable_Code_Point, Cc (except tab), Cf, Co, Cn, Cs, Zl or Zp code point (verified in Node 26.15 property escapes), before NFKC/word matching; the dual-normalisation logic is removed. Visible EN/FR letters (precomposed and combining marks), punctuation, spaces, tabs and no-break spaces remain concrete. Documented as a visible-metadata contract: text pasted with hidden controls must be cleaned by the editor, not repaired or authenticated; the placeholder filter stays best-effort (no lookalike-script or natural-language claim) and real written records still need human metadata review. The old positive fixture carrying a zero-width space is now an honest rejection. Tests: the two reported cases in every required field, 24 hidden/control characters in several placements, a systematic two-character any-pair/any-position sweep over six placeholder strings, French/EN positive controls; verified the reported cases were accepted by the previous predicate. Attestation path, action-bound review, Blocked live record, official-sheet exclusion unchanged. Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate exits 1. AC #5 pending independent review; status In Progress.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Independent review APPROVE WITH NOTES on 56892ed3a3952758d999bf59f87ac0e4ce5ef8a1; coordinator confirmed owner authority for the AC #2 implementation clarification. Exact attestation/holder/status matching, parsed-field allowlist and action-bound strict cleared review block the reviewed malformed/conditional inputs. Follow-up PR 1458 review rounds hardened the written-permission placeholder filter (attestation sentinels and equivalents rejected, un-prefix and invisible-character handling, best-effort only) and narrowed parser docs; independent re-review of the latest commit is pending (AC #5). Live release review remains Blocked, the real gate exits 1; no release action authorized or performed.
-
-Final compatibility fix da3bfc35 resolves Copilot4902298900 and the earlier invisible-character join issue; independent final review APPROVE WITH NOTES with no high/medium findings. All required script/workspace/link/test-guard checks pass; live review remains Blocked. PR1458 still requires updated Copilot review and exact-head CI before merge.
+Independent review APPROVE WITH NOTES through da3bfc35. Copilot high 4902387650 (mixed invisible placements) fixed structurally in b0670a57 by rejecting hidden/format/control characters in written concrete metadata up front instead of combinatorial normalisation; documented as a best-effort visible-metadata contract that still needs human review of real written records. Attestation exactness, action-bound review, Blocked live record and official-sheet exclusion are unchanged; no release action authorized or performed. Independent re-review of the latest commit (AC #5) and updated Copilot review plus exact-head CI remain pending.
 <!-- SECTION:FINAL_SUMMARY:END -->
