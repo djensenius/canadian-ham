@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:28:46Z'
+updated_date: '2026-12-13T05:28:47Z'
 labels:
   - apple
   - watchos
@@ -41,6 +41,9 @@ TASK-14.5 was closed on 2026-12-13 with its manual Reduce Motion/VoiceOver and p
 3. Wire it into pnpm test (test:watch-motion-policy) so CI runs it; document limits in docs/accessibility.md.
 4. Validate: self-test, live check, typecheck, pnpm test, test guard; run existing deterministic watch cancellation tests once via xbuild with per-test results.
 (Plan recorded after the audit/design draft but before the first commit; no Apple source or test changes planned.)
+
+Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped member names bypass the guard):
+5. Plan: normalise escaped-identifier backticks in stripSwift code scanning (blank the delimiters in code only; comments/strings already stripped, interpolation code kept, line numbers preserved) so every existing rule family sees `x.`name`` as `x. name `; add isolated fixtures per animation/background/overlay/mask/scrollTransition/transaction (call, trailing closure, newline, space), plus accepted fixtures for backticks in comments/strings, longer identifier prefixes and key paths; mutation-check; rerun guard self-test/live, links, diff, test guard only. No Swift/app/project/test/audit changes; AC2 stays unchecked until review.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
