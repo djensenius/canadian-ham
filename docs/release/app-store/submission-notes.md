@@ -71,7 +71,7 @@ No URL may be made public until the release gates allow it.
 
 > **2026-12-13:** the owner attested that ISED permission was obtained but supplied no reference number, date or scope. The attribution below stays a draft: do not paste it into App Store Connect until the exact permission details are available to adjust it to, or the owner explicitly approves the wording. Submission remains a separate gated action ([readiness](../readiness.md)).
 
-The ISED attribution is a **draft pending `task-1.1`**. Do not paste it into App Store Connect until the permission reference number, date and exact scope are recorded in [`../../content-licensing.md`](../../content-licensing.md), and then adjust only to match the recorded permission.
+The ISED attribution is a **draft pending final release wording review**. The app and web About screens state that the project owner confirms ISED permission was obtained (owner attestation, decision-1; no reference number, date or scope was supplied or may be invented). Do not paste the attribution into App Store Connect until the owner approves the final wording against that attestation; this note is not release or submission authorization. See [`../../content-licensing.md`](../../content-licensing.md).
 
 Draft attribution for the listing after permission is recorded:
 

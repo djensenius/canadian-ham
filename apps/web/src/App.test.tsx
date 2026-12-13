@@ -2820,6 +2820,10 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.equal(legalStatus.getAttribute("lang"), "en");
     assert.equal(legalStatus.textContent, "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained.");
     assert.doesNotMatch(attributionSection.textContent ?? "", /not in effect|has not yet been granted|has been requested|recorded permission/);
+    const footerNotice = document.querySelector("footer.site-footer p");
+    assert.equal(footerNotice?.getAttribute("lang"), "en");
+    assert.match(footerNotice?.textContent ?? "", /The project owner confirms that ISED permission was obtained; public distribution remains subject to final review and separate approval\.$/);
+    assert.doesNotMatch(document.body.textContent ?? "", /permission is pending|private-development|not yet been granted|has been requested|not in effect/i);
     assert.equal(container.querySelectorAll("main section[aria-labelledby]").length >= 6, true);
     await expectNoAxeViolations(container);
   });

@@ -513,7 +513,7 @@ export const enMessages = defineMessages({
   morsePracticeTextTitle: "Practice text",
   morseTextHidden: "Hidden until playback finishes.",
   fileReadError: "Unable to read file.",
-  footerISED: "Contains information reproduced from Innovation, Science and Economic Development Canada (ISED) Amateur Radio Operator Certificate Basic Qualification question bank. Source materials are available from ISED's Amateur Radio Operator Certificate Services downloads page. Written permission is pending; this private-development build is not for public release.",
+  footerISED: "Contains information reproduced from Innovation, Science and Economic Development Canada (ISED) Amateur Radio Operator Certificate Basic Qualification question bank. Source materials are available from ISED's Amateur Radio Operator Certificate Services downloads page. The project owner confirms that ISED permission was obtained; public distribution remains subject to final review and separate approval.",
   footerIndependent: "canadian-ham is an independent study tool. It is not affiliated with, sponsored by, or endorsed by the Government of Canada, Innovation, Science and Economic Development Canada (ISED), Radio Amateurs of Canada (RAC), or any accredited examiner.",
   elapsedSpeech: (minutes: number, seconds: number) => `${minutes} minute${minutes === 1 ? "" : "s"} ${seconds} second${seconds === 1 ? "" : "s"}`,
   markdownTableAria: "Lesson table",

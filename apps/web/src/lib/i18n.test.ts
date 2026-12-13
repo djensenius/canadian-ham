@@ -114,6 +114,10 @@ describe("interface message catalogue", () => {
     assert.equal(frMessages.aboutAttributionText, enMessages.aboutAttributionText);
     assert.equal(frMessages.aboutDisclaimerText, enMessages.aboutDisclaimerText);
     assert.equal(frMessages.footerISED, enMessages.footerISED);
+    assert.match(enMessages.footerISED, /The project owner confirms that ISED permission was obtained; public distribution remains subject to final review and separate approval\.$/);
+    for (const message of [enMessages.aboutLegalStatus, enMessages.footerISED, frMessages.aboutLegalStatus, frMessages.footerISED]) {
+      assert.doesNotMatch(message, /permission is pending|private-development|not yet been granted|has been requested|not in effect/i);
+    }
     assert.equal(frMessages.footerIndependent, enMessages.footerIndependent);
   });
 });
