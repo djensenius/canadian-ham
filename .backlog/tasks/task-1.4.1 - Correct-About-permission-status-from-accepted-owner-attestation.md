@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@pi-worker'
 created_date: '2026-12-13T14:07:19Z'
-updated_date: '2026-12-13T14:37:21Z'
+updated_date: '2026-12-13T14:44:39Z'
 labels:
   - apple
   - web
@@ -31,6 +31,7 @@ About screens still state that ISED permission has not been granted, contradicti
 - [x] #2 Existing attribution/disclaimer and their draft/final-review distinction, English legal copy in French UI, language/accessibility tagging, bank/source/privacy fields and all existing audit calls remain intact.
 - [x] #3 Relevant web tests, typecheck/build/URL checks, Apple localization/text-source checks and targeted affected-platform tests pass with actual per-test results recorded; no manual or legal acceptance is claimed and no release action occurs.
 - [ ] #4 The change is independently reviewed and follows normal CI/Copilot and affected-platform merge-batch gates without weakening/skipping automated checks or waiting for manual device QA.
+- [ ] #5 The web footer ISED notice no longer claims written permission is pending or a private-development build, states the owner confirmation and that public distribution stays subject to final review and separate approval, keeps English-in-French lang behaviour, and tests prevent contradictory claims on About.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -40,6 +41,8 @@ About screens still state that ISED permission has not been granted, contradicti
 2. Update web/iOS/tvOS/visionOS About tests for exact new status and absence of old claim.
 3. Fix stale docs note outside pinned permission record.
 4. Validate: web About tests, typecheck/test/build:web/URL audit, Apple l10n/text-source/network checks, serial targeted xbuild per platform (iOS UI x2, tvOS, visionOS, macOS compile).
+
+5. Coordinator-approved scope addition (review medium finding): replace the false 'Written permission is pending; this private-development build is not for public release.' sentence in web footerISED with owner-confirmation plus separate-approval wording; update i18n and About tests; refresh stale submission-notes paragraph and mark historical TV capture as pre-TASK-1.4.1. No Apple/catalog/test changes; no Apple/l10n rerun.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -48,4 +51,6 @@ About screens still state that ISED permission has not been granted, contradicti
 Start 2026-12-13T14:23:12Z: base 5ffaf399 (main d69b972c). Edited About status copy in web i18n, AboutView, tvOS, visionOS, Localizable.xcstrings (single key replaced, 3 locales English-only), tests on web/iOS/tvOS/visionOS, docs/content-licensing.md release item and docs/accessibility.md row. Web checks passed: vitest About test; pnpm typecheck; pnpm test (exit 0, web 314/314 tests, 19 files); pnpm build:web; audit:urls; check:links. Apple text-source self-test and check passed. Owned simulators created for targeted lanes (runtime iOS/tvOS/visionOS 27.2): see worker report. Apple l10n compile script waiting on shared xbuild lock held by another project.
 
 Source commit 179bd860 (tree identical to tested working-tree diff sha 14b8cd9b1764). Checks (all exit 0, logs /tmp/t141): vitest About test pass; pnpm typecheck; pnpm test (web 314/314); pnpm build:web; web audit:urls; check:links; check-apple-text-sources self-test+check; pnpm check:apple-l10n (xbuild exportLocalizations + generic TV/Vision/Watch builds, BUILD SUCCEEDED x3, catalogue unchanged; compile checks only); check:apple-network; check-test-guard self-test + diff vs main. Apple targeted (owned sims, runtime 27.2): iOS 17 Pro C398990D testAboutShowsReleaseAttributionDisclaimerAndBankVersion passed 41.686s, testFrenchAboutKeepsLegalTextInEnglish passed 10.223s; tvOS BD61FF64 testAboutShowsRelease... 5.184s, testAboutCardsExposeCombinedLabelsInEnglish 10.144s, ...InFrench 10.139s, testAboutAccessibilityAuditLightAndDark 16.442s all passed; visionOS 172616E9 testAboutShowsRelease... 18.999s, testAboutAccessibilityAuditLightAndDark 24.472s passed; macOS shared CanadianHam target build (no macOS About UI test exists) BUILD SUCCEEDED. No watch test lane: no watch Swift source changed (only shared catalogue, compiled by generic watch build in l10n check). Not run: full Apple suites (merge batch), figure/title plans. AC #4 pending independent review/CI/merge batch. Parent TASK-1.4 AC #3/#4, TASK-1.2 and release gates untouched; no legal/manual approval claimed. Follow-up observed, not changed: web footerISED (i18n.ts) still says 'Written permission is pending; this private-development build is not for public release.'; docs/release/app-store/submission-notes.md line 74 says attribution is draft pending task-1.1.
+
+Coordinator approved (2026-12-13) folding the web footer contradiction (reviewer medium finding) into this task as new AC #5 (existing ACs not renumbered). Merge-batch decision recorded: CanadianHamWatch compiles the shared Localizable.xcstrings resource, so the eventual full merge batch conservatively includes watchOS alongside iOS/macOS/tvOS/visionOS; no full suite now during review. Owned simulators T141 (iOS/tvOS/visionOS) confirmed deleted; worktree, caches and result bundles kept for the batch.
 <!-- SECTION:NOTES:END -->
