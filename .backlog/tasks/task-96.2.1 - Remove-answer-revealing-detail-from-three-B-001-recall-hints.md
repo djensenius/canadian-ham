@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T15:06:11Z'
-updated_date: '2026-12-13T15:08:35Z'
+updated_date: '2026-12-13T15:09:31Z'
 labels:
   - content
   - hints
@@ -30,3 +30,13 @@ Read-only TASK-96.2 discovery identified answer-revealing second-level hints for
 - [ ] #3 Hints/explanations/schema/import/link and relevant tests pass, including macOS content-swift tests required for hint changes; exact changed fields and EN/FR equivalence are independently reviewed.
 - [ ] #4 The parent M1/full-review dependency and normal CI/Copilot/affected-platform merge-batch gates remain, manual QA is nonblocking, and no original audit/test is weakened or bypassed.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify B-001-019-004/005/006 questions, all four options, current hints, explanations, and README self-test.
+2. Replace each hint ladder with one neutral EN/FR level-1 topic pointer (no option naming, paraphrase, or elimination) plus the standard B-001 pure-recall singleLevelReason; keep id/questionId/bankId/status/lessonLink/referenceSheetSection/licenseClass byte-identical.
+3. Add the 100%/envelope-just-reaches-zero/no-clipping rationale only to the "Why the correct answer is right" paragraph of the 019-004 and 019-006 explanations; keep distractor quotes, citations and body.fr null unchanged.
+4. Verify outside-field identity by script, run self-test against all four options in EN/FR, then run check:hints (+self-test), check:explanations, check:schemas, import:check, check:links, content-tools tests, typecheck, pnpm test, build:web/URL audit as appropriate, and macOS swift test for packages/content-swift.
+5. Record notes incl. parent TASK-96.2/96.1 integration caution; commit on task branch; leave review/CI/batch ACs unchecked.
+<!-- SECTION:PLAN:END -->
