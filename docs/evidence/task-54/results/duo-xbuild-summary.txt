@@ -1,0 +1,20 @@
+Test Case '-[ProbeUITests.ProbeUITests testDefaultNavigationBackProbe]' started.
+<probe-dir>/ProbeUITests/ProbeUITests.swift:88: error: -[ProbeUITests.ProbeUITests testDefaultNavigationBackProbe] : XCTAssertTrue failed - No back button under navigationBars; inventory:
+Test Case '-[ProbeUITests.ProbeUITests testDefaultNavigationBackProbe]' failed (13.608 seconds).
+Test Case '-[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe]' started.
+<probe-dir>/ProbeUITests/ProbeUITests.swift:59: error: -[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe] : XCTAssertGreaterThanOrEqual failed: ("0") is less than ("1") - The app received no key press after app.typeKey; diagnostics: sheetPresented=true
+<probe-dir>/ProbeUITests/ProbeUITests.swift:60: error: -[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe] : XCTAssertTrue failed - Expected the received key value 7; diagnostics: sheetPresented=true
+Test Case '-[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe]' failed (19.499 seconds).
+Test Case '-[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe]' started.
+<probe-dir>/ProbeUITests/ProbeUITests.swift:59: error: -[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe] : XCTAssertGreaterThanOrEqual failed: ("0") is less than ("1") - The app received no key press after app.typeKey; diagnostics: sheetPresented=true
+<probe-dir>/ProbeUITests/ProbeUITests.swift:60: error: -[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe] : XCTAssertTrue failed - Expected the received key value 7; diagnostics: sheetPresented=true
+Test Case '-[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe]' failed (15.930 seconds).
+	 Executed 3 tests, with 5 failures (0 unexpected) in 49.037 (49.057) seconds
+	 Executed 3 tests, with 5 failures (0 unexpected) in 49.037 (49.058) seconds
+	 Executed 3 tests, with 5 failures (0 unexpected) in 49.037 (49.059) seconds
+2026-12-13 00:04:01.953 xcodebuild[60239:588382342]  IDETestOperationsObserverDebug: Failure collecting diagnostics from simulator: Process exited with error 72:
+ xcrun: error: unable to find utility "simctl", not a developer tool or in PATH
+2026-12-13 00:04:01.960 xcodebuild[60239:588376752] [MT] IDETestOperationsObserverDebug: 122.153 elapsed -- Testing started completed.
+2026-12-13 00:04:01.960 xcodebuild[60239:588376752] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-13 00:04:01.960 xcodebuild[60239:588376752] [MT] IDETestOperationsObserverDebug: 122.153 sec, +122.153 sec -- end
+** TEST FAILED **

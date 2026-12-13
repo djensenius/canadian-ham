@@ -1,0 +1,206 @@
+========== ProbeUITests/testDefaultNavigationBackProbe()
+--- back-query-results
+navigationBars.buttons.count=1 exists=true
+toolbars.buttons.count=0 exists=false
+BackButton(identifier) anywhere exists=true
+
+[0] label='Probe Root' identifier='BackButton' frame=(16.0, 62.0, 44.0, 44.0) hittable=true
+
+--- hierarchy-destination
+Attributes: Application, 0x106486800, pid: 15339, label: 'ProbeApp'
+Element subtree:
+ →Application, 0x106486800, pid: 15339, label: 'ProbeApp'
+    Window (Main), 0x106486940, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106485f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106485b80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106486080, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1064861c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x106486440, {{0.0, 0.0}, {402.0, 874.0}}
+                NavigationBar, 0x106486300, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Destination'
+                  Button, 0x106486580, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Probe Root'
+                  StaticText, 0x106487480, {{155.3, 73.7}, {91.0, 20.7}}, label: 'Destination'
+                Other, 0x106487700, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x106487840, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x1064875c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106487980, {{0.0, 0.0}, {402.0, 874.0}}
+                        StaticText, 0x106487c00, {{141.7, 467.8}, {118.7, 20.3}}, identifier: 'nav-destination-marker', label: 'nav-destination'
+                Toolbar, 0x106487d40, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x106487ac0, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x106486800, pid: 15339, label: 'ProbeApp'
+Query chain:
+ →Find: Target Application 'invalid.task54probe.app'
+  Output: {
+    Application, 0x106487e80, pid: 15339, label: 'ProbeApp'
+  }
+
+--- button-inventory-destination
+[0] label='Probe Root' identifier='BackButton' frame=(16.0, 62.0, 44.0, 44.0) hittable=true
+
+--- environment-nav
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,2
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_DEVICE_NAME=task54-control-iPhone18Pro
+app.frame=(0.0, 0.0, 402.0, 874.0)
+
+========== ProbeUITests/testSwiftUISheetKeyPressProbe()
+--- diagnostics-after-key-swiftui
+sheetPresented=true
+windowAttached=true
+applicationState=active
+focusRequested=true
+focusResult=focusStateAssigned
+focusReported=true
+focusReportedAfterSettle=true
+settled=true
+pressCount=1
+lastKeyCode=swiftui
+lastCharacters=7
+value=7
+model=iPhone19,2
+
+--- hierarchy-before-key-swiftui
+Attributes: Application, 0x106486940, pid: 16150, label: 'ProbeApp'
+Element subtree:
+ →Application, 0x106486940, pid: 16150, label: 'ProbeApp'
+    Window (Main), 0x106485f40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106485b80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106486080, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1064861c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x106486440, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106487d40, {{0.0, 0.0}, {402.0, 874.0}}
+              StaticText, 0x106487ac0, {{131.0, 422.7}, {140.0, 20.3}}, identifier: 'probe-root-marker', label: 'probe-root-swiftui'
+              Button, 0x106487700, {{155.7, 459.0}, {90.7, 20.3}}, identifier: 'open-probe', label: 'Open probe'
+      Other, 0x106487840, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1064875c0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x106487980, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x106487c00, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x106486300, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x106487480, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x106486580, {{0.0, 62.0}, {402.0, 778.0}}
+                StaticText, 0x106484c80, {{16.0, 78.0}, {140.7, 20.3}}, label: 'SwiftUI key probe'
+                StaticText, 0x106485180, {{16.0, 110.3}, {370.0, 80.0}}, identifier: 'swiftui-focus-target', label: 'key target'
+                StaticText, 0x106485040, {{16.0, 202.3}, {110.7, 13.3}}, identifier: 'diag-sheet', label: 'sheetPresented=true'
+                StaticText, 0x106485400, {{16.0, 217.7}, {114.3, 13.3}}, identifier: 'diag-window', label: 'windowAttached=true'
+                StaticText, 0x1064852c0, {{16.0, 233.0}, {123.7, 13.3}}, identifier: 'diag-app-state', label: 'applicationState=active'
+                StaticText, 0x106485540, {{16.0, 248.3}, {113.0, 13.3}}, identifier: 'diag-focus-requested', label: 'focusRequested=true'
+                StaticText, 0x106485900, {{16.0, 263.7}, {173.0, 13.3}}, identifier: 'diag-focus-result', label: 'focusResult=focusStateAssigned'
+                StaticText, 0x106485a40, {{16.0, 279.0}, {105.3, 13.3}}, identifier: 'diag-focus-reported', label: 'focusReported=true'
+                StaticText, 0x106485e00, {{16.0, 294.3}, {162.3, 13.3}}, identifier: 'diag-focus-settled', label: 'focusReportedAfterSettle=true'
+                StaticText, 0x1064870c0, {{16.0, 309.7}, {64.7, 13.3}}, identifier: 'diag-settled', label: 'settled=true'
+                StaticText, 0x1064866c0, {{16.0, 325.0}, {74.3, 13.3}}, identifier: 'diag-press-count', label: 'pressCount=0'
+                StaticText, 0x106486a80, {{16.0, 340.3}, {98.7, 13.3}}, identifier: 'diag-key-code', label: 'lastKeyCode=none'
+                StaticText, 0x106486d00, {{16.0, 355.7}, {109.3, 13.3}}, identifier: 'diag-characters', label: 'lastCharacters=none'
+                StaticText, 0x106486e40, {{16.0, 371.0}, {34.7, 13.3}}, identifier: 'diag-value', label: 'value='
+                StaticText, 0x106486bc0, {{16.0, 386.3}, {96.7, 13.3}}, identifier: 'diag-device', label: 'model=iPhone19,2'
+Path to element:
+ →Application, 0x106486940, pid: 16150, label: 'ProbeApp'
+Query chain:
+ →Find: Target Application 'invalid.task54probe.app'
+  Output: {
+    Application, 0x106486800, pid: 16150, label: 'ProbeApp'
+  }
+
+--- diagnostics-before-key-swiftui
+sheetPresented=true
+windowAttached=true
+applicationState=active
+focusRequested=true
+focusResult=focusStateAssigned
+focusReported=true
+focusReportedAfterSettle=true
+settled=true
+pressCount=0
+lastKeyCode=none
+lastCharacters=none
+value=
+model=iPhone19,2
+
+--- environment-swiftui
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,2
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_DEVICE_NAME=task54-control-iPhone18Pro
+app.frame=(0.0, 0.0, 402.0, 874.0)
+
+========== ProbeUITests/testUIKitResponderKeyPressProbe()
+--- diagnostics-after-key-uikit
+sheetPresented=true
+windowAttached=true
+applicationState=active
+focusRequested=true
+focusResult=becomeFirstResponder=true
+focusReported=true
+focusReportedAfterSettle=true
+settled=true
+pressCount=1
+lastKeyCode=36
+lastCharacters=7
+value=7
+model=iPhone19,2
+
+--- hierarchy-before-key-uikit
+Attributes: Application, 0x106487840, pid: 16939, label: 'ProbeApp'
+Element subtree:
+ →Application, 0x106487840, pid: 16939, label: 'ProbeApp'
+    Window (Main), 0x106487980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106486300, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106487480, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x106486bc0, {{-402.0, -874.0}, {1206.0, 2622.0}}
+          Other, 0x1064861c0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x106487ac0, {{0.0, 0.0}, {402.0, 874.0}}
+              StaticText, 0x106487700, {{140.0, 422.7}, {122.0, 20.3}}, identifier: 'probe-root-marker', label: 'probe-root-uikit'
+              Button, 0x106487d40, {{155.7, 459.0}, {90.7, 20.3}}, identifier: 'open-probe', label: 'Open probe'
+      Other, 0x106486440, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106486080, {{-402.0, -874.0}, {1206.0, 2622.0}}
+        Other, 0x106485b80, {{0.0, 62.0}, {402.0, 812.0}}
+          Other, 0x1064875c0, {{0.0, 62.0}, {402.0, 812.0}}
+            Other, 0x106486580, {{0.0, 62.0}, {402.0, 812.0}}
+              Other, 0x106484c80, {{0.0, 62.0}, {402.0, 812.0}}
+                Other, 0x106485180, {{39.7, 62.0}, {322.7, 778.0}}
+                Other, 0x106485040, {{39.7, 62.0}, {322.7, 778.0}}
+                StaticText, 0x106485400, {{55.7, 78.0}, {121.7, 20.3}}, label: 'UIKit key probe'
+                StaticText, 0x1064852c0, {{55.7, 110.3}, {290.7, 14.3}}, label: '(no tap target; the responder is a background view)'
+                StaticText, 0x106485540, {{55.7, 136.7}, {110.7, 13.3}}, identifier: 'diag-sheet', label: 'sheetPresented=true'
+                StaticText, 0x106487c00, {{55.7, 152.0}, {114.3, 13.3}}, identifier: 'diag-window', label: 'windowAttached=true'
+                StaticText, 0x106486940, {{55.7, 167.3}, {123.7, 13.3}}, identifier: 'diag-app-state', label: 'applicationState=active'
+                StaticText, 0x106486a80, {{55.7, 182.7}, {113.0, 13.3}}, identifier: 'diag-focus-requested', label: 'focusRequested=true'
+                StaticText, 0x1064866c0, {{55.7, 198.0}, {218.3, 13.3}}, identifier: 'diag-focus-result', label: 'focusResult=becomeFirstResponder=true'
+                StaticText, 0x106485e00, {{55.7, 213.3}, {105.3, 13.3}}, identifier: 'diag-focus-reported', label: 'focusReported=true'
+                StaticText, 0x106485a40, {{55.7, 228.7}, {162.3, 13.3}}, identifier: 'diag-focus-settled', label: 'focusReportedAfterSettle=true'
+                StaticText, 0x106485f40, {{55.7, 244.0}, {64.7, 13.3}}, identifier: 'diag-settled', label: 'settled=true'
+                StaticText, 0x106485900, {{55.7, 259.3}, {74.3, 13.3}}, identifier: 'diag-press-count', label: 'pressCount=0'
+                StaticText, 0x1064870c0, {{55.7, 274.7}, {98.7, 13.3}}, identifier: 'diag-key-code', label: 'lastKeyCode=none'
+                StaticText, 0x106486800, {{55.7, 290.0}, {109.3, 13.3}}, identifier: 'diag-characters', label: 'lastCharacters=none'
+                StaticText, 0x106486f80, {{55.7, 305.3}, {34.7, 13.3}}, identifier: 'diag-value', label: 'value='
+                StaticText, 0x106487200, {{55.7, 320.7}, {96.7, 13.3}}, identifier: 'diag-device', label: 'model=iPhone19,2'
+Path to element:
+ →Application, 0x106487840, pid: 16939, label: 'ProbeApp'
+Query chain:
+ →Find: Target Application 'invalid.task54probe.app'
+  Output: {
+    Application, 0x106486d00, pid: 16939, label: 'ProbeApp'
+  }
+
+--- diagnostics-before-key-uikit
+sheetPresented=true
+windowAttached=true
+applicationState=active
+focusRequested=true
+focusResult=becomeFirstResponder=true
+focusReported=true
+focusReportedAfterSettle=true
+settled=true
+pressCount=0
+lastKeyCode=none
+lastCharacters=none
+value=
+model=iPhone19,2
+
+--- environment-uikit
+SIMULATOR_MODEL_IDENTIFIER=iPhone19,2
+SIMULATOR_RUNTIME_VERSION=27.2
+SIMULATOR_RUNTIME_BUILD_VERSION=24B8117
+SIMULATOR_DEVICE_NAME=task54-control-iPhone18Pro
+app.frame=(0.0, 0.0, 402.0, 874.0)
