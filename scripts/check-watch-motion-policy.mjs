@@ -35,8 +35,10 @@
 //     `.backgroundColorName` or key paths such as `\.offset` are not.
 //   Visual beacon, WatchMorse*.swift: colour/opacity/shape/overlay/brightness
 //     style modifiers, Color, shapes, Image and Canvas, so Morse state cannot drive
-//     a visible blink. Other files may not reference the Morse playback or output
-//     types, so playback state cannot be rendered elsewhere.
+//     a visible blink. Other files may not reference the playback controller, the output
+//     driver or protocol, or the scheduler, scheduled-work and haptic-cooldown types its
+//     initialiser takes, so playback state cannot be rendered or driven elsewhere (the
+//     direct injected types only, not a type-graph analysis).
 //   Lifecycle: WatchMorseView must call playback.cancel() from onDisappear, from the
 //     scenePhase change when the phase is not .active, and from the settings change.
 //     The controller behaviour itself is covered by the deterministic WatchMorseTests
@@ -194,7 +196,10 @@ const MORSE_VISUAL_RULES = [
   ["colour, shape or image in Morse code", /\b(?:Color|UIColor|Circle|Rectangle|RoundedRectangle|Capsule|Ellipse|Path|Shape|Image|Canvas)\b/],
 ];
 
-const MORSE_ISOLATION_RULE = ["Morse playback or output type used outside WatchMorse files", /\b(?:WatchMorsePlayback|WatchMorseOutputDriver)\b/];
+// The playback controller and the types its initialiser accepts or returns (output,
+// scheduler, scheduled work, haptic cooldown) are Morse infrastructure; a conformer or
+// user outside WatchMorse files could render playback state visually.
+const MORSE_ISOLATION_RULE = ["Morse playback or output type used outside WatchMorse files", /\b(?:WatchMorsePlayback|WatchMorseOutputDriver|WatchMorseOutput|WatchMorseScheduler|WatchMorseScheduledWork|WatchMorseLiveScheduler|WatchMorseHapticCooldown)\b/];
 
 // Returns the text between the braces that open at `source[open]`.
 function balancedBody(source, open) {
@@ -403,6 +408,31 @@ function selfTest(files, projectYml) {
     rejects(`beacon in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\n${snippet}\n`), /visual style|colour, shape or image/);
     rejects(`beacon in Morse driver: ${snippet}`, mutate("WatchMorseOutputDriver.swift", "import", `${snippet}\nimport`), /visual style|colour, shape or image/);
   }
+  // An external conformer can render output state outside the WatchMorse visual rules;
+  // none of these snippets matched the previous isolation rule or any other rule.
+  const externalConformers = [
+    "final class WatchBeaconOutput: WatchMorseOutput {\n  var lit = false\n  func stop() { lit = false }\n}",
+    "struct WatchBeaconView: View {\n  let output: any WatchMorseOutput\n  var body: some View { Text(\"x\").opacity(1) }\n}",
+    "struct WatchBeaconScheduler: WatchMorseScheduler {}",
+    "let work: any WatchMorseScheduledWork",
+    "let scheduler = WatchMorseLiveScheduler()",
+    "let cooldown = WatchMorseHapticCooldown.device",
+  ];
+  for (const snippet of externalConformers) {
+    const candidate = withFile("WatchBeaconView.swift", `${snippet}\n`);
+    rejects(`Morse infrastructure type outside WatchMorse files: ${snippet}`, candidate, /WatchBeaconView\.swift:\d+: Morse playback or output type used outside WatchMorse files/);
+    const previousRule = /\b(?:WatchMorsePlayback|WatchMorseOutputDriver)\b/;
+    assert.ok(!previousRule.test(stripSwift(snippet)), `Fixture must not match the previous isolation rule: ${snippet}`);
+    assert.deepEqual(checkWatchSources(candidate, projectYml).filter((problem) => !/outside WatchMorse files/.test(problem)), [], `Only the isolation rule applies: ${snippet}`);
+  }
+  accepts("Morse routing view and longer names outside WatchMorse files", withFile("WatchHomeView.swift", [
+    "struct Home { var destination: some View { WatchMorseView(settings: $settings) } }",
+    "let a: WatchMorseOutputKind, b = WatchMorseSchedulerName(), c: WatchMorseScheduledWorkItem",
+    "// final class X: WatchMorseOutput { } WatchMorseLiveScheduler WatchMorseHapticCooldown",
+    'let s = "WatchMorseOutput WatchMorseScheduler WatchMorsePlayback"',
+    "",
+  ].join("\n")));
+  accepts("Morse conformer inside a WatchMorse file", withFile("WatchMorseExtra.swift", "final class WatchMorseSilentOutput: WatchMorseOutput { func stop() {} }\n"));
   rejects("Morse playback used by another view", withFile("WatchHomeView.swift", "let p = WatchMorsePlayback(output: o)\n"), /outside WatchMorse files/);
 
   // Escaped identifiers: delimiters are blanked in code only and positions are kept.
