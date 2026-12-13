@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:46Z'
-updated_date: '2026-12-13T05:33:20Z'
+updated_date: '2026-12-13T05:33:29Z'
 labels:
   - tooling
   - github
@@ -41,3 +41,19 @@ TASK-83 repaired the duplicate GitHub issues and Project #8 items on 2026-11-03 
 3. Check AC1 and AC2 only. Leave AC3 unchecked and the task In Progress, blocked on the external root fix or an owner-authorized repair.
 4. Make no repair, Project change, sync invocation, install/update or external-repository change. Validate with backlog doctor, task readback and git diff.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+AC1 evidence (read-only, collected 2026-12-13):
+- djensenius/backlog-sync#114 ("Guard against mass re-creation of mirror issues when the issue listing is incomplete") is OPEN; last updated 2026-11-03.
+- The configured launchd job (label com.djensenius.canadian-ham.backlog-sync) runs /opt/homebrew/bin/backlog-sync, which resolves to Homebrew Cellar backlog-sync 0.1.0: commit 0eca8d7caf8d727f2bbc54c54c14bd9607388f6d, built 2026-10-02. This predates the #114 guard. Only the safe --version option was run. No environment values, credentials, script contents or private plist fields are recorded here.
+
+AC2 evidence (read-only; snapshot, not transactional; GitHub data can change between page requests):
+- Method: TASK-83 planner approach, grouping by the exact first-line marker <!-- backlog:task-N --> and never by title.
+- Issues: REST state=all, 15 pages, 1,211 issues (pull requests excluded). The Search API total for repo:djensenius/canadian-ham is:issue was also 1,211 (incomplete_results=false). Marked issues form 105 marker groups; 95 groups are duplicated, with 134 surplus copies (229 issues in those groups).
+- Project #8: GraphQL cursor pagination, 6 pages, 530 items, matching totalCount=530. Marked items form the same 105 groups; 95 are duplicated, with 134 surplus items (229 items in those groups).
+- 972 issues carry no exact first-line marker. They are excluded: no title-based duplicate guesses were made. Retired duplicates and legacy issues may be unmarked, per TASK-83.
+
+Status and boundary: AC3 stays unchecked and the task stays In Progress, Blocked: waiting on the external root fix (backlog-sync#114, open) or an explicit owner-authorized repair that reuses the TASK-83 dry-run/count-check/paced resumable/verify procedure. No repair, issue close, Project edit, sync run, daemon action, tool install/update or external-repo change was made. Until then Backlog.md remains the source of truth over mirrored issue statuses. This board noise is NOT a v1 app-release prerequisite: nothing here establishes that the app release depends on it, and no owner-proof request was added.
+<!-- SECTION:NOTES:END -->
