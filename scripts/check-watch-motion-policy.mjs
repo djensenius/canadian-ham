@@ -24,6 +24,8 @@
 //     phase/keyframe animators, scroll transitions, TimelineView, Canvas,
 //     Animatable/animatableData, Timer, Core Animation/CADisplayLink, UIKit-style
 //     animate(withDuration:), SpriteKit/SceneKit views.
+//   Backtick-escaped member names are normalised to plain names before matching, so
+//     every family below applies to both spellings.
 //   Modifier families (transition/effect modifiers and the Morse style modifiers) match
 //     the member name followed by `(` or a trailing `{`, with whitespace or newlines
 //     allowed around the dot and before the bracket, so `.background { ... }` and
@@ -68,8 +70,9 @@ const ALLOWED_TARGET_SOURCE_PATHS = [
   "CanadianHam/Resources/Localizable.xcstrings",
 ];
 
-// Removes comments and string literal text; keeps newlines, quotes and
-// interpolation code. Handles nested block comments, raw (#"..."#) and
+// Removes comments and string literal text and blanks the backticks of escaped
+// identifiers in code (`x.`animation`` scans as `x. animation `); keeps newlines,
+// quotes and interpolation code. Handles nested block comments, raw (#"..."#) and
 // multi-line strings.
 export function stripSwift(source) {
   let out = "";
@@ -123,6 +126,12 @@ export function stripSwift(source) {
           else i += 1;
         } while (level > 0 && i < source.length);
         out += blank(source.slice(start, i));
+      } else if (c === "`") {
+        // Escaped identifier (`animation`): the delimiters are only lexical, so blank
+        // them and let every rule see the plain name. Comments and strings were
+        // handled above and never reach this branch.
+        out += " ";
+        i += 1;
       } else if (c === '"' || c === "#") {
         let hashes = 0;
         while (source[i + hashes] === "#") hashes += 1;
@@ -381,6 +390,47 @@ function selfTest(files, projectYml) {
     rejects(`beacon in Morse driver: ${snippet}`, mutate("WatchMorseOutputDriver.swift", "import", `${snippet}\nimport`), /visual style|colour, shape or image/);
   }
   rejects("Morse playback used by another view", withFile("WatchHomeView.swift", "let p = WatchMorsePlayback(output: o)\n"), /outside WatchMorse files/);
+
+  // Escaped identifiers: delimiters are blanked in code only and positions are kept.
+  assert.equal(stripSwift("x.`animation`(1)"), "x. animation (1)");
+  assert.equal(stripSwift("a\nx.`b`\n"), "a\nx. b \n");
+  assert.ok(!/animation/i.test(stripSwift("// x.`animation`\nlet s = \"`animation`\"")));
+  assert.ok(/\banimation\b/.test(stripSwift('Text("\\(x.`animation`)")')));
+  const escapedForms = (name) => [
+    `Text("x").\`${name}\`(1)`,
+    `Text("x").\`${name}\` (1)`,
+    `Text("x").\`${name}\` { Text("y") }`,
+    `Text("x")\n  .\`${name}\`\n  { Text("y") }`,
+    `Text("x")\n  . \`${name}\` { Text("y") }`,
+    `view?.\`${name}\` { Text("y") }`,
+  ];
+  for (const name of ["background", "overlay", "mask"]) {
+    for (const snippet of escapedForms(name)) {
+      rejects(`escaped style modifier in Morse view: ${snippet}`, withFile(MORSE_VIEW, `${view}\nlet v = ${snippet}\n`), /visual style modifier/);
+    }
+  }
+  for (const name of ["animation", "transaction"]) {
+    for (const snippet of escapedForms(name)) {
+      rejects(`escaped animation member in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\nlet v = ${snippet}\n}\n`), /SwiftUI animation call/);
+    }
+  }
+  for (const snippet of escapedForms("scrollTransition")) {
+    rejects(`escaped transition modifier in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\nlet v = ${snippet}\n}\n`), /transition or effect modifier/);
+  }
+  rejects("escaped animation member in string interpolation", withFile("WatchHomeView.swift", 'let s = "\\(x.`animation`(1))"\n'), /SwiftUI animation call/);
+  accepts("escaped names in comments and strings", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}
+// x.\`animation\`(1) and .\`background\` { }
+/* .\`scrollTransition\` { } */
+let s = "x.\`animation\`(1) .\`overlay\` { } .\`mask\`(1)"
+`));
+  accepts("escaped longer names and key paths", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}
+let a = x.\`backgroundName\` { 1 }
+let b = x.\`animationName\`(1)
+let c = x.\`maskLayer\`(1)
+let d = x.\`scrollTransitionPhase\` { 1 }
+let e = x.\`transactionKind\`(1)
+let f = ForEach(items, id: \\.\`offset\`) { $0 }
+`));
 
   // Comments and string text alone neither trigger nor satisfy the guard.
   accepts("forbidden tokens in comments and strings", withFile("WatchHomeView.swift", [
