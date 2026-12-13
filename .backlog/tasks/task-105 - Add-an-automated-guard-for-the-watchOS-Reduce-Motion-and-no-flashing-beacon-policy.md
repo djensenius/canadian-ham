@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:45:23Z'
+updated_date: '2026-12-13T05:45:37Z'
 labels:
   - apple
   - watchos
@@ -72,6 +72,8 @@ Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped memb
 Review low 2 fixed preemptively (commit a5e63cf704c1ab24b2c9971cde54f48b8d57c2db): swiftc 6.4.2 -parse (parse-only, no build) confirmed raw identifiers may contain /*, */, //, quotes and spaces but not newline or backslash. scanCode now consumes a backtick identifier as one same-line token before reading its punctuation as comment/string/bracket syntax; plain names stay visible to rules, punctuation content and delimiters are blanked, positions preserved; an unterminated or newline/backslash-broken backtick is blanked alone so the rest of the source is scanned. Isolated fixtures: seven punctuation raw identifiers adjacent to real animation/scrollTransition/background calls (four layouts each), unterminated-backtick and interpolation cases, innocuous raw identifiers, comments and strings accepted; five mutation runs failed as intended (one after adding a missing newline fixture). Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change; AC 2 unchecked, In Progress pending review.
 
 Coordinator final acceptance: independent APPROVE WITH NOTES on c74b6bf94bf9f02b07d033fe5a65d5f8b4a1fdb2 after all4 full-diff pages plus fix/post-review pages. Copilot4902596540 fixed by lexical code-only escaped-identifier normalization (7f902f3d), then raw identifiers with punctuation consumed atomically in a5e63cf7 so fake comment/string delimiters cannot hide following listed code. Positions/interpolation preserved, fixtures and mutation checks pass. No high/medium findings. Remaining accepted heuristic limitation: Swift regex literals are not parsed and adversarial regex contents may hide tokens; current watch sources contain no regex literals. This is not a Swift AST or security boundary, and reviewers must inspect unsupported syntax/indirection. No additional Apple tests required or run; earlier two cancellation tests remain2/2 with identical app/test sources.
+
+Copilot 4902648754 (thread PRRT_kwDOUxZq_M7DaUfK, medium) accepted and fixed in commit 43c0f33fa62ea1c81738810756c08b5ac2f6b0c0: the isolation rule now also covers WatchMorseOutput and the other types WatchMorsePlayback's initialiser accepts or returns (WatchMorseScheduler, WatchMorseScheduledWork, WatchMorseLiveScheduler, WatchMorseHapticCooldown); no type-graph analysis. Isolated fixtures: external WatchMorseOutput conformer, a WatchBeaconView with opacity holding the output, and the other injected types, each asserted to hit only the isolation rule (and to pass the previous rule); routing WatchMorseView, longer names, comments/strings and Morse-file conformers are accepted; removing WatchMorseOutput from the rule fails the self-test. Reran only guard live/self-test, diff --check, check:links, test guard; no Swift/app/project/test/audit change. AC 2 unchecked, In Progress pending review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
