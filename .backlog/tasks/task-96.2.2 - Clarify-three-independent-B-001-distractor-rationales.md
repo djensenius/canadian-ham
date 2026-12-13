@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T22:51:53Z'
-updated_date: '2026-12-13T22:53:45Z'
+updated_date: '2026-12-13T22:54:43Z'
 labels:
   - content
 milestone: m-2
@@ -24,8 +24,8 @@ Read-only full B-001 distractor review identified three narrow misleading ration
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Verify and minimally correct only the three named original English distractor sentences, preserving the supported oral-exam condition, shorter allowed maximum interval distinction, and allowance of non-secret procedural signals.
-- [ ] #2 Official quoted option/question text, indices, IDs, body.fr=null, metadata/citations, hints, lesson links/anchors, generated/source banks remain unchanged; no new numerical or legal authority claim is introduced.
+- [x] #1 Verify and minimally correct only the three named original English distractor sentences, preserving the supported oral-exam condition, shorter allowed maximum interval distinction, and allowance of non-secret procedural signals.
+- [x] #2 Official quoted option/question text, indices, IDs, body.fr=null, metadata/citations, hints, lesson links/anchors, generated/source banks remain unchanged; no new numerical or legal authority claim is introduced.
 - [ ] #3 Explanation/verbatim-option/schema/import/link and relevant Node/web checks pass, with independent rationale/accuracy review and no parent M1/full-review completion claim.
 - [ ] #4 Normal CI/Copilot/affected-platform merge-batch requirements remain, manual QA is nonblocking, and no automated test/audit/helper is weakened or bypassed.
 <!-- AC:END -->
@@ -35,3 +35,9 @@ Read-only full B-001 distractor review identified three narrow misleading ration
 <!-- SECTION:PLAN:BEGIN -->
 1. Verify the three named distractor sentences against the official question/options and the merged L-001-01/02/03 lesson facts. 2. Replace only the note body after each quoted option: 022-005 si2 (oral exam after written failure is a supported accommodation, true statement, no interpreter framing), 013-006 si1 (shorter than maximum, allowed, not longest), 007-007 si2 (blanket ban too restrictive; quoted monitoring reason untouched). 3. Run an out-of-checkout raw-text/metadata/verbatim-quote protection script. 4. Run explanations, hints, links, schemas, import:check, typecheck, pnpm test, build:web and URL/CSP checks once. 5. Check proven AC1/AC2 only; leave AC3/AC4 for independent review and merge batch.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Content commit b3a982f692e8ed09bebb87115f1733304b6e822e changes only the note body after the quoted option in three files. 022-005 si2 now says oral delivery is a supported accommodation for this candidate after a written-exam failure, so the statement is true and not the exception; the interpreter framing is removed and no new legal claim is added. 013-006 si1 now says 20 minutes is shorter than the maximum, so identifying that often is allowed but is not the longest interval. Its hint is unchanged. 007-007 si2 now says a blanket ban is too restrictive; the quoted official monitoring reason is untouched. Facts match L-001-01 (oral delivery after written failure), L-001-03 (30-minute maximum) and L-001-02 (non-secret signals). Protection script /tmp/task-96.2.2/protect.mjs (outside the checkout) passed: each raw file differs from base 07330115 only by the one passage; quotes match the official options verbatim; IDs, sourceIndex values, body.fr=null and citations are identical; the new text has no digits; generated/source banks, hints, lessons, quizzes, apps, packages and scripts are unchanged. Passed: check:explanations (984/984, 2952 notes), check:hints plus self-test, check:links, check:schemas (61), import:check, typecheck, pnpm test, build:web plus reference-sheet gate, and the dist URL/CSP audit. Offline frozen install; no lockfile change. No Apple checks: data-only. AC3 still needs independent review and AC4 the merge batch. Parent TASK-96.2 (M1/full review) stays open.
+<!-- SECTION:NOTES:END -->
