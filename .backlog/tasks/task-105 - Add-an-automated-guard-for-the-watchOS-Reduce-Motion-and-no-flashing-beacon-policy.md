@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:55:40Z'
-updated_date: '2026-12-13T05:28:47Z'
+updated_date: '2026-12-13T05:29:12Z'
 labels:
   - apple
   - watchos
@@ -62,6 +62,8 @@ Coordinator final review acceptance 2026-12-13: APPROVE WITH NOTES on dc26091103
 Reopened after PR #1460 Copilot MEDIUM finding 4902417338 (accepted): paren-only matching missed trailing-closure .background{}/.overlay{}/.mask{} in Morse files and .scrollTransition{} outside them. Fix commit 53a2e556bbca69bb722348c3f5bd0220d8a44e3d: modifier families match member name followed by ( or trailing { with whitespace/newlines around dot and bracket; rules run over whole stripped file; isolated fixtures per background/overlay/mask/opacity/foregroundStyle/hidden and per transition modifier (incl. non-Morse scrollTransition); longer names, key paths, comments and strings stay accepted; mutation-verified. AC 2 stays unchecked until the fix is reviewed. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test change, so the two watch cancellation test results (b49444c6) and the earlier full-workspace pnpm test result stand. Scope/heuristic limits unchanged.
 
 Coordinator accepts independent APPROVE WITH NOTES on892e6789c7236d0e7b7cec09ee86997c73e78a58 (all4 full-diff pages and fix commit read). Copilot4902417338 trailing-closure/whitespace forms now covered in all affected rule families; isolated rule-specific fixtures and12 mutation trials confirm regression detection. Current regex flags are gm and no rule has flags, so possible future flag preservation is nonblocking. Whole-file lexical matching may fail closed on field names resembling modifiers; this is accepted conservative behavior. Limitations outside listed tokens remain explicit, not a universal Swift parser claim. No Swift/project/test changes or Apple reruns; two existing cancellation passes remain applicable.
+
+Reopened for PR #1460 accepted Copilot finding 4902596540 (backtick-escaped member names bypassed the guard). Fix commit 7f902f3d3d4ab44a61ca1e2c3b2c1314749a4495: stripSwift now blanks the backticks of escaped identifiers in code only (comments/strings already stripped, interpolation code kept, positions and line numbers preserved), so every existing rule family sees x.`name` as x. name; isolated fixtures for escaped animation/transaction (non-Morse), background/overlay/mask (Morse), scrollTransition (non-Morse) in call, spaced, trailing-closure, newline and spaced-dot forms, escaped names in string interpolation, plus accepted fixtures for backticks in comments/strings, longer escaped names and key paths; mutation-checked. Heuristic scan, not a Swift AST; limits unchanged. Reran only guard self-test/live, diff --check, check:links, test guard; no Swift/app/project/test/audit change, so the two watch cancellation results (b49444c6) and the earlier full-workspace result stand. AC 2 unchecked, status In Progress pending review.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
