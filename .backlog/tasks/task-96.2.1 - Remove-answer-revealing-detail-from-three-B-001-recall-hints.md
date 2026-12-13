@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T15:06:11Z'
-updated_date: '2026-12-13T15:12:01Z'
+updated_date: '2026-12-13T15:17:58Z'
 labels:
   - content
   - hints
@@ -27,7 +27,7 @@ Read-only TASK-96.2 discovery identified answer-revealing second-level hints for
 <!-- AC:BEGIN -->
 - [x] #1 For the three identified IDs, hints in EN/FR are equivalent neutral recall pointers that neither name/paraphrase the correct option nor eliminate options; use a justified single-level ladder where another hint would reveal the answer.
 - [x] #2 Where useful, the non-clipping/100-percent modulation rationale is retained or added only in the two original post-answer explanations; official text, quoted options, IDs, indices, source banks, and all lesson links/anchors remain unchanged.
-- [ ] #3 Hints/explanations/schema/import/link and relevant tests pass, including macOS content-swift tests required for hint changes; exact changed fields and EN/FR equivalence are independently reviewed.
+- [x] #3 Hints/explanations/schema/import/link and relevant tests pass, including macOS content-swift tests required for hint changes; exact changed fields and EN/FR equivalence are independently reviewed.
 - [ ] #4 The parent M1/full-review dependency and normal CI/Copilot/affected-platform merge-batch gates remain, manual QA is nonblocking, and no original audit/test is weakened or bypassed.
 <!-- AC:END -->
 
@@ -78,4 +78,6 @@ Checks, all exit 0:
 No xbuild, simulator, or full Apple suite was run. Full affected-platform qualification joins the approved merge batch with the About fix and the four B-005 fixes.
 
 Parent integration caution: when TASK-96.2 / TASK-96.1 (PR #1282) relinks B-001-019-004/005/006 lessonLink.sectionAnchor (expected reference-facts-repeaters-and-signal-quality), change only the anchor. Preserve this branch's non-revealing single-level hints body and singleLevelReason; do not reintroduce the old level-2 entries from either side of a merge. The parent worktree was not edited. Parent dependency on TASK-96.1 and the full B-001 review remain open.
+
+Independent review APPROVE WITH NOTES on df41a11d3bf4abf4175c6a59ed9e049647fa7f1d: whole2-page diff, all5 content-commit pages and official options checked. EN/FR pointers neutral, no answer/elimination, approved single-level reason; exact fields/quotes/links preserved. Optional topic-word echo and implicit AM context are accepted Basic-level wording consistent with existing guidance; no new bank text or generalization claimed. Node/content validators and macOS content-swift27XCTest (including10Darwin renderer tests) passed. AC3 now supported. AC4 remains pending CI/Copilot and one approved five-platform merge batch with AboutPR1468 and B005PR1472; no manual QA prerequisite. Future M1 integration must preserve these hint bodies/reasons while updating only the three lessonLink anchors.
 <!-- SECTION:NOTES:END -->
