@@ -71,6 +71,8 @@ const ATTESTATION_REVIEW_ERROR = `Release review status must be recorded as clea
 // Words that negate, delay or undo a grant or a legacy release review wherever they appear.
 const NEGATING_WORDS = /\b(blocked|not|no|denied|refused|rejected|declined|pending|conditional|partial|revoked|withdrawn|rescinded|cancell?ed|expired|suspended)\b/iu;
 
+// Reads the data rows of the table under '## Permission record': lines starting with '|', except the
+// 'Field | Value' header and the separator line. Only those rows are fields; other text is ignored.
 export function extractPermissionRecord(markdown) {
   const headingMatch = markdown.match(/^## Permission record\s*$/mu);
   if (headingMatch === null || headingMatch.index === undefined) {
@@ -323,9 +325,28 @@ function isLeapYear(year) {
   return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
 }
 
+// A written-permission value is concrete only if it is not blank and not a placeholder. Placeholders
+// include the owner-attestation sentinels ("Not supplied by owner", "Not established by
+// attestation"): they say the opposite of a recorded fact, so they must never satisfy the written path.
+// Matching is case-, spacing- and Unicode-compatibility-insensitive (NFKC, zero-width characters removed).
 function isConcreteValue(value) {
-  const normalized = value.trim().toLowerCase();
-  return normalized.length > 0 && !/\b(pending|todo|tbd|fill\s+in|not\s+recorded)\b/u.test(normalized);
+  const normalized = value
+    .normalize("NFKC")
+    .replace(/[\u200b-\u200d\u2060\ufeff]/gu, "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/gu, " ");
+  if (normalized.length === 0) {
+    return false;
+  }
+  // Placeholder phrases anywhere in the value.
+  if (/\b(pending|todo|tbd|fill in|not recorded|not (?:yet )?(?:supplied|established|provided|available|specified|known|determined|confirmed|applicable|given|stated)|(?:un)?(?:supplied|established|specified|determined)|unknown|placeholder|to be (?:determined|confirmed|supplied|provided))\b/u.test(normalized)) {
+    return false;
+  }
+  // Values that are only a "nothing here" marker; a genuine value may still contain these words.
+  const marker = normalized.replace(/[\s.,;:()[\]{}"'`*_-]+/gu, " ").trim();
+  return !["", "n/a", "n a", "na", "none", "nil", "null", "no", "empty", "blank", "attestation", "owner attestation", "attested"].includes(marker)
+    && !/^[\p{P}\p{S}\s]*$/u.test(normalized);
 }
 
 // Usage: check-release-permission.mjs [path] [--action <name>] | --self-test
@@ -480,6 +501,7 @@ function runSelfTest() {
   runWrittenBasisSelfTest();
   runOwnerAttestationSelfTest();
   runWrittenVariantRowSelfTest();
+  runWrittenPlaceholderSelfTest();
   runCliSelfTest();
   runLiveRecordSelfTest();
 }
@@ -792,6 +814,87 @@ function runOwnerAttestationSelfTest() {
 }
 
 // Case or spacing variants of recognised field names are rejected in written-permission records too.
+// Regression (PR 1458 review): the owner-attestation sentinels are placeholders, not concrete values.
+// Turning a valid attestation record into a written-permission record by dropping the attestation
+// rows and adding a grant, valid date, app-data yes and a cleared review must still fail on every
+// required field that stays a placeholder.
+function runWrittenPlaceholderSelfTest() {
+  const CONCRETE = {
+    "ISED reference number": VALID_REFERENCE,
+    "Permission scope": "Reproduce the ISED Basic question-bank text verbatim (EN/FR) as structured app data",
+    "Covered source artifacts": "Basic 2025 question bank TXT and PDF",
+    "Storage location for permission evidence": "Owner's private records",
+  };
+  const MESSAGES = {
+    "ISED reference number": "ISED reference number must be recorded.",
+    "Permission scope": "Permission scope must be recorded.",
+    "Covered source artifacts": "Covered source artifacts must be recorded.",
+    "Storage location for permission evidence": "Storage location for permission evidence must be recorded.",
+  };
+  const asWritten = (overrides) => attestationRecord({
+    omit: ["Owner attestation", "Permission basis"],
+    overrides: {
+      "Request status": "Granted: yes (written permission received)",
+      "Permission date": VALID_PERMISSION_DATE,
+      "Covers verbatim question text as app data": "yes",
+      "Release review status": "Cleared on 2026-10-03 against the recorded scope",
+      ...overrides,
+    },
+  });
+
+  // Untouched, the converted record still carries four attestation placeholders and must fail on all four.
+  assert.deepEqual(checkReleasePermission(asWritten({})), { ok: false, errors: Object.values(MESSAGES) });
+  // With every placeholder replaced by genuine values the same record passes (positive control).
+  assert.deepEqual(checkReleasePermission(asWritten(CONCRETE)), { ok: true, errors: [] });
+
+  const placeholders = [
+    ATTESTATION_NOT_SUPPLIED,
+    ATTESTATION_NOT_ESTABLISHED,
+    "NOT SUPPLIED BY OWNER",
+    "not supplied by owner",
+    "Not  supplied\tby   owner",
+    "Not\u00a0supplied by owner",
+    "Not\u200b supplied by owner",
+    "Not supplied by owner.",
+    "Not supplied by owner (see decision-1)",
+    "NOT ESTABLISHED BY ATTESTATION",
+    "Not  established by attestation",
+    "Not established by attestation (decision-1)",
+    "Not provided",
+    "Not available",
+    "Not specified",
+    "Not yet supplied",
+    "Unknown",
+    "unspecified",
+    "Unestablished",
+    "To be determined",
+    "N/A",
+    "n/a",
+    "None",
+    "nil",
+    "-",
+    "—",
+    "attestation",
+    "Owner attestation",
+  ];
+  for (const field of Object.keys(CONCRETE)) {
+    for (const placeholder of placeholders) {
+      assert.deepEqual(
+        checkReleasePermission(asWritten({ ...CONCRETE, [field]: placeholder })),
+        { ok: false, errors: [MESSAGES[field]] },
+        `${field} = '${placeholder}' must not satisfy a written-permission record`,
+      );
+    }
+  }
+
+  // Genuine values that merely contain a marker word still count as concrete.
+  assert.deepEqual(checkReleasePermission(asWritten({
+    ...CONCRETE,
+    "Permission scope": "Verbatim EN/FR question text as app data; none of the reference sheets, no commercial use",
+    "Storage location for permission evidence": "Owner's private records (letter on file, not committed)",
+  })), { ok: true, errors: [] });
+}
+
 function runWrittenVariantRowSelfTest() {
   const written = { status: "Granted: yes", reference: VALID_REFERENCE, date: VALID_PERMISSION_DATE };
   for (const name of ["permission basis", "Owner Attestation", "release review status", "Request Status"]) {
