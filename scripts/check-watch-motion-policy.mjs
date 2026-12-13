@@ -198,16 +198,31 @@ function lineViolations(file, code, rules) {
     rules.filter(([, pattern]) => pattern.test(line)).map(([name]) => `${file}:${index + 1}: ${name}: ${line.trim()}`));
 }
 
+// Lines after `start` that belong to the block opened at `indent`: blank and comment
+// lines are skipped, and the block ends at the next other line indented `indent` or less.
+function blockLines(lines, start, indent) {
+  const body = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^\s*(?:#.*)?$/.test(line)) continue;
+    if (line.length - line.trimStart().length <= indent) break;
+    body.push(line);
+  }
+  return body;
+}
+
 function checkTargetSources(projectYml) {
-  const block = projectYml.match(/^ {2}CanadianHamWatch:\r?\n([\s\S]*?)(?=^ {2}\S)/m)?.[1];
-  if (!block) return ["project.yml: CanadianHamWatch target not found"];
-  const sources = block.match(/^ {4}sources:\r?\n((?: {6}[^\n]*\r?\n)+)/m)?.[1];
-  if (!sources) return ["project.yml: CanadianHamWatch sources not found"];
+  const lines = projectYml.split(/\r?\n/);
+  const target = lines.findIndex((line) => /^ {2}CanadianHamWatch:\s*$/.test(line));
+  if (target === -1) return ["project.yml: CanadianHamWatch target not found"];
+  const targetLines = blockLines(lines, target, 2);
+  const sourcesAt = targetLines.findIndex((line) => /^ {4}sources:\s*$/.test(line));
+  if (sourcesAt === -1) return ["project.yml: CanadianHamWatch sources not found"];
   const problems = [];
   const paths = [];
   // Only the `- path: <value>` block form is understood; any other entry form
-  // (string shorthand, flow mapping, quoted path) could add Swift sources unseen.
-  for (const entry of sources.split(/\r?\n/).filter((line) => /^ {6}-/.test(line))) {
+  // (string shorthand, flow mapping) could add Swift sources unseen. Quoted paths
+  // are captured with their quotes and fail the allowlist below.
+  for (const entry of blockLines(targetLines, sourcesAt, 4).filter((line) => /^ {6}-/.test(line))) {
     const path = entry.match(/^ {6}- path: (\S+)\s*$/)?.[1];
     if (path === undefined) problems.push(`project.yml: unsupported CanadianHamWatch source entry "${entry.trim()}"; use the "- path:" form or extend this guard`);
     else paths.push(path);
@@ -304,6 +319,9 @@ function selfTest(files, projectYml) {
     "x.animation = nil",
     "let curve: Animation = .linear(duration: 1)",
     "withTransaction(t) { value.toggle() }",
+    "x.transaction { t in t.disablesAnimations = true }",
+    "let t = Transaction()",
+    "x.foo(.linear)",
   ];
   for (const snippet of motion) {
     rejects(`motion in non-Morse file: ${snippet}`, withFile("WatchHomeView.swift", `struct V {\n${snippet}\n}\n`), /WatchHomeView\.swift:\d+: /);
@@ -352,14 +370,17 @@ function selfTest(files, projectYml) {
   rejects("Morse view missing", renamed, /WatchMorseView\.swift: expected watch source is missing/);
   const extra = projectYml.replace("      - path: Platforms/watchOS\n", "      - path: Platforms/watchOS\n      - path: Shared/Settings.swift\n");
   assert.notEqual(extra, projectYml, "Fixture must add a source path");
-  for (const [name, entry] of [
-    ["string shorthand", "      - Shared\n"],
-    ["flow mapping", "      - {path: Shared/Settings.swift}\n"],
-    ["quoted path", '      - path: "Shared/Settings.swift"\n'],
+  for (const [name, entry, expected] of [
+    ["string shorthand", "      - Shared\n", /unsupported/],
+    ["flow mapping", "      - {path: Shared/Settings.swift}\n", /unsupported/],
+    ["quoted path", '      - path: "Shared/Settings.swift"\n', /is not covered/],
+    ["shorthand after a blank line", "\n      - Shared\n", /unsupported/],
+    ["shorthand after a comment line", "# unindented comment\n      - Shared\n", /unsupported/],
+    ["shorthand after an indented comment", "    # comment\n      - Shared\n", /unsupported/],
   ]) {
     const shorthand = projectYml.replace("      - path: Platforms/watchOS\n", `      - path: Platforms/watchOS\n${entry}`);
     assert.notEqual(shorthand, projectYml, "Fixture must add a source entry");
-    rejects(`${name} source entry added to the watch target`, files, /unsupported CanadianHamWatch source entry|is not covered/, shorthand);
+    rejects(`${name} source entry added to the watch target`, files, expected, shorthand);
   }
   rejects("shared Swift source added to the watch target", files, /Shared\/Settings\.swift is not covered/, extra);
   const dropped = projectYml.replace("      - path: Platforms/watchOS\n", "");
