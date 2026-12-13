@@ -3,10 +3,11 @@ id: TASK-104
 title: >-
   Track recurrence of duplicate GitHub mirror issues (backlog-sync root fix is
   external)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T02:44:46Z'
-updated_date: '2026-12-13T02:45:03Z'
+updated_date: '2026-12-13T05:33:19Z'
 labels:
   - tooling
   - github
