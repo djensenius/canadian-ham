@@ -3,9 +3,9 @@ id: TASK-54
 title: Triage iPhone Duo simulator keyboard and back-button test failures
 status: In Progress
 assignee:
-  - '@coordinator'
+  - '@worker'
 created_date: '2026-10-18T01:53:00Z'
-updated_date: '2026-12-13T02:56:58Z'
+updated_date: '2026-12-13T04:43:23Z'
 labels:
   - apple
   - owner-waived
@@ -26,6 +26,17 @@ TASK-15 part 1 found four iPhone Duo simulator failures that also reproduce on o
 - [x] #2 Real iPhone Duo hardware checks (VoiceOver/Accessibility Inspector back-affordance label, unfolded layouts and fold/unfold state, hinge-peek angle band, 0.7 s dwell, quick-unfold non-peek, hardware run of the four tests) were NOT performed and are waived by the owner as accepted risk on 2026-12-13 (decision-1); no hardware result is claimed
 - [ ] #3 Each of the four failing Duo-simulator tests (iOS 27.1 and 27.2; same tests pass on iPhone 18 Pro and iPad Air) is classified with evidence: product code is fixed without weakening, skipping or retrying the tests, or a simulator-only limitation is documented and the TASK-15 tests stay unchanged
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Verify host: DEVELOPER_DIR Xcode 27.2, simulator device types iPhone-Duo and iPhone-18-Pro, runtimes iOS-27-2-iPhone19-4 (special) and iOS-27-2 (general). Do not touch the unrelated booted iPad simulator; XBUILD_KEEP_SIMS=1.
+2. Create a standalone XcodeGen app + UI-test project in a fresh owned directory under /private/tmp (outside the checkout; no CanadianHam code, question bank, network, secrets, or provisioning). Three UI-test methods only: (a) SwiftUI sheet focusable/onKeyPress; (b) UIKit UIView responder with didMoveToWindow/async becomeFirstResponder and pressesBegan counters; (c) ordinary NavigationStack default back inventory and root return. Non-focus-stealing diagnostics; app.typeKey only after ready; no test-side focus forcing.
+3. Before the first xbuild invocation, verify source with swiftc -typecheck against the iphonesimulator SDK and generate/lint the project. No xbuild build/test dry run.
+4. Run exactly one xbuild test invocation on a fresh owned iPhone 18 Pro (iOS 27.2 general) control. If the control is invalid or fails for compile/environment/tool reasons, STOP; no Duo run, no automatic retry. Then shut down and delete the owned control, create an owned iPhone Duo on the iPhone19-4 27.2 runtime and run the same source/DerivedData once with xbuild. Capture app binary hashes, xcresult bundles and per-test results.
+5. Classify only from the evidence; no product, test, audit, or helper changes; no rerun of the existing four tests. Archive reproducible probe source as non-target diagnostic files, record the evidence in docs, add Backlog notes through the CLI, run link/diff/test-guard checks only, commit. No push/PR/merge.
+6. Leave TASK-54 In Progress unless all four cases are defensibly classified.
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
