@@ -25,7 +25,9 @@
 //     Animatable/animatableData, Timer, Core Animation/CADisplayLink, UIKit-style
 //     animate(withDuration:), SpriteKit/SceneKit views.
 //   Backtick-escaped member names are normalised to plain names before matching, so
-//     every family below applies to both spellings.
+//     every family below applies to both spellings. A backtick identifier is lexed as one
+//     same-line token, so raw identifiers with punctuation (Swift 6.2+, for example
+//     `a/*`) cannot open a fake comment or string; an unterminated backtick is ignored.
 //   Modifier families (transition/effect modifiers and the Morse style modifiers) match
 //     the member name followed by `(` or a trailing `{`, with whitespace or newlines
 //     allowed around the dot and before the bracket, so `.background { ... }` and
@@ -71,7 +73,8 @@ const ALLOWED_TARGET_SOURCE_PATHS = [
 ];
 
 // Removes comments and string literal text and blanks the backticks of escaped
-// identifiers in code (`x.`animation`` scans as `x. animation `); keeps newlines,
+// identifiers in code (`x.`animation`` scans as `x. animation `; punctuation inside a
+// raw identifier is blanked and never starts a comment or string); keeps newlines,
 // quotes and interpolation code. Handles nested block comments, raw (#"..."#) and
 // multi-line strings.
 export function stripSwift(source) {
@@ -127,11 +130,22 @@ export function stripSwift(source) {
         } while (level > 0 && i < source.length);
         out += blank(source.slice(start, i));
       } else if (c === "`") {
-        // Escaped identifier (`animation`): the delimiters are only lexical, so blank
-        // them and let every rule see the plain name. Comments and strings were
-        // handled above and never reach this branch.
-        out += " ";
-        i += 1;
+        // Escaped identifier (`animation`) is one token up to its closing backtick on the
+        // same line: its text is never read as comment, string or bracket syntax (Swift
+        // raw identifiers may contain /*, */, // and quotes). The delimiters are blanked
+        // and a plain name stays visible so every rule sees it; any other content is
+        // blanked. A backtick with no closing backtick before the end of the line (or
+        // with a backslash first, which Swift rejects) is blanked alone and scanning
+        // continues, so a malformed token cannot mask the rest of the source.
+        const close = source.slice(i + 1).search(/[`\n\\]/);
+        if (close !== -1 && source[i + 1 + close] === "`") {
+          const name = source.slice(i + 1, i + 1 + close);
+          out += " " + (/^[\p{L}\p{N}_]*$/u.test(name) ? name : " ".repeat(name.length)) + " ";
+          i += close + 2;
+        } else {
+          out += " ";
+          i += 1;
+        }
       } else if (c === '"' || c === "#") {
         let hashes = 0;
         while (source[i + hashes] === "#") hashes += 1;
@@ -430,6 +444,40 @@ let c = x.\`maskLayer\`(1)
 let d = x.\`scrollTransitionPhase\` { 1 }
 let e = x.\`transactionKind\`(1)
 let f = ForEach(items, id: \\.\`offset\`) { $0 }
+`));
+
+  // Raw identifiers (Swift 6.2+) with comment/string punctuation are one token.
+  const rawNames = ["a/*", "*/b", 'q"uote', "s//lash", "p)aren", "b{race", "sp ace"];
+  assert.equal(stripSwift("let `a/*` = 1\nx.`animation`(1)\nlet `*/b` = 2"), `let ${" ".repeat(5)} = 1\nx. animation (1)\nlet ${" ".repeat(5)} = 2`);
+  assert.equal(stripSwift("`oops\nx.animation(1)"), " oops\nx.animation(1)", "Unterminated backtick must not mask later lines");
+  assert.equal(stripSwift("`a\\b` x.animation"), " a\\b  x.animation", "Backslash is not valid inside a raw identifier");
+  const realCalls = [
+    ["animation", "WatchHomeView.swift", /SwiftUI animation call/],
+    ["scrollTransition", "WatchHomeView.swift", /transition or effect modifier/],
+    ["background", MORSE_VIEW, /visual style modifier/],
+  ];
+  for (const raw of rawNames) {
+    for (const [member, file, expected] of realCalls) {
+      for (const snippet of [
+        `let \`${raw}\` = 1\nText("x").${member} { Text("y") }`,
+        `Text("x").\`${member}\` { Text("y") }\nlet \`${raw}\` = 1`,
+        `let \`${raw}\` = Text("x").\`${member}\`(1)`,
+        `let \`${raw}\` = 1; let \`${raw}\` = 2\nText("x").${member}(1)`,
+      ]) {
+        const candidate = file === MORSE_VIEW ? withFile(file, `${view}\n${snippet}\n`) : withFile(file, `struct V {\n${snippet}\n}\n`);
+        rejects(`${member} next to raw identifier ${raw}: ${snippet}`, candidate, expected);
+      }
+    }
+  }
+  rejects("real call after unterminated backtick", withFile("WatchHomeView.swift", "let a = `oops\nText(\"x\").animation(.default)\n"), /SwiftUI animation call/);
+  rejects("real call between an unterminated backtick and a later backtick", withFile("WatchHomeView.swift", "let a = `oops\nText(\"x\").animation(.default)\nlet `b` = 1\n"), /SwiftUI animation call/);
+  rejects("real call inside interpolation after raw identifier", withFile("WatchHomeView.swift", 'let s = "\\(`a)b` + x.animation(1))"\n'), /SwiftUI animation call/);
+  accepts("raw identifiers alone, in comments and in strings", withFile("WatchMorseDrill.swift", `${files.get("WatchMorseDrill.swift")}
+${rawNames.map((raw, index) => `let \`${raw}\`${index} = 1`.replace(`\`${index}`, `${index}\``)).join("\n")}
+func \`has "quote" // slash\`() {}
+// \`a/*\` x.animation(1) \`*/b\`
+let s = "\`a/*\` .animation(1) \`*/b\`"
+let e = x.\`backgroundName/*\`(1)
 `));
 
   // Comments and string text alone neither trigger nor satisfy the guard.
