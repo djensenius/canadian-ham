@@ -1,11 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: Done
+status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T04:39:19Z'
+updated_date: '2026-12-13T04:45:11Z'
 labels:
   - release
   - tooling
@@ -29,7 +29,7 @@ Beyond the checker, other release prose still conflicts with or is silent about 
 - [x] #2 The application of owner decision-1 (the accepted attestation) is recorded in Backlog (decision-2, a coordinator design decision under the owner's instruction to implement TASK-103, not a new owner decision) and docs/content-licensing.md, stating how the public-release gate prose, the Release review status field and decision 2A (official reference sheet) apply given the attestation, and that the official reference sheet stays excluded from public/default web and Apple builds unless the owner separately and explicitly decides otherwise
 - [x] #3 scripts/check-release-permission.mjs, its embedded self-test and docs/content-licensing.md are updated so a valid owner-attestation record passes, while pending, partial, malformed or unattested records still fail closed, with new negative and positive self-test cases and no change to the official-reference-sheet build exclusions
 - [x] #4 Deployment stays gated by the other release gates, no workflow is triggered, no deployment, upload, submission or visibility change is performed, and docs/release/web-deploy.md, docs/release/release-checklist.md and docs/release/readiness.md describe the final gate behaviour and the release-review action
-- [x] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
+- [ ] #5 The change is independently reviewed and passes node scripts/check-release-permission.mjs --self-test, pnpm test and pnpm check:links
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -64,6 +64,8 @@ PR 1458 Copilot high finding (discussion_r4902122688) fixed in 691191ed: written
 Placeholder follow-ups (da3bfc35, after review of 029ccac8 and Copilot finding 4902298900): isConcreteValue now matches supplied/established/specified/determined only with a not/un prefix (plain "as specified in the ISED letter" or "supplied by ISED" are concrete); invisible characters (zero-width, BOM, soft hyphen) and underscores are checked both removed and replaced by a space so they neither join not+supplied / not+recorded / fill+in nor hide an intra-word split; added positive written records and negative variants, plus an explicit "Permission basis: written-permission" conversion fixture alongside the missing-basis one. The filter is documented as best-effort, not authentication. Docs now state exactly which lines the parser skips (first cell "Field" in any case, hyphen-only first cell, single-cell lines) and the stray test comment was moved. Attestation exactness, action-bound review, live Blocked record and official-sheet exclusion unchanged. Checks: --self-test, pnpm test exit 0, pnpm check:links, test-guard pass; live gate exits 1. AC #5 pending independent review; status In Progress.
 
 Final coordinator review acceptance: independent APPROVE WITH NOTES on da3bfc351a8b089a92f05871c17db1129a9948a5, all nine full-diff pages plus both incremental pages reviewed; no high/medium findings. Copilot placeholder regression fixed by691191ed and affirmative-word false positives fixed byda3bfc35. Positive supplied/specified/established/determined fixtures, dual invisible-character canonical forms and explicit written-permission mode regression preserve compatibility and fail-closed common placeholders. Self-test, full pnpm test (253 content-tools/23 Morse/127 calculator/314 web), links, Test guard and clean working-tree diff check passed; actual live checker intentionally exits1 on Blocked review. Residual best-effort written free-text authenticity and a stale parser code comment are nonblocking documented limitations; exact live attestation mode unaffected. No Apple suites or release actions.
+
+Latest Copilot review on b75214fe raises high4902387650 / PRRT_kwDOUxZq_M7DZtpA: mixed word-boundary and intra-word invisible placements evade both whole-string normalization variants (Not\\u200bsup\\u200bplied or Not sup\\u200bplied\\u2060by). Accepted; merge blocked again. Next worker should remove the combinatorial-normalization weakness by requiring visible, unambiguous written metadata: reject Unicode default-ignorable/format controls in written concrete fields up front, while preserving ordinary Unicode EN/FR letters and ordinary spacing, exact owner-attestation semantics and live Blocked review. Update the previous invisible-positive fixture to the explicit stricter visible-metadata contract and add the exact mixed-placement cases plus systematic placement regressions; no new proof demand. Sole active worker is independent TASK54 controlled diagnostic, so source fix waits for it to finish under one-worker rule.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
