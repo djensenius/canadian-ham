@@ -1,10 +1,11 @@
 ---
 id: TASK-103
 title: Align the release-permission gate with the owner-attested ISED permission
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-13T02:44:36Z'
-updated_date: '2026-12-13T02:55:56Z'
+updated_date: '2026-12-13T03:27:47Z'
 labels:
   - release
   - tooling
