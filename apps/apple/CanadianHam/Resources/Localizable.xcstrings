@@ -4964,24 +4964,24 @@
         }
       }
     },
-    "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release." : {
+    "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release."
+            "value" : "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release."
+            "value" : "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."
           }
         },
         "fr-CA" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release."
+            "value" : "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."
           }
         }
       }

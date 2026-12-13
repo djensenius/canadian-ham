@@ -1400,9 +1400,9 @@ private struct TVAboutView: View {
                         String(localized: "RBR-4, Standards for the Operation of Radio Stations in the Amateur Radio Service: \(tvAboutRBR4CitationURL)"),
                         String(localized: "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. The reference PDFs are kept as source files and are not included in the apps.")
                     ])
-                    // TODO(task-1.1): Replace this draft attribution with the exact wording from the recorded ISED permission before public release. Permission remains pending: requested 2026-10-02; granted pending.
+                    // Draft attribution stays pending final release review. The owner attestation (decision-1) records no permission reference, date, scope or wording, so none is shown here.
                     TVPaperSection(title: "Attribution", accessibilityIdentifier: "tv-about-attribution-section", bodyLanguage: BankLanguage.english.accessibilityLanguageCode, paragraphs: [
-                        String(localized: "Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release."),
+                        String(localized: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."),
                         String(localized: "Contains information reproduced from Innovation, Science and Economic Development Canada (ISED) Amateur Radio Operator Certificate Basic Qualification question bank, used with permission. Source materials are available from ISED's Amateur Radio Operator Certificate Services downloads page.")
                     ])
                     TVPaperSection(title: "Disclaimer", accessibilityIdentifier: "tv-about-disclaimer-section", bodyLanguage: BankLanguage.english.accessibilityLanguageCode, paragraphs: [
