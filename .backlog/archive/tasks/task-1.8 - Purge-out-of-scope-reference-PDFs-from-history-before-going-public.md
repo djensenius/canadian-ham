@@ -3,12 +3,12 @@ id: TASK-1.8
 title: Purge out-of-scope reference PDFs from history before going public
 status: To Do
 assignee: []
-created_date: 2026-10-02 15:27
-updated_date: '2026-11-03T02:54:00Z'
+created_date: '2026-10-02T15:27:00Z'
+updated_date: '2026-12-13T02:46:40Z'
 labels:
   - licensing
   - release
-  - owner-gate
+  - owner-canceled
 milestone: m-0
 dependencies:
   - TASK-1.1
@@ -34,4 +34,12 @@ Why: the ISED request submitted on 2026-10-02 deliberately left out the Basic re
 
 <!-- SECTION:NOTES:BEGIN -->
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 1: owner decisions; method choice and approval). The guide restates and links these criteria without changing them.
+
+CANCELED by owner decision 2026-12-13 (decision-1; recorded by TASK-102): HISTORY PURGE CANCELED. The owner chose to keep repository history intact. No git filter-repo purge, fresh repository or force-push was authorized or performed, and none of the three acceptance criteria was done or checked. The English Basic reference PDFs under content/sources/ised/basic-2025-07-15/ remain in history and the owner accepts that risk; the 2026-10-02 request did not include them, and this cancellation does not widen the recorded permission scope or approve public release. Repository visibility was not changed. Archived as canceled (not Done) so it is not mistaken for completed work; TASK-1.7 no longer depends on it.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Canceled, not completed: the owner rejected the history purge and chose to keep history intact (decision-1, 2026-12-13). Nothing was purged, rewritten or force-pushed; the reference PDFs remain in history as an owner-accepted risk. See docs/release/readiness.md.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -15,7 +15,7 @@ const fixtureEntry: RequiredReferenceSheetEntry = {
 const fixtureSections = ["## Ohm's law"];
 const validSheet = `# Original Basic formula and reference study aid
 
-Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet.
+Study aid for Canadian Ham practice only; do not use it during the Basic exam. Basic exams are closed book, and the ISED-approved reference sheet is the only reference material that may be used while writing.
 
 ## Ohm's law
 
@@ -58,6 +58,25 @@ test("validateReferenceSheet rejects a missing heading", async () => {
 
     const issues = await validateFixture(root, sheetPath);
     assert.ok(issues.some((issue) => /must start with the approved original-study-aid heading/.test(issue)));
+  });
+});
+
+test("validateReferenceSheet rejects the old exam-provides disclaimer", async () => {
+  await withReferenceFixture(async ({ root, sheetPath }) => {
+    await writeFile(sheetPath, validSheet.replace(/^Study aid for Canadian Ham practice only;.*$/m, "Study aid for Canadian Ham practice; the real Basic exam provides the official ISED reference sheet."), "utf8");
+
+    const issues = await validateFixture(root, sheetPath);
+    assert.ok(issues.some((issue) => /may not be used during the closed-book Basic exam/.test(issue)));
+    assert.ok(issues.some((issue) => /must not claim that the exam provides the reference sheet/.test(issue)));
+  });
+});
+
+test("validateReferenceSheet rejects a claim that the sheet is supplied at the exam", async () => {
+  await withReferenceFixture(async ({ root, sheetPath }) => {
+    await writeFile(sheetPath, `${validSheet}\nThe official sheet is given to you at the exam.\n`, "utf8");
+
+    const issues = await validateFixture(root, sheetPath);
+    assert.ok(issues.some((issue) => /must not claim that the exam provides the reference sheet/.test(issue)));
   });
 });
 

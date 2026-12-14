@@ -15,172 +15,172 @@
     {
       "id": "QZ-L-007-01-A-C1",
       "prompt": {
-        "en": "A path sketch is revised with both a higher refracting region and a higher antenna launch angle. What can be concluded about the first return point?",
-        "fr": null
+        "en": "A skip sketch is redrawn with two changes: the refracting region is higher, and the antenna launch angle is steeper. What can be concluded about where the first sky wave lands?",
+        "fr": "Un croquis de saut est redessiné avec deux changements : la région de réfraction est plus haute et l’angle de rayonnement de l’antenne est plus élevé. Que peut-on conclure sur l’endroit où retombe la première onde de ciel?"
       },
       "choices": [
         {
           "text": {
-            "en": "The return moves farther away because the higher region lengthens the path even at the steeper launch angle.",
-            "fr": null
+            "en": "It lands farther away, because the higher region outweighs the steeper angle.",
+            "fr": "Elle retombe plus loin, parce que la région plus haute l’emporte sur l’angle plus élevé."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "Greater region height lengthens the path at fixed angle, but the angle also changed. Its opposing effect cannot be discarded without comparing the changes.",
-            "fr": null
+            "en": "A higher region lengthens skip when the angle stays the same, but the angle changed too. Its opposite effect cannot be set aside without comparing sizes.",
+            "fr": "Une région plus haute allonge la distance de saut si l’angle reste le même, mais l’angle a aussi changé. On ne peut pas écarter son effet contraire sans comparer l’ampleur des deux changements."
           }
         },
         {
           "text": {
-            "en": "The return moves closer because the steeper launch angle shortens the path even with the higher region.",
-            "fr": null
+            "en": "It lands closer, because the steeper angle outweighs the higher region.",
+            "fr": "Elle retombe plus près, parce que l’angle plus élevé l’emporte sur la région plus haute."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A higher angle shortens skip at fixed region height, but region height also rose. The sizes of both changes matter.",
-            "fr": null
+            "en": "A steeper angle shortens skip when the region height stays the same, but the height rose too. The sizes of both changes matter.",
+            "fr": "Un angle plus élevé raccourcit la distance de saut si la hauteur de la région reste la même, mais la hauteur a aussi augmenté. L’ampleur des deux changements compte."
           }
         },
         {
           "text": {
-            "en": "The return stays in the same place because higher altitude and a steeper angle produce equal distance changes.",
-            "fr": null
+            "en": "It lands in the same place, because the two changes cancel exactly.",
+            "fr": "Elle retombe au même endroit, parce que les deux changements s’annulent exactement."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "Opposing trends do not establish equal effects. Their magnitudes are needed before estimating the net movement.",
-            "fr": null
+            "en": "Opposite trends do not mean equal effects. Their sizes are needed before estimating any net movement.",
+            "fr": "Des tendances opposées ne signifient pas des effets égaux. Il faut connaître leur ampleur avant d’estimer tout déplacement net."
           }
         },
         {
           "text": {
-            "en": "The two changes act in opposite directions, so their net effect needs more information.",
-            "fr": null
+            "en": "The changes push in opposite directions, so the net effect needs more information.",
+            "fr": "Les changements agissent en sens opposés, donc il faut plus d’information pour connaître l’effet net."
           },
           "isCorrect": true,
           "feedback": {
-            "en": "More height tends to lengthen skip while a higher launch angle tends to shorten it. Neither fixed-condition rule settles the combined change.",
-            "fr": null
+            "en": "More height tends to lengthen skip, while a steeper launch angle tends to shorten it. Each rule holds the other factor fixed, so neither settles the combined change.",
+            "fr": "Une plus grande hauteur tend à allonger la distance de saut, tandis qu’un angle de rayonnement plus élevé tend à la raccourcir. Chaque règle suppose que l’autre facteur reste fixe, donc aucune ne permet de trancher le changement combiné."
           }
         }
       ],
       "explanation": {
         "en": "Keep the fixed conditions attached to each trend. A combined change needs more geometry than either trend alone.",
-        "fr": null
+        "fr": "Gardez en tête les conditions fixes associées à chaque tendance. Un changement combiné exige plus de données géométriques que chaque tendance prise isolément."
       }
     },
     {
       "id": "QZ-L-007-01-A-C2",
       "prompt": {
-        "en": "A shoreline ground-wave route is moved much higher in frequency while the checkpoints stay fixed. Which revised expectation fits?",
-        "fr": null
+        "en": "A net reaches fixed shoreline checkpoints by ground wave. It then moves to a much higher frequency. Which revised expectation fits?",
+        "fr": "Un réseau joint des points de contrôle fixes le long du rivage par onde de sol. Il passe ensuite à une fréquence beaucoup plus élevée. Quelle attente révisée convient?"
       },
       "choices": [
         {
           "text": {
-            "en": "Useful surface-wave coverage may shrink, so the old checkpoint route may need a different band or path.",
-            "fr": null
+            "en": "Useful ground-wave coverage may shrink, so the same checkpoints may need a different band or path.",
+            "fr": "La couverture utile par onde de sol peut diminuer; les mêmes points de contrôle pourraient donc exiger une autre bande ou un autre trajet."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Ground wave is most useful at lower frequencies. The same checkpoint route may need a lower band or a different path.",
-            "fr": null
+            "fr": "L’onde de sol est surtout utile aux fréquences plus basses. Le même parcours de points de contrôle pourrait exiger une bande plus basse ou un autre trajet."
           }
         },
         {
           "text": {
-            "en": "Higher frequency should follow the shoreline more closely and extend surface-wave coverage.",
-            "fr": null
+            "en": "The higher frequency should follow the shoreline more closely and extend ground-wave coverage.",
+            "fr": "La fréquence plus élevée devrait mieux suivre le rivage et étendre la couverture par onde de sol."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That reverses the frequency trend. Higher-frequency ground wave generally becomes less useful over the same surface route.",
-            "fr": null
+            "fr": "Cela inverse la tendance liée à la fréquence. À fréquence plus élevée, l’onde de sol devient généralement moins utile sur le même parcours en surface."
           }
         },
         {
           "text": {
-            "en": "A higher band should replace the surface path with a useful F2 return at the old checkpoints.",
-            "fr": null
+            "en": "A higher band should replace the ground-wave path with a useful F2 return at the same checkpoints.",
+            "fr": "Une bande plus haute devrait remplacer le trajet par onde de sol par un retour utile de la couche F2 aux mêmes points de contrôle."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A sky-wave path depends on ionization and geometry as well as frequency. It need not cover the former surface-wave checkpoints.",
-            "fr": null
+            "en": "A sky-wave path depends on ionization and geometry as well as frequency. It need not land on the checkpoints the ground wave used to cover.",
+            "fr": "Un trajet par onde de ciel dépend de l’ionisation et de la géométrie autant que de la fréquence. Il ne retombe pas forcément sur les points de contrôle que couvrait l’onde de sol."
           }
         },
         {
           "text": {
-            "en": "Allow for smaller antennas but keep the earlier surface-wave coverage estimate.",
-            "fr": null
+            "en": "The antennas can be smaller, and the earlier ground-wave coverage estimate still holds.",
+            "fr": "Les antennes peuvent être plus petites, et l’estimation précédente de la couverture par onde de sol reste valable."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The frequency change affects propagation, not just antenna dimensions. The former coverage estimate needs rechecking.",
-            "fr": null
+            "fr": "Le changement de fréquence modifie la propagation, pas seulement les dimensions des antennes. L’ancienne estimation de la couverture doit être vérifiée de nouveau."
           }
         }
       ],
       "explanation": {
-        "en": "Do not carry a coverage map from a lower-frequency surface path onto a much higher band without new evidence.",
-        "fr": null
+        "en": "Do not carry a coverage map from a lower-frequency ground-wave path onto a much higher band without new evidence.",
+        "fr": "N’appliquez pas une carte de couverture établie pour un trajet par onde de sol à basse fréquence à une bande beaucoup plus haute sans nouvelles preuves."
       }
     },
     {
       "id": "QZ-L-007-01-A-C3",
       "prompt": {
-        "en": "A multi-hop sketch adds enough hop distance to span a route. Which assessment of its backup coverage is justified?",
-        "fr": null
+        "en": "A backup HF plan strings together enough hops to cover a whole route on paper. Which assessment of that plan is justified?",
+        "fr": "Un plan HF de secours enchaîne assez de sauts pour couvrir, sur papier, tout un parcours. Quelle évaluation de ce plan est justifiée?"
       },
       "choices": [
         {
           "text": {
             "en": "Once a single hop works at the chosen frequency, the remaining hops should have similar conditions and losses.",
-            "fr": null
+            "fr": "Dès qu’un seul saut fonctionne à la fréquence choisie, les sauts restants devraient présenter des conditions et des pertes semblables."
           },
           "isCorrect": false,
           "feedback": {
             "en": "One usable hop does not establish the conditions along the rest of the route. Additional surface returns also introduce losses rather than simply repeating the first hop's link budget.",
-            "fr": null
+            "fr": "Un saut utilisable n’établit pas les conditions sur le reste du parcours. Les réflexions supplémentaires au sol ajoutent aussi des pertes plutôt que de simplement reproduire le bilan de liaison du premier saut."
           }
         },
         {
           "text": {
-            "en": "Each extra surface return can add loss, and the required ionospheric path still has to exist.",
-            "fr": null
+            "en": "Each extra ground reflection can add loss, and the ionosphere still has to support every hop.",
+            "fr": "Chaque réflexion supplémentaire au sol peut ajouter des pertes, et l’ionosphère doit quand même soutenir chaque saut."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A geometrically long enough plan can still fail when conditions or link strength are unsuitable.",
-            "fr": null
+            "fr": "Un plan dont la géométrie couvre assez de distance peut quand même échouer si les conditions ou la force du signal sur la liaison ne conviennent pas."
           }
         },
         {
           "text": {
-            "en": "Surface reflections largely restore the signal, so hop count adds little to the loss budget.",
-            "fr": null
+            "en": "Ground reflections largely restore the signal, so hop count adds little to the loss budget.",
+            "fr": "Les réflexions au sol rétablissent en grande partie le signal; le nombre de sauts ajoute donc peu au bilan des pertes."
           },
           "isCorrect": false,
           "feedback": {
-            "en": "A surface reflection redirects part of the arriving energy. It does not regenerate losses accumulated along the path.",
-            "fr": null
+            "en": "A ground reflection redirects part of the arriving energy. It does not make up for losses built up along the path.",
+            "fr": "Une réflexion au sol redirige une partie de l’énergie reçue. Elle ne compense pas les pertes accumulées le long du trajet."
           }
         },
         {
           "text": {
             "en": "A modest power reserve should make up for uncertainty in where the planned hops return.",
-            "fr": null
+            "fr": "Une modeste réserve de puissance devrait compenser l’incertitude sur l’endroit où retombent les sauts prévus."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Power can improve link strength along a usable path. It does not control the return geometry or replace a missing path.",
-            "fr": null
+            "fr": "La puissance peut renforcer la liaison le long d’un trajet utilisable. Elle ne détermine pas la géométrie du retour et ne remplace pas un trajet manquant."
           }
         }
       ],
       "explanation": {
         "en": "Hop scales support an initial plan. Listening and path evidence are still needed before relying on it.",
-        "fr": null
+        "fr": "Les échelles de saut servent à établir un plan initial. Il faut encore écouter et obtenir des preuves sur le trajet avant de s’y fier."
       }
     }
   ]

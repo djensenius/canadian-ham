@@ -1,6 +1,6 @@
 ---
 id: m-0
-title: "v1 release"
+title: "Release qualification and delivery"
 ---
 
 ## Description

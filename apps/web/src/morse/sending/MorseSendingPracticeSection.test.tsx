@@ -201,19 +201,20 @@ describe("MorseSendingPracticeSection", () => {
     renderSending({ preferences: fastPreferences() });
     const dot = screen.getByRole("button", { name: "Dot paddle. Hold for repeated dots." });
     const dash = screen.getByRole("button", { name: "Dash paddle. Hold for repeated dashes." });
+    const mousePointer = { pointerId: 1, pointerType: "mouse" };
 
-    await act(async () => { fireEvent.pointerDown(dot, { pointerId: 1 }); });
+    await act(async () => { fireEvent.pointerDown(dot, mousePointer); });
     await act(async () => { vi.advanceTimersByTime(100); });
-    await act(async () => { fireEvent.pointerUp(dot, { pointerId: 1 }); });
+    await act(async () => { fireEvent.pointerUp(dot, mousePointer); });
     await finalizeCharacter();
     assert.match(screen.getByText("Current elements").nextElementSibling?.textContent ?? "", /—/);
 
-    await act(async () => { fireEvent.pointerDown(dash, { pointerId: 2 }); });
+    await act(async () => { fireEvent.pointerDown(dash, mousePointer); });
     await act(async () => { vi.advanceTimersByTime(110); });
     assert.equal(screen.getByText("Current elements").nextElementSibling?.textContent, "-");
     await act(async () => { vi.advanceTimersByTime(100); });
     assert.equal(screen.getByText("Current elements").nextElementSibling?.textContent, "--");
-    await act(async () => { fireEvent.pointerUp(dash, { pointerId: 2 }); });
+    await act(async () => { fireEvent.pointerUp(dash, mousePointer); });
   });
 
   it("passes an exam-style check when sent text is complete", async () => {

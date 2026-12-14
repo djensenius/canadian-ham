@@ -26,13 +26,13 @@ struct AboutView: View {
                     Text("RBR-4, Standards for the Operation of Radio Stations in the Amateur Radio Service: \(verbatimText(aboutRBR4CitationURL))")
                         .font(DesignTokens.FontScale.caption)
                         .textSelection(.enabled)
-                    Text(bank.courseBankID == .advanced ? "There is no ISED-approved Advanced exam reference sheet; the Basic reference sheet must not be presented as exam-allowed for Advanced." : "ISED provides the Basic exam reference sheet with formulas and block diagrams at the exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet.") // l10n: localized
+                    Text(bank.courseBankID == .advanced ? "There is no ISED-approved reference sheet for the Advanced exam. Do not treat the Basic reference sheet as allowed material for the Advanced exam." : "RIC-1 section 7.2 allows ISED's approved Basic reference sheet of formulas and block diagrams to be used during the Basic exam. Internal builds may include its English exam sheet; public builds use the original study sheet until permission covers the official sheet.") // l10n: localized
                 }
 
                 paperSection("Attribution") {
-                    // TODO(task-1.1): Replace this draft attribution with the exact wording from the recorded ISED permission before public release. Permission remains pending: requested 2026-10-02; granted pending.
-                    Text("Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release.")
-                        .accessibilityLabel(Text(english("Draft attribution, not in effect: ISED written permission has been requested and has not yet been granted. Replace this draft with the wording from the recorded permission (task-1.1) before public release."))) // l10n: content(en)
+                    // Draft attribution stays pending final release review. The owner attestation (decision-1) records no permission reference, date, scope or wording, so none is shown here.
+                    Text("Draft attribution pending final release review. The project owner confirms that ISED permission was obtained.")
+                        .accessibilityLabel(Text(english("Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."))) // l10n: content(en)
                     Text("Contains information reproduced from Innovation, Science and Economic Development Canada (ISED) Amateur Radio Operator Certificate Basic Qualification question bank, used with permission. Source materials are available from ISED's Amateur Radio Operator Certificate Services downloads page.")
                         .accessibilityLabel(Text(english("Contains information reproduced from Innovation, Science and Economic Development Canada (ISED) Amateur Radio Operator Certificate Basic Qualification question bank, used with permission. Source materials are available from ISED's Amateur Radio Operator Certificate Services downloads page."))) // l10n: content(en)
                 }

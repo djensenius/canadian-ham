@@ -24,7 +24,7 @@ status: draft
 ---
 # Signal quality for CW, SSB, and FM
 
-A transmitter can be legal and still be hard to copy. It can also spread unwanted energy into nearby channels. Signal quality means setting the station for readability without clicks, drift, splatter, or distorted audio.
+A transmitter can be legal and still be hard to copy. It can also spread unwanted energy into nearby channels; on voice modes this spill-over is called splatter. Signal quality means setting the station for readability without clicks, drift, splatter, or distorted audio.
 
 This lesson covers three common cases: keyed continuous wave, or CW; single-sideband voice, or SSB; and frequency-modulated voice, or FM. The modes differ, but the habit is the same. Keep the radio stable, set levels conservatively, and ask for clear reports after equipment changes.
 
@@ -45,7 +45,7 @@ CW usually sends Morse by turning an RF carrier on and off. A clean keyed signal
 
 Chirp is a small frequency movement each time the transmitter is keyed. The far-end operator hears the note slide instead of starting cleanly. The first cure to remember is steady power-supply voltage under the changing load of keying. A buffer stage, as in Lesson 2, helps isolate the oscillator from load changes, and loose mechanical construction can also need repair.
 
-Key clicks are different. They sound like sharp ticks around the signal. They come from keying edges that are too abrupt. A key-click filter or proper shaping slows the edge enough to reduce splatter without making the Morse unreadable.
+Key clicks are a different fault. They sound like sharp ticks above and below the signal. They come from keying edges that are too abrupt: switching the carrier on or off in an instant spreads energy well beyond the narrow CW signal. A key-click filter or proper shaping slows each edge just enough to keep that energy in, without making the Morse unreadable.
 
 A variable-frequency oscillator lets a CW transmitter tune anywhere across a range, instead of being limited to the few frequencies of the fixed-frequency quartz crystals on hand. That is useful only if the oscillator is electrically and mechanically stable, so the carrier doesn't drift over time. Keep VFOs away from heat, loose hardware, and changing supply conditions.
 
@@ -74,8 +74,6 @@ Amplitude modulation changes the RF envelope to carry information. A clean AM vo
 Text formula: AM bandwidth ≈ 2 x highest audio frequency.
 
 If the transmitter passes wider audio, the sidebands extend farther from the carrier. If the transmitter is distorted, unwanted products can spread farther.
-
-A final amplifier also has a power budget. DC input power that is not converted into RF output becomes mostly heat in the final stage. Efficiency is useful RF output divided by DC input. Real stages are less than 100% efficient, so they need heat sinking and conservative operation.
 
 ### Worked example: AM bandwidth estimate
 
@@ -106,17 +104,25 @@ Fill the gaps before checking below.
 
 2 x 2.6 kHz = 5.2 kHz. Keeping only the audio limit would count one side rather than the full AM width.
 
+### In the real world: where the final stage's power goes
+
+Every transmitter, AM or otherwise, has a power budget in its final amplifier. The final stage takes DC input power from the supply and turns part of it into RF output. The rest does not disappear: it becomes heat in the final stage. Efficiency is useful RF output divided by DC input. Real stages are always less than 100% efficient, so they need heat sinking and conservative operation.
+
+For example, a training final stage that draws 80 W of DC input and delivers 52 W of RF output turns about 28 W into heat. Its efficiency is 52 / 80 = 65%.
+
 ## SSB: linear amplification and level control
 
 Single sideband removes the carrier and one sideband. Most useful output is in the remaining sideband. Typical amateur SSB voice is about 2 kHz to 3 kHz wide and needs a linear RF power amplifier.
 
 A non-linear amplifier does not follow the voice envelope faithfully. Speech becomes distorted, and unwanted products appear beside the signal.
 
+Overmodulation means driving the transmitter harder than it can handle cleanly, usually with too much microphone gain. The voice peaks flatten (clip), the signal becomes distorted, and it occupies more bandwidth than it should.
+
 A balanced modulator is an earlier block in many SSB transmitters. It suppresses the carrier and passes two sidebands. Suppressing the carrier lets more output power go into the sidebands that carry information. A later filter or phasing stage selects one sideband. Carrier suppression alone does not halve the bandwidth; one sideband must also be removed.
 
 Peak envelope power, or PEP, is RF output power at the highest point of the voice envelope, averaged over the RF cycle at that instant. The practical meaning is simple. SSB power rises on voice peaks, so the crest of the envelope matters.
 
-Automatic level control, or ALC, is a transmitter control system that limits drive on peaks. The ALC meter may move on syllables, but it should not be hammered to the end of its scale. ALC is not a receiver noise control.
+Automatic level control, or ALC, is a transmitter control system that limits drive on voice peaks so the transmitter is not overdriven. The ALC meter may move on syllables, but it should not sit pinned at the end of its scale. ALC is not a receiver noise control.
 
 Speech processing can raise average talk power while keeping peaks under control. Too much processing makes audio harsh and wider than needed.
 
@@ -173,7 +179,9 @@ For repeaters and local channels, transmitter deviation should match the system.
 
 Text formula: FM bandwidth by Carson's rule ≈ 2 x (peak deviation + highest audio frequency).
 
-A typical FM voice signal is somewhere between about 11 kHz and 16 kHz wide, so plan for a channel many kilohertz wide. Higher deviation produces a wider channel by the same formula. Canadian regulations limit occupied bandwidth below 28 MHz, leaving only a few kilohertz for voice operation, so wide FM voice does not fit there.
+A typical FM voice signal is somewhere between about 11 kHz and 16 kHz wide, so plan for a channel many kilohertz wide. Higher deviation produces a wider channel by the same formula.
+
+That width is the reason typical FM voice is kept above 28 MHz. Below 28 MHz, Canadian rules limit the bandwidth a signal may occupy: 6 kHz on most bands, and narrower on 60 m (2.8 kHz) and 30 m (1 kHz). A typical FM voice signal of about 10 kHz or more would exceed those limits. Bandwidth is not the only rule, though: a band can also limit which emission types you may use. The 60 m channels, for example, allow only listed SSB voice, data, RTTY, and CW emissions, so FM is not allowed there at any width. Before you transmit, check both the band's bandwidth limit and any emission restrictions. Wider limits apply from 28 MHz up (20 kHz on 10 m), which leaves room for typical FM voice.
 
 ### Worked example: FM bandwidth estimate
 

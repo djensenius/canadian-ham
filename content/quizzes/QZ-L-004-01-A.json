@@ -16,171 +16,171 @@
       "id": "QZ-L-004-01-A-C1",
       "prompt": {
         "en": "A receiver stage takes a 7 MHz modulated signal and produces a larger voltage at the same frequency with the same modulation. Which block behaviour fits?",
-        "fr": null
+        "fr": "Un étage de récepteur reçoit un signal modulé de 7 MHz et produit une tension plus élevée à la même fréquence, avec la même modulation. Quelle fonction de bloc correspond à ce comportement?"
       },
       "choices": [
         {
           "text": {
             "en": "RF amplification.",
-            "fr": null
+            "fr": "Amplification RF."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The stage raises the existing RF level while preserving frequency and information.",
-            "fr": null
+            "fr": "L’étage augmente le niveau RF existant tout en conservant la fréquence et l’information."
           }
         },
         {
           "text": {
             "en": "Envelope detection into audio.",
-            "fr": null
+            "fr": "Détection d’enveloppe produisant de l’audio."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Detection recovers the information as audio. The described output is still modulated RF at 7 MHz.",
-            "fr": null
+            "fr": "La détection récupère l’information sous forme audio. La sortie décrite est encore un signal RF modulé à 7 MHz."
           }
         },
         {
           "text": {
             "en": "Frequency conversion to an IF.",
-            "fr": null
+            "fr": "Conversion de fréquence vers une FI."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A frequency-converting mixer moves the signal to another frequency. The described carrier frequency did not change.",
-            "fr": null
+            "fr": "Un mélangeur convertisseur de fréquence déplace le signal vers une autre fréquence. La fréquence porteuse décrite n’a pas changé."
           }
         },
         {
           "text": {
             "en": "Oscillation without an input signal.",
-            "fr": null
+            "fr": "Oscillation sans signal d’entrée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An oscillator generates a repeating signal. Here an existing input is being made larger with its modulation preserved.",
-            "fr": null
+            "fr": "Un oscillateur produit un signal répétitif. Ici, on augmente l’amplitude d’un signal d’entrée existant tout en conservant sa modulation."
           }
         }
       ],
       "explanation": {
         "en": "Gain can apply to RF or audio. Identify the signal type and whether frequency or information changed, not just whether the output grew.",
-        "fr": null
+        "fr": "Le gain peut s’appliquer à un signal RF ou audio. Déterminez le type de signal et vérifiez si la fréquence ou l’information a changé, pas seulement si la sortie a augmenté."
       }
     },
     {
       "id": "QZ-L-004-01-A-C2",
       "prompt": {
         "en": "Two amplifiers preserve a test waveform equally well, but one draws more DC power for the same RF output. Which comparison follows?",
-        "fr": null
+        "fr": "Deux amplificateurs reproduisent une forme d’onde d’essai tout aussi fidèlement, mais l’un consomme plus de puissance en courant continu pour la même puissance RF de sortie. Quelle comparaison en découle?"
       },
       "choices": [
         {
           "text": {
             "en": "The higher-draw amplifier must be more non-linear.",
-            "fr": null
+            "fr": "L’amplificateur qui consomme le plus est forcément moins linéaire."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Extra DC draw can mean more wasted heat even when the waveform is equally clean.",
-            "fr": null
+            "fr": "Une consommation supplémentaire en courant continu peut signifier plus de chaleur perdue, même si la forme d’onde est tout aussi propre."
           }
         },
         {
           "text": {
             "en": "The lower-draw amplifier has less voltage gain even if its RF output is the same.",
-            "fr": null
+            "fr": "L’amplificateur qui consomme le moins a un gain en tension plus faible, même si sa puissance RF de sortie est la même."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Efficiency compares power conversion. The observations do not establish a voltage-gain difference.",
-            "fr": null
+            "fr": "Le rendement compare la conversion de puissance. Les observations n’établissent aucune différence de gain en tension."
           }
         },
         {
           "text": {
             "en": "Both have equal efficiency because both preserve waveform shape.",
-            "fr": null
+            "fr": "Les deux ont le même rendement, car tous deux conservent la forme d’onde."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Clean shape addresses linearity, not how much DC power is converted to useful output.",
-            "fr": null
+            "fr": "Une forme propre renseigne sur la linéarité, pas sur la part de la puissance en courant continu convertie en sortie utile."
           }
         },
         {
           "text": {
             "en": "The higher-draw amplifier is less efficient; the test does not show worse linearity.",
-            "fr": null
+            "fr": "L’amplificateur qui consomme le plus a un rendement plus faible; l’essai ne montre pas une moins bonne linéarité."
           },
           "isCorrect": true,
           "feedback": {
             "en": "For equal useful output, more DC input means lower efficiency. The equal waveform quality is separate evidence about linearity.",
-            "fr": null
+            "fr": "Pour une même sortie utile, une puissance d’entrée en courant continu plus élevée signifie un rendement plus faible. La qualité égale de la forme d’onde est un indice distinct, qui concerne la linéarité."
           }
         }
       ],
       "explanation": {
         "en": "Judge signal shape and power conversion separately. Clean amplification can still waste considerable heat.",
-        "fr": null
+        "fr": "Évaluez séparément la forme du signal et la conversion de puissance. Une amplification propre peut quand même perdre beaucoup d’énergie en chaleur."
       }
     },
     {
       "id": "QZ-L-004-01-A-C3",
       "prompt": {
         "en": "An LED indicator is moved to a higher supply voltage while its series resistor and assumed LED drop stay unchanged. What should be rechecked?",
-        "fr": null
+        "fr": "Un voyant à DEL est branché sur une tension d’alimentation plus élevée, mais sa résistance série et la chute de tension prévue pour la DEL restent les mêmes. Que faut-il vérifier de nouveau?"
       },
       "choices": [
         {
           "text": {
             "en": "The greater resistor voltage raises current and heat, so its value and wattage need checking.",
-            "fr": null
+            "fr": "La tension plus élevée aux bornes de la résistance augmente le courant et la chaleur; il faut donc vérifier sa valeur et sa puissance nominale."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The resistor must now drop more voltage. With unchanged resistance, current and power dissipation rise.",
-            "fr": null
+            "fr": "La résistance doit maintenant faire chuter une tension plus grande. Si sa valeur reste la même, le courant et la puissance dissipée augmentent."
           }
         },
         {
           "text": {
             "en": "Keep the resistor unchanged if the replacement supply has the same maximum current rating.",
-            "fr": null
+            "fr": "Garder la même résistance si la nouvelle alimentation a le même courant maximal nominal."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Supply current capacity is not a current regulator for the LED. The higher applied voltage still changes current through the resistor.",
-            "fr": null
+            "fr": "La capacité en courant de l’alimentation ne régule pas le courant de la DEL. La tension appliquée plus élevée modifie quand même le courant dans la résistance."
           }
         },
         {
           "text": {
             "en": "Raise the wattage rating but keep the resistance, since the LED drop sets the current.",
-            "fr": null
+            "fr": "Choisir une puissance nominale plus élevée, mais garder la même valeur de résistance, puisque la chute de tension de la DEL fixe le courant."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The approximately fixed LED drop leaves more voltage across the same resistor. Current rises as well as heat, so wattage alone is not the complete check.",
-            "fr": null
+            "fr": "La chute de tension à peu près fixe de la DEL laisse une tension plus grande aux bornes de la même résistance. Le courant augmente, tout comme la chaleur; vérifier la puissance nominale seule ne suffit donc pas."
           }
         },
         {
           "text": {
             "en": "Recalculate resistance but keep the old wattage rating, since current control also establishes safe heat dissipation.",
-            "fr": null
+            "fr": "Recalculer la valeur de la résistance, mais garder l’ancienne puissance nominale, puisque le réglage du courant assure aussi une dissipation de chaleur sûre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Current-setting resistance does not by itself establish a safe wattage rating. Check power dissipation at the new operating point.",
-            "fr": null
+            "fr": "Une valeur de résistance qui fixe le courant ne garantit pas à elle seule une puissance nominale sûre. Vérifiez la puissance dissipée au nouveau point de fonctionnement."
           }
         }
       ],
       "explanation": {
         "en": "A resistor chosen for one supply is not automatically suitable when the supply changes.",
-        "fr": null
+        "fr": "Une résistance choisie pour une alimentation ne convient pas automatiquement lorsque l’alimentation change."
       }
     }
   ]

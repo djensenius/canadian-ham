@@ -6,19 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Use λ(m) = 300 / f(MHz) to translate 28 MHz into an approximate band name.",
-      "fr": "Utilisez λ(m) = 300 / f(MHz) pour convertir 28 MHz en nom de bande approximatif."
-    },
-    {
-      "level": 2,
-      "en": "Compare your computed band name with the candidate listening tests, then prefer evidence from the same path and band.",
-      "fr": "Comparez le nom de bande obtenu avec les essais d’écoute proposés, puis privilégiez une preuve venant du même trajet et de la même bande."
+      "en": "Review how operators check propagation on a particular path before relying on it.",
+      "fr": "Revoyez comment les opérateurs vérifient la propagation sur un trajet donné avant de s’y fier."
     }
   ],
   "lessonLink": {
     "lessonId": "L-007-02",
     "sectionAnchor": "what-to-try-when-a-path-fails"
   },
-  "referenceSheetSection": "wavelength-dipole-length",
+  "singleLevelReason": "Band-evidence recall: any second hint would convert 28 MHz to the band named in one option or say which listening evidence tests the MUF for this band and path; topic pointer and lesson link only.",
+  "referenceSheetSection": null,
   "licenseClass": "original"
 }

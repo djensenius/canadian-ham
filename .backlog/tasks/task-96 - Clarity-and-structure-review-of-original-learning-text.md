@@ -4,8 +4,11 @@ title: Clarity and structure review of original learning text
 status: To Do
 assignee: []
 created_date: '2026-12-08T02:40:00Z'
+updated_date: '2026-12-13T02:56:46Z'
 labels:
   - content
+  - epic
+milestone: m-2
 dependencies: []
 ordinal: 179000
 ---

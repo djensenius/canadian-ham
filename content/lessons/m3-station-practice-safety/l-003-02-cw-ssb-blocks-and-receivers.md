@@ -24,9 +24,9 @@ status: draft
 ---
 # CW, SSB, and receiver signal paths
 
-CW and SSB are narrow, efficient modes. They use different blocks. A CW transmitter keys a carrier. An SSB transmitter starts with speech, creates sidebands, removes unwanted parts, and moves the result to the operating frequency.
+CW and SSB are narrow, efficient modes, but their transmitters use different blocks. A CW transmitter simply switches a carrier on and off. An SSB transmitter starts with speech, creates sidebands, removes the parts it does not need, and moves the result to the operating frequency.
 
-A receiver reverses the trip. It selects one signal, converts it to IF, and recovers audio with the right detector. The goal is to know each block's job, not to memorize a full circuit.
+This lesson follows three block diagrams in turn: a CW transmitter, then a receiver that can copy both CW and SSB, then an SSB transmitter. The receiver comes in the middle because an SSB transmitter works much like that receiver run in reverse. The goal is to know each block's job, not to memorize a full circuit.
 
 ## Learning objectives
 
@@ -48,11 +48,17 @@ oscillator -> driver/buffer -> power amplifier -> antenna system
                  stable drive       keyed carrier power
 ```
 
-The oscillator generates the RF signal at the frequency that will be transmitted. It must be stable because drift becomes a transmitted error. A driver or buffer isolates the oscillator from load changes caused by later stages.
+Each stage has one job:
 
-The station power supply provides direct current. The RF stages create and amplify the RF signal from that energy. The oscillator keeps running; the key controls carrier amplitude in a driver or amplifier stage so Morse characters become on-off RF energy. Keying the oscillator itself would invite chirp.
+- Oscillator: generates the RF signal at the frequency that will be transmitted. It must be stable, because any drift goes straight out on the air.
+- Driver or buffer: isolates the oscillator from load changes caused by later stages, so the oscillator frequency does not get pulled.
+- Power amplifier: raises the keyed signal to the intended transmit power.
+- Key: switches the carrier on and off in a driver or amplifier stage, so Morse characters become on-off RF energy. The oscillator itself keeps running.
+- Power supply: provides the direct current that the RF stages turn into RF energy.
 
-Practical keying needs controlled rise and fall times. Edges that are too abrupt can spread energy as clicks. The power amplifier raises the keyed signal to the intended transmit power.
+Why not key the oscillator itself? Starting and stopping an oscillator tends to make its frequency slide at the start of each dot or dash. That slide is called chirp.
+
+Practical keying also needs controlled rise and fall times. If the carrier switches on or off too abruptly, it spreads energy above and below the signal. Nearby listeners hear that energy as key clicks.
 
 ::figure cw-ssb-signal-paths
 Alt text: Three labelled block diagrams show a CW transmitter, an SSB/CW receiver, and an SSB transmitter with signal-flow arrows.
@@ -101,17 +107,17 @@ A buffer acts like a one-way helper. The oscillator sees a steadier load, and th
 
 ## SSB/CW receiver path
 
-An SSB/CW receiver shares many superheterodyne blocks with other receivers. The detector and filters are chosen for narrow modes:
+Before building an SSB transmitter, look at the receiver that copies SSB and CW. It shares many superheterodyne blocks with other receivers, but its detector and filters are chosen for narrow modes:
 
 ```text
 antenna -> RF amplifier -> mixer -> IF filter -> IF amplifier -> product detector -> AF amplifier -> speaker
-                         ^                                      ^
-                         local oscillator                       beat frequency oscillator
+                             ^                                     ^
+                             local oscillator                      beat frequency oscillator (BFO)
 ```
 
 The antenna converts the radio wave into a tiny current. The RF amplifier improves sensitivity if it adds useful gain without much noise. The mixer and local oscillator convert the selected RF signal to IF. The IF filter keeps the desired narrow slice and rejects nearby signals.
 
-The IF amplifier provides most receiver gain after the desired signal has been selected. The product detector needs a beat frequency oscillator, or BFO. The detector mixes the IF signal with the BFO's reference signal to recover SSB or CW audio. The AF amplifier raises the recovered audio level for headphones or a speaker. An audio band-pass filter for CW tone shaping can sit in the AF amplifier chain.
+The IF amplifier provides most receiver gain after the desired signal has been selected. Next comes the detector. An SSB signal has no carrier, and a CW signal is a bare carrier with no audio on it. Either way, there is nothing for a simple detector to turn into speech or a tone. The product detector solves this by mixing the IF signal with a steady reference signal from a beat frequency oscillator, or BFO. The difference between the two comes out as SSB voice or a CW tone. The AF amplifier then raises the recovered audio level for headphones or a speaker. An audio band-pass filter for CW tone shaping can sit in the AF amplifier chain.
 
 ### Worked example: product detection idea
 
@@ -144,17 +150,21 @@ The difference is 0.0006 MHz, or 600 Hz. The tone is lower because the two RF fr
 
 ## SSB transmitter path
 
-A typical SSB transmitter can be shown as:
+An SSB transmitter does the receiver's job in reverse. The receiver moves a signal from RF down to audio; the transmitter moves voice from audio up to RF. A typical SSB transmitter can be shown as:
 
 ```text
 microphone -> speech amplifier -> balanced modulator -> sideband filter -> mixer -> driver/final amplifier
-                         ^                              ^
-                         fixed RF oscillator            variable frequency oscillator
+                                    ^                                        ^
+                                    fixed RF oscillator                      variable frequency oscillator (VFO)
 ```
 
-The microphone signal is small, so the speech amplifier raises the audio. The fixed RF oscillator supplies a carrier frequency for the balanced modulator. The balanced modulator combines audio and RF while suppressing most of the carrier. It creates upper and lower sideband energy.
+The microphone signal is small, so the speech amplifier raises the audio. The fixed RF oscillator supplies a carrier at one set frequency for the balanced modulator.
 
-The sideband filter removes the unwanted sideband. The remaining single-sideband signal may still be at an internal frequency. A mixer uses a variable frequency oscillator, or VFO, to move it to the chosen transmit frequency. The balanced modulator creates the sideband energy; the mixer moves that filtered RF signal to the operating frequency. Driver and final amplifier stages then raise it to useful output power. The final amplifier is also where many SSB transmitters monitor load conditions and protect against excessive SWR.
+The balanced modulator combines the audio with that RF carrier. This moves the voice from audio frequencies up to radio frequencies. It also suppresses most of the carrier. What remains are two sidebands: copies of the voice just above the carrier frequency (upper sideband) and just below it (lower sideband).
+
+The sideband filter removes the unwanted sideband, leaving a single sideband. Because the fixed oscillator never moves, this filter always works at the same frequency and can be very sharp. The remaining signal is still at that internal frequency, not yet on the operating frequency.
+
+A mixer then combines it with a variable frequency oscillator, or VFO, to move it to the chosen transmit frequency. The VFO is what you tune. Keep the two jobs separate: the balanced modulator creates the sideband energy; the mixer moves that filtered RF signal to the operating frequency. Driver and final amplifier stages then raise it to useful output power. The final amplifier is also where many SSB transmitters monitor load conditions and protect against excessive SWR.
 
 ### Worked example: translating an SSB signal
 

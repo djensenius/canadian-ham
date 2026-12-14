@@ -4,7 +4,7 @@
   "bankId": "basic-2025-07-15",
   "status": "draft",
   "body": {
-    "en": "Question B-004-003-006.\n\nWhy the correct answer is right: A general-purpose audio NPN device is a bipolar transistor, because NPN is one bipolar transistor polarity.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Field-effect transistor\": A field-effect transistor would be identified by gate/source/drain style or channel type, not NPN.\n- sourceIndex 2: \"Triac\": A triac is an AC switching device, not a general-purpose audio NPN transistor.\n- sourceIndex 3: \"Thyristor\": A thyristor is a latching switching device family, not an NPN audio transistor.",
+    "en": "Question B-004-003-006.\n\nWhy the correct answer is right: A general-purpose audio NPN device is a bipolar transistor, because NPN is one bipolar transistor polarity.\n\nWhy the distractors are wrong:\n- sourceIndex 1: \"Field-effect transistor\": Field-effect transistors are described by channel type, N channel or P channel, not by NPN or PNP layers.\n- sourceIndex 2: \"Triac\": A triac is a two-way switching device for controlling AC power, not a general-purpose audio transistor.\n- sourceIndex 3: \"Thyristor\": A thyristor is a latching switching device family, not an NPN audio transistor.",
     "fr": null
   },
   "citations": [

@@ -16,171 +16,171 @@
       "id": "QZ-L-006-04-A-C1",
       "prompt": {
         "en": "A loose reflector falls away from a Yagi, but its driven element and feedline stay intact. Why can the pattern change?",
-        "fr": null
+        "fr": "Un réflecteur mal fixé se détache d’une antenne Yagi, mais son élément alimenté et sa ligne de transmission restent intacts. Pourquoi le diagramme de rayonnement peut-il changer?"
       },
       "choices": [
         {
           "text": {
             "en": "The reflector mainly screens reception from behind, so little change in the forward transmit pattern is expected.",
-            "fr": null
+            "fr": "Le réflecteur sert surtout à bloquer la réception par l’arrière; on s’attend donc à peu de changement dans le diagramme d’émission vers l’avant."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A coupled parasitic element helps shape both receive and transmit patterns. It is not merely a screen for unwanted received signals.",
-            "fr": null
+            "fr": "Un élément parasite couplé contribue à former les diagrammes de réception et d’émission. Ce n’est pas simplement un écran contre les signaux indésirables reçus."
           }
         },
         {
           "text": {
             "en": "The main change should be feed-point match, with the intact driven element retaining the old beam shape.",
-            "fr": null
+            "fr": "Le principal changement devrait toucher l’adaptation au point d’alimentation, l’élément alimenté intact conservant la forme du faisceau d’origine."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The driven element alone does not preserve the coupled array structure. Losing a parasitic element can change the pattern as well as the match.",
-            "fr": null
+            "fr": "L’élément alimenté seul ne préserve pas la structure du réseau couplé. La perte d’un élément parasite peut modifier le diagramme en plus de l’adaptation."
           }
         },
         {
           "text": {
             "en": "Forward gain should improve slightly because removing metal reduces resistive loss.",
-            "fr": null
+            "fr": "Le gain vers l’avant devrait s’améliorer légèrement, puisque retirer du métal réduit les pertes résistives."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That overlooks the element's pattern-forming role. A reduction in metal does not establish an improvement in forward gain.",
-            "fr": null
+            "fr": "Cela néglige le rôle de l’élément dans la formation du diagramme. Une réduction de la quantité de métal ne démontre pas une amélioration du gain vers l’avant."
           }
         },
         {
           "text": {
             "en": "The coupled parasitic structure has changed, so the original pattern can no longer be assumed.",
-            "fr": null
+            "fr": "La structure parasite couplée a changé; on ne peut donc plus présumer du diagramme d’origine."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Element dimensions and positions shape the array pattern. An intact feedline is not enough to preserve it.",
-            "fr": null
+            "fr": "Les dimensions et la position des éléments façonnent le diagramme du réseau. Une ligne de transmission intacte ne suffit pas à le préserver."
           }
         }
       ],
       "explanation": {
         "en": "Unfed does not mean inactive. Recheck a damaged array rather than trusting its original gain and rear rejection.",
-        "fr": null
+        "fr": "Non alimenté ne veut pas dire inactif. Revérifiez un réseau endommagé plutôt que de vous fier à son gain et à son atténuation arrière d’origine."
       }
     },
     {
       "id": "QZ-L-006-04-A-C2",
       "prompt": {
         "en": "Compare an ideal vertical over a symmetric ground system with a Yagi aimed at one station. Which horizontal-pattern contrast fits?",
-        "fr": null
+        "fr": "Comparez une antenne verticale idéale au-dessus d’un système de terre symétrique et une antenne Yagi pointée vers une station. Quel contraste entre leurs diagrammes horizontaux convient?"
       },
       "choices": [
         {
           "text": {
             "en": "The vertical is similar in all compass directions; the Yagi concentrates radiation toward its main lobe.",
-            "fr": null
+            "fr": "La verticale rayonne de façon semblable dans toutes les directions du compas; la Yagi concentre le rayonnement vers son lobe principal."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Axial symmetry gives the simple vertical an omnidirectional horizontal pattern; the Yagi is directional.",
-            "fr": null
+            "fr": "La symétrie axiale donne à la verticale simple un diagramme horizontal omnidirectionnel; la Yagi est directive."
           }
         },
         {
           "text": {
             "en": "Both have the same narrow forward beam because both are resonant.",
-            "fr": null
+            "fr": "Les deux ont le même faisceau avant étroit, puisque les deux sont résonantes."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Resonance does not establish the same radiation pattern.",
-            "fr": null
+            "fr": "La résonance ne garantit pas un même diagramme de rayonnement."
           }
         },
         {
           "text": {
             "en": "The vertical's strongest compass direction follows the coax route.",
-            "fr": null
+            "fr": "La direction la plus forte de la verticale au compas suit le trajet du câble coaxial."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The ideal symmetric vertical pattern is not steered by coax routing.",
-            "fr": null
+            "fr": "Le diagramme d’une verticale idéale symétrique n’est pas orienté par le trajet du câble coaxial."
           }
         },
         {
           "text": {
             "en": "The Yagi has comparable horizontal coverage to the vertical, but at a higher level in each direction.",
-            "fr": null
+            "fr": "La Yagi offre une couverture horizontale comparable à celle de la verticale, mais à un niveau plus élevé dans chaque direction."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Yagi gain is not a uniform increase around the compass. Its pattern concentrates energy in some directions at the expense of others.",
-            "fr": null
+            "fr": "Le gain d’une Yagi n’est pas une augmentation uniforme tout autour du compas. Son diagramme concentre l’énergie dans certaines directions au détriment des autres."
           }
         }
       ],
       "explanation": {
         "en": "A symmetric vertical spreads radiation around the compass. A Yagi concentrates radiation toward its main lobe rather than increasing it equally in every direction.",
-        "fr": null
+        "fr": "Une verticale symétrique répartit son rayonnement tout autour du compas. Une Yagi concentre le rayonnement vers son lobe principal au lieu de l’augmenter également dans toutes les directions."
       }
     },
     {
       "id": "QZ-L-006-04-A-C3",
       "prompt": {
         "en": "Beam A is advertised as 6.7 dBd; beam B as 8.0 dBi under comparable conditions. Which comparison uses a common reference?",
-        "fr": null
+        "fr": "L’antenne directive A est annoncée à 6,7 dBd et l’antenne B, à 8,0 dBi, dans des conditions comparables. Quelle comparaison utilise une référence commune?"
       },
       "choices": [
         {
           "text": {
             "en": "A is lower by 1.3 dB because 6.7 is less than 8.0.",
-            "fr": null
+            "fr": "A est inférieure de 1,3 dB, puisque 6,7 est moins que 8,0."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The raw numbers use different references and cannot be subtracted directly.",
-            "fr": null
+            "fr": "Les valeurs brutes utilisent des références différentes et ne peuvent pas être soustraites directement."
           }
         },
         {
           "text": {
             "en": "A is about 0.8 dB higher because 6.7 dBd is about 8.8 dBi.",
-            "fr": null
+            "fr": "A est supérieure d’environ 0,8 dB, puisque 6,7 dBd correspondent à environ 8,8 dBi."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Adding the 2.1 dB reference offset puts both on the isotropic scale.",
-            "fr": null
+            "fr": "L’ajout de l’écart de référence de 2,1 dB place les deux valeurs sur l’échelle isotrope."
           }
         },
         {
           "text": {
             "en": "B is about 3.4 dB higher because dBd must be reduced by 2.1 to get dBi.",
-            "fr": null
+            "fr": "B est supérieure d’environ 3,4 dB, puisqu’il faut soustraire 2,1 d’une valeur en dBd pour obtenir des dBi."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That conversion is backwards. A dipole-reference value gains 2.1 when expressed in dBi.",
-            "fr": null
+            "fr": "Cette conversion est à l’envers. Une valeur rapportée au dipôle augmente de 2,1 lorsqu’elle est exprimée en dBi."
           }
         },
         {
           "text": {
             "en": "A is about 2.9 dB higher because the dipole-reference figure should be multiplied by 1.62.",
-            "fr": null
+            "fr": "A est supérieure d’environ 2,9 dB, puisque la valeur rapportée au dipôle doit être multipliée par 1,62."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That treats a logarithmic gain number as a linear power ratio: 6.7 x 1.62 ≈ 10.9. Changing reference requires an additive offset, not multiplication of the dB figure.",
-            "fr": null
+            "fr": "Cela traite une valeur de gain logarithmique comme un rapport de puissance linéaire : 6,7 x 1,62 ≈ 10,9. Changer de référence exige un écart additif, et non une multiplication de la valeur en dB."
           }
         }
       ],
       "explanation": {
         "en": "Convert gain references before comparing catalogue claims; stacking or extra transmitter power is a separate question.",
-        "fr": null
+        "fr": "Convertissez les références de gain avant de comparer les données des catalogues; l’empilement d’antennes ou l’ajout de puissance d’émission est une question distincte."
       }
     }
   ]

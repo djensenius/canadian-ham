@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review where unintended amplifier self-oscillation can appear relative to the intended operating frequency.",
-      "fr": "Revoyez où une auto-oscillation indésirable d’amplificateur peut apparaître par rapport à la fréquence d’exploitation voulue."
+      "en": "Review how parasitic oscillation arises in RF amplifiers.",
+      "fr": "Revoyez comment naissent les oscillations parasites dans les amplificateurs RF."
     }
   ],
   "lessonLink": {

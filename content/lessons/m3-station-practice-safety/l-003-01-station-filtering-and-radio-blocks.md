@@ -26,9 +26,9 @@ status: draft
 ---
 # Station filtering and radio blocks
 
-A station is easier to learn when you draw it as blocks. Each block has one main job. A filter reduces unwanted RF products. A meter reports a condition. A tuner transforms impedance. A receiver turns a radio signal into audio in stages.
+A station is easier to learn when you draw it as blocks. Each block has one main job. A filter reduces unwanted RF signals. A meter reports a condition. A tuner changes how the load looks to the transmitter. A receiver turns a radio signal into audio in stages.
 
-As you read, ask where the signal is at that moment. Put each block where it can act before the next cable, amplifier, or antenna carries the problem farther.
+As you read, keep asking: where is the signal right now? Put each block where it can do its job before the next cable, amplifier, or antenna carries the problem farther.
 
 ## Learning objectives
 
@@ -48,13 +48,17 @@ A simple HF station often follows this order:
 transceiver -> low-pass filter -> SWR meter -> antenna tuner -> antenna switch -> antenna or dummy load
 ```
 
-SWR means standing wave ratio. It is a match reading based on forward and reflected waves on a transmission line. The SWR meter reports the match; it does not fix the match.
+Follow the chain one block at a time, starting at the transceiver.
 
-A low-pass filter passes the wanted HF signal and reduces higher-frequency harmonics. Harmonics are unwanted signals at whole-number multiples of the intended signal. The filter belongs close to the output stage that can make or amplify those harmonics.
+A low-pass filter passes the wanted HF signal and reduces higher-frequency harmonics. Harmonics are unwanted signals at whole-number multiples of the intended frequency. The filter belongs close to the output stage that can make or amplify those harmonics.
 
-An antenna tuner transforms impedance so the transmitter sees a safer load. It can let a transmitter load into an antenna on a band the antenna was not designed for, within the antenna system's limits. It does not remove harmonics. Antenna impedance changes with frequency, so you may need to readjust the tuner after moving to a new frequency. An antenna switch selects the antenna path, test load, or unused position.
+SWR means standing wave ratio. An SWR meter compares the forward wave with the reflected wave at the point where it is inserted, so it reports the match at that point. It measures the match; it does not fix it. In this chain the meter sits before the tuner, so it shows the load the tuner presents to the transmitter. A 1:1 reading there does not prove the antenna is matched to its feedline: high SWR can remain on the feedline between the tuner and the antenna (see L-006-02).
 
-A dummy load is a non-radiating test load. It turns RF power into heat so you can tune or test without intentionally radiating a signal. Real dummy loads have power and time limits. If the case warms, stop and check the rating.
+An antenna tuner transforms impedance. In plain terms, it makes the antenna system look like the load the transmitter was designed to feed, so the transmitter sees a safer load. It can let a transmitter load into an antenna on a band the antenna was not designed for, within the antenna system's limits. It does not remove harmonics. Antenna impedance changes with frequency, so you may need to readjust the tuner after moving to a new frequency.
+
+An antenna switch selects the path: the antenna, a test load, or an unused position.
+
+A dummy load is a non-radiating test load. It turns RF power into heat so you can tune or test without intentionally radiating a signal. Every dummy load has a power rating and a time (duty) rating. Check both before you transmit into it and stay within them. A load can get hot enough to burn you, so do not use touch or case warmth as a safety test.
 
 If an external RF power amplifier is used, the amplifier becomes the final RF source:
 
@@ -120,7 +124,7 @@ microphone -> speech amplifier -> modulator -> oscillator -> frequency multiplie
 
 The microphone turns the air-pressure changes of sound into a small electrical audio signal. The speech amplifier raises that signal. In FM, the modulator changes the oscillator frequency slightly above and below its centre value. Those small frequency changes carry the speech.
 
-A frequency multiplier produces a useful harmonic of the oscillator signal. This lets the oscillator run at a stable lower frequency while later stages reach the desired RF carrier frequency. The power amplifier delivers the largest RF power to the antenna system, so it draws the most electrical power in this simplified chain.
+A frequency multiplier deliberately produces a useful harmonic of the oscillator signal. This lets the oscillator run at a lower, more stable frequency while later stages reach the desired RF carrier frequency. The power amplifier delivers the largest RF power to the antenna system, so it draws the most electrical power in this simplified chain.
 
 ### Worked example: a multiplier chain
 
@@ -153,19 +157,26 @@ The centre becomes 25.2 MHz and the offset becomes 2.4 kHz. Both are multiplied 
 
 ## Superheterodyne receiver blocks
 
-A superheterodyne receiver does not process every signal at its original radio frequency all the way to the speaker. It converts the selected signal to an intermediate frequency, or IF. Filtering and gain are easier to make stable at a fixed IF.
+A superheterodyne receiver does not process each signal at its original radio frequency all the way to the speaker. Instead, it converts the selected signal to one fixed intermediate frequency, or IF. Whatever station you tune, the later stages always work at that same IF. Filters and amplifiers are much easier to make sharp and stable when they only ever handle one frequency.
 
 A simplified FM receiver looks like this:
 
 ```text
 antenna -> RF amplifier -> mixer -> IF filter -> IF amplifier -> limiter -> discriminator -> AF amplifier -> speaker
-                         ^
-                         local oscillator
+                            ^
+                            local oscillator
 ```
 
-The RF amplifier is the front end. It should add little noise, because weak signals can be spoiled before later stages help. The local oscillator sets the tune point. The mixer combines the incoming signal with the local oscillator signal to create the IF.
+Here is what each block does, in signal order:
 
-The IF filter provides adjacent-channel selectivity. The IF amplifier supplies most of the receiver gain before detection. For FM, the limiter removes unwanted amplitude changes. The discriminator recovers audio from frequency changes. The AF amplifier raises the recovered audio for headphones or a speaker. In this block view, volume and squelch controls act in the AF amplifier section.
+- RF amplifier: the front end. It should add little noise, because a weak signal spoiled here cannot be repaired by later stages.
+- Local oscillator: sets which station you receive. Turning the tuning knob changes its frequency.
+- Mixer: combines the incoming signal with the local oscillator signal to create the IF.
+- IF filter: passes the wanted signal and rejects nearby signals. This is adjacent-channel selectivity.
+- IF amplifier: supplies most of the receiver gain and drives the detector.
+- Limiter: for FM, removes unwanted amplitude changes such as noise spikes.
+- Discriminator: the FM detector. It turns frequency changes back into audio.
+- AF amplifier: raises the recovered audio for headphones or a speaker. In this block view, volume and squelch controls act here.
 
 ### Worked example: IF conversion with original numbers
 
@@ -250,7 +261,7 @@ Description: Draw a brush-style station chain across the top: transceiver or amp
 
 - Draw station equipment as signal-flow blocks.
 - A low-pass filter belongs close to the final RF source.
-- An SWR meter measures match; a tuner transforms impedance; a dummy load absorbs RF as heat.
+- An SWR meter measures the match where it is inserted; a tuner transforms impedance; a dummy load absorbs RF as heat.
 - In an FM transmitter, speech changes oscillator frequency through the modulator.
 - A superheterodyne receiver converts the selected RF signal to an IF for stable filtering and gain.
 - The RF amplifier, mixer, local oscillator, IF filter, IF amplifier, detector, and AF amplifier each solve a different receive problem.

@@ -8,8 +8,12 @@ Usage: scripts/run-figure-plan-quiet.sh [options] [xbuild arguments...]
   --max-load-factor N  Maximum five-minute load / logical CPUs (default: 1.5)
   --wait-timeout N     Maximum quiet-host wait in seconds (default: 7200)
   --out DIR           Artifact directory (default: $TMPDIR/canadian-ham-figures-<timestamp>)
+  --simulator-id UUID Run on this iOS simulator instead of the default iPhone 17 Pro
   --help              Show this help
 Other arguments are passed unchanged to xbuild (use -- to end runner options).
+With --simulator-id, raw -destination arguments are rejected.
+Selecting a device does not limit xbuild's global simulator shutdown. On shared
+hosts use XBUILD_KEEP_SIMS=1 and clean up only your own identified simulator.
 No other Apple lanes may be launched while this runner is active.
 For tests only, FIGURE_QUIET_LOAD_SOURCE may name an executable that prints
 three numeric load averages (1, 5 and 15 minutes), instead of sysctl vm.loadavg.
@@ -21,9 +25,18 @@ fail() { printf 'figure-plan-quiet: %s\n' "$*" >&2; exit 1; }
 factor=1.5
 wait_timeout=7200
 out="${TMPDIR:-/tmp}/canadian-ham-figures-$(date -u +%Y%m%dT%H%M%SZ)"
+simulator_id=
 pass=()
 while (($#)); do
   case "$1" in
+    --simulator-id)
+      [[ -z $simulator_id ]] || fail '--simulator-id may only be specified once'
+      (($# >= 2)) || fail '--simulator-id requires a UUID'
+      simulator_id=$2
+      [[ $simulator_id =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]] ||
+        fail '--simulator-id requires a canonical UUID'
+      shift 2 ;;
+    --simulator-id=*) fail 'use --simulator-id UUID, not --simulator-id=UUID' ;;
     --max-load-factor|--wait-timeout|--out)
       (($# >= 2)) || fail "$1 requires a value"
       case "$1" in
@@ -37,6 +50,20 @@ while (($#)); do
     *) pass+=("$1"); shift ;;
   esac
 done
+destination='platform=iOS Simulator,name=iPhone 17 Pro'
+for arg in ${pass[@]+"${pass[@]}"}; do
+  case "$arg" in
+    --simulator-id=*) fail 'use --simulator-id UUID, not --simulator-id=UUID' ;;
+    --simulator-id)
+      [[ -z $simulator_id ]] || fail '--simulator-id may only be specified once'
+      fail '--simulator-id must appear before --' ;;
+    -destination|-destination=*)
+      [[ -z $simulator_id ]] || fail 'raw -destination conflicts with --simulator-id' ;;
+  esac
+done
+if [[ -n $simulator_id ]]; then
+  destination="platform=iOS Simulator,id=$simulator_id"
+fi
 if [[ ! $factor =~ ^[0-9]+([.][0-9]+)?$ ]] ||
   ! awk -v n="$factor" 'BEGIN { exit !(n > 0) }'; then
   fail 'load factor must be a positive number'
@@ -97,7 +124,7 @@ sample() {
 sample || fail 'cannot sample load; xbuild was NOT run'
 args=(-project apps/apple/CanadianHam.xcodeproj -scheme CanadianHam
   -testPlan CanadianHamLessonFigures
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+  -destination "$destination"
   -parallel-testing-enabled NO -resultBundlePath "$out/figures.xcresult"
   ${pass[@]+"${pass[@]}"} test CODE_SIGNING_ALLOWED=NO)
 printf 'DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xbuild ' > "$out/command.txt"

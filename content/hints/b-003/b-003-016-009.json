@@ -6,15 +6,11 @@
   "hints": [
     {
       "level": 1,
-      "en": "For matched sources in parallel, keep the voltage of one source and add the ampere-hour capacities.",
-      "fr": "Pour des sources appariées en parallèle, gardez la tension d’une source et additionnez les capacités en ampèreheures."
-    },
-    {
-      "level": 2,
-      "en": "Use the two given capacity values as the addends; leave the voltage unchanged while you compare the options.",
-      "fr": "Utilisez les deux capacités données comme termes de l’addition; laissez la tension inchangée pendant la comparaison des choix."
+      "en": "Review matched batteries connected in parallel.",
+      "fr": "Revoyez les batteries appariées branchées en parallèle."
     }
   ],
+  "singleLevelReason": "The connection rules identify or eliminate choices in this set; a topic pointer and lesson link avoid revealing them.",
   "lessonLink": {
     "lessonId": "L-003-07",
     "sectionAnchor": "capacity-series-and-parallel-connections"

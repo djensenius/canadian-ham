@@ -15,172 +15,172 @@
     {
       "id": "QZ-L-006-02-A-C1",
       "prompt": {
-        "en": "At the operating frequency, cable A loses 0.05 dB/m over a 30 m route. Cable B loses 0.08 dB/m over a 12 m route. Which has less total attenuation, ignoring connector loss?",
-        "fr": null
+        "en": "At the operating frequency, cable A has a matched-line loss of 0.05 dB/m over a 30 m route. Cable B has 0.08 dB/m over a 12 m route. Both runs are matched. Which has less total attenuation, ignoring connector loss?",
+        "fr": "À la fréquence d’utilisation, le câble A présente une perte en ligne adaptée de 0,05 dB/m sur un parcours de 30 m. Le câble B présente 0,08 dB/m sur un parcours de 12 m. Les deux lignes sont adaptées. Lequel a l’affaiblissement total le plus faible, sans tenir compte des pertes des connecteurs?"
       },
       "choices": [
         {
           "text": {
             "en": "A, because its loss per metre is smaller.",
-            "fr": null
+            "fr": "A, parce que sa perte par mètre est plus faible."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That ignores route length. A totals 0.05 x 30 = 1.5 dB.",
-            "fr": null
+            "fr": "Cela néglige la longueur du parcours. A totalise 0,05 x 30 = 1,5 dB."
           }
         },
         {
           "text": {
             "en": "B, because its shorter route gives 0.96 dB rather than 1.5 dB.",
-            "fr": null
+            "fr": "B, parce que son parcours plus court donne 0,96 dB plutôt que 1,5 dB."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Multiply each per-metre figure by its actual length before comparing.",
-            "fr": null
+            "fr": "Multipliez chaque valeur par mètre par sa longueur réelle avant de comparer."
           }
         },
         {
           "text": {
             "en": "Both, because a matched cable has no attenuation.",
-            "fr": null
+            "fr": "Les deux, parce qu’un câble adapté n’a aucun affaiblissement."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A good match does not remove conductor and dielectric loss.",
-            "fr": null
+            "fr": "Une bonne adaptation n’élimine pas les pertes dans les conducteurs et le diélectrique."
           }
         },
         {
           "text": {
             "en": "A, because dividing loss per metre by length gives the total.",
-            "fr": null
+            "fr": "A, parce qu’on obtient le total en divisant la perte par mètre par la longueur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Total dB loss accumulates with length; it is multiplied, not divided.",
-            "fr": null
+            "fr": "La perte totale en dB s’accumule avec la longueur; on la multiplie, on ne la divise pas."
           }
         }
       ],
       "explanation": {
         "en": "A lower per-metre loss does not guarantee a lower total when the routes differ.",
-        "fr": null
+        "fr": "Une perte par mètre plus faible ne garantit pas un total plus faible lorsque les parcours diffèrent."
       }
     },
     {
       "id": "QZ-L-006-02-A-C2",
       "prompt": {
         "en": "With antenna and cable unchanged, a desk tuner lowers the SWR seen by the radio. A meter at the antenna end of the main cable shows no change. What does that show?",
-        "fr": null
+        "fr": "Sans changer l’antenne ni le câble, un bloc d’accord posé sur le bureau abaisse le ROS vu par la radio. Un appareil de mesure placé à l’extrémité antenne du câble principal n’indique aucun changement. Qu’est-ce que cela montre?"
       },
       "choices": [
         {
           "text": {
             "en": "The desk tuner has removed the main cable's heating loss.",
-            "fr": null
+            "fr": "Le bloc d’accord du bureau a éliminé les pertes thermiques du câble principal."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The remote measurement does not show the load mismatch changing, and matching at the desk does not remove cable loss.",
-            "fr": null
+            "fr": "La mesure à distance ne montre aucun changement de la désadaptation de la charge, et l’adaptation au bureau n’élimine pas les pertes du câble."
           }
         },
         {
           "text": {
             "en": "The lower radio-end reading shows that a larger fraction of power is now absorbed by the antenna.",
-            "fr": null
+            "fr": "La mesure plus basse du côté de la radio montre qu’une plus grande fraction de la puissance est maintenant absorbée par l’antenne."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The reading describes the radio side of the tuner. It does not measure power absorbed at the unchanged antenna or establish reduced main-line loss.",
-            "fr": null
+            "fr": "Cette mesure décrit le côté radio du bloc d’accord. Elle ne mesure pas la puissance absorbée par l’antenne inchangée et ne démontre pas une réduction des pertes dans la ligne principale."
           }
         },
         {
           "text": {
             "en": "The tuner changed the impedance presented to the radio, not the antenna-end match.",
-            "fr": null
+            "fr": "Le bloc d’accord a modifié l’impédance présentée à la radio, et non l’adaptation du côté antenne."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The two measurements refer to different parts of the system. A radio-end match can improve while the antenna-side cable remains mismatched.",
-            "fr": null
+            "fr": "Les deux mesures portent sur des parties différentes du système. L’adaptation du côté radio peut s’améliorer pendant que le câble du côté antenne reste désadapté."
           }
         },
         {
           "text": {
             "en": "The remote meter probably needs recalibration because the radio-end match is now the reference for the entire line.",
-            "fr": null
+            "fr": "L’appareil de mesure à distance doit probablement être réétalonné, puisque l’adaptation du côté radio sert maintenant de référence pour toute la ligne."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The measurements are on different sides of a matching network. Their disagreement alone is not evidence that the remote meter needs recalibration.",
-            "fr": null
+            "fr": "Les mesures se trouvent de part et d’autre d’un réseau d’adaptation. Leur désaccord ne prouve pas à lui seul que l’appareil de mesure à distance doit être réétalonné."
           }
         }
       ],
       "explanation": {
         "en": "Use measurement position to distinguish a transformed radio load from a changed antenna match.",
-        "fr": null
+        "fr": "Servez-vous de la position de la mesure pour distinguer une charge transformée vue par la radio d’un changement de l’adaptation à l’antenne."
       }
     },
     {
       "id": "QZ-L-006-02-A-C3",
       "prompt": {
         "en": "Replacing damaged lossy coax with low-loss cable improves received signals, but station-end SWR rises. Which interpretation should be tested before undoing the repair?",
-        "fr": null
+        "fr": "Le remplacement d’un câble coaxial endommagé et à fortes pertes par un câble à faibles pertes améliore les signaux reçus, mais le ROS mesuré à la station augmente. Quelle interprétation faut-il vérifier avant d’annuler la réparation?"
       },
       "choices": [
         {
           "text": {
             "en": "The better reception is sufficient evidence to treat the higher SWR as a calibration error.",
-            "fr": null
+            "fr": "La meilleure réception suffit pour traiter le ROS plus élevé comme une erreur d’étalonnage."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Reception and match are separate observations. Improved reception does not establish a calibration error.",
-            "fr": null
+            "fr": "La réception et l’adaptation sont des observations distinctes. Une meilleure réception ne démontre pas une erreur d’étalonnage."
           }
         },
         {
           "text": {
             "en": "The old cable was more efficient because its SWR display was lower.",
-            "fr": null
+            "fr": "L’ancien câble était plus efficace, puisque le ROS affiché était plus bas."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A lower station-end reading can result from attenuation, not greater efficiency.",
-            "fr": null
+            "fr": "Une mesure plus basse du côté de la station peut résulter de l’affaiblissement, et non d’une meilleure efficacité."
           }
         },
         {
           "text": {
             "en": "The higher SWR is stronger evidence of heating loss than the cable's lower attenuation figure.",
-            "fr": null
+            "fr": "Le ROS plus élevé est une preuve plus solide des pertes thermiques que la valeur d’affaiblissement plus faible du câble."
           },
           "isCorrect": false,
           "feedback": {
             "en": "SWR is not a direct measurement of heat loss. Lower attenuation can reveal a reflection that was previously hidden by loss.",
-            "fr": null
+            "fr": "Le ROS ne mesure pas directement les pertes thermiques. Un affaiblissement plus faible peut révéler une réflexion auparavant masquée par les pertes."
           }
         },
         {
           "text": {
             "en": "The new cable returns more reflected energy to the meter, revealing a mismatch the old loss hid.",
-            "fr": null
+            "fr": "Le nouveau câble renvoie plus d’énergie réfléchie vers l’appareil de mesure, ce qui révèle une désadaptation que les pertes de l’ancien câble masquaient."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Lower attenuation can improve delivery and reception while exposing more of the antenna-end reflection.",
-            "fr": null
+            "fr": "Un affaiblissement plus faible peut améliorer la puissance livrée et la réception tout en révélant davantage la réflexion à l’extrémité antenne."
           }
         }
       ],
       "explanation": {
         "en": "Do not use a low SWR reading caused by loss as a reason to keep an inefficient cable.",
-        "fr": null
+        "fr": "Ne vous servez pas d’un ROS bas causé par des pertes comme raison de garder un câble inefficace."
       }
     }
   ]

@@ -41,9 +41,9 @@ By the end of this lesson, you can:
 
 ## Battery basics
 
-A battery is a source of electromotive force. One terminal is positive and the other is negative, so polarity matters. A rechargeable battery is often called a storage battery because charging puts energy back into it.
+A battery is a source of electromotive force, or EMF: the electrical push that drives current around a circuit, measured in volts. One terminal is positive and the other is negative, so polarity matters. A rechargeable battery is often called a storage battery because charging puts energy back into it.
 
-Common station batteries include lead-acid, nickel-metal hydride, or NiMH, and lithium-based packs. A standard automobile starter battery is nominally 12 V. It can still deliver very high fault current.
+Common station batteries include lead-acid, nickel-metal hydride, or NiMH, and lithium-based packs. A standard automobile starter battery is nominally 12 V. That sounds low, but it can push hundreds of amperes into a short circuit.
 
 NiMH cells are often chosen when rechargeability matters. That does not mean they have higher voltage. A NiMH cell is typically about 1.2 V nominal, lower than a fresh alkaline cell of the same size.
 
@@ -61,35 +61,6 @@ Text equivalent:
 
 
 
-### Worked example: four cells for a portable accessory
-
-A small accessory can use four 1.5 V cells in series.
-
-- Given: four cells; each cell = 1.5 V; cell capacity = 2.0 Ah.
-- Find: pack voltage and capacity.
-- Formula: series voltages add; ampere-hour capacity stays that of one matched string.
-- Substitute: voltage = 1.5 V + 1.5 V + 1.5 V + 1.5 V.
-- Answer: voltage = 6.0 V at 2.0 Ah; energy = 6.0 V x 2.0 Ah = 12 Wh.
-- Sanity check: series wiring raises voltage, not ampere-hour capacity.
-
-Use only battery holders and chargers meant for the cell type.
-
-### Faded practice: combine matched cells in series
-
-An approved holder uses six matched 1.2 V, 2.5 Ah cells in series for an accessory designed for that pack.
-
-- Given: six cells; each = 1.2 V at 2.5 Ah.
-- Find: pack voltage and ampere-hour capacity.
-- Formula: series voltages add; capacity stays that of a matched string.
-- Complete: pack E = 6 x 1.2 V = ___ V; capacity = ___ Ah.
-- Sanity check: did you add voltage without also adding ampere-hours?
-
-Fill the gaps before checking below.
-
-### Check your work: combine matched cells in series
-
-The series pack is 7.2 V at 2.5 Ah. The same string current passes through every cell; series wiring does not add their ampere-hour ratings.
-
 ### In the real world: voltage sag on transmit
 
 A portable radio receives normally from a battery pack, but the display dims when transmitting.
@@ -104,12 +75,41 @@ Turning up RF power would increase current draw and can make the symptom worse.
 
 Battery capacity is commonly described in ampere-hours. It is a planning number, not a guarantee that every load gets the same runtime. If the load current exceeds the rating conditions, the battery may discharge faster than the simple label suggests.
 
-Series connection adds voltage. Ampere-hour capacity stays that of one matched string. Parallel connection keeps voltage the same and adds ampere-hour capacity, but only for properly matched and protected batteries.
+Series connection adds voltage, but the ampere-hour capacity stays the same as one battery, because the same current flows through every battery in the string. Parallel connection keeps voltage the same and adds ampere-hour capacity, because each battery supplies part of the current. Connect batteries in parallel only when they are properly matched and protected.
 
 Text formulas:
 
-- Series: `V_total = V1 + V2 + ...`; ampere-hour capacity stays that of one matched string.
+- Series: `V_total = V1 + V2 + ...`; ampere-hour capacity stays the same as one matched battery.
 - Parallel: voltage stays the same; `Ah_total = Ah1 + Ah2 + ...` for safely matched parallel batteries.
+
+### Worked example: four cells for a portable accessory
+
+A small accessory can use four 1.5 V cells in series.
+
+- Given: four cells; each cell = 1.5 V; cell capacity = 2.0 Ah.
+- Find: pack voltage and capacity.
+- Formula: series voltages add; ampere-hour capacity stays the same as one cell.
+- Substitute: voltage = 1.5 V + 1.5 V + 1.5 V + 1.5 V.
+- Answer: voltage = 6.0 V at 2.0 Ah; energy = 6.0 V x 2.0 Ah = 12 Wh.
+- Sanity check: series wiring raises voltage, not ampere-hour capacity.
+
+Use only battery holders and chargers meant for the cell type.
+
+### Faded practice: combine matched cells in series
+
+An approved holder uses six matched 1.2 V, 2.5 Ah cells in series for an accessory designed for that pack.
+
+- Given: six cells; each = 1.2 V at 2.5 Ah.
+- Find: pack voltage and ampere-hour capacity.
+- Formula: series voltages add; ampere-hour capacity stays the same as one cell.
+- Complete: pack E = 6 x 1.2 V = ___ V; capacity = ___ Ah.
+- Sanity check: did you add voltage without also adding ampere-hours?
+
+Fill the gaps before checking below.
+
+### Check your work: combine matched cells in series
+
+The series pack is 7.2 V at 2.5 Ah. The same string current passes through every cell; series wiring does not add their ampere-hour ratings.
 
 ### Worked example: approved parallel battery packs
 
@@ -148,7 +148,7 @@ Canadian homes commonly provide nominal 120 V and 240 V AC power. A station DC s
 
 A linear supply is usually heavier and less efficient than a switching supply. It may produce less RF noise. A switching supply is usually smaller, lighter, and more efficient. It can create RF noise if poorly designed, faulty, or installed without attention to filtering and layout.
 
-A simple supply often has a transformer, rectifier, and filter capacitor. Poor filtering or regulation can let residual AC ripple into the transmitter. In CW, varying voltage can contribute to chirp. In voice, ripple can appear as low-frequency hum on the transmitted signal.
+A simple supply often has a transformer, rectifier, and filter capacitor. Ripple is the small leftover AC variation riding on the DC output, repeating at the mains frequency or twice it. Poor filtering or regulation can let that ripple into the transmitter. In CW, varying voltage can contribute to chirp. In voice, ripple can appear as low-frequency hum on the transmitted signal.
 
 ### Worked example: charger labels and radio supplies
 
@@ -161,9 +161,9 @@ A typical mobile transceiver needs a different kind of supply. If the manual lis
 - Formula: P = I x E.
 - Substitute: P = 19 A x 13.8 V.
 - Answer: P = 262.2 W.
-- Sanity check: this is whole-radio supply draw. It is not the Canadian Basic DC-input limit, which applies to the transmitter final RF stage that supplies RF energy to the antenna.
+- Sanity check: this is power drawn by the whole radio, including the receiver, display, and other circuits. It is not the same as the DC input to the transmitter's final RF stage, which is the stage that supplies RF energy to the antenna.
 
-A 262.2 W supply calculation does not mean the radio exceeds the Basic power limit. Follow the radio manual for supply current and fuse ratings.
+Canadian power limits are not stated as whole-radio supply draw. The Basic limit can be expressed either as DC input power to the transmitter's final RF stage or as RF output power measured into a matched load; L-001-04 covers the values. A 262.2 W whole-radio figure is neither of those quantities, so it does not by itself show that the radio exceeds any limit. Follow the radio manual for supply current and fuse ratings.
 
 ### Faded practice: read a DC input budget
 
@@ -200,7 +200,7 @@ A transceiver manual lists a transmit current draw of 19 A on high power. Two su
 
 Current through a wire causes voltage drop. Long leads and small wire increase the drop. Heavy-gauge wire reduces it. In American wire gauge numbering, a higher gauge number means a thinner wire. For a voltage-drop limit, choose the thinnest wire that still meets the limit; a heavier wire may work but may not be the minimum needed.
 
-Fuses protect wiring and equipment from excessive current and heating. A fuse near the source protects the length of wire that follows it. In a vehicle installation, fuse the positive lead near the battery so a damaged wire cannot carry uncontrolled fault current through the vehicle.
+Fuses protect wiring and equipment from excessive current and heating. A fuse near the source protects the length of wire that follows it. In a vehicle installation, fuse the positive lead near the battery. If that lead chafes through its insulation and touches the vehicle body, it shorts straight to the battery's negative side through the body. A fuse at the battery end opens and protects the whole lead; a fuse only at the radio end would leave the long lead unprotected and able to overheat and start a fire.
 
 A fuse is not shock protection for the operator. Use separate personal-safety habits: de-energize equipment, avoid live mains work unless qualified, and keep RF conductors away from people.
 
@@ -246,7 +246,7 @@ The round trip is 6.4 m. Total drop is 6.4 x 0.03 = 0.192 V, below 0.25 V. Count
 1. A radio needs at least 11.8 V at its input during transmit. The field battery is 12.4 V under load. The round-trip lead resistance is 0.035 ohms, and transmit current is 8 A. Will the radio see enough voltage?
 
 :::answer
-The lead drop is 8 A x 0.035 ohms = 0.28 V, so the radio sees about 12.12 V.
+The lead drop is 8 A x 0.035 ohms = 0.28 V, so the radio sees about 12.12 V. That is above 11.8 V, so yes, it has enough.
 :::
 
 2. A four-cell AA holder changes from fresh alkaline cells to NiMH cells. What voltage change should you expect before checking the manual?

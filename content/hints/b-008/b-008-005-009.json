@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Place the interfering band and both wanted bands on one frequency line: use the band table, and 300 / λ for the 31 m broadcast band.",
-      "fr": "Placez la bande brouilleuse et les deux bandes voulues sur un même axe de fréquences : utilisez le tableau des bandes, et 300 / λ pour la bande de radiodiffusion de 31 m."
+      "en": "Place the interfering band and both wanted bands on one frequency line: use the band table in the propagation lesson, and 300 / λ for the 31 m broadcast band.",
+      "fr": "Placez la bande brouilleuse et les deux bandes voulues sur un même axe de fréquences : utilisez le tableau des bandes de la leçon sur la propagation, et 300 / λ pour la bande de radiodiffusion de 31 m."
     },
     {
       "level": 2,
@@ -19,6 +19,6 @@
     "lessonId": "L-008-01",
     "sectionAnchor": "filter-vocabulary"
   },
-  "referenceSheetSection": null,
+  "referenceSheetSection": "wavelength-dipole-length",
   "licenseClass": "original"
 }

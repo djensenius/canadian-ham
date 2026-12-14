@@ -14,7 +14,7 @@ status: draft
 ---
 # Radio Wave Propagation
 
-Explain how radio waves travel after learners know antennas and stations.
+Explain how radio waves travel after learners know antennas and stations. Module 7 follows signals from local line-of-sight paths to ground wave and HF sky wave, then to the Sun's daily and long-term effects on usable frequencies, and finally to the unusual VHF and UHF openings that break everyday range rules.
 
 ## Lessons
 

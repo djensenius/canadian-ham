@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Whatever the mode, every rule about bands, segments and band edges assumes you know where your signal is.",
-      "fr": "Quel que soit le mode, toutes les règles sur les bandes, les segments et les limites supposent que vous savez où se trouve votre signal."
-    },
-    {
-      "level": 2,
-      "en": "Ask which single measurement confirms you are inside an authorized band for CW, SSB, FM and digital alike.",
-      "fr": "Demandez-vous quelle mesure unique confirme que vous êtes dans une bande autorisée, en CW, BLU, FM comme en numérique."
+      "en": "Review the general technical requirements for amateur stations.",
+      "fr": "Revoyez les exigences techniques générales des stations de radioamateur."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-automatic-signals-still-need-clean-control"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Pure recall: any content hint identifies or eliminates an option; topic pointer and lesson link only."
 }

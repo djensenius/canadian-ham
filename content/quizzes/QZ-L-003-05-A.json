@@ -16,171 +16,171 @@
       "id": "QZ-L-003-05-A-C1",
       "prompt": {
         "en": "A CW carrier drifts upward as the cabinet warms. Keying edges were already shaped. Only oscillator mounting and supply stability are improved. Which result is expected?",
-        "fr": null
+        "fr": "Une porteuse CW dérive vers le haut à mesure que le boîtier se réchauffe. Les fronts de manipulation étaient déjà mis en forme. Seules la fixation de l’oscillateur et la stabilité de l’alimentation sont améliorées. Quel résultat est attendu?"
       },
       "choices": [
         {
           "text": {
-            "en": "Less RF frequency drift; little change to the existing keying-edge spectrum.",
-            "fr": null
+            "en": "Less RF frequency drift; little change to key-click energy.",
+            "fr": "Moins de dérive de la fréquence RF; peu de changement dans l’énergie des claquements de manipulation."
           },
           "isCorrect": true,
           "feedback": {
             "en": "The change targets oscillator stability. Edge shaping and harmonic suppression remain separate functions.",
-            "fr": null
+            "fr": "Le changement vise la stabilité de l’oscillateur. La mise en forme des fronts et la suppression des harmoniques restent des fonctions distinctes."
           }
         },
         {
           "text": {
             "en": "Less key-click energy; little change to the existing RF frequency drift.",
-            "fr": null
+            "fr": "Moins d’énergie de claquements de manipulation; peu de changement dans la dérive existante de la fréquence RF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Key clicks come from abrupt on-off edges. The stated work targets frequency drift, not edge shaping.",
-            "fr": null
+            "fr": "Les claquements de manipulation proviennent de fronts de marche-arrêt abrupts. Le travail indiqué vise la dérive de fréquence, pas la mise en forme des fronts."
           }
         },
         {
           "text": {
             "en": "Less harmonic energy; little change to the existing RF frequency drift.",
-            "fr": null
+            "fr": "Moins d’énergie harmonique; peu de changement dans la dérive existante de la fréquence RF."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Harmonics are multiples of the RF frequency. Stabilizing that frequency does not replace harmonic filtering.",
-            "fr": null
+            "fr": "Les harmoniques sont des multiples de la fréquence RF. Stabiliser cette fréquence ne remplace pas le filtrage des harmoniques."
           }
         },
         {
           "text": {
             "en": "Less RF frequency drift and automatic removal of existing key clicks.",
-            "fr": null
+            "fr": "Moins de dérive de la fréquence RF et élimination automatique des claquements de manipulation existants."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Improved oscillator stability can reduce drift, but it does not automatically change the on-off envelope that causes key clicks.",
-            "fr": null
+            "fr": "Une meilleure stabilité de l’oscillateur peut réduire la dérive, mais elle ne modifie pas automatiquement l’enveloppe marche-arrêt qui cause les claquements de manipulation."
           }
         }
       ],
       "explanation": {
         "en": "Frequency stability, keying-edge shaping, and harmonic filtering address different signal-quality problems. Improving one does not automatically fix the others.",
-        "fr": null
+        "fr": "La stabilité de fréquence, la mise en forme des fronts de manipulation et le filtrage des harmoniques traitent des problèmes différents de qualité du signal. Améliorer l’un ne corrige pas automatiquement les autres."
       }
     },
     {
       "id": "QZ-L-003-05-A-C2",
       "prompt": {
-        "en": "An SSB transmitter has pinned ALC and adjacent-frequency splatter. Which adjustment sequence addresses the likely cause?",
-        "fr": null
+        "en": "An SSB transmitter's ALC meter sits pinned at the top of its scale, and nearby stations report splatter on adjacent frequencies. Which adjustment sequence addresses the likely cause?",
+        "fr": "L’indicateur ALC d’un émetteur BLU reste bloqué en haut de son échelle, et des stations voisines signalent du débordement (splatter) sur les fréquences adjacentes. Quelle séquence de réglages traite la cause probable?"
       },
       "choices": [
         {
           "text": {
             "en": "Raise speech processing, then lower speaker volume to judge the result.",
-            "fr": null
+            "fr": "Augmenter le traitement de la voix, puis baisser le volume du haut-parleur pour juger du résultat."
           },
           "isCorrect": false,
           "feedback": {
             "en": "More processing can increase average drive and distortion. Speaker volume does not repair the transmitted waveform.",
-            "fr": null
+            "fr": "Plus de traitement peut augmenter l’excitation moyenne et la distorsion. Le volume du haut-parleur ne corrige pas la forme d’onde émise."
           }
         },
         {
           "text": {
             "en": "Raise RF drive, then rely on stronger ALC action to restore waveform shape.",
-            "fr": null
+            "fr": "Augmenter l’excitation RF, puis compter sur une action plus forte de l’ALC pour rétablir la forme d’onde."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A pinned ALC indication already suggests excessive drive. More limiting is not a substitute for staying inside the clean range.",
-            "fr": null
+            "fr": "Un indicateur ALC bloqué au maximum suggère déjà une excitation excessive. Une limitation plus forte ne remplace pas le fait de rester dans la plage de fonctionnement propre."
           }
         },
         {
           "text": {
             "en": "Reduce microphone drive and processing, then check voice peaks and a clean-audio report.",
-            "fr": null
+            "fr": "Réduire le niveau du microphone et le traitement, puis vérifier les crêtes de la voix et obtenir un rapport confirmant un audio propre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Start with less drive and processing. Use the manufacturer's ALC guidance and a clean-signal report, not maximum meter movement.",
-            "fr": null
+            "fr": "Commencez avec moins d’excitation et de traitement. Suivez les indications du fabricant pour l’ALC et obtenez un rapport confirmant un signal propre, sans viser la déviation maximale de l’indicateur."
           }
         },
         {
           "text": {
             "en": "Retune the antenna match, then restore the same high audio drive without another report.",
-            "fr": null
+            "fr": "Réajuster l’adaptation de l’antenne, puis rétablir la même forte excitation audio sans nouveau rapport."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A good match does not cure audio overdrive. Recheck transmitted quality after correcting the level.",
-            "fr": null
+            "fr": "Une bonne adaptation ne corrige pas la surexcitation audio. Vérifiez de nouveau la qualité du signal émis après avoir corrigé le niveau."
           }
         }
       ],
       "explanation": {
         "en": "An SSB signal needs clean linear operation, not maximum meter movement. Excess audio drive or processing can spread unwanted energy into adjacent channels.",
-        "fr": null
+        "fr": "Un signal BLU exige un fonctionnement linéaire propre, pas une déviation maximale de l’indicateur. Une excitation audio ou un traitement excessifs peuvent répandre de l’énergie indésirable dans les canaux adjacents."
       }
     },
     {
       "id": "QZ-L-003-05-A-C3",
       "prompt": {
         "en": "A station considers FM with 3.0 kHz peak deviation and 2.7 kHz audio. It must choose between 80 m with a narrow voice bandwidth limit and a suitable wider 10 m channel. Which estimate and plan fit?",
-        "fr": null
+        "fr": "Une station envisage la FM avec une excursion de crête de 3,0 kHz et un signal audio de 2,7 kHz. Elle doit choisir entre la bande de 80 m, soumise à une limite étroite de largeur de bande en phonie, et un canal plus large approprié sur 10 m. Quelle estimation et quel plan conviennent?"
       },
       "choices": [
         {
           "text": {
             "en": "3.0 kHz; use that FM setup on 80 m because deviation alone sets occupied width.",
-            "fr": null
+            "fr": "3,0 kHz; utiliser cette configuration FM sur 80 m, car l’excursion seule détermine la largeur occupée."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Deviation is only part of Carson's rule. Including audio and both sides gives a much wider signal.",
-            "fr": null
+            "fr": "L’excursion n’est qu’une partie de la règle de Carson. En incluant l’audio et les deux côtés, on obtient un signal beaucoup plus large."
           }
         },
         {
           "text": {
             "en": "11.4 kHz; use SSB for 80 m and keep that FM setup for the wider 10 m channel.",
-            "fr": null
+            "fr": "11,4 kHz; utiliser la BLU sur 80 m et garder cette configuration FM pour le canal plus large sur 10 m."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Carson's rule gives 2 x (3.0 + 2.7) = 11.4 kHz. That wide voice signal does not fit the narrow limit below 28 MHz.",
-            "fr": null
+            "fr": "La règle de Carson donne 2 x (3,0 + 2,7) = 11,4 kHz. Ce signal vocal large ne respecte pas la limite étroite sous 28 MHz."
           }
         },
         {
           "text": {
             "en": "5.7 kHz; use that FM setup on 80 m because adding deviation and audio is enough.",
-            "fr": null
+            "fr": "5,7 kHz; utiliser cette configuration FM sur 80 m, car il suffit d’additionner l’excursion et l’audio."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The sum is 5.7 kHz, but the rule doubles that sum. Omitting the factor of two understates the bandwidth.",
-            "fr": null
+            "fr": "La somme est de 5,7 kHz, mais la règle double cette somme. Omettre le facteur deux sous-estime la largeur de bande."
           }
         },
         {
           "text": {
             "en": "6.0 kHz; use that FM setup on 80 m because only twice the deviation counts.",
-            "fr": null
+            "fr": "6,0 kHz; utiliser cette configuration FM sur 80 m, car seul le double de l’excursion compte."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Twice deviation leaves out the highest audio frequency. The estimate must include both terms before doubling.",
-            "fr": null
+            "fr": "Le double de l’excursion omet la fréquence audio la plus élevée. L’estimation doit inclure les deux termes avant de les doubler."
           }
         }
       ],
       "explanation": {
-        "en": "The occupied-width estimate must come before band choice. Wide FM voice does not fit the narrow voice limits below 28 MHz.",
-        "fr": null
+        "en": "The occupied-width estimate must come before band choice. Wide FM voice does not fit the bandwidth limits below 28 MHz, which are 6 kHz or narrower.",
+        "fr": "L’estimation de la largeur occupée doit précéder le choix de la bande. La FM large en phonie ne respecte pas les limites de largeur de bande sous 28 MHz, qui sont de 6 kHz ou moins."
       }
     }
   ]

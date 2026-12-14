@@ -7,6 +7,7 @@ French UI copy follows Canadian federal (Translation Bureau) typography and term
 - Use a no-break space (U+00A0) before `:` and `%` in French UI copy.
 - Use a no-break space inside French guillemets: `« terme »`.
 - Do not add a space before `;`, `?`, or `!`.
+- Use the singular for counts below 2, including 0 (`0 erreur`, `1 erreur`, `2 erreurs`).
 - Keep attribution, disclaimer, and other legal-review footer text in English in the French UI, tagged with `lang="en"`, until the T-606 owner/legal review approves localized legal copy.
 
 ## Terminology glossary
@@ -35,6 +36,8 @@ French UI copy follows Canadian federal (Translation Bureau) typography and term
 | Feedback mode | Mode de rétroaction |
 | Immediate feedback | Rétroaction immédiate |
 | Review later | Réviser plus tard |
+| Due review | À réviser |
+| Concept check | Vérification des notions |
 | Results | Résultats |
 | Pass threshold | Seuil de réussite |
 | Honours threshold | Seuil de distinction |

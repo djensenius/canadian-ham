@@ -6,8 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Review packet, digipeaters and reliability.",
-      "fr": "Revoyez la transmission par paquets, les digipeaters et la fiabilité."
+      "en": "Review sound-card transmit audio checks.",
+      "fr": "Revoyez les vérifications du niveau audio d’émission avec une carte son."
     }
   ],
   "lessonLink": {

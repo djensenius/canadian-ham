@@ -806,7 +806,7 @@ private struct MorseDiffView: View {
     private var examRuleSummary: String {
         diff.score.passed
             ? String.localizedStringWithFormat(String(localized: "Exam rule: pass at %lld%% because 5 or fewer errors count as 100%%."), Int64(diff.score.markPercent))
-            : String.localizedStringWithFormat(String(localized: "Exam rule: fail at %lld%% because more than 5 errors is below the 100%% pass mark."), Int64(diff.score.markPercent))
+            : String.localizedStringWithFormat(String(localized: "Exam rule: fail at %lld%% because more than 5 errors result in a score below the required 100%%."), Int64(diff.score.markPercent))
     }
 }
 

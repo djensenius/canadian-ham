@@ -817,8 +817,8 @@ final class CanadianHamPracticeUITests: XCTestCase {
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Active bank: basic-2025-07-15, effective 2025-07-15."), "Expected active bank version and effective date on About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Contains information reproduced from Innovation, Science and Economic Development Canada"), "Expected ISED attribution on About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "canadian-ham is an independent study tool"), "Expected disclaimer on About")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution, not in effect"), "Expected visible draft-attribution warning on About")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "has not yet been granted"), "Expected pending permission status on About")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."), "Expected draft attribution and owner-confirmation status on About")
+        XCTAssertFalse(anyVisibleLabel(in: app, contains: "has not yet been granted"), "About must not claim permission has not been granted")
         assertAboutLowerSectionsReachable(in: app, platformName: "iOS")
     }
 
@@ -829,7 +829,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["À propos de Canadian Ham"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Banque"].firstMatch.waitForExistence(timeout: 5), "Expected localized French About section heading")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution, not in effect"), "Expected English legal status in French About")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."), "Expected English legal status in French About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Contains information reproduced from Innovation, Science and Economic Development Canada"), "Expected English attribution text in French About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "canadian-ham is an independent study tool"), "Expected English disclaimer text in French About")
     }
@@ -1152,6 +1152,34 @@ final class CanadianHamPracticeUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Practice review"].waitForExistence(timeout: 10), "Fresh review-later session should submit through review mode")
     }
 
+    func testPracticeSaveSummaryMatchesModeInHeaderAnnouncement() throws {
+        // The visible save summary is hidden from accessibility and folded into the combined session header
+        // (identifier practice-category-title), so the header label is what VoiceOver announces for it.
+        let immediateSummary = "In Immediate feedback mode, each answer is saved on this device right away."
+        let reviewLaterSummary = "In Review later mode, answers are saved on this device when you submit for review."
+        for (mode, expected, unexpected) in [
+            ("immediate", immediateSummary, reviewLaterSummary),
+            ("review-later", reviewLaterSummary, immediateSummary)
+        ] {
+            XCUIDevice.shared.appearance = .light
+            let app = launchApp(arguments: [
+                "-CanadianHamInitialScreen", "practice",
+                "-CanadianHamSeedPracticeProgressFixture", "weak-due",
+                "-CanadianHamPracticeMode", mode,
+                "-CanadianHamPracticeLimit", "2",
+                "-CanadianHamPracticeSeed", "ui-save-summary-\(mode)"
+            ])
+
+            tapButton(containing: "Start due review", in: app)
+            let header = app.staticTexts["practice-category-title"].firstMatch
+            XCTAssertTrue(header.waitForExistence(timeout: 10), "\(mode): practice session header should appear")
+            XCTAssertTrue(header.label.contains("Due review uses saved progress from practice, mock exams, and lesson quizzes."), "\(mode): header should announce the due-review source: \(header.label)")
+            XCTAssertTrue(header.label.contains(expected), "\(mode): header should announce this mode's save timing: \(header.label)")
+            XCTAssertFalse(header.label.contains(unexpected), "\(mode): header should not announce the other mode's save timing: \(header.label)")
+            app.terminate()
+        }
+    }
+
     func testWeakAreasImmediateSessionKeepsFeedbackPositionAndTallyAfterAnswers() throws {
         XCUIDevice.shared.appearance = .light
         let app = launchApp(arguments: [
@@ -1467,7 +1495,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
         tapCompactBack(in: app)
         tap("Home", in: app)
         tap("Mock exam", in: app)
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Generate 50 Advanced questions"), "Advanced mock start should explain the 50-question exam")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Each Advanced mock exam has 50 questions"), "Advanced mock start should explain the 50-question exam")
         openMockExamStart(in: app)
         XCTAssertTrue(app.staticTexts["Question 1 of 50"].firstMatch.waitForExistence(timeout: 10), "Advanced mock should start as a 50-question exam")
         scrollAndTap("Submit exam", in: app)
@@ -2248,7 +2276,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
             "-CanadianHamCourseBankId", "advanced-2025-02-04",
             "-CanadianHamMockExamSeed", "ui-a11y-advanced-mock"
         ])
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Generate 50 Advanced questions"), "\(appearance.rawValue) Advanced course audit should reach the Advanced mock start screen")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Each Advanced mock exam has 50 questions"), "\(appearance.rawValue) Advanced course audit should reach the Advanced mock start screen")
         try performAudit(on: app, context: "\(appearance.rawValue) Advanced mock start")
         openMockExamStart(in: app)
         XCTAssertTrue(app.staticTexts["Question 1 of 50"].firstMatch.waitForExistence(timeout: 10), "\(appearance.rawValue) Advanced course audit should start a 50-question mock")

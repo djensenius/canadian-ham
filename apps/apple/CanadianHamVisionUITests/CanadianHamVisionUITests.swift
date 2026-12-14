@@ -57,8 +57,8 @@ final class CanadianHamVisionUITests: XCTestCase {
         XCTAssertTrue(anyLabel(in: app, contains: "Contains information reproduced from Innovation, Science and Economic Development Canada"), "Expected ISED attribution on visionOS About")
         XCTAssertTrue(anyLabel(in: app, contains: "canadian-ham is an independent study tool"), "Expected disclaimer on visionOS About")
         XCTAssertTrue(anyLabel(in: app, contains: "Practice sessions are kept only while the app is open"), "Expected ephemeral practice-session privacy copy on visionOS About")
-        XCTAssertTrue(anyLabel(in: app, contains: "Draft attribution, not in effect"), "Expected visible draft-attribution warning on visionOS About")
-        XCTAssertTrue(anyLabel(in: app, contains: "has not yet been granted"), "Expected pending permission status on visionOS About")
+        XCTAssertTrue(anyLabel(in: app, contains: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."), "Expected draft attribution and owner-confirmation status on visionOS About")
+        XCTAssertFalse(anyLabel(in: app, contains: "has not yet been granted"), "visionOS About must not claim permission has not been granted")
         assertAboutLowerSectionsReachable(in: app, platformName: "visionOS")
     }
 

@@ -18,171 +18,171 @@
       "id": "QZ-L-008-01-A-C1",
       "prompt": {
         "en": "A whole-cable ferrite reduces RF that flows the same way on both power leads, but a different noise current flowing out on one lead and back on the other remains. Why?",
-        "fr": null
+        "fr": "Une ferrite placée autour du câble entier réduit le courant RF qui circule dans le même sens sur les deux fils d’alimentation, mais un autre courant de bruit, qui part par un fil et revient par l’autre, persiste. Pourquoi?"
       },
       "choices": [
         {
           "text": {
             "en": "The remaining noise is probably generated inside the receiver, since the cable cure has already been applied.",
-            "fr": null
+            "fr": "Le bruit restant est probablement produit à l’intérieur du récepteur, puisque le remède sur le câble a déjà été appliqué."
           },
           "isCorrect": false,
           "feedback": {
             "en": "An external noise current can remain when the cure does not address its path. One cable test does not locate the remaining source.",
-            "fr": null
+            "fr": "Un courant de bruit externe peut persister lorsque le remède ne vise pas son trajet. Un seul essai sur le câble ne permet pas de localiser la source restante."
           }
         },
         {
           "text": {
             "en": "The ferrite is probably damaged, since success on one cable current should carry over to the other.",
-            "fr": null
+            "fr": "La ferrite est probablement endommagée, puisque son efficacité sur un courant du câble devrait s’étendre à l’autre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The two current paths interact differently with a whole-cable core. Different results do not by themselves indicate damage.",
-            "fr": null
+            "fr": "Les deux trajets de courant n’interagissent pas de la même façon avec un noyau qui entoure tout le câble. Des résultats différents n’indiquent pas à eux seuls un dommage."
           }
         },
         {
           "text": {
             "en": "The first current was common mode; the second is differential mode and may need a different filter.",
-            "fr": null
+            "fr": "Le premier courant était en mode commun; le second est en mode différentiel et peut nécessiter un autre filtre."
           },
           "isCorrect": true,
           "feedback": {
             "en": "A whole-cable choke mainly impedes common-mode RF. It is not a universal cure for differential noise.",
-            "fr": null
+            "fr": "Une bobine d’arrêt qui entoure tout le câble s’oppose surtout au courant RF en mode commun. Ce n’est pas un remède universel contre le bruit en mode différentiel."
           }
         },
         {
           "text": {
             "en": "A ferrite should mainly block the intended DC current, so both tests used the wrong principle.",
-            "fr": null
+            "fr": "Une ferrite devrait surtout bloquer le courant continu voulu; les deux essais reposaient donc sur un mauvais principe."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The intended out-and-back current is usually left mostly unchanged; unwanted common-mode current is the target.",
-            "fr": null
+            "fr": "Le courant voulu, qui part par un fil et revient par l’autre, reste généralement presque inchangé; c’est le courant indésirable en mode commun qui est visé."
           }
         }
       ],
       "explanation": {
         "en": "Identify how the unwanted current travels before expecting the same cure to work on every noise path.",
-        "fr": null
+        "fr": "Déterminez comment circule le courant indésirable avant de vous attendre à ce que le même remède fonctionne sur tous les trajets de bruit."
       }
     },
     {
       "id": "QZ-L-008-01-A-C2",
       "prompt": {
         "en": "A noise test combines switching off a charger with rerouting the receiver cable. The noise falls. Which follow-up would best identify which change helped?",
-        "fr": null
+        "fr": "Un essai de bruit combine l’arrêt d’un chargeur et le changement de parcours du câble du récepteur. Le bruit diminue. Quel suivi permettrait le mieux de déterminer quel changement a aidé?"
       },
       "choices": [
         {
           "text": {
             "en": "Test the two changes separately with brief, repeatable comparisons.",
-            "fr": null
+            "fr": "Tester les deux changements séparément, au moyen de comparaisons brèves et reproductibles."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Changing one thing at a time separates their effects. The combined result does not tell whether the charger change, cable route, or both mattered.",
-            "fr": null
+            "fr": "Changer une seule chose à la fois permet de séparer leurs effets. Le résultat combiné n’indique pas si c’est l’arrêt du chargeur, le parcours du câble ou les deux qui ont compté."
           }
         },
         {
           "text": {
             "en": "Attribute the improvement to the charger because powered devices are more likely sources than cables.",
-            "fr": null
+            "fr": "Attribuer l’amélioration au chargeur, parce que les appareils alimentés sont des sources plus probables que les câbles."
           },
           "isCorrect": false,
           "feedback": {
             "en": "That is a hypothesis, not a result of this test. The cable change may have reduced pickup even if the charger was involved.",
-            "fr": null
+            "fr": "C’est une hypothèse, pas un résultat de cet essai. Le changement de câble a peut-être réduit le captage, même si le chargeur était en cause."
           }
         },
         {
           "text": {
             "en": "Attribute the improvement to the cable because it is closer to the receiver.",
-            "fr": null
+            "fr": "Attribuer l’amélioration au câble, parce qu’il est plus près du récepteur."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Physical closeness alone does not isolate the cause. The charger was also changed, so its contribution remains unresolved.",
-            "fr": null
+            "fr": "La seule proximité physique ne permet pas d’isoler la cause. Le chargeur a aussi été modifié; sa contribution reste donc indéterminée."
           }
         },
         {
           "text": {
             "en": "Leave the charger off and compare noise at two nearby receive frequencies on the new cable route.",
-            "fr": null
+            "fr": "Laisser le chargeur éteint et comparer le bruit sur deux fréquences de réception voisines avec le nouveau parcours du câble."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Changing receive frequency can characterize the noise, but both original changes remain applied. It does not separate the charger contribution from the cable-route effect.",
-            "fr": null
+            "fr": "Changer la fréquence de réception peut aider à caractériser le bruit, mais les deux changements initiaux restent appliqués. Cela ne sépare pas la contribution du chargeur de l’effet du parcours du câble."
           }
         }
       ],
       "explanation": {
         "en": "A combined test can show improvement without identifying its cause. Separate the changes before choosing which cure to keep.",
-        "fr": null
+        "fr": "Un essai combiné peut montrer une amélioration sans en déterminer la cause. Séparez les changements avant de choisir quel remède conserver."
       }
     },
     {
       "id": "QZ-L-008-01-A-C3",
       "prompt": {
         "en": "A filter rejects the unwanted frequency correctly, but it was designed for a different nominal impedance than the receiver line. Why can wanted-signal delivery still suffer?",
-        "fr": null
+        "fr": "Un filtre rejette correctement la fréquence indésirable, mais il a été conçu pour une impédance nominale différente de celle de la ligne du récepteur. Pourquoi la transmission du signal utile peut-elle quand même en souffrir?"
       },
       "choices": [
         {
           "text": {
             "en": "The measured rejection is enough to approve the filter without a wanted-band check.",
-            "fr": null
+            "fr": "La réjection mesurée suffit pour approuver le filtre sans vérifier la bande utile."
           },
           "isCorrect": false,
           "feedback": {
             "en": "Good rejection at the unwanted frequency does not establish acceptable wanted-band transfer in the installed system.",
-            "fr": null
+            "fr": "Une bonne réjection à la fréquence indésirable ne démontre pas un transfert acceptable dans la bande utile au sein du système installé."
           }
         },
         {
           "text": {
             "en": "An impedance mismatch can cause reflections and loss even when the rejected frequency is right.",
-            "fr": null
+            "fr": "Une désadaptation d’impédance peut causer des réflexions et des pertes, même lorsque la fréquence rejetée est la bonne."
           },
           "isCorrect": true,
           "feedback": {
             "en": "Match the filter to the line and equipment as well as choosing the correct response.",
-            "fr": null
+            "fr": "Adaptez le filtre à la ligne et à l’équipement, en plus de choisir la bonne réponse en fréquence."
           }
         },
         {
           "text": {
             "en": "The rejection measurement is evidence that the cable has taken on the filter's nominal impedance.",
-            "fr": null
+            "fr": "La mesure de réjection montre que le câble a pris l’impédance nominale du filtre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "The cable keeps the characteristic impedance set by its own construction. One rejection measurement does not establish the system match.",
-            "fr": null
+            "fr": "Le câble conserve l’impédance caractéristique déterminée par sa propre construction. Une seule mesure de réjection ne démontre pas l’adaptation du système."
           }
         },
         {
           "text": {
             "en": "A better station-end reading after adding coax is enough evidence to keep the filter.",
-            "fr": null
+            "fr": "Une meilleure lecture du côté de la station après l’ajout de câble coaxial suffit pour justifier de garder le filtre."
           },
           "isCorrect": false,
           "feedback": {
             "en": "A changed line length can improve a reading through impedance transformation. It does not establish that the filter transfers the wanted signal well in this system.",
-            "fr": null
+            "fr": "Un changement de longueur de ligne peut améliorer une lecture par transformation d’impédance. Cela ne démontre pas que le filtre transmet bien le signal utile dans ce système."
           }
         }
       ],
       "explanation": {
         "en": "Frequency selection, impedance, and placement are separate filter requirements.",
-        "fr": null
+        "fr": "La sélection de fréquence, l’impédance et l’emplacement sont des exigences distinctes pour un filtre."
       }
     }
   ]
