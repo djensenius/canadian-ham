@@ -5,9 +5,10 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-14T02:43:49Z'
+updated_date: '2026-12-14T02:44:42Z'
 labels:
   - content
+milestone: m-2
 dependencies: []
 parent_task_id: TASK-96
 ordinal: 188000
