@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-14T23:23:29Z'
+updated_date: '2026-12-14T23:27:39Z'
 labels:
   - content
 milestone: m-2
@@ -92,6 +92,10 @@ Evidence retained: /Users/david/lesson-engineering-platforms-20261214-ZXFL39 (fo
 NOT claimed: merge or merge-batch clearance, a release candidate, accessibility completion or the Code=-56 resolution, manual/hardware/legal/privacy/reference-sheet clearance, PR #1472/#1434 clearance, upload, deployment, Xcode Cloud or App Store action. Unresolved accessibility validation and release-candidate gates stay open and are tracked in TASK-65/65.1/65.1.1.
 
 TASK-96.1 specifics: neither deferred identifier is an M1 test; the M1 historic timeouts (Part1NextLesson, old French largest-type light/dark first audits) passed in these lanes (the four testM1QuizRounds*AndFullAccessibilityAudits methods are listed as Passed in the iOS Default lane). Final status Done is engineering-only on the AC evidence above; automated Code=-56 validation for the shared figure plan remains deferred/unresolved.
+
+CORRECTION 2026-12-14 (metadata only; supersedes the erroneous "Aggregate audit coverage" sentence above that called 46 figure-plan passed methods audit-bearing): Figure plan = 46 passed methods, of which 45 are audit-bearing (43 figure-class + 2 Ohm's-law integration tests) and 1 is the non-audited structural test testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. These are method counts, NOT individual audit counts, and the 2 failed methods do not establish completion. The lower bound of 23 audit-bearing passed methods in the four new lanes is likewise a method count, not an audit-call count.
+Ancillary warnings (iOS runtime warnings and duplicate class message, post-run diagnostics-collection failure, macOS personal-store message, tvOS and visionOS framework messages) were reviewed separately per the independent review section 5 and remain unresolved ancillary observations; no harmlessness, fix or cause claim is made.
+Tracking ordering: TASK-65, TASK-65.1, TASK-65.1.1 records and follow-up TASK-110 currently exist only on the coordinator tracking branch, not on main. The coordinator will land the tracking PR before the lesson PRs; nothing here claims they are already on main. Status Done remains engineering-only.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
