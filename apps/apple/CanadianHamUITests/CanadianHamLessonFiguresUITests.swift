@@ -46,6 +46,59 @@ final class CanadianHamLessonFiguresUITests: XCTestCase {
         try super.tearDownWithError()
     }
 
+    // Temporary NONAUDIT diagnostic: select this exact method only, never the whole class.
+    func testTask651M5L00505SynchronousCounters() throws {
+        XCUIDevice.shared.appearance = .light
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-CanadianHamResetDataOnLaunch", "-CanadianHamInitialLessonID", "L-005-05",
+            "-CanadianHamTask651Counters=L-005-05",
+            "-AppleLanguages", "(en)", "-AppleLocale", "en_CA", "-AppleInterfaceStyle", "Light"
+        ]
+        app.launch()
+        let title = app.descendants(matching: .any)["lesson-reader-title"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        XCTAssertEqual(title.label, "Capacitors, inductors, reactance, and resonance")
+        let figure = app.descendants(matching: .any)["lesson-figure-parallel-lc-resonance"].firstMatch
+        XCTAssertTrue(figure.exists, "Exact baseline L-005-05 figure must remain a descendant")
+        XCTAssertTrue(figure.label.contains("Parallel LC tuned circuit with an inductor and capacitor between shared rails, labelled high Z at resonance."))
+        let node = app.descendants(matching: .any)["task651-lesson-counters"].firstMatch
+        XCTAssertTrue(node.exists, "Diagnostic container must be directly readable")
+        var previous: [String: UInt64] = [:]
+        func snapshot(_ phase: String) throws {
+            let raw = try XCTUnwrap(node.value as? String, "Missing diagnostic value at \(phase)")
+            let attachment = XCTAttachment(string: "phase=\(phase)\n\(raw)\nAX observation: DEBUG flag adds one contain container/value; descendants retained. Value is last body built, not live counters. Timers are disjoint render/anchor synchronous calls, not body/layout/CPU times.")
+            attachment.name = "task651-\(phase)"
+            attachment.lifetime = .keepAlways
+            XCTContext.runActivity(named: "Counter snapshot \(phase)") { $0.add(attachment) }
+            var fields: [String: String] = [:]
+            for field in raw.split(separator: ";") {
+                let pair = field.split(separator: "=", maxSplits: 1)
+                XCTAssertEqual(pair.count, 2, "Malformed diagnostic field")
+                let key = String(pair[0])
+                XCTAssertNil(fields[key], "Duplicate diagnostic field")
+                fields[key] = String(pair[1])
+            }
+            XCTAssertEqual(fields["lessonID"], "L-005-05")
+            XCTAssertEqual(fields["semantics"], "last-body-built")
+            for key in ["bodyEntries", "renderCalls", "renderFallbacks", "renderTotalNS", "renderMaxNS", "anchorCalls", "anchorTotalNS", "anchorMaxNS"] {
+                let value = try XCTUnwrap(fields[key].flatMap { UInt64($0) }, "Invalid \(key)")
+                if key != "renderFallbacks" { XCTAssertGreaterThan(value, 0, "Missing measured work: \(key)") }
+                XCTAssertGreaterThanOrEqual(value, previous[key] ?? 0, "Nonmonotonic \(key)")
+                previous[key] = value
+            }
+        }
+        try snapshot("A-entry")
+        // Plain existing positioning/geometry only: no audit path is called.
+        scrollUntilPartiallyVisible(figure, in: app, maxSwipes: 80)
+        XCTAssertTrue(isPartiallyVisibleBelowNavigationBar(figure, in: app))
+        try snapshot("B-figure")
+        scrollUntilPartiallyVisible(title, in: app, maxSwipes: 80)
+        XCTAssertTrue(isPartiallyVisibleBelowNavigationBar(title, in: app))
+        scrollView(containing: title, in: app).swipeDown()
+        try snapshot("C-top")
+    }
+
     func testModule1LessonFiguresLightPart1() throws {
         try verifyLessonRange(Self.module1Lessons, 0..<1, appearance: .light, evidenceModuleID: "m1", writeEvidence: true)
     }

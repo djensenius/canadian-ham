@@ -2,10 +2,37 @@ import CanadianHamContent
 import CanadianHamEngine
 import SwiftUI
 
+#if DEBUG
+// Process-local aggregates reset at app launch; never publish changes into SwiftUI.
+@MainActor
+private enum Task651LessonCounters {
+    static var bodyEntries: UInt64 = 0
+    static var renderCalls: UInt64 = 0
+    static var renderFallbacks: UInt64 = 0
+    static var renderTotalNS: UInt64 = 0
+    static var renderMaxNS: UInt64 = 0
+    static var anchorCalls: UInt64 = 0
+    static var anchorTotalNS: UInt64 = 0
+    static var anchorMaxNS: UInt64 = 0
+
+    static var snapshot: String {
+        "lessonID=L-005-05;semantics=last-body-built;bodyEntries=\(bodyEntries);renderCalls=\(renderCalls);renderFallbacks=\(renderFallbacks);renderTotalNS=\(renderTotalNS);renderMaxNS=\(renderMaxNS);anchorCalls=\(anchorCalls);anchorTotalNS=\(anchorTotalNS);anchorMaxNS=\(anchorMaxNS)"
+    }
+}
+#endif
+
+@MainActor
 struct LessonMarkdownView: View {
     let markdown: String
     let title: String?
     let targetAnchor: String?
+#if DEBUG
+    private let diagnosticLessonID: String?
+    private var diagnosticEnabled: Bool {
+        diagnosticLessonID == "L-005-05"
+            && ProcessInfo.processInfo.arguments.contains("-CanadianHamTask651Counters=L-005-05")
+    }
+#endif
 
     @AccessibilityFocusState private var focusedHeadingAnchor: String?
 #if os(tvOS)
@@ -16,18 +43,27 @@ struct LessonMarkdownView: View {
         self.markdown = markdown
         self.title = title
         self.targetAnchor = targetAnchor
+#if DEBUG
+        self.diagnosticLessonID = nil
+#endif
     }
 
     init(lesson: Lesson, targetAnchor: String? = nil) {
         self.markdown = lesson.bodyMarkdown
         self.title = lesson.title.en
         self.targetAnchor = targetAnchor
+#if DEBUG
+        self.diagnosticLessonID = lesson.id
+#endif
     }
 
     var body: some View {
+#if DEBUG
+        let _ = diagnosticEnabled ? (Task651LessonCounters.bodyEntries += 1) : ()
+#endif
         let rendered = renderedMarkdown()
         let blocks = displayBlocks(rendered)
-        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+        let content = VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
             ForEach(blocks) { displayBlock in
                 displayBlockView(displayBlock)
             }
@@ -35,6 +71,18 @@ struct LessonMarkdownView: View {
         .id(markdown)
         .onAppear { focusTargetHeadingAfterLayout() }
         .onChange(of: targetAnchor) { _, _ in focusTargetHeadingAfterLayout() }
+#if DEBUG
+        if diagnosticEnabled {
+            // A value built with this body, not a live subscription. Contain retains descendants.
+            content.accessibilityElement(children: .contain)
+                .accessibilityIdentifier("task651-lesson-counters")
+                .accessibilityValue(Task651LessonCounters.snapshot)
+        } else {
+            content
+        }
+#else
+        content
+#endif
     }
 
     @ViewBuilder
@@ -164,11 +212,35 @@ struct LessonMarkdownView: View {
     }
 
     private func renderedMarkdown() -> RenderedLessonMarkdown {
-        (try? LessonMarkdownRenderer.render(markdown)) ?? RenderedLessonMarkdown(blocks: [.paragraph(AttributedString(markdown))])
+#if DEBUG
+        if diagnosticEnabled {
+            let start = DispatchTime.now().uptimeNanoseconds
+            let rendered = try? LessonMarkdownRenderer.render(markdown)
+            let elapsed = DispatchTime.now().uptimeNanoseconds - start
+            Task651LessonCounters.renderCalls += 1
+            Task651LessonCounters.renderTotalNS += elapsed
+            Task651LessonCounters.renderMaxNS = max(Task651LessonCounters.renderMaxNS, elapsed)
+            if let rendered { return rendered }
+            Task651LessonCounters.renderFallbacks += 1
+            return RenderedLessonMarkdown(blocks: [.paragraph(AttributedString(markdown))])
+        }
+#endif
+        return (try? LessonMarkdownRenderer.render(markdown)) ?? RenderedLessonMarkdown(blocks: [.paragraph(AttributedString(markdown))])
     }
 
     private func displayBlocks(_ rendered: RenderedLessonMarkdown) -> [DisplayLessonBlock] {
+#if DEBUG
+        let anchorStart = diagnosticEnabled ? DispatchTime.now().uptimeNanoseconds : nil
+#endif
         let headingAnchors = LessonHeadingAnchors.anchorEntries(for: rendered, title: title)
+#if DEBUG
+        if let anchorStart {
+            let elapsed = DispatchTime.now().uptimeNanoseconds - anchorStart
+            Task651LessonCounters.anchorCalls += 1
+            Task651LessonCounters.anchorTotalNS += elapsed
+            Task651LessonCounters.anchorMaxNS = max(Task651LessonCounters.anchorMaxNS, elapsed)
+        }
+#endif
         var headingIndex = 0
         return rendered.blocks.enumerated().map { offset, block in
             let headingAnchor: String?
