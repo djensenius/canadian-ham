@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-10-20T06:58:00Z'
-updated_date: '2026-12-13T22:48:29Z'
+updated_date: '2026-12-14T19:53:24Z'
 labels:
   - apple
   - testing
@@ -99,6 +99,8 @@ M1 quiz attribution continuation results 2026-12-13 (authorized by plan commit 8
 Attribution review APPROVE WITH NOTES confirms base606 andAbout d943 pass, About+B0054779 fails atfirstauditCode56, full d765notisolated. This is association only; PR1472 changes only four original English rationale sentences not read before first-round audit, so no mechanism/cause established and nondeterminism remains plausible. New reduced source has B005 files byte-identical to main; PR1472 remains InProgress/held separately. All diagnostics/source helper code unchanged; cleanup confirmed only owned simulator/snapshot removed. New platform qualification is not a rerun-to-green of unchanged batch.
 
 After reduced batch2fd7b615 passed all5fullplatforms (mac226,tv26,vision19,watch56,iOS425PASS3unchangedSKIP), PR1468 then1473 merged into main82310b6822677b92d61bc24fbc253c554fc1d247. Post-merge typecheck/test/buildweb/URL-CSP/links/hints/schemas/import passed; apps/packages/content/scripts exactlymatchedqualifiedreducedsource. Originalthree-PRd765 failure remainsrecorded/unqualified, PR1472stillheld, no causalverdict/Code56fix/RCmanualreleaseclaim. No further attributionrepeat authorized. Completed2traincheckoutdirs retired after clean/openhandle checks; transient lsof snapshot handles revalidated gone, branches andverifiedcomplete recoverybundle/ignoredSwiftPMdirectorylayout preserved privately under canadian-ham-cleanup/train-retirement-20261213T224554Z. Fulltest logs/xcresults/DD/symbols remain outsidecheckouts. Existingtests/helpers/auditsunchanged, TASK65InProgress.
+
+2026-12-14 TASK-109 / accepted owner decision-3 supersedes ONLY the engineering stop/merge boundary for fully reconciled XCTest accessibility-audit domain Code=-56 "Audit failed to complete in time" failures. Complete existing M1/M5 figure evidence at frozen cf95ef4c9240292e8582f34dd28f48e41b7594dd is engineering DEFERRED TIMEOUT, not passed/fixed:48 expected/observed,46 Passed,2 Failed,0 Skipped,xbuild65. Exact failures and ancillary-warning review/negative-evidence limits:docs/testing/evidence.md. Historic failures, moving cases, single-attempt PR1472 association and original criteria remain unchanged; no cause or fix established. Four required full lanes (iOS CanadianHamDefault/macOS/tvOS/visionOS) remain NOT RUN and block engineering completion until completed and independently reviewed, plus current CI/Copilot. Figure one-pass budget consumed:no repeat/retry/helper/skip/exception change; tests/plans run in normal required scope. All other failures/incomplete evidence still stop and block; release/accessibility completion and separate PR1472/1434 gates remain uncleared. Prior manual waivers/legal/privacy/distribution rules unchanged. Notes-only dated supersession, not task closure or new profiling/test/release authority; task remains In Progress with existing AC states untouched.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
