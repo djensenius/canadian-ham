@@ -1,0 +1,27 @@
+---
+id: TASK-111
+title: Refresh engineering status snapshots after M1 and M5 merges
+status: To Do
+assignee: []
+created_date: '2026-12-14T23:56:07Z'
+labels: []
+milestone: m-2
+dependencies: []
+priority: medium
+type: chore
+ordinal: 214000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Refresh current-facing documentation that predates completed frozen M1/M5 engineering qualification and merged PRs1282/1286/1486/1487. Preserve accepted decision-3 and historical raw failure evidence; distinguish subsequent engineering completion from unresolved accessibility/release qualification. Scope docs/testing/evidence.md, docs/release/readiness.md and current status note in docs/release/owner-gates.md. Do not rewrite older owner decisions or the accepted decision object. Scout report c1b23754 identifies stale lines; closure review a6384ed2 requested this follow-up.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Dated current summaries report four completed platform lanes, 747 outcomes=742 Passed+2 raw Failed+3 known Skipped, retained figure48=46P2F/raw65 DEFERRED TIMEOUT engineering-only, and merged PR1282/1286 with exact frozen/main pins or clear links.
+- [ ] #2 TASK96.1/96.9/65.1.1 are recorded as engineering Done while TASK65/65.1 remain open; older pending/unmerged snapshots are explicitly historical or superseded, without erasing failed run history or altering accepted decision-3.
+- [ ] #3 Release, RC and accessibility completion remain uncleared; no upload/deploy authority, no broader exception, and held1472/task96.10.1 plus policy-blocked1434/task96.20 stay unchanged. No executable/test/official bank content edits.
+- [ ] #4 Documentation diff passes git diff --check and pnpm check:links, independent review, current CI and Copilot; no Apple build or test is run for this docs-only task.
+<!-- AC:END -->
