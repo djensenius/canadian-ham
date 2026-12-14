@@ -2816,9 +2816,14 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
     assert.ok(disclaimerSection);
     const disclaimer = within(disclaimerSection).getByText(/canadian-ham is an independent study tool/);
     assert.equal(disclaimer.getAttribute("lang"), "en");
-    const legalStatus = within(attributionSection).getByText(/Draft attribution, not in effect/);
+    const legalStatus = within(attributionSection).getByText(/Draft attribution pending final release review/);
     assert.equal(legalStatus.getAttribute("lang"), "en");
-    assert.match(legalStatus.textContent ?? "", /has not yet been granted/);
+    assert.equal(legalStatus.textContent, "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained.");
+    assert.doesNotMatch(attributionSection.textContent ?? "", /not in effect|has not yet been granted|has been requested|recorded permission/);
+    const footerNotice = document.querySelector("footer.site-footer p");
+    assert.equal(footerNotice?.getAttribute("lang"), "en");
+    assert.match(footerNotice?.textContent ?? "", /The project owner confirms that ISED permission was obtained; public distribution remains subject to final review and separate approval\.$/);
+    assert.doesNotMatch(document.body.textContent ?? "", /permission is pending|private-development|not yet been granted|has been requested|not in effect/i);
     assert.equal(container.querySelectorAll("main section[aria-labelledby]").length >= 6, true);
     await expectNoAxeViolations(container);
   });

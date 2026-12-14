@@ -167,6 +167,12 @@ lesson text. This is a plausible cost contributor, not demonstrated timeout
 causality. Figures are asset-catalog images, not live SVG-path accessibility
 subtrees. No app-side duplication fix, lazy conversion or audit change was made.
 
+## Pre-entry profile attempt
+
+The bounded M5 L-005-05 Time Profiler attempt of 2026-12-13 UTC was invalid: no trace
+was recorded and nothing was measured. See
+[task-65-1-preentry-profile.md](task-65-1-preentry-profile.md).
+
 ## Checks and owner decision
 
 - macOS `xbuild ... -destination 'platform=macOS,arch=arm64' build-for-testing

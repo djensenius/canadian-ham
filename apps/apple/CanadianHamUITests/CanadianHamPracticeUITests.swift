@@ -817,8 +817,8 @@ final class CanadianHamPracticeUITests: XCTestCase {
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Active bank: basic-2025-07-15, effective 2025-07-15."), "Expected active bank version and effective date on About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Contains information reproduced from Innovation, Science and Economic Development Canada"), "Expected ISED attribution on About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "canadian-ham is an independent study tool"), "Expected disclaimer on About")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution, not in effect"), "Expected visible draft-attribution warning on About")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "has not yet been granted"), "Expected pending permission status on About")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."), "Expected draft attribution and owner-confirmation status on About")
+        XCTAssertFalse(anyVisibleLabel(in: app, contains: "has not yet been granted"), "About must not claim permission has not been granted")
         assertAboutLowerSectionsReachable(in: app, platformName: "iOS")
     }
 
@@ -829,7 +829,7 @@ final class CanadianHamPracticeUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["À propos de Canadian Ham"].firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["Banque"].firstMatch.waitForExistence(timeout: 5), "Expected localized French About section heading")
-        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution, not in effect"), "Expected English legal status in French About")
+        XCTAssertTrue(anyVisibleLabel(in: app, contains: "Draft attribution pending final release review. The project owner confirms that ISED permission was obtained."), "Expected English legal status in French About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "Contains information reproduced from Innovation, Science and Economic Development Canada"), "Expected English attribution text in French About")
         XCTAssertTrue(anyVisibleLabel(in: app, contains: "canadian-ham is an independent study tool"), "Expected English disclaimer text in French About")
     }

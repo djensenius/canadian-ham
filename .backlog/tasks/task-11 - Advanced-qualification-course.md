@@ -3,11 +3,12 @@ id: TASK-11
 title: Advanced qualification course
 status: In Progress
 assignee: []
-created_date: 2026-10-01 02:27
-updated_date: '2026-10-26T13:26:00Z'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:56:44Z'
 labels:
   - content
   - legacy:T-701
+  - epic
 milestone: m-1
 dependencies: []
 ordinal: 18000

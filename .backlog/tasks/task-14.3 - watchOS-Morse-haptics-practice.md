@@ -1,15 +1,15 @@
 ---
 id: TASK-14.3
 title: watchOS Morse haptics practice
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-10-25T17:01:00Z'
-updated_date: '2026-11-03T02:54:00Z'
+updated_date: '2026-12-13T02:47:32Z'
 labels:
   - apple
   - watchos
-  - owner-gate
+  - owner-waived
 milestone: m-1
 dependencies:
   - TASK-14.2
@@ -29,7 +29,7 @@ One-character listening/feeling drills make Morse useful on the wrist without br
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 A Morse drill plays one A-Z character through a WatchKit WKHapticType adapter driven by morse-swift TimedMorseSequence, then offers four distinct pick-the-letter answers with immediate textual feedback, Replay and Next; no course/progress or exam claims are added.
-- [ ] #2 The fixed-preset dot/dash mapping, supported cadence/speed and actual hardware observations are documented; a physical watch distinguishes representative short, long and mixed characters without overlapping/collapsed patterns. Unreliable output blocks completion and is escalated.
+- [x] #2 The fixed-preset dot/dash mapping and supported cadence/speed are documented; physical-watch haptic fidelity (distinguishing short, long and mixed characters) was NOT performed and is waived by the owner as accepted risk on 2026-12-13 (decision-1); no hardware observation is claimed and the default haptic style is unchanged
 - [x] #3 Optional locally generated tones can be enabled independently of haptics; audio-off/haptics-off states have a non-flashing dot/dash text alternative and an accessible unavailable-output message where appropriate, without recording audio or accessing a network.
 - [x] #4 Replay does not overlap output or reveal/speak the answer prematurely; leaving the screen, inactivity, interruption and advancing cancel pending playback. No workout/location/extended background session is used.
 - [x] #5 Unit tests verify sequence-to-output mapping, correct/wrong pick grading, replay and cancellation using existing timing fixtures; targeted watch UI tests verify play/replay/answer/Next and output settings via xbuild, with per-test results recorded.
@@ -94,10 +94,14 @@ Complete review-follow-up per-test results (all PASS):
 Copilot (PR #1033): the 1.2 s haptic spacing reset when the Morse screen was re-entered, because each visit builds a new playback controller. It now lives in a shared WatchMorseHapticCooldown (per process); tests inject their own. New test testHapticSpacingSurvivesLeavingAndReenteringMorse. Watch scheme 30/30.
 
 TASK-87 2026-11-03: owner steps and evidence format for this task are indexed in docs/release/owner-gates.md (Sitting 2: Apple Watch; AC#2 haptic style comparison). The guide restates and links these criteria without changing them.
+
+TASK-102 2026-12-13 (decision-1): MANUAL ACCEPTANCE WAIVED. Original AC #2 required actual physical-watch observations that short, long and mixed characters are distinguishable, and said unreliable output blocks completion. That hardware check was NOT performed; the owner assumes haptic fidelity is acceptable unless bugs are reported and waived the requirement. AC #2 is reworded to say exactly that and checked only as a recorded waiver; the mapping and cadence documentation it also names exists in docs/testing/task-14.3-watch-morse.md. No tactile fidelity is claimed (simulator and unit tests are not tactile evidence); the default Style 1 is unchanged and only the coordinator may change it after real observations. A reported haptic bug reopens this work as a new task.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Implemented offline A–Z watch Morse practice with four choices, feedback, Replay/Next, cancellable WatchKit output and independent local tones, session-only settings and static text fallback. Approved-review follow-up adds three localized haptic styles (default click/directionUp unchanged, alternatives click/start and retry/start), one mapping table, a visible settings title, measured off-main render-callback assertions and began-only interruption handling. All 29 watch tests, iOS test build, localization/text/guards pass in the follow-up; earlier 223 macOS unit passes remain recorded. Owner hardware documentation covers same-session comparison of all styles, tone-off preset sounds/Silent Mode and direct paired-watch Debug installation/seeded rounds. TASK-14.5 holds audit/VoiceOver polish findings. AC1/3/4/5 remain checked; AC2 stays blocked for physical-watch observations, task intentionally In Progress. No default change, hardware fidelity, upload or PR claimed.
+
+2026-12-13 closure: closed as OWNER-WAIVED (decision-1), not as a passed hardware check. Physical-watch haptic fidelity was never observed.
 <!-- SECTION:FINAL_SUMMARY:END -->

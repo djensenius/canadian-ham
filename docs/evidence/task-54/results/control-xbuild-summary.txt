@@ -1,0 +1,15 @@
+Test Case '-[ProbeUITests.ProbeUITests testDefaultNavigationBackProbe]' started.
+Test Case '-[ProbeUITests.ProbeUITests testDefaultNavigationBackProbe]' passed (17.530 seconds).
+Test Case '-[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe]' started.
+Test Case '-[ProbeUITests.ProbeUITests testSwiftUISheetKeyPressProbe]' passed (16.221 seconds).
+Test Case '-[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe]' started.
+Test Case '-[ProbeUITests.ProbeUITests testUIKitResponderKeyPressProbe]' passed (14.272 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 48.023 (48.282) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 48.023 (48.283) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 48.023 (48.284) seconds
+2026-12-12 23:50:08.300 xcodebuild[10737:588202939]  IDETestOperationsObserverDebug: Failure collecting diagnostics from simulator: Process exited with error 72:
+ xcrun: error: unable to find utility "simctl", not a developer tool or in PATH
+2026-12-12 23:50:08.323 xcodebuild[10737:588191617] [MT] IDETestOperationsObserverDebug: 111.290 elapsed -- Testing started completed.
+2026-12-12 23:50:08.323 xcodebuild[10737:588191617] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-12 23:50:08.323 xcodebuild[10737:588191617] [MT] IDETestOperationsObserverDebug: 111.290 sec, +111.290 sec -- end
+** TEST SUCCEEDED **

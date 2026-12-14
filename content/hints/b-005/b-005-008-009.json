@@ -6,13 +6,13 @@
   "hints": [
     {
       "level": 1,
-      "en": "Break the gain into repeated basic doubling steps, then apply them to the starting power.",
-      "fr": "Décomposez le gain en étapes de doublement de base répétées, puis appliquez-les à la puissance de départ."
+      "en": "Break the gain into repeated steps that each double the power, then apply them to the starting power.",
+      "fr": "Décomposez le gain en étapes répétées qui doublent chacune la puissance, puis appliquez-les à la puissance de départ."
     },
     {
       "level": 2,
-      "en": "Use three basic positive steps: start with 2 W and double it three times.",
-      "fr": "Utilisez trois petits pas positifs : partez de 2 W et doublez cette valeur trois fois."
+      "en": "Recall how many decibels make one doubling of power, count how many doublings fit in the gain, then start with 2 W and double it that many times.",
+      "fr": "Rappelez-vous combien de décibels correspondent à un doublement de la puissance, comptez combien de doublements tiennent dans le gain, puis partez de 2 W et doublez cette valeur autant de fois."
     }
   ],
   "lessonLink": {

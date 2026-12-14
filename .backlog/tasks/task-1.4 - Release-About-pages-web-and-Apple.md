@@ -4,13 +4,13 @@ title: Release About pages (web and Apple)
 status: In Progress
 assignee:
   - '@pi-worker'
-created_date: '2026-10-01 02:27'
-updated_date: '2026-10-16 08:04'
+created_date: '2026-10-01T02:27:00Z'
+updated_date: '2026-12-13T02:46:58Z'
 labels:
   - release
   - web
   - apple
-  - 'legacy:T-606'
+  - legacy:T-606
 milestone: m-0
 dependencies:
   - TASK-1.2
@@ -57,4 +57,6 @@ Full validation at tip 8f64831 (code commit 2893289): pnpm typecheck; pnpm test 
 Fix round for PR #98: corrected tvOS and visionOS About privacy copy to state in-memory-only practice sessions with French/fr-CA catalogue entries; updated privacy docs and web About test source URL non-link assertions. Validation passed: pnpm test, pnpm check:links, pnpm check:apple-l10n, node scripts/check-apple-text-sources.ts, pnpm check:apple-network, and DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xbuild tvOS/visionOS suites.
 
 Blocked (2026-10-16): the remaining criteria run on the release commit or need the recorded ISED permission (task-1.1). Nothing to do until permission arrives.
+
+TASK-102 2026-12-13: TASK-1.1 closed on owner attestation, which supplies no reference number, date or scope. AC #3 (attribution wording matches the recorded ISED permission) is NOT satisfied and not waived: there is no recorded permission text to match. The current About wording stays a draft until the owner approves it or supplies the exact permission wording; AC #4 legal review is unchanged.
 <!-- SECTION:NOTES:END -->
