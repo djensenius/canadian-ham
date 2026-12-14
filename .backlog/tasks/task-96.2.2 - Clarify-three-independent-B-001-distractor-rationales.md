@@ -1,11 +1,11 @@
 ---
 id: TASK-96.2.2
 title: Clarify three independent B-001 distractor rationales
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T22:51:53Z'
-updated_date: '2026-12-13T23:11:30Z'
+updated_date: '2026-12-14T02:24:15Z'
 labels:
   - content
 milestone: m-2
@@ -27,7 +27,7 @@ Read-only full B-001 distractor review identified three narrow misleading ration
 - [x] #1 Verify and minimally correct only the three named original English distractor sentences, preserving the supported oral-exam condition, shorter allowed maximum interval distinction, and allowance of non-secret procedural signals.
 - [x] #2 Official quoted option/question text, indices, IDs, body.fr=null, metadata/citations, hints, lesson links/anchors, generated/source banks remain unchanged; no new numerical or legal authority claim is introduced.
 - [x] #3 Explanation/verbatim-option/schema/import/link and relevant Node/web checks pass, with independent rationale/accuracy review and no parent M1/full-review completion claim.
-- [ ] #4 Normal CI/Copilot/affected-platform merge-batch requirements remain, manual QA is nonblocking, and no automated test/audit/helper is weakened or bypassed.
+- [x] #4 Normal CI/Copilot/affected-platform merge-batch requirements remain, manual QA is nonblocking, and no automated test/audit/helper is weakened or bypassed.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -44,4 +44,12 @@ Content commit b3a982f692e8ed09bebb87115f1733304b6e822e changes only the note bo
 Independent full review APPROVE WITH NOTES on84f2916d30f9cebf4abda89dada46670fdbd0169, all1-page log/diff/content-show outputs read, officialTXT/question/option context and existinglessonfacts checked. Three originalrationalechanges correct and outsidefields/quotes/metadatafrnull/IDs/citations/hints/anchors/banks unchanged. AC3 supported byvalidators+review. Low sibling013006si2 wording outsideexactscope remains accurate and notchanged; no claim fullB001reviewDone. Correction to workercheck-rationale: content-swift/Appleapps do load/parse bundled explanations (all5targets); noSwiftcheckduringiteration is scopepolicy, not absenceofparsing. Fullaffectedplatformbatch qualification stillrequired/AC4unchecked; no manualQA prerequisite or claimedrelease. Checks include explanations984/2952,hints/schema61/import/typecheck/pnpmtest253+127+23+314/buildwebURLCSP/links; no source/app/test/helper changes.
 
 Approved frozen two-PR content batch7d48bf65cd8003f54c4fa6193e3a97e08aee2935 frommain07330115: order1476=ca57d11d0f567af27931ee4b4bd7a2862daa3228 then1478=5a5698c552b6fe71379dbbcc6968045d42707c01; exactheadCI/Copilot/internalapprovalgreen. Full5platforms once serial under standardmerge-batchpolicy, iOSfirst; nofigure/title scopechange, no1472helddata, no manualQA prerequisite. Currenttasknotesonlybeyondsourcepins, no codeupdateswhilequalification. AC4remainsuncheckeduntilresultsreviewed.
+
+QUALIFYING batch7d48bf65 (1476+1478only,1472absent) passed all5fullplatforms once serially: iOS425PASS+3existingSKIP/428,mac226,tv26,vision19,watch56passes,0failed/expected.755leafcases reconcile; DarwincontentSwift27XCTest passedfresh. Independent evidence review APPROVE WITH NOTES, all3diffpages/private summaries/compactlist checked, nohigh/medium. Eachlane DID waitsharedlock (correcting report no-queue claim); ownerdevices deleted, unrelatedshutdowniPad disappearance actorunknown/noowncommandtargeted. Publicpost-run simctl diagnosticwarning accepted afterfullresultreconciliation, notretried. Current exactcodepins unchanged, fullpertest755listinPRbody; precise durations/commands/results retained privately /Users/david/rationale-hints-qualification-20261213-qw7a0F. No historicalauditfix/hardware/manual/RC/legal/releaseclaim. AC4 supported by reviewedqualification and existingexactheadCI/Copilot; finalmetadataCIstillnormalgate.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Clarified exactly3originalB001distractor rationales, preserving officialquotes/indices/metadata/frnull/citations/hints/anchors. Independentcontentreview and content/web validators passed. Combined1476+1478frozenbatch7d48bf65 passed full5platforms with755total752PASS3unchangedSKIP/0FAIL and freshDarwin27tests; independentevidencereview approved, fullresults recorded. ManualQA nonblocking; parent96.2/M1/fullreview staysopen,1472heldseparately. Noaudit/test/helperweakening, source/releaseauthorizationfalseclaims. Readyfornormal finalmetadataCI/sourcecomparison andmerge inqualifiedorder.
+<!-- SECTION:FINAL_SUMMARY:END -->
