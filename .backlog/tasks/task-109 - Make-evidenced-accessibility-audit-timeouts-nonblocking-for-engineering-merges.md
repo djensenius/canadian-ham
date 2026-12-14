@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-14T19:45:47Z'
-updated_date: '2026-12-14T19:49:07Z'
+updated_date: '2026-12-14T19:53:58Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -22,10 +22,10 @@ Owner explicitly approved changing engineering-only merge policy: retain all aud
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A dated accepted owner decision and AGENTS/testing guidance specify the exact engineering-only Code=-56 timeout disposition; tests/plans/audit calls/assertions remain unchanged and results remain failures, not passes.
-- [ ] #2 Qualification reviews require complete expected-test reconciliation and every failure to be an evidenced XCTest accessibility-audit domain Code=-56 timeout; actual findings, other failures/crashes, missing/truncated results and unknown diagnostics remain blocking.
-- [ ] #3 Release-candidate/accessibility/manual/legal/distribution gates remain distinct and uncleared; no automatic retry, new skip/exception, test deletion, upload/deployment/workflow or visibility/history action occurs.
-- [ ] #4 Existing M1/M5 qualification evidence is reassessed honestly under the new engineering policy, keeping 46-pass/2-timeout figure results and still-unrun platform suites explicit; no source PR is prematurely marked merged/qualified.
+- [x] #1 A dated accepted owner decision and AGENTS/testing guidance specify the exact engineering-only Code=-56 timeout disposition; tests/plans/audit calls/assertions remain unchanged and results remain failures, not passes.
+- [x] #2 Qualification reviews require complete expected-test reconciliation and every failure to be an evidenced XCTest accessibility-audit domain Code=-56 timeout; actual findings, other failures/crashes, missing/truncated results and unknown diagnostics remain blocking.
+- [x] #3 Release-candidate/accessibility/manual/legal/distribution gates remain distinct and uncleared; no automatic retry, new skip/exception, test deletion, upload/deployment/workflow or visibility/history action occurs.
+- [x] #4 Existing M1/M5 qualification evidence is reassessed honestly under the new engineering policy, keeping 46-pass/2-timeout figure results and still-unrun platform suites explicit; no source PR is prematurely marked merged/qualified.
 - [ ] #5 Documentation/Backlog validation and independent policy review pass; approved policy is delivered by normal CI/Copilot PR workflow and completed owned resources are safely cleaned.
 <!-- AC:END -->
 
@@ -37,3 +37,18 @@ Owner explicitly approved changing engineering-only merge policy: retain all aud
 3. Append the existing-run engineering reassessment and four-lane pending plan to validation tasks without replacing criteria or branch-owned snapshots.
 4. Run links, Backlog doctor, readback and diff checks; check only evidenced TASK-109 AC1–4, leave AC5 and task In Progress for independent review/PR, and commit locally.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementation 2026-12-14: accepted dated owner decision-3 created by CLI. AGENTS defines exact manual fail-closed PASS / DEFERRED TIMEOUT / BLOCKED disposition after complete required lanes; raw failures/exits retained, every selected case/count/status/detail reconciled, actual findings/all other failures/incomplete or unknown data block. README, accessibility, readiness, owner gates, release checklist and testing evidence point to it while preserving historical facts and release/previous manual-waiver boundaries. No executable classifier/retry/catch/filter/library/test/plan/audit/helper/assertion/handler/skip/exception/workflow/guard change. Notes appended only to this branch snapshots65/65.1/65.1.1; existing AC wording/statuses preserved; 96.1/96.9 and source worktrees untouched.
+Existing public figure readback and frozen-source inventory/log/public-summary/all48single-run details agree:48expected/observed=46Passed+2Failed+0Skipped,xbuild65. Two exact audit-domainCode=-56timeouts at unchangedhelper344 remain Failed/unresolved, engineering DEFERRED TIMEOUT only; detailed names/messages/negative-evidence limits and coordinator-reviewed ancillary duplicate-class warning plus post-run simctl warning are in docs/testing/evidence.md. No tests ran or raw artifacts/old reviews rewritten. Four remaining full lanes iOSDefault/macOS/tvOS/visionOS NOTRUN; may proceed once after policy review, do NOT repeat consumed figure plan. Watch/title not affected. No sourcePR qualified/merged; PR1472 hold/1434 policy block unchanged, historical moving failures/data association not causal proof.
+Validation: first pnpm check:links failed one new anchor; paused and coordinator authorized a punctuation-free heading/link correction, then pnpm check:links PASSED (Markdown relative links verified). backlog doctor PASSED (no duplicate IDs/self-dependencies/cycles); git diff --check PASSED. One Backlog multi-task append was rejected without changes; paused and coordinator authorized separate supported task edits, which succeeded. No alternate CLI/direct Backlog editing. pnpm lightweight link command initially populated ignored dependencies from cache (0 downloaded); no tracked lock/dependency change. No Apple/Node full suites, simulator/quiet wait/profiler, remote push/PR/main merge or release actions.
+AC1–4 checked only for recorded policy/evidence facts. AC5 remains unchecked: independent policy review and normal PR/currentCI/Copilot delivery plus resource cleanup remain pending. Task stays In Progress. All automated/release/manual/legal/privacy/distribution gates outside exact engineering timeout boundary unchanged.
+<!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Docs/CLI implementation ready for independent review, not Done: accepted owner decision-3 records exact engineering-only evidenced Code=-56 deferral with unchanged audits/plans and raw failures. Existing figure run is DEFERRED TIMEOUT (46 pass/2 fail/0 skip, exit65), not fixed/passed/RC-qualified. Four required platform lanes remain NOT RUN; no figure repeat. Links/doctor/diff checks passed after documented anchor correction; no tests or release/remote actions. AC1–4 evidenced; AC5 review/PR/currentCI/Copilot pending.
+<!-- SECTION:FINAL_SUMMARY:END -->
