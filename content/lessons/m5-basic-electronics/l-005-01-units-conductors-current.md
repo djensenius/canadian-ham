@@ -65,7 +65,8 @@ When you change from a large unit to a smaller unit, the number gets larger. Whe
 
 - Helps remember: the usual electronics prefix order from large to small.
 - Trick: giga, mega, kilo, base, milli, micro, nano, pico can be remembered as "Great Mighty Kings Make Micro Nano Pico."
-- Limit: the sentence skips the base unit and still has several M words, so use it with the table rather than by itself. This lesson's table skips nano; most adjacent rows differ by 1 000, but micro to pico is a jump of 1 000 000 when nano is not shown.
+- Limit: the sentence has no word for the base unit, and three of its words start with M (mega, milli, micro). Use it with the table, not by itself.
+- Watch the gap: this lesson's table leaves out nano. Most neighbouring rows differ by 1 000, but going straight from micro to pico is a jump of 1 000 000.
 
 ### Worked example: MHz to kHz
 
@@ -118,38 +119,37 @@ Fill the gaps before checking below.
 
 ### In the real world: reading a charger label
 
-A phone charger may say 9.0 V at 3.0 A. The volts tell the electrical pressure. The amperes tell the current the charger can supply under that rating.
+A USB charger label might list its output as 5.0 V and 2 400 mA. The volts give the electrical pressure the charger supplies. The current figure is the most current the charger is rated to supply at that voltage. A connected phone draws only what it needs, up to that limit.
 
-The same label might also list watts. If it says 27 W, that matches P = I x E because 3.0 A x 9.0 V = 27 W. You will use that power formula in the next lesson.
+Labels often mix prefixes, so convert before comparing: 2 400 mA / 1 000 = 2.4 A. Some labels also list watts (W), the unit of power. Lesson 2 explains power and how to calculate it.
 
 ### Faded practice: finish a label power check
 
-A different charger label lists its output voltage and current.
+Optional preview: lesson 2 teaches power. For now, take one formula as given: a label's watts equal its amperes times its volts, P = I x E. The skill to practise here is converting milliamperes to amperes before you multiply.
 
-- Given: E = 8.0 V; I = 2.2 A.
+- Given: E = 8.0 V; I = 2 200 mA.
 - Find: rated output power P.
 - Formula: P = I x E.
-- Complete: P = ___ A x 8.0 V = ___ W.
+- Complete: I = 2 200 / ___ = ___ A; P = ___ A x 8.0 V = ___ W.
 - Sanity check: Should the power exceed 8 W when current exceeds 1 A?
 
 Fill the gaps before checking below.
 
 ### Check your work: finish a label power check
 
-P = 2.2 x 8.0 = 17.6 W. This checks the label relationship, not a promise that every connected device draws that power.
-
-### Analogy: electrical pressure and voltage
-
-- Helpful part: pressure can push water through a pipe, like voltage can push charge through a circuit.
-- Limit: a cut water pipe can spill water, but a broken wire usually stops current because air is an insulator.
+I = 2 200 / 1 000 = 2.2 A, so P = 2.2 x 8.0 = 17.6 W. Using 2 200 directly would give 17 600 W, far too much for a charger. This checks the label relationship, not a promise that every connected device draws that power.
 
 ## Conductors, insulators, and semiconductors
 
-A conductor lets electric charge move easily. Silver, copper, gold, and aluminum are all good conductors. Copper conducts better than aluminum, and it is common in radio gear, power cables, and house wiring because it conducts well and is practical to use.
+A conductor lets electric charge move easily. In electrical terms, a good conductor has low resistance. Silver, copper, gold, and aluminum are all good conductors.
+
+Copper conducts better than aluminum and is practical to work with. That is why copper is the usual choice in radio gear, power cables, and house wiring.
 
 An insulator resists current flow. Glass, air, porcelain, many plastics, Teflon, mica, and dry wood are common insulating materials. Insulators hold conductors apart so current goes where the circuit designer intended.
 
-A semiconductor is between those two behaviours. Silicon is the everyday semiconductor example. Carbon conducts, but much worse than good metals. That is why carbon can be useful in resistive materials, but it is neither a good conductor nor a good insulator.
+Some materials sit between those two behaviours. A semiconductor such as silicon conducts a little, and its conduction can be controlled. That property makes diodes and transistors possible.
+
+Carbon is a different in-between case. It conducts, but much less well than good metals. That makes it useful in some resistors, but it is neither a good conductor nor a good insulator.
 
 ### In the real world: a coax cable cross-section
 
@@ -172,11 +172,18 @@ Conductance is the inverse of resistance. It describes how easily current can fl
 
 ## Voltage drop and polarity
 
-Voltage is electrical pressure or potential difference. When current flows through a resistance, some voltage appears across that resistance. That is a voltage drop.
+Voltage is electrical pressure, also called potential difference. It is always measured between two points.
 
-In a DC circuit, polarity names the positive and negative direction of the connection. Many radio accessories care about polarity. Reversing DC polarity can damage equipment.
+### Analogy: electrical pressure and voltage
 
-Temperature can change the resistance of a conductor. In many metal conductors, resistance rises as the conductor gets hotter. That is one reason hot wires and hot resistors deserve attention.
+- Helpful part: pressure can push water through a pipe, like voltage can push charge through a circuit.
+- Limit: a cut water pipe can spill water, but a broken wire usually stops current because air is an insulator.
+
+When current flows through a resistance, part of the supply voltage appears across that resistance. That is a voltage drop. In a simple loop of parts connected one after another, the drops across the parts add up to the supply voltage.
+
+In a DC circuit, polarity names which side of the connection is positive and which is negative. Many radio accessories care about polarity. Reversing DC polarity can damage equipment.
+
+Temperature can change the resistance of a conductor. In many metal conductors, resistance rises as the conductor gets hotter. A hotter wire therefore drops a little more voltage at the same current. That is one reason hot wires and hot resistors deserve attention.
 
 ## Try it
 
@@ -216,15 +223,13 @@ Try these before reading the feedback below.
 
 A real station uses these conversions all the time. HF frequencies may be written as 14.230 MHz in a logging program and as 14 230 kHz in a band plan. A handheld may advertise 750 mW on low power, which is 0.75 W. A small accessory may draw 180 mA, which is 0.18 A from the battery.
 
-Conductors and insulators are just as practical. Coaxial cable works because each layer has a job. The centre conductor carries RF current. The insulator keeps it separated from the shield. The shield provides the return path and shielding.
-
-If the insulator fails or a conductor touches where it should not, the circuit behaviour changes immediately.
+Conductors and insulators are just as practical. The coax cross-section above shows the idea: each layer has a job, and if the insulation fails or a conductor touches where it should not, the circuit behaviour changes immediately.
 
 ## Common mistakes
 
 - Moving the decimal point the wrong way. Ask: am I changing to a smaller unit or a larger unit?
 - Forgetting that milli means one thousandth, not one millionth.
-- Treating good conductors and good insulators as opposite lists but then mixing in semiconductors such as silicon.
+- Putting semiconductors such as silicon on the conductor or insulator list. They form a separate, in-between group.
 - Thinking current can flow through an open path. Current needs a complete circuit.
 - Confusing polarity with antenna polarization. Polarity is about positive and negative direction in a DC circuit; polarization is used later for radio waves and antennas.
 

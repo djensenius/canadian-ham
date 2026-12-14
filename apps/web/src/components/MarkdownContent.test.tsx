@@ -140,6 +140,15 @@ describe("MarkdownContent parser", () => {
     assert.equal(totalTryIts, 141);
   });
 
+  it("keeps saved L-005-01 label power-check section links pointing at live headings", () => {
+    const lessonPath = join(fixturesRoot, "../content/lessons/m5-basic-electronics/l-005-01-units-conductors-current.md");
+    const markdown = readFileSync(lessonPath, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+    const anchors = lessonHeadingAnchors(markdown);
+    for (const savedAnchor of ["faded-practice-finish-a-label-power-check", "check-your-work-finish-a-label-power-check"]) {
+      assert.ok(anchors.includes(savedAnchor), `L-005-01 must keep the #${savedAnchor} heading for saved links`);
+    }
+  });
+
   it("parses Try-it prompts and answers without changing numbering or later heading anchors", () => {
     const blocks = parseMarkdownBlocks(`${tryItMarkdown}\n\n## Radio connection\n\nKeep listening.`);
     assert.deepEqual(blocks.slice(1, 3), [

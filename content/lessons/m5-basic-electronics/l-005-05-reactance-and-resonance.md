@@ -27,7 +27,7 @@ status: draft
 
 Capacitors and inductors store energy for a short time. A capacitor stores energy in an electric field. An inductor stores energy in a magnetic field.
 
-With DC, those parts can look simple after the first moment of change. With AC and RF, their opposition depends on frequency. That frequency-dependent opposition is reactance. Reactance leads naturally to resonance, where an inductor and capacitor respond strongly at one frequency.
+With steady DC, once the first moment of change has passed, they look simple: an ideal capacitor blocks steady DC, and an ideal inductor passes it like a plain wire. With AC and RF, their opposition depends on frequency. That frequency-dependent opposition is reactance. Reactance leads naturally to resonance, where an inductor and capacitor respond strongly at one frequency.
 
 ## Learning objectives
 
@@ -41,9 +41,9 @@ By the end of this lesson, you can:
 
 ## Inductors and capacitors in combinations
 
-An inductor stores energy in a magnetic field. A capacitor stores energy in an electric field.
+Inductance, L, is measured in henrys (H), often millihenrys (mH) or microhenrys (µH). Capacitance, C, is measured in farads (F), often microfarads (µF) or picofarads (pF).
 
-The reference sheet gives these relationships:
+The reference sheet gives the combination rules below. The inductor rules assume ideal coils whose magnetic fields do not link with each other. Coils mounted close together or wound on the same core interact, and these totals no longer apply.
 
 | Component | Series total | Parallel total |
 |---|---|---|
@@ -77,15 +77,19 @@ Fill the gaps before checking below.
 
 ### Check your work: finish equal reactive parts
 
-Lt = 45 mH and Ct = 11 µF. These rules describe the ideal parts, not frequency-independent reactance.
+Lt = 45 mH and Ct = 11 µF. These totals are inductance and capacitance values. Their reactance, covered below, still changes with frequency.
 
 ## What sets inductance and capacitance?
 
-For an air-core coil, inductance depends mainly on the coil's size, its winding count, and its shape. Changing the diameter, length, or turn count changes the magnetic field. That changes the inductance.
+For an air-core coil, inductance depends mainly on the coil's size, its winding count, and its shape. Each of these changes the coil's magnetic field:
 
-For a simple air-spaced capacitor, capacitance depends on plate area and spacing. Larger facing plate area gives more capacitance. More spacing gives less capacitance. Replacing the air gap with a suitable dielectric material, such as a plastic film, also changes the capacitance and raises it.
+- More turns give more inductance.
+- A larger diameter gives more inductance.
+- Stretching the same turns over a longer length gives less inductance.
 
-Polarized electrolytic capacitors need correct polarity. Never apply reverse voltage to a polarized electrolytic capacitor.
+For a simple air-spaced capacitor, capacitance depends on plate area and spacing. Larger facing plate area gives more capacitance. More spacing gives less capacitance. A dielectric is the insulating material between the plates. Replacing the air gap with a suitable dielectric, such as a plastic film, raises the capacitance.
+
+Polarized electrolytic capacitors are marked with a positive and a negative lead and need correct polarity. Reverse voltage damages the thin insulating layer inside, and the capacitor can overheat, vent, or burst. Never apply reverse voltage to a polarized electrolytic capacitor.
 
 ### In the real world: power-supply filter capacitor
 
@@ -95,11 +99,11 @@ This does not make a capacitor a battery. A capacitor stores energy in an electr
 
 ## Reactance and impedance
 
-Reactance is opposition to AC caused by capacitance or inductance. Unlike ordinary resistance, reactance changes with frequency.
+Reactance is opposition to AC caused by capacitance or inductance. Like resistance, it is measured in ohms. Unlike ordinary resistance, reactance changes with frequency.
 
-Inductive reactance increases as frequency increases. An inductor opposes change in current, so faster AC changes meet more opposition. This is why an RF choke can block radio-frequency current while letting lower-frequency or DC current pass more easily.
+Inductive reactance increases as frequency increases. An inductor opposes change in current, so faster AC changes meet more opposition. A choke is an inductor used for exactly this job. An RF choke can block radio-frequency current while letting lower-frequency or DC current pass more easily.
 
-Capacitive reactance decreases as frequency increases. This is why a bypass capacitor can provide an easy path for unwanted RF. At audio frequencies, the same capacitor can have high reactance, so it has little effect on the wanted audio when chosen correctly.
+Capacitive reactance decreases as frequency increases. At a higher frequency, the capacitor charges and discharges more times each second, so more current flows back and forth through it for the same voltage. A bypass capacitor uses this to give unwanted RF an easy path to ground, around the part of the circuit it should not reach. At audio frequencies, the same capacitor can have high reactance, so it has little effect on the wanted audio when chosen correctly.
 
 Impedance is the combined effect of resistance and reactance in an AC circuit. Impedance, often written Z, is E / I for AC: AC voltage divided by AC current.
 
@@ -116,7 +120,7 @@ That is why snap-on ferrites are common on computer leads, charger leads, and st
 
 ## Resonance and tuned circuits
 
-A tuned circuit uses an inductor and a capacitor. Resonance occurs when inductive reactance and capacitive reactance are equal in size and opposite in sign. At that frequency, their opposite effects cancel in a series path or circulate energy in a parallel path.
+A tuned circuit uses an inductor (L) and a capacitor (C). Real circuits also have some resistance (R), so a series tuned circuit is often called a series RLC circuit. Resonance occurs when inductive reactance and capacitive reactance are equal in size and opposite in sign. At that frequency, their opposite effects cancel in a series path or circulate energy in a parallel path.
 
 A series tuned circuit has low impedance at resonance because the L and C reactances cancel, leaving mainly resistance. Current reaches a maximum in a series RLC circuit tuned to the source frequency.
 
@@ -130,11 +134,11 @@ Text equivalent:
 - The high-impedance label applies to parallel resonance. A series tuned circuit has low impedance at resonance.
 ::
 
-The resonant frequency is the single centre frequency where the condition is exact. More inductance or more capacitance lowers that frequency. The useful range around it is called bandwidth.
+The resonant frequency is the single centre frequency where the condition is exact. More inductance or more capacitance lowers that frequency. The useful range of frequencies around it is called bandwidth.
 
-Receivers use resonant circuits to select desired signal frequencies and reject others. Adding a resistor to a simple coil-and-air-capacitor tuned circuit can change sharpness and losses.
+Adding a resistor to a simple coil-and-air-capacitor tuned circuit adds loss. That makes the response less sharp and the bandwidth wider. The resistor does not change the inductance or capacitance values, so it does not move the ideal resonant frequency.
 
-The resistor does not change the inductance or capacitance values that set the ideal resonant frequency.
+Receivers use resonant circuits to select desired signal frequencies and reject others.
 
 ### In the real world: tuning a receiver front end
 
