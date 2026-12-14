@@ -1,10 +1,11 @@
 ---
 id: TASK-109
 title: Make evidenced accessibility-audit timeouts nonblocking for engineering merges
-status: To Do
+status: In Progress
 assignee:
-  - '@coordinator'
+  - '@worker'
 created_date: '2026-12-14T19:45:47Z'
+updated_date: '2026-12-14T19:49:07Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -27,3 +28,12 @@ Owner explicitly approved changing engineering-only merge policy: retain all aud
 - [ ] #4 Existing M1/M5 qualification evidence is reassessed honestly under the new engineering policy, keeping 46-pass/2-timeout figure results and still-unrun platform suites explicit; no source PR is prematurely marked merged/qualified.
 - [ ] #5 Documentation/Backlog validation and independent policy review pass; approved policy is delivered by normal CI/Copilot PR workflow and completed owned resources are safely cleaned.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read the policy seams and existing public figure results; record the dated accepted owner decision through Backlog CLI.
+2. Amend only current testing/merge and release/accessibility guidance, preserving historical results and all executable tests/plans.
+3. Append the existing-run engineering reassessment and four-lane pending plan to validation tasks without replacing criteria or branch-owned snapshots.
+4. Run links, Backlog doctor, readback and diff checks; check only evidenced TASK-109 AC1–4, leave AC5 and task In Progress for independent review/PR, and commit locally.
+<!-- SECTION:PLAN:END -->
