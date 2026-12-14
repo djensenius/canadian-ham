@@ -14,8 +14,12 @@ Engineering deferral never establishes release qualification or accessibility co
 ### Integrated M1 M5 figure reassessment 2026-12-14
 
 **Engineering: DEFERRED TIMEOUT; XCTest/suite: Failed; raw xbuild exit: 65.** No test reran.
-Frozen source `cf95ef4c9240292e8582f34dd28f48e41b7594dd` integrated main `61b0fbe5`,
-PR #1282 `25e6ba14` then PR #1286 `a4b0b5ba`. The unchanged full
+Frozen source `cf95ef4c9240292e8582f34dd28f48e41b7594dd` integrated exactly:
+- main `61b0fbe515ca4e6b57628cb42cf29341ede3b028`;
+- then M1 PR #1282 `25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec`;
+- then M5 PR #1286 `a4b0b5ba31bf5a7c09450ee2fbd791916d229d01`.
+
+The unchanged full
 `CanadianHamLessonFigures` plan ran once via the quiet runner on iPhone 17 Pro,
 iOS 27.2 / 24B8117. TASK-65.1.1 retains the command/provenance and original stopped result.
 Public artifacts remain at `/Users/david/lesson-qualification-20261214-73Rk6J/figures`:
@@ -57,10 +61,34 @@ original Failed statuses, old reviews and unresolved timeouts remain. Moving fai
 host-load/data associations establish neither cause nor fix. No automatic retry, audit/helper/
 plan/assertion/skip/exception change or whole-figure-plan waiver is authorized.
 
+**Timeout accumulation review:** the lane above has exactly the two deferred IDs listed in the
+table, 46 passing methods and no skips. Historical TASK-65.1/65.1.1 records instead include
+`testModule1LessonFiguresLightPart1NextLesson()` and `testModule5LessonFiguresLightPart4()`
+timeouts; both passed this run. The two current timeout IDs are new relative to that recorded
+pair, not proof of new causation or a fix. A directly comparable full-plan base-run baseline
+is unavailable in this reassessment; targeted/historical outcomes do not supply one. These
+are aggregate method outcomes, not a count of individual completed audit calls or proof that
+the two failed methods completed all audits. Coordinator/reviewer must record every deferred
+ID/count/lane and aggregate audit coverage in TASK-65/65.1 as each pending lane completes,
+compare known history or state baseline unavailable, and escalate a material/systemic increase
+or zero audit completion to the owner before merge. New timeout names alone do not silently
+become new blockers; this safeguard is human review, not a numeric waiver or causal threshold.
+The existing two-timeout/46-pass figure run remains eligible pending the four full lanes.
+
 **Pending plan, not execution:** iOS `CanadianHamDefault`, macOS, tvOS and visionOS full suites
-are **NOT RUN / BLOCKED for engineering completion**. After policy review the coordinator may
-proceed with those remaining lanes once, serially through `xbuild` under existing ownership/lock
-rules, reconcile every selected outcome, and stop on any noneligible failure or incomplete data.
+are **NOT RUN / BLOCKED for engineering completion**. They must run on the exact frozen
+`cf95ef4c9240292e8582f34dd28f48e41b7594dd` integration with the full pins/order above. If
+needed, recreate a checkout of the retained frozen ref; do not merge current main or evolving
+PR refs. After policy review the coordinator may proceed with those remaining lanes once,
+serially through `xbuild` under existing ownership/lock rules, reconcile every selected outcome,
+and stop on any noneligible failure or incomplete data.
+
+Any compiled app/package code, test, resource, fixture or test-plan input drift from that frozen
+integration voids reuse of the existing figure eligibility and requires **separate owner
+authorization for fresh figure qualification**; no silent rerun is allowed. Metadata-only docs/
+Backlog task-progress changes may differ only after recorded byte-identity verification of
+all build/test inputs, without new Apple execution for that verification. A different commit SHA
+alone is not invalidation. This docs-only policy implementation does not change frozen code.
 Do **not** repeat the consumed figure plan. watchOS and title sweeps were not affected/required
 for this M1/M5 qualification. Engineering merge still waits for all required lanes and independent
 result review plus current CI/Copilot. TASK-65/65.1/65.1.1 remain open; no source PR is qualified

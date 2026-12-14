@@ -17,8 +17,25 @@ The existing frozen M1/M5 figure run is **DEFERRED TIMEOUT for engineering, not 
 [existing-result reassessment](../testing/evidence.md#integrated-m1-m5-figure-reassessment-2026-12-14)
 records both failures and evidence limits. The consumed figure run must not be repeated.
 Pending iOS `CanadianHamDefault`, macOS, tvOS and visionOS full lanes may proceed under this
-policy after review; they are still **NOT RUN / BLOCKED for engineering completion** until
-completed and reviewed. watchOS/title sweeps were not affected/required for this qualification.
+policy after review **only on frozen `cf95ef4c9240292e8582f34dd28f48e41b7594dd`**:
+main `61b0fbe515ca4e6b57628cb42cf29341ede3b028`, then M1 PR #1282
+`25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec`, then M5 PR #1286
+`a4b0b5ba31bf5a7c09450ee2fbd791916d229d01`, in that order. Recreate the retained frozen
+checkout if needed, not a train merged from current main/evolving refs. They remain
+**NOT RUN / BLOCKED for engineering completion** until completed and reviewed.
+Compiled/test/resource/fixture/plan input drift voids existing figure eligibility and needs
+separately owner-authorized fresh figure qualification, never a silent rerun. Metadata-only
+docs/Backlog progress may differ after recorded byte-identity verification of all build/test
+inputs, without new Apple execution; a commit-SHA difference alone is not invalidation.
+This policy implementation changes no frozen code. watchOS/title sweeps were not affected/
+required for this qualification.
+
+Coordinator/reviewer must record every deferred test/count/lane and aggregate audit coverage
+in TASK-65/65.1, compare known base/history or explicitly state unavailable baseline, and
+escalate material/systemic timeout increase or zero audit completion to the owner before merge.
+Moving/new timeout names alone are not automatically new blockers; no numeric waiver or
+scientific threshold is implied. Existing two-timeout/46-pass figure eligibility is unchanged,
+not evidence of a causal fix, full audit completion or completed four-lane qualification.
 TASK-65/65.1/65.1.1 remain open. PRs #1282/#1286 are not yet qualified or merged; current
 CI/Copilot and independent result review remain required. PR #1472 remains held on its separate
 gate (the earlier association is not causation), and draft #1434 stays policy-blocked/untouched.

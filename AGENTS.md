@@ -141,8 +141,19 @@ review of complete public results, not a classifier or a change to XCTest/CI out
 - After a full required lane completes, reconcile **every selected expected case** against
   unique leaf results, summary counts/statuses, console/log results and per-test details. No
   missing, extra, duplicate, contradictory, truncated or unreported result is eligible. Account
-  for every skip against the unchanged selection and existing documented skips (including the
-  three existing iPhone skips); no new or unexplained skip is permitted.
+  for every skip against the unchanged selection and existing documented skips; no new or
+  unexplained skip is permitted. The three existing iPhone source skips are in
+  `CanadianHamExamToolsUITests`: `testCaptureCalculatorEvidenceScreenshots` (only when
+  `evidenceDirectory()` is nil: `CANADIAN_HAM_EXAM_TOOLS_EVIDENCE_DIR` absent/empty),
+  `testRegularWidthInspectorAccessibilityAuditLightAndDark` and
+  `testRegularWidthUsesInspectorAndKeepsAnswersHittable` (iOS idiom is not `.pad`).
+  Authority is the unchanged conditions in
+  `apps/apple/CanadianHamUITests/CanadianHamExamToolsUITests.swift`, with recorded skipped
+  results in `docs/testing/task-33-ios-results.md` and TASK-65's reduced-batch record. These
+  skips do not establish iPad audit coverage. The documented macOS incompatible UI-target
+  exclusion (`-skip-testing:CanadianHamUITests`) and unchanged default-plan figure/title
+  exclusions are test-selection exclusions, not new skips;
+  reconcile them separately against the required platform/plan inventory.
 - Every failure must show exact domain `com.apple.xcode.xctest.accessibilityAudit`, `Code=-56`
   and message `Audit failed to complete in time` (same localized description when supplied).
   A bare code, wrapper-only summary, different domain/message or unavailable detail is insufficient.
@@ -157,6 +168,13 @@ review of complete public results, not a classifier or a change to XCTest/CI out
   **BLOCKED** (anything else, including incomplete/not-run lanes). Keep exact test names, per-test
   `Failed` states, raw `xbuild` exit and suite status, logs and result bundles. A deferred timeout
   is unresolved validation, never a pass, fix, harmlessness or root-cause claim.
+- For every lane, coordinator/reviewer must list **every deferred test identifier and count**,
+  compare with known base/history (explicitly record an unavailable baseline), and record new
+  timeout IDs and aggregate audit coverage in TASK-65/65.1. Moving timeout test names alone do
+  not automatically create a new blocker, but a material/systemic increase or zero completed
+  audits must be escalated to the owner **before merge**, not silently labeled DEFERRED TIMEOUT.
+  This is human review/escalation, not a numerical waiver or scientifically established threshold;
+  retain audit-completion evidence/limits, all raw failures and other blocking rules.
 - Tests and separate plans still run in their normal required scope, including the quiet figure
   runner. A completed figure plan with only eligible timeouts allows pending required platform
   lanes to **proceed**, not an engineering merge yet. All required lanes must finish and receive
