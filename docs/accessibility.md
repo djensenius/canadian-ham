@@ -2,6 +2,19 @@
 
 Accessibility is a day-1 product requirement for Canadian Ham, not polish. Every web and Apple UI task must meet this Definition of Done before it is considered complete. The target is WCAG 2.2 AA plus Apple Human Interface Guidelines for iOS, iPadOS, macOS, visionOS, and tvOS.
 
+## Engineering validation disposition — 2026-12-14
+
+Owner Backlog `decision-3` (TASK-109) permits **DEFERRED TIMEOUT for engineering merge only**
+after complete lane results meet the exact [AGENTS evidence checklist](../AGENTS.md#engineering-only-audit-timeout-disposition-owner-decision-2026-12-14).
+Only evidenced `com.apple.xcode.xctest.accessibilityAudit` / `Code=-56` / `Audit failed to
+complete in time` failures qualify; actual findings, other failures and unknown/incomplete
+results block. Keep the audit tests/plans, calls/assertions/handlers/helpers and existing
+skips/exceptions unchanged and run them in their normal required scope. Retain failed outcomes
+and raw `xbuild` status, not a pass or fix claim; no retry or suppression is authorized.
+This engineering disposition does not establish accessibility completion or waive the
+[release-candidate checklist](release/release-checklist.md#accessibility), product requirements
+below, final release approval or previous manual-waiver boundaries.
+
 ## Definition of Done for every UI task
 
 A UI change is done only when all applicable items are true:

@@ -46,6 +46,13 @@ canadian-ham/
 
 Use `xbuild` for all Apple builds and tests. Never call `xcodebuild` directly.
 
+Owner decision 2026-12-14 (Backlog `decision-3`, TASK-109): completed, fully reconciled XCTest
+accessibility-audit timeouts may be **DEFERRED TIMEOUT for engineering only**, never test passes.
+Follow the exact [testing/merge evidence checklist](AGENTS.md#engineering-only-audit-timeout-disposition-owner-decision-2026-12-14);
+actual findings, other failures and incomplete results block. Tests/plans stay required and
+unchanged; no retry, new skip or release/accessibility-completion waiver is authorized.
+See [current readiness](docs/release/readiness.md#engineering-policy-update--2026-12-14).
+
 ## Continuous integration
 
 GitHub Actions CI for the `djensenius/canadian-ham` repository runs on Ubuntu for pushes to `main` and pull requests. For pull requests that change only `.backlog/` task-tracking files, the Node and content checks take a fast success path after change classification; otherwise that job installs the pinned pnpm workspace on Node 26, then runs workspace typechecks, package tests, engine fixture generation checks, design-token contrast and generation checks, content checkers, web build, URL audit, Apple SwiftUI text-source checks, and the Apple no-network grep checks. After successful change classification, the separate required "Swift package tests" job runs on every pull request and push to `main`, regardless of which files changed. It runs `swift test` for `packages/content-swift`, `engine-swift` (including the Swift half of `scripts/check-engine-parity.sh`), `morse-swift` and `calculator-swift` in the official Swift Linux container. The Apple-Foundation Markdown renderer tests in `content-swift` (`MarkdownLessonContentTests` and the heading-anchor tests) are Darwin-only and run locally. Apple suites via `xbuild` and `scripts/check-apple-localizations.sh` stay local-only because they require Xcode/Xcode simulator tooling.
