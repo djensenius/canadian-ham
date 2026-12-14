@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-14T19:45:47Z'
-updated_date: '2026-12-14T19:54:39Z'
+updated_date: '2026-12-14T20:00:18Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -36,6 +36,9 @@ Owner explicitly approved changing engineering-only merge policy: retain all aud
 2. Amend only current testing/merge and release/accessibility guidance, preserving historical results and all executable tests/plans.
 3. Append the existing-run engineering reassessment and four-lane pending plan to validation tasks without replacing criteria or branch-owned snapshots.
 4. Run links, Backlog doctor, readback and diff checks; check only evidenced TASK-109 AC1–4, leave AC5 and task In Progress for independent review/PR, and commit locally.
+
+5. Address independent review M1/M2/L1 in docs only: pin all four remaining lanes to the exact frozen integration and byte-identical build/test inputs; require human timeout-coverage comparison/escalation, and enumerate unchanged source skips versus selection exclusions.
+6. Append dated TASK-65/65.1/65.1.1 review safeguards through CLI without changing historical criteria; validate links/doctor/readbacks/diffs, retain CLI EOF format warning, commit locally and leave AC5 pending.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
