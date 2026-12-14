@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-14T23:56:07Z'
-updated_date: '2026-12-14T23:56:43Z'
+updated_date: '2026-12-14T23:57:44Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -22,9 +22,9 @@ Refresh current-facing documentation that predates completed frozen M1/M5 engine
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Dated current summaries report four completed platform lanes, 747 outcomes=742 Passed+2 raw Failed+3 known Skipped, retained figure48=46P2F/raw65 DEFERRED TIMEOUT engineering-only, and merged PR1282/1286 with exact frozen/main pins or clear links.
-- [ ] #2 TASK96.1/96.9/65.1.1 are recorded as engineering Done while TASK65/65.1 remain open; older pending/unmerged snapshots are explicitly historical or superseded, without erasing failed run history or altering accepted decision-3.
-- [ ] #3 Release, RC and accessibility completion remain uncleared; no upload/deploy authority, no broader exception, and held1472/task96.10.1 plus policy-blocked1434/task96.20 stay unchanged. No executable/test/official bank content edits.
+- [x] #1 Dated current summaries report four completed platform lanes, 747 outcomes=742 Passed+2 raw Failed+3 known Skipped, retained figure48=46P2F/raw65 DEFERRED TIMEOUT engineering-only, and merged PR1282/1286 with exact frozen/main pins or clear links.
+- [x] #2 TASK96.1/96.9/65.1.1 are recorded as engineering Done while TASK65/65.1 remain open; older pending/unmerged snapshots are explicitly historical or superseded, without erasing failed run history or altering accepted decision-3.
+- [x] #3 Release, RC and accessibility completion remain uncleared; no upload/deploy authority, no broader exception, and held1472/task96.10.1 plus policy-blocked1434/task96.20 stay unchanged. No executable/test/official bank content edits.
 - [ ] #4 Documentation diff passes git diff --check and pnpm check:links, independent review, current CI and Copilot; no Apple build or test is run for this docs-only task.
 <!-- AC:END -->
 
@@ -36,3 +36,9 @@ Refresh current-facing documentation that predates completed frozen M1/M5 engine
 3. Keep RC, accessibility completion, legal/privacy, release, upload/deploy gates uncleared; keep held 1472/task-96.10.1 and blocked 1434/task-96.20 unchanged.
 4. Run only git diff --check and pnpm check:links; no Apple build/test. Commit docs plus Backlog records on the branch; leave AC4 unchecked pending independent review, CI and Copilot.
 <!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Docs-only refresh committed b78ecdc1c31b8c7c2dc13a0fcf4c3c00c7cdb2a6 on task-111-refresh-engineering-status (base main 12e7d49ea74070f963dd5fa4c570455bdebccb1c): added dated 2026-12-14 current status sections to docs/testing/evidence.md and docs/release/readiness.md and a current-status note in docs/release/owner-gates.md; older pending/not-run/unmerged wording is labelled historical/superseded in place, raw failed figure history, older owner decisions/checklists and accepted decision-3 untouched. Checks: git diff --check and pnpm check:links passed (no Apple build/test/simulator, no push/PR). AC1-3 checked on that evidence. AC4 left unchecked: independent review, current CI and Copilot not yet run; task stays In Progress pending review/CI.
+<!-- SECTION:NOTES:END -->
