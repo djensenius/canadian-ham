@@ -1,11 +1,11 @@
 ---
 id: TASK-96.10.2
 title: Clarify equal-resistor and decibel-step hints in B005
-status: In Progress
+status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-13T22:58:12Z'
-updated_date: '2026-12-13T23:11:31Z'
+updated_date: '2026-12-14T02:24:18Z'
 labels:
   - content
   - hints
@@ -28,7 +28,7 @@ TASK96.10 discovery found four current-main hint precision issues: B005006007 im
 - [x] #1 Verify the equal-resistor/series-rating context and minimally qualify the B005006007 EN/FR hint so the rule is not generalized to unequal resistor ratings or values.
 - [x] #2 The three dB-step hints use equivalent precise doubling/halving terminology in EN/FR, remain method-level guidance, and do not name or eliminate options or reveal the keyed answer.
 - [x] #3 Official text/indices/banks, IDs/metadata, hint ladder counts, single-level reasons and all lesson links/anchors stay unchanged; no parent M5/full-review completion claim.
-- [ ] #4 Hints/explanation/schema/import/link/relevant Node checks and Darwin content-swift tests pass with independent EN/FR/math review; normal CI/Copilot/affected-platform batch remains and no manualQA prerequisite or audit/test weakening is introduced.
+- [x] #4 Hints/explanation/schema/import/link/relevant Node checks and Darwin content-swift tests pass with independent EN/FR/math review; normal CI/Copilot/affected-platform batch remains and no manualQA prerequisite or audit/test weakening is introduced.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -49,4 +49,12 @@ Content commit d741755f2e2b65ab9c432ffb5ec07bf3e93052ba changes exactly four hin
 Independent full review APPROVE WITH NOTES on13e0578a075ba35aaff47415d45125cd2e651dda, complete1-page log/diff and actualofficialcontext/lessonfacts checked, no high/medium findings. Coordinator explicitly accepts method-level doubling/halving guidance under READMEexception: learner mustrecall/applythemethod, stepcount/3dB/keyedvalue/options are notprovided; indirectmethodelimination isnotdirectanswer disclosure. ExistingFrenchreduction-de-moitie phrasing retainedforwithin-fileconsistency, B002terminologyharmonizationoutsidecurrentdiff. Equalresistorqualifiercorrect, allmetadata/links/countspreserved. AC2supported; Node/hints/Darwincontent-swift27tests pass withindependentreview; AC4remainsuncheckedbecauseCI/Copilot/fullbatchnotyetqualified. Watchdoesnotbundlehints,butsharedfullbatchplatformscopewillbedeterminedconservativelywithoutfalsemanualpass. ParentM5fullreview/1472holdunchanged.
 
 Approved batch7d48bf65 source order1476thenTHISPR1478 (not1477), both exactheadCI/Copilot/internalapproved, held1472excluded. Full5platforms once becausecombinedB001explanationsbundleeveryapp; nofigure/title/Applecodechanges ormanualQA gate. DarwincontentSwiftnewcombinedinputsvalidated, unchangedlocalizationevidencekept. AC4pendingreviewedqualification; no productsourcechangeafterpins.
+
+QUALIFYING7d48bf65 batch1476+1478only passed iOS425PASS3existingSKIP/428,mac226,tv26,vision19,watch56:755cases752passes0fail/expected; freshDarwincontentSwift27passed. Allfullleafcounts/identifiers reconcile, independentreviewAPPROVEWITHNOTESall3diffpages checked,nohigh/medium. Eachlaneinitialsharedlockwait corrected; noextraAppletestafterpins, nohistoricalCode56fix/1472causalclaim. FullresultlistinPRbody, durations/commands/xcresults/privatewarnings retained /Users/david/rationale-hints-qualification-20261213-qw7a0F. Ownedsimsdeleted; unrelatediPadlossactorunknownnoowncommandtargeted. Ancillarydiagnosticwarningnotretried/zero-testpass. AC4supported; codeunchangedafterpins, finalmetadataCI/normalmergegate follows. ParentM5/fullreviewopen; no manual/hardware/RC/legalreleaseclaim.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Improved only4B005EN/FRhints: equalresistorseriesratingqualification and consistentneutral doubling/halvingmethod requiring learnerapplication, nohandedstepcount/keyedresult. Allmetadata/counts/links/anchors/officialbanks unchanged; parentM5/fullreviewnotdone. Independentreview/content/Node/Darwinchecks passed. Frozen1476+1478batch7d48bf65 full5platforms755cases752PASS3existingSKIP0FAIL, independentevidencereview approved, completepertestresults recorded. Noauditweakening/manualQAblock/hardware/legal/RC/releaseclaim; normalfinalCI/merges remain.
+<!-- SECTION:FINAL_SUMMARY:END -->
