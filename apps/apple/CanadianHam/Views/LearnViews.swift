@@ -366,7 +366,7 @@ private struct LessonReaderView: View {
                     } else {
                         VStack(alignment: .leading, spacing: DesignTokens.Spacing.lg) {
                             EnglishOnlyLessonNotice()
-                            LessonMarkdownView(lesson: lesson, targetAnchor: targetSectionAnchor)
+                            LessonMarkdownView(markdown: lesson.bodyMarkdown, title: lesson.title.en, targetAnchor: targetSectionAnchor)
                         }
                         .paperCard()
                     }
