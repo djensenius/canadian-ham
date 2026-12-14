@@ -199,6 +199,21 @@ public struct ContentLibrary: Sendable {
         guard manifest.counts.subsections == subsections.count else {
             throw ContentError("manifest counts.subsections is \(manifest.counts.subsections), but loaded \(subsections.count) subsections")
         }
+        if let choiceIdentity = manifest.choiceIdentity {
+            guard Self.isValidChoiceIdentity(choiceIdentity, bankId: manifest.bankId) else {
+                throw ContentError("manifest choiceIdentity \(choiceIdentity) must be \(manifest.bankId):en-source:<revision>")
+            }
+        }
+    }
+
+    /// Exactly `<bankId>:en-source:<revision>` with a positive revision of at most nine digits
+    /// and no leading zero (matches `common.schema.json#/$defs/choiceIdentity`).
+    static func isValidChoiceIdentity(_ value: String, bankId: String) -> Bool {
+        let prefix = "\(bankId):en-source:"
+        guard value.hasPrefix(prefix) else { return false }
+        let revision = value.utf8.dropFirst(prefix.utf8.count)
+        guard (1...9).contains(revision.count), revision.first != UInt8(ascii: "0") else { return false }
+        return revision.allSatisfy { (UInt8(ascii: "0")...UInt8(ascii: "9")).contains($0) }
     }
 
     private func validateQuestionBankReferences() throws {
