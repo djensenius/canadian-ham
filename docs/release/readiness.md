@@ -2,7 +2,44 @@
 
 Status as of 2026-12-13 (UTC), after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103). Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
 
+## Current engineering status — 2026-12-14 (after M1/M5 merge; TASK-111)
+
+This dated summary is the current engineering status and supersedes the pending/not-run/
+unmerged status wording in the "Engineering policy update" snapshot below and in the
+2026-12-13 "Status by area" table. Accepted `decision-3` and the raw failed figure history
+are unchanged. Detailed per-lane facts are in
+[testing evidence](../testing/evidence.md#current-engineering-status-2026-12-14-after-m1m5-merge-task-111).
+
+- **Merged to main:** tracking PR #1486, then M1 PR #1282, then M5 PR #1286, then closure PR
+  #1487 (main `12e7d49ea74070f963dd5fa4c570455bdebccb1c`). Qualified source was the frozen
+  `cf95ef4c9240292e8582f34dd28f48e41b7594dd` (main
+  `61b0fbe515ca4e6b57628cb42cf29341ede3b028` + M1 `25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec`,
+  then M5 `a4b0b5ba31bf5a7c09450ee2fbd791916d229d01`). The merged app, test, content,
+  resource, fixture, package, workflow and test-plan inputs equal the frozen pin; only
+  docs/Backlog metadata differ.
+- **Results — engineering DEFERRED TIMEOUT, not all green:** 747 cases = 742 Passed + 2 raw
+  Failed + 3 known Skipped. The four full-platform lanes (iOS Default 428 = 425 Passed +
+  3 known Skipped; macOS 226; tvOS 26; visionOS 19) completed with raw 0 failures. The
+  retained figure run (48 = 46 Passed + 2 Failed, raw `xbuild` exit 65) was not rerun; its
+  two Failed tests (`testModule5LessonFiguresLightPart3NextLesson()`,
+  `testModule6LessonFiguresLightPart1NextLesson()`) are exact audit-domain `Code=-56`
+  timeouts and remain **unresolved validation**, not fixed, harmless or causally explained.
+  The 46 passing figure methods are 45 audit-bearing plus 1 structural, not an individual
+  audit count.
+- **Tasks:** TASK-96.1, TASK-96.9 and TASK-65.1.1 are Done for engineering only. TASK-65 and
+  TASK-65.1 remain open with unresolved accessibility validation. TASK-110 tracks the
+  macOS unit-test host isolation follow-up. PR #1472 / TASK-96.10.1 stays held and draft PR
+  #1434 / TASK-96.20 stays policy-blocked, both untouched.
+- **Still uncleared:** release-candidate qualification, accessibility completion, manual,
+  legal/privacy and release gates. No upload, deployment, Xcode Cloud, App Store Connect,
+  submission, distribution, visibility or history action, retry, new skip or exception, or
+  wider policy is authorized.
+
 ## Engineering policy update — 2026-12-14
+
+> **Historical snapshot (2026-12-14 policy implementation).** Its pending-lane, "NOT RUN /
+> BLOCKED", "not yet qualified or merged" and open TASK-65.1.1 statements are superseded by
+> the current status above. The policy text itself stays in force.
 
 The owner explicitly approved Backlog `decision-3` (TASK-109): **fully evidenced XCTest
 accessibility-audit Code=-56 timeouts may be DEFERRED TIMEOUT for engineering merges only**.
@@ -60,6 +97,10 @@ These come from the owner's `decision-1` (TASK-102). The later `decision-2` (TAS
 | **Manual acceptance waived** (TASK-29, TASK-14.3, TASK-14.5, TASK-14.6, TASK-54 hardware items) | Physical-device checks are assumed acceptable unless the owner reports bugs. A bug report reopens the matching work. | Not performed and not passed. No Apple TV VoiceOver listening, watch haptic, watch install, watch VoiceOver or iPhone Duo hardware result exists, and none may be claimed. |
 
 ## Status by area (open and completed; the decisions above do not change these)
+
+> Historical 2026-12-13 snapshot. Where it conflicts with the 2026-12-14 current engineering
+> status above (for example, the lesson-figure content path and the figure-audit timeouts),
+> that status controls. Release-candidate, accessibility-completion and release rows are unchanged.
 
 | Area | Status | Tracked in |
 | --- | --- | --- |

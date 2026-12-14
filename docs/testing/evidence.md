@@ -11,7 +11,85 @@ not an executable classifier. Keep selected inventory, source pin, command/runti
 status/details, raw `xbuild` exit/suite status and artifacts. Missing data stays BLOCKED.
 Engineering deferral never establishes release qualification or accessibility completion.
 
+### Current engineering status 2026-12-14 (after M1/M5 merge; TASK-111)
+
+This dated summary is the **current** engineering status. It supersedes the status wording
+(pending lanes, "NOT RUN", open TASK-65.1.1, no source PR qualified or merged) in the
+reassessment below and in the older readiness and owner-gate notes. The raw failed figure
+run and its history below are unchanged. Accepted owner `decision-3` (TASK-109) is unchanged.
+
+**Engineering: DEFERRED TIMEOUT, not a clean all-green pass.** Combined result:
+**747 cases = 742 Passed + 2 raw Failed + 3 known Skipped.**
+
+| Lane (frozen `cf95ef4c9240292e8582f34dd28f48e41b7594dd`) | Selected | Result | Raw failures |
+| --- | ---: | --- | ---: |
+| iOS `CanadianHamDefault` | 428 | 425 Passed + 3 known Skipped | 0 |
+| macOS unit tests | 226 | 226 Passed | 0 |
+| tvOS | 26 | 26 Passed | 0 |
+| visionOS | 19 | 19 Passed | 0 |
+| `CanadianHamLessonFigures` (the run recorded below, **not rerun**) | 48 | 46 Passed + 2 Failed, raw `xbuild` exit 65 | 2 |
+
+- The three known skips are the existing iPhone source skips in `CanadianHamExamToolsUITests`
+  (see the AGENTS disposition); they establish no iPad audit coverage.
+- The four full-platform lanes each ran once, serially through `xbuild`, with every selected
+  leaf, public detail, log and summary reconciled and raw exit 0. No test, plan, audit,
+  helper, skip or exception was changed, and nothing was retried.
+- The only two raw Failed tests remain exactly
+  `testModule5LessonFiguresLightPart3NextLesson()` and
+  `testModule6LessonFiguresLightPart1NextLesson()`, each an exact
+  `com.apple.xcode.xctest.accessibilityAudit` `Code=-56` `Audit failed to complete in time`
+  timeout. They remain Failed and **unresolved validation**: not fixed, not harmless and no
+  cause is established. The consumed figure plan must not be repeated.
+- **Deferred set and coverage (decision-3 record):** no new deferred ID appeared in the four
+  platform lanes; the deferred set is exactly the two figure IDs above. Earlier timeouts
+  (`testModule1LessonFiguresLightPart1NextLesson()`, `testModule5LessonFiguresLightPart4()`
+  and the older product M1 French largest-text light/dark timeouts) stay history; the
+  corresponding methods passing now is not proof of a fix or cause. A controlled full-plan
+  baseline for the frozen source is **unavailable**. Of the 46 passing figure methods, 45
+  are audit-bearing and 1 is structural (`testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce`);
+  46 is therefore **not** a count of completed individual audits, and the two failed methods
+  are not completed coverage. At least 23 audit-bearing full-platform methods also passed
+  (a source-checked lower bound). No material or systemic increase and no zero-audit-completion
+  condition was observed, so no additional owner escalation was triggered by this record.
+- Reviewed ancillary warnings (iOS runtime advisories, duplicate Apple accessibility class
+  warnings, a macOS startup Core Data warning against an existing developer sandbox
+  `Progress.store`) were checked by the coordinator against earlier passing runs and the
+  public logs, not by an independent reviewer. They are not Code=-56 exceptions and not
+  claims of fixed, harmless or causal. The `Progress.store` store was never reset or inspected;
+  macOS unit-test host isolation from existing app progress is the separate follow-up TASK-110.
+
+**Merged source.** The integrated M1/M5 work merged to `main` in this order:
+- tracking PR #1486, main `022072610b6412926734ba350b115919fb6d9b79`;
+- M1 PR #1282, main `f5b2177395f7f712c01ec961fd5b9d42f134442e`;
+- M5 PR #1286, main `9ac17b8ad10ca67ceeb28f1d20c89b7e3903443b`;
+- closure/tracking PR #1487, main `12e7d49ea74070f963dd5fa4c570455bdebccb1c`.
+
+Frozen identity: `cf95ef4c9240292e8582f34dd28f48e41b7594dd` = main
+`61b0fbe515ca4e6b57628cb42cf29341ede3b028` + M1 pin
+`25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec`, then M5 pin
+`a4b0b5ba31bf5a7c09450ee2fbd791916d229d01`. The coordinator's recorded comparison found
+every merged app, test, content, resource, fixture, package, workflow and test-plan input
+byte-identical to the frozen pin; only non-compiled docs/Backlog metadata differ. Post-merge
+checks on main (typecheck, test, links, schemas, import, hints, figures, `build:web`, the
+web URL/CSP audit and `backlog doctor`) passed, as TASK-65.1.1 records.
+
+**Task status.** TASK-96.1, TASK-96.9 and TASK-65.1.1 are Done as engineering records under
+decision-3 (not clean-pass claims). TASK-65 and TASK-65.1 remain open with unresolved
+accessibility validation. PR #1472 / TASK-96.10.1 stays held and draft PR #1434 /
+TASK-96.20 stays policy-blocked; neither was touched.
+
+**Not cleared.** Release-candidate qualification, accessibility completion, manual,
+legal/privacy and release gates stay uncleared ([release checklist](../release/release-checklist.md#accessibility)).
+Nothing here authorizes an upload, deployment, Xcode Cloud or App Store Connect action,
+submission, distribution, visibility change, retry, new skip or exception, or any wider
+policy. TASK-65.1.1 holds the full command, artifact and review record.
+
 ### Integrated M1 M5 figure reassessment 2026-12-14
+
+> **Historical snapshot.** This reassessment records the figure run and the policy state when
+> it was written. Its "pending lanes", "NOT RUN", "no source PR is qualified or merged" and
+> "TASK-65.1.1 remains open" wording is superseded by the current status above. The raw
+> figure results and failure details here stay unchanged.
 
 **Engineering: DEFERRED TIMEOUT; XCTest/suite: Failed; raw xbuild exit: 65.** No test reran.
 Frozen source `cf95ef4c9240292e8582f34dd28f48e41b7594dd` integrated exactly:
@@ -75,7 +153,7 @@ or zero audit completion to the owner before merge. New timeout names alone do n
 become new blockers; this safeguard is human review, not a numeric waiver or causal threshold.
 The existing two-timeout/46-pass figure run remains eligible pending the four full lanes.
 
-**Pending plan, not execution:** iOS `CanadianHamDefault`, macOS, tvOS and visionOS full suites
+**Historical pending plan (superseded: the four lanes ran and the PRs merged; see the current status above):** iOS `CanadianHamDefault`, macOS, tvOS and visionOS full suites
 are **NOT RUN / BLOCKED for engineering completion**. They must run on the exact frozen
 `cf95ef4c9240292e8582f34dd28f48e41b7594dd` integration with the full pins/order above. If
 needed, recreate a checkout of the retained frozen ref; do not merge current main or evolving
