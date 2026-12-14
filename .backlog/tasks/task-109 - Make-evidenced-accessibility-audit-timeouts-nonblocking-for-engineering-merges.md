@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-14T19:45:47Z'
-updated_date: '2026-12-14T20:02:03Z'
+updated_date: '2026-12-14T20:02:04Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -57,5 +57,5 @@ Final committed-diff check correction: working-tree git diff --check passed, but
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-Docs/CLI implementation ready for independent review, not Done: accepted owner decision-3 records exact engineering-only evidenced Code=-56 deferral with unchanged audits/plans and raw failures. Existing figure run is DEFERRED TIMEOUT (46 pass/2 fail/0 skip, exit65), not fixed/passed/RC-qualified. Four required platform lanes remain NOT RUN; no figure repeat. Links/doctor/diff checks passed after documented anchor correction; no tests or release/remote actions. AC1–4 evidenced; AC5 review/PR/currentCI/Copilot pending.
+Docs/CLI policy and independent-review fixes ready for rereview, not Done. Accepted owner decision-3 remains engineering-only: exact audit-domain Code=-56 failures retained. Existing frozen cf95ef4c figure run DEFERRED TIMEOUT (46Passed/2Failed/0Skipped,xbuild65), no fix/pass/RC claim. Four NOT RUN lanes pinned to full original source/order; code/test/resource/fixture/plan drift needs separately authorized fresh figure qualification; metadata-only differences need byte identity verification. Added human timeout-accumulation/coverage escalation and exact skip/exclusion documentation. Links/doctor/workingdiff/source-unchanged checks passed; committed full diff retains known CLIdecisionEOF blank-line warning. AC1–4 checked for evidence facts; AC5 independent rereview/PR/currentCI/Copilot pending. No new tests or remote/release actions.
 <!-- SECTION:FINAL_SUMMARY:END -->
