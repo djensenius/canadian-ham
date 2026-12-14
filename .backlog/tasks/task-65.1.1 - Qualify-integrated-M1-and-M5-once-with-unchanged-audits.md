@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-14T12:38:38Z'
-updated_date: '2026-12-14T14:47:53Z'
+updated_date: '2026-12-14T14:49:05Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -45,4 +45,6 @@ Owner-authorized one-pass qualification is FAILED/STOPPED, budget consumed. Froz
 Actualfigurecommand: DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer XBUILD_KEEP_SIMS=1 XBUILD_TEST_WORKERS=1 bash scripts/run-figure-plan-quiet.sh --simulator-id1ED0EE96-4DB6-4CE5-95D6-A7E4EE043D19 --max-load-factor1.5 --wait-timeout1800 --out /Users/david/lesson-qualification-20261214-73Rk6J/figures -parallel-testing-worker-count1 -maximum-concurrent-test-simulator-destinations1 -derivedDataPath /Users/david/lesson-qualification-20261214-73Rk6J/apple-derived-data (spacing shown compactly in notes; exactargv in artifacts). No only-testing. RuntimeownediPhone17Pro general27.2/24B8117, quietadmitted360s five-min14.93<=15; totalfigurelane6502.748s, xbuildwall6143s, suite6040.215s. Load104samples max1min411.24 earlyfirsttest; failureslaterat~13:46/13:55UTC had1min~5.5-10.5, so earlyloadpeaknotcausalexplanation. Rawxcresult/log/all48pertestJSON/details/commands/hashmanifests/Darwinresults retainedprivate0700 /Users/david/lesson-qualification-20261214-73Rk6J. OneownedsimulatoralreadyShutdown; redundantshutdown405/149recorded, exactdelete0andbaseline/finaldelta0. Ancillarypost-runsimctldiagnosticswarningnotretried/nodeniedlogs. Resultreview REQUEST CHANGES becausefailedqualification/unrun4platforms, no sourcecorrectnessdefect/rootcausefound; no mergeclearance. Cleanup preservesresults/buildproducts/symbols/sourcehistory.
 
 Completed frozenqualificationtrain checkout retired after clean/untracked/evidence/open-handle checks; cf95ef4c branchrefs retainedandverifiedfullGitbundle+ignoredSwiftPMstate recovery preservedprivately. Entirefailurexcresult/logs/48details/Darwinproducts/AppleDDandsymbolsremain /Users/david/lesson-qualification-20261214-73Rk6J. OwnedfigureUUID alreadydeleted/parentreverifiedabsent. Thiscleanupdoesnotchangefailed/unqualifiedstatus orauthorizeanyfurtherexecution; sourcePRworktreeskeepunmergedlessonwork.
+
+Blocked: one-pass integrated M1/M5 qualification failed the full required figure plan (46PASS2Code56FAIL0SKIP), so 4fullplatform suites remain NOTRUN and sourcePRs have no mergeclearance. Ownerone-pass authorization consumed; no retry/fix/exception/skip/newlane authorized by this record. Independent TRACKINGONLYreview APPROVE WITH NOTES onc26dcd16, all1-page log/diff/showoutputs read; no high/medium recorddefects. The17-command prereqtotal INCLUDESDarwincontent-swift (not17plusDarwin), all17passed. Runtime27.2 is a disclosed deviation from documented27.0examples; no narrower testselection. AC1/3 checkedaspreparation/preservationfactsonly, AC2/4unchecked/taskInProgress. Localartifactpaths/owned simulatorIDs are nonsecret operatorprovenance consistent with existingrecords; no credentials/privatecorrespondence included. Cleanupnote addedlater is resource-only/frozenref preserved.
 <!-- SECTION:NOTES:END -->
