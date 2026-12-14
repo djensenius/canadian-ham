@@ -1,13 +1,14 @@
 ---
 id: TASK-96.1
 title: 'Lesson clarity and structure: M1 regulations and policies'
-status: Done
+status: In Progress
 assignee:
   - '@copilot-worker'
 created_date: '2026-12-08T02:40:14Z'
-updated_date: '2026-12-08T19:32:27Z'
+updated_date: '2026-12-14T02:35:07Z'
 labels:
   - content
+milestone: m-2
 dependencies: []
 parent_task_id: TASK-96
 ordinal: 180000
@@ -38,6 +39,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 4. Where a section is split or renamed, update the quiz round (sectionAnchor + EN/FR title) and hint lessonLink anchors only; no hint/explanation prose edits.
 5. Review round titles EN/FR (NBSP before colon) for changed sections; conceptChecks stay empty per M1 policy.
 6. Run typecheck, test, check:schemas, import:check, check:links, check:hints, check:figures, coverage/quizzes/originality and swift test in packages/content-swift.
+
+Integration maintenance (2026-12-13): 7. Normal merge of current main dc3cfe78e93541f4a2405335e6a2434928599e8c into this branch (no rebase/force-push). 8. In B-001-019-004/005/006 hints keep main's TASK-96.2.1 neutral single-level hint and singleLevelReason, taking only this task's renamed lessonLink.sectionAnchor; keep main's About/status and TASK-96.2.2 rationale changes and this task's M1 lesson/quiz/test changes unchanged. 9. Verify preservation and anchors, rerun typecheck, pnpm test, schemas, import, links, hints, figures, coverage, quizzes, explanations, originality, build:web + URL/CSP audit and content-swift swift test. Apple figure/M1 audits and the full iOS merge-batch suite stay pending gates, not rerun here.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
