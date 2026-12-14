@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-14T23:23:38Z'
+updated_date: '2026-12-14T23:27:40Z'
 labels:
   - content
 milestone: m-2
@@ -85,6 +85,10 @@ Evidence retained: /Users/david/lesson-engineering-platforms-20261214-ZXFL39 (fo
 NOT claimed: merge or merge-batch clearance, a release candidate, accessibility completion or the Code=-56 resolution, manual/hardware/legal/privacy/reference-sheet clearance, PR #1472/#1434 clearance, upload, deployment, Xcode Cloud or App Store action. Unresolved accessibility validation and release-candidate gates stay open and are tracked in TASK-65/65.1/65.1.1.
 
 TASK-96.9 specifics: testModule5LessonFiguresLightPart3NextLesson covers a lesson changed by this task (L-005-04) and is one of the two DEFERRED TIMEOUT identifiers, so it stays Failed/unresolved, not passed; the other (Module 6 Part 1 next lesson, unchanged L-006-02) is outside this task's lessons. Historic M5LightPart4 timeout passed this run only. The four testLessonQuizConceptOption*AndFullAccessibilityAudit methods (English correct and French-fallback incorrect, light and dark) and testLessonQuizConceptOptionFeedbackLargestDynamicType are listed as Passed in the iOS Default lane. Final status Done is engineering-only; unresolved Code=-56 validation remains tracked in TASK-65/65.1/65.1.1.
+
+CORRECTION 2026-12-14 (metadata only; supersedes the erroneous "Aggregate audit coverage" sentence above that called 46 figure-plan passed methods audit-bearing): Figure plan = 46 passed methods, of which 45 are audit-bearing (43 figure-class + 2 Ohm's-law integration tests) and 1 is the non-audited structural test testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. These are method counts, NOT individual audit counts, and the 2 failed methods do not establish completion. The lower bound of 23 audit-bearing passed methods in the four new lanes is likewise a method count, not an audit-call count.
+Ancillary warnings (iOS runtime warnings and duplicate class message, post-run diagnostics-collection failure, macOS personal-store message, tvOS and visionOS framework messages) were reviewed separately per the independent review section 5 and remain unresolved ancillary observations; no harmlessness, fix or cause claim is made.
+Tracking ordering: TASK-65, TASK-65.1, TASK-65.1.1 records and follow-up TASK-110 currently exist only on the coordinator tracking branch, not on main. The coordinator will land the tracking PR before the lesson PRs; nothing here claims they are already on main. Status Done remains engineering-only.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
