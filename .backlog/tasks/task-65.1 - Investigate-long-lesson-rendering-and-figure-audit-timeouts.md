@@ -3,9 +3,9 @@ id: TASK-65.1
 title: Investigate long lesson rendering and figure audit timeouts
 status: In Progress
 assignee:
-  - '@coordinator'
+  - '@worker'
 created_date: '2026-12-12T14:20:29Z'
-updated_date: '2026-12-13T14:34:56Z'
+updated_date: '2026-12-14T02:57:43Z'
 labels:
   - apple
   - accessibility
@@ -49,6 +49,8 @@ Pre-entry Time Profiler measurement (coordinator-authorized, one attempt): add t
 2026-12-13 FRESH coordinator authorization (owner continuation; coordinator decision, NOT an audit waiver or retry) on branch task-65.1-measured-profile (baseline d69b972cde2e0b0d17a10f39395af906b750888e; app/package/content unchanged since 3a61c9c5): ONE bounded non-audit attempt. Budget: at most one quiet wait <=900 s on the unchanged five-minute threshold (1.5 x logical CPUs), one 10-15 s Time Profiler transport preflight on one new owned iPhone 17 Pro (cached app, no xbuild), then only if clean one temporary non-audit M5 L-005-05 method run once through scripts/run-figure-plan-quiet.sh with one <=180 s recording. First fix every known watcher prerequisite offline in a private harness outside the repo (profile-done before tracer end, process-group cleanup, confirmed notify registration, runner liveness, fresh markers, scoped fixture patches, owned-simulator cleanup) and pass its fixtures. Any failure stops with no retry. Original failures stay unresolved; no audit retry or app/helper change.
 
 STOPPED 2026-12-13: the preceding fresh attempt budget is consumed/closed after the offline fixture timeout and coordinator interrupt. It is not carried forward; see the stop notes. No further preflight, fixture rerun or live measurement is scheduled by this plan.
+
+NEW bounded counter authorization (2026-12-13): temporary DEBUG plus exact flag/lesson L-005-05 synchronous body-entry/render/fallback/already-rendered-anchor counters, public AX last-body-built snapshot preserving children, ONE standalone NONAUDIT method in CanadianHamLessonFiguresUITests. Commit instrumentation, static-check callgraph, create one owned iPhone 17 Pro iOS 27.2, invoke unchanged quiet runner exactly once with --wait-timeout 1800 and exact-only-testing. Five-minute threshold stays 1.5 x CPUs; no fixture/profiler/audit/retry or fallback. On pass/fail/blocked revert only own three temporary source edits normally, clean only owned simulator, preserve external evidence and document limits. No task completion or AC claim without evidence.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
@@ -85,4 +87,6 @@ Coordinator accepts final independent APPROVE WITH NOTES on8118f8d3febfea14ea509
 Coordinator stop 2026-12-13 after owner emphasized feature-complete engineering: the fresh private harness fixture suite timed out after300s before any simulator/preflight/xbuild/xctrace began. Worker started another fixture command despite the queued stop and used broad process-name cleanup patterns; this is recorded as a procedure deviation, not valid profiling progress. Coordinator interrupted the worker/workflow, verified the partial worktree was clean except this CLI task plan, and cleaned one remaining fixture process group only after exact working-directory/UID/group ownership verification. No measurement or app change exists. Private harness files remain under /var/tmp/task-65.1-measured-profile/harness; no further live phase or rerun is scheduled/authorized by this note. All ACs remain unchecked and task InProgress. Freeing the sole implementation-worker slot for independent v1 product work; manual acceptance is not an engineering blocker.
 
 Checkpoint review APPROVE WITH NOTES on4543e7c974d2439eb36e9efaec9db4f4526f317f (all log/diff/show pages1/1 each); no high/medium findings. Clarification: the private current harness is UNVALIDATED and NOT READY for live use. The second fixture command was aborted by the coordinator interrupt; one orphan fixture group9252 remained and was stopped only after exact harness-CWD, same UID and sole-group-membership verification, then its leader was verified absent. A complete pre-signal census for the worker broad pkill patterns was not available, so impact outside the attempt is not established and no no-collateral claim is made. The active attempt is stopped, budget consumed, no retry authorization remains; source app/audits unchanged and ACs remain unchecked.
+
+Fresh coordinator-authorized budget: ONE quiet admission <=1800 seconds; only if admitted ONE exact diagnostic test. First setup/tool/test/access failure stops; no second invocation. This is not an audit waiver, Code=-56 retry or earlier harness continuation. Baseline dc3cfe78e93541f4a2405335e6a2434928599e8c; branch task-65.1-inapp-counters. All prior failures retained.
 <!-- SECTION:NOTES:END -->
