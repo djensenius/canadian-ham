@@ -1,9 +1,11 @@
 ---
 id: TASK-111
 title: Refresh engineering status snapshots after M1 and M5 merges
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@worker'
 created_date: '2026-12-14T23:56:07Z'
+updated_date: '2026-12-14T23:56:43Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -25,3 +27,12 @@ Refresh current-facing documentation that predates completed frozen M1/M5 engine
 - [ ] #3 Release, RC and accessibility completion remain uncleared; no upload/deploy authority, no broader exception, and held1472/task96.10.1 plus policy-blocked1434/task96.20 stay unchanged. No executable/test/official bank content edits.
 - [ ] #4 Documentation diff passes git diff --check and pnpm check:links, independent review, current CI and Copilot; no Apple build or test is run for this docs-only task.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Read scout c1b23754, TASK-111, TASK-65.1.1, and the three allowed docs.
+2. Add dated 2026-12-14 current engineering status sections to docs/testing/evidence.md, docs/release/readiness.md and the current note in docs/release/owner-gates.md; mark the older pending/not-run/unmerged snapshots historical/superseded without deleting raw failure history, older owner checklists or decision-3.
+3. Keep RC, accessibility completion, legal/privacy, release, upload/deploy gates uncleared; keep held 1472/task-96.10.1 and blocked 1434/task-96.20 unchanged.
+4. Run only git diff --check and pnpm check:links; no Apple build/test. Commit docs plus Backlog records on the branch; leave AC4 unchecked pending independent review, CI and Copilot.
+<!-- SECTION:PLAN:END -->
