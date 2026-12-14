@@ -49,6 +49,8 @@ Whoever has fewer qualifications sets the operating limit. This applies whether 
 
 The matrix shows general power ceilings, not a target for every contact. Use the least legal power that makes communication possible. Special-band, RF exposure and radiated-power limits still apply.
 
+Each power ceiling names a quantity; the power section below explains how each is measured. DC input to the final RF stage is the power supplied to the transmitter's last amplifier stage. Peak envelope power (PEP) applies to single-sideband (SSB) voice, which has no steady carrier. Carrier power applies to other emissions.
+
 | Qualifications held | Direct transmitting access | General power limits | Why |
 |---|---|---|---|
 | Basic only | Amateur bands above 30 MHz. | 250 W DC input to the final RF stage; 560 W SSB PEP; 190 W carrier for non-SSB emissions. | Frequency access and power are separate checks. |
@@ -105,8 +107,7 @@ Effective radiated power (ERP) includes antenna-system gain relative to a refere
 | Power check | Rule | Why |
 |---|---|---|
 | DC input limit | Measure input to the transmitter's final RF amplifier stage. | Whole-radio supply draw includes other circuits. |
-| Output limit | Verify at the transmitter or external amplifier output connector, before a tuner. | Loss farther along the station does not move this measurement point. |
-| RF exposure and radiated-power checks | After finding the maximum transmitter power that meets them, verify that power at the transmitter or amplifier output. | The output setting must match the evaluated station system. |
+| Output power | Verify at the transmitter or external amplifier output connector, before a tuner. Use this point to set the highest power your RF exposure and radiated-power checks allow. | Loss farther along the station does not move this measurement point. |
 | Advanced on 60 m | Maximum ERP is 100 W, expressed as PEP. | This limit includes antenna-system gain. |
 | 630 m and 2 200 m | Account for antenna gain in their EIRP limits. | Radiated power is not just the radio's display value. |
 
@@ -116,12 +117,13 @@ A radio manual may list 20 A from a 13.8 V supply. Whole-radio draw would then b
 
 Likewise, a front panel showing 100 W RF output is not showing DC input to the final stage. Check the quantity and measurement point before comparing a number with a ceiling. For ERP or EIRP, include antenna-system gain as well.
 
-## Reference facts: Automatic signals still need clean control
+## Reference facts: Repeaters and signal quality
 
-A repeater automatically retransmits signals received from other stations. Automation does not remove signal-quality duties: the frequency must be known and stable, and voice peaks must stay within clean modulation limits.
+Every transmitted signal must be clean, whether a person or a repeater sends it. Clean means the frequency is known and stable, and voice peaks stay within modulation limits.
 
 | Station check | Rule | Why |
 |---|---|---|
+| Repeater station | Automatically retransmits signals received from other stations. | Automatic operation still carries the station's signal-quality duties. |
 | Unmodulated carrier | Below 30 MHz, send it only for short tests. | A test allowance is not routine unmodulated-carrier operation. |
 | Frequency stability | Below 148 MHz, stability must match crystal control. A quartz crystal provides a steady frequency reference. | Drift can move a signal from its intended frequency. |
 | Frequency measurement | Every amateur station must reliably measure frequency, whatever the mode. | A displayed setting must correspond to the transmitted signal. |

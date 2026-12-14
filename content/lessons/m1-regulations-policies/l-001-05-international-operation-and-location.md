@@ -81,18 +81,25 @@ The unpaid-message rule in L-001-03 still applies. A personal message does not b
 
 ## Reference facts: Visit arrangements pair permission with identification
 
-CEPT, the European Conference of Postal and Telecommunications Administrations, provides a visit arrangement used by participating countries. Keep its qualification and call-sign order together. The United States arrangement has a different minimum qualification and order.
+CEPT, the European Conference of Postal and Telecommunications Administrations, provides a visit arrangement used by participating countries. The United States has its own arrangement with Canada. Each arrangement sets a minimum qualification and an identification order, so keep each pair together.
+
+Visitors operating in Canada:
 
 | Visit situation | Permission or identification rule | Why |
 |---|---|---|
 | Foreign visitor to Canada, other than a United States citizen | Needs an agreement between the countries and the appropriate permit. | A home qualification alone is not the whole visit check. |
 | CEPT amateur licence holder in Canada | ISED grants Advanced privileges. | Match this arrangement to its Canadian privilege level. |
-| Canadian visiting the United States | Basic is the minimum Canadian qualification. | This is a separate arrangement from CEPT. |
-| Canadian using voice in the United States | Canadian call sign first; portable or mobile next; visited US call-area prefix last. | In this arrangement, the home call leads. |
-| Canadian using a CEPT Amateur Radio Licence abroad | Advanced is the minimum Canadian qualification. | Pair CEPT access with Advanced. |
-| Canadian using voice under CEPT | Host-country prefix first, then "stroke", then the Canadian call sign. | In this arrangement, the host prefix leads. |
+| United States visitor using voice in Canada | Home call sign, then mobile or portable, then the Canadian geographic prefix. | Under the US arrangement, the home call leads. |
 | United States-issued call sign used in Canada | Give the city and province at least once in the contact. | The call sign alone does not state the Canadian location. |
-| United States visitor using voice in Canada | Home call sign, then mobile or portable, then the Canadian geographic prefix. | Like the Canadian visit to the US, the home call leads. |
+
+Canadians operating abroad:
+
+| Visit situation | Permission or identification rule | Why |
+|---|---|---|
+| Canadian visiting the United States | Basic is the minimum Canadian qualification. | This is a separate arrangement from CEPT. |
+| Canadian using voice in the United States | Canadian call sign first; portable or mobile next; visited US call-area prefix last. | Under the US arrangement, the home call leads. |
+| Canadian using a CEPT Amateur Radio Licence abroad | Advanced is the minimum Canadian qualification. | Pair CEPT access with Advanced. |
+| Canadian using voice under CEPT | Host-country prefix first, then "stroke", then the Canadian call sign. | Under CEPT, the host prefix leads. |
 
 ::figure international-location-checklist
 Alt text: A travel-operating checklist beside a simplified world map divided into three ITU regions.

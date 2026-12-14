@@ -43,12 +43,12 @@ By the end of this lesson, you can:
 
 ## Reference facts: Follow the applicable consultation process
 
-The local land-use authority may have its own consultation process. CPC-2-0-03 is ISED's antenna-siting procedure. Check both the applicable process and exclusions before deciding what consultation is required.
+Antenna siting is federal, but local views count. The land-use authority is the local body that governs land use, usually the municipality; it may have its own consultation process. CPC-2-0-03 is ISED's antenna-siting procedure. The proponent is the person proposing the antenna, such as you. Check both the applicable process and its exclusions before deciding what consultation is required.
 
 | Siting check | Rule | Why |
 |---|---|---|
-| Installing or changing an antenna structure | Consultation duties may apply. | A structure's size alone does not settle the duty. |
 | Federal authority | Antenna installations, masts and towers fall under the authority of the Minister of Innovation, Science and Industry. | Local consultation sits within the federal framework. |
+| Installing or changing an antenna structure | Follow ISED's siting procedure and respond to community concerns responsibly. Where concerns could arise, you may need to consult the land-use authority first. | A structure's size alone does not settle the duty. |
 | ISED exclusion | An applicable ISED exclusion can remove the need to contact the land-use authority about public consultation requirements. | Check the exclusion before choosing a process. |
 | Local process exists | The municipality or land-use authority determines how public consultation takes place. | Start with the process for the installation's location. |
 | Exclusions where a local process exists | An exclusion in that process or in CPC-2-0-03 can remove the public-consultation duty. | Either source can provide an applicable exclusion. |
@@ -72,7 +72,7 @@ A controlled environment has assessed RF fields and people who understand the po
 | Controlled and uncontrolled settings | The code covers both; uncontrolled settings have lower public limits. | Public exposure needs protection without relying on trained control. |
 | Hand-held radios and other transmitters | Every transmitter type is included; hand-held transmitters are not exempt. | Small size does not remove the exposure duty. |
 | A hand-held VHF/UHF radio | There is no single specified maximum safe power fed to its antenna. | Power alone cannot describe a person's exposure. |
-| Limit quantities | Limits use quantities such as fields, currents and specific absorption rate. | These describe exposure of people, not just watts at a connector. |
+| Limit quantities | Limits cover electric and magnetic field strength, each in its own unit; currents induced in the body; contact currents from touching poorly grounded objects; and specific absorption rate (SAR), the rate at which the body absorbs RF energy. | These describe exposure of people, not just watts at a connector. |
 | Assessment inputs | Account for antenna gain, distance, transmitter power and frequency. | The antenna and the person's location affect the result. |
 
 A human body is roughly resonant in the VHF range. At 80 MHz, a half-wavelength is about 1.9 m, near an adult's body length. That helps explain stronger whole-body absorption; it is not a complete exposure model.

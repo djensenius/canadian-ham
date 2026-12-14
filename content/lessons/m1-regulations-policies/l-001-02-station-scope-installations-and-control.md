@@ -44,16 +44,24 @@ By the end of this lesson, you can:
 
 ## Reference facts: Both sides need authority
 
-For work on someone else's apparatus, check your authority and theirs. An amateur certificate does not authorize marine, aeronautical or land-mobile service use.
+Working on someone else's apparatus involves two people. Your qualification lets you do the work; the other person still needs their own authority to have and use the equipment. Check both before you start.
 
-| Work or service | Rule | Why |
+| Work for another person | Rule | Why |
 |---|---|---|
-| Work for someone else using Advanced privileges | Before installing, commissioning, modifying or repairing apparatus, confirm the other person's authorization for it. | Your qualification does not supply their permission. |
-| Another person's amateur transmitter | Both people need amateur certificates for installation, repair or placing it in service. | Equipment work still has two authorized sides. |
+| Advanced holder installing, commissioning, modifying or repairing apparatus | The other person must hold an authorization for that apparatus. | Your qualification does not supply their permission. |
+| Installing, repairing or placing another person's amateur transmitter in service | Both people need amateur certificates. | Equipment work still has two authorized sides. |
 | Basic plus Morse installing an amateur station for someone else | The recipient needs a valid amateur certificate. | Morse does not remove the other person's duty. |
 | Reprogramming land-mobile equipment for another person's 2 m amateur use | The recipient needs an amateur certificate. | Check the service in which the equipment will be used. |
+
+## Reference facts: Amateur permission covers only the amateur service
+
+An amateur certificate authorizes amateur stations on amateur bands. It does not authorize marine, aeronautical or land-mobile use, even with the same radio. Within the amateur service, follow RBR-4 and keep your apparatus maintained to ISED's performance standards.
+
+| Station or service | Rule | Why |
+|---|---|---|
 | Normal amateur contacts | Communicate with stations holding similar authority. | The amateur service has its own scope. |
 | A 2 W amateur station | A certificate holder with a call sign must supervise it. | Low power does not replace authorization. |
+| Operating within the amateur service | Comply with RBR-4 and maintain the apparatus to ISED's performance standards. | Amateur permission comes with operating and equipment duties. |
 | Licence-exempt equipment | Do not amplify its output with amateur equipment. | Licence-exempt permission has its own conditions. |
 | Amateur equipment outside amateur bands | Amateur equipment, modified or not, lacks certification for other bands and must not transmit there. | A frequency setting is not a service authorization. |
 | Marine, aeronautical and land-mobile use | Obtain the applicable service authorization. | Amateur authority is not multi-service authority. |
@@ -63,7 +71,11 @@ For work on someone else's apparatus, check your authority and theirs. An amateu
 
 Advanced adds particular station responsibilities; Honours and Morse do not. Keep installing a single-band voice repeater separate from operating a cross-band repeater. A cross-band repeater receives on one band and retransmits on another.
 
-In this matrix, "special work" means installing a single-band voice repeater or club station; installing or operating transmitters or RF amplifiers lacking both professional design and commercial manufacture for amateur use; or remotely changing transmitter frequency, mode or output power.
+In this matrix, "special work" means any of these:
+
+- installing a single-band voice repeater or club station;
+- installing or operating transmitters or RF amplifiers lacking both professional design and commercial manufacture for amateur use; or
+- remotely changing transmitter frequency, mode or output power.
 
 | Qualifications held | Assemble a commercial transmitter kit of professional design; operate a cross-band repeater | Special work: install a repeater or club station, use home-built transmitters or amplifiers, or change transmitter settings remotely | Why |
 |---|---|---|---|
@@ -87,6 +99,7 @@ Check purpose and openness separately. A published digital method makes the enco
 |---|---|---|
 | Club-net plans | Recreation, code practice and emergency planning fit amateur discussion. | These serve amateur and public-service purposes. |
 | Business traffic | Business planning and other business communications are prohibited, including occasional use. | Amateur service is non-commercial. |
+| On-air courtesy | Send only needed signals, avoid offensive language and keep your meaning clear. | Shared frequencies work best when everyone is considerate. |
 | Ordinary public broadcasting | Do not broadcast to the general public. | Amateur communication is not a broadcasting service. |
 | Allowed one-way uses | Model-control commands, short station-adjustment signals and Morse practice are permitted. | They serve a defined amateur purpose. |
 | Q codes, abbreviations and procedure signals | Use them with meanings that are open, not secret. | Short signals can still be understood publicly. |

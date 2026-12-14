@@ -17,7 +17,7 @@ status: outline
 ---
 # Regulations and Policies
 
-Finish with the legal framework once learners understand the technical and operating context that the rules govern.
+This module comes last because the rules make most sense once you know the radio and operating practices they govern. It covers who may operate, what a station may do, how to share the air, and how to site an antenna safely.
 
 ## Lessons
 

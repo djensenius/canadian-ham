@@ -51,7 +51,7 @@
       "sectionAnchor": "reference-facts-qualification-by-privilege-matrix-for-access-and-power",
       "title": {
         "en": "Reference facts: Qualification-by-privilege matrix for access and power",
-        "fr": "Faits de référence : Matrice des qualifications et privilèges pour l’accès et la puissance"
+        "fr": "Faits de référence : Matrice des compétences et privilèges pour l’accès et la puissance"
       },
       "officialQuestionIds": [
         "B-001-015-001",
@@ -74,7 +74,7 @@
       "sectionAnchor": "reference-facts-band-edges-contain-the-whole-signal",
       "title": {
         "en": "Reference facts: Band edges contain the whole signal",
-        "fr": "Faits de référence : Tout le signal doit rester dans les limites de la bande"
+        "fr": "Faits de référence : Tout le signal doit rester dans les limites de la bande"
       },
       "officialQuestionIds": [
         "B-001-015-005",
@@ -90,7 +90,7 @@
       "sectionAnchor": "reference-facts-mode-width-must-fit-the-band",
       "title": {
         "en": "Reference facts: Mode width must fit the band",
-        "fr": "Faits de référence : La largeur du mode doit convenir à la bande"
+        "fr": "Faits de référence : La largeur du mode doit convenir à la bande"
       },
       "officialQuestionIds": [
         "B-001-016-001",
@@ -109,7 +109,7 @@
       "sectionAnchor": "reference-facts-power-needs-a-quantity-and-a-measurement-point",
       "title": {
         "en": "Reference facts: Power needs a quantity and a measurement point",
-        "fr": "Faits de référence : La puissance exige une grandeur et un point de mesure"
+        "fr": "Faits de référence : La puissance exige une grandeur et un point de mesure"
       },
       "officialQuestionIds": [
         "B-001-017-003",
@@ -118,10 +118,10 @@
       ]
     },
     {
-      "sectionAnchor": "reference-facts-automatic-signals-still-need-clean-control",
+      "sectionAnchor": "reference-facts-repeaters-and-signal-quality",
       "title": {
-        "en": "Reference facts: Automatic signals still need clean control",
-        "fr": "Faits de référence : Les signaux automatiques exigent aussi un contrôle adéquat"
+        "en": "Reference facts: Repeaters and signal quality",
+        "fr": "Faits de référence : Répéteurs et qualité du signal"
       },
       "officialQuestionIds": [
         "B-001-018-001",
