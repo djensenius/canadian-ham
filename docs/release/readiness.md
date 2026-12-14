@@ -2,6 +2,36 @@
 
 Status as of 2026-12-13 (UTC), after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103). Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
 
+## Engineering policy update — 2026-12-14
+
+The owner explicitly approved Backlog `decision-3` (TASK-109): **fully evidenced XCTest
+accessibility-audit Code=-56 timeouts may be DEFERRED TIMEOUT for engineering merges only**.
+Use the exact fail-closed reconciliation and diagnostic requirements in
+[AGENTS testing guidance](../../AGENTS.md#engineering-only-audit-timeout-disposition-owner-decision-2026-12-14).
+Tests/plans/audits and raw failed outcomes remain unchanged; no retries, new skips/exceptions
+or blanket figure-plan waiver are authorized. Actual accessibility findings, every other
+failure and incomplete/unknown results still block and stop normal qualification.
+
+The existing frozen M1/M5 figure run is **DEFERRED TIMEOUT for engineering, not passed**:
+48 expected/observed, 46 passed, 2 failed, 0 skipped, raw `xbuild` exit 65. The
+[existing-result reassessment](../testing/evidence.md#integrated-m1-m5-figure-reassessment-2026-12-14)
+records both failures and evidence limits. The consumed figure run must not be repeated.
+Pending iOS `CanadianHamDefault`, macOS, tvOS and visionOS full lanes may proceed under this
+policy after review; they are still **NOT RUN / BLOCKED for engineering completion** until
+completed and reviewed. watchOS/title sweeps were not affected/required for this qualification.
+TASK-65/65.1/65.1.1 remain open. PRs #1282/#1286 are not yet qualified or merged; current
+CI/Copilot and independent result review remain required. PR #1472 remains held on its separate
+gate (the earlier association is not causation), and draft #1434 stays policy-blocked/untouched.
+No historical moving failure, profiling result or timeout cause is reinterpreted as fixed.
+
+This supersedes only the engineering timeout stop/merge boundary in the **2026-12-13 snapshot
+below** and TASK-65.1.1's stop-on-any-failure wording. The snapshot is retained, not a current
+claim that all timeout-only engineering progress must stop. Release-candidate qualification,
+accessibility completion, legal/privacy/artifact gates and final owner release-action approval
+remain uncleared; `decision-1`'s manual waivers stay waivers, not performed checks. No upload,
+deployment, Xcode Cloud, App Store Connect, submission, distribution, visibility or history
+action is authorized. Engineering disposition is not a release accepted-failure waiver.
+
 ## Owner decisions of 2026-12-13
 
 These come from the owner's `decision-1` (TASK-102). The later `decision-2` (TASK-103) is the **coordinator's application** of `decision-1` to the release-permission gate and prose, under the owner's TASK-103 authorization; it is not a new owner decision. They say what the owner accepts; none of them is a test result, a legal opinion or a permission record.

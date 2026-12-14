@@ -81,9 +81,11 @@ platform) and share one build lock, so don't run them by reflex.
   approved (internal review approved, all Copilot feedback addressed, targeted tests green) wait
   in a merge batch. The coordinator merges them, in order, onto a short-lived `train-<date>`
   branch from main and runs the full suite once for each platform any of them changed. If it
-  passes, the PRs merge to main in the same order with no further suite runs. If it fails, the
-  coordinator finds the responsible PR with targeted tests, takes it out of the batch, and reruns
-  only the failed platform's full suite. Web-only and content-only PRs don't wait for a batch.
+  passes, the PRs merge to main in the same order with no further suite runs. For a fully
+  evidenced timeout-only failure, apply the engineering-only disposition below instead. Every
+  other failure blocks and stops normal qualification: the coordinator finds the responsible PR
+  with targeted tests, takes it out of the batch, and reruns only the failed platform's full suite
+  under the existing authorization rules. Web-only and content-only PRs don't wait for a batch.
   Which platforms count as changed:
   - web or TS package changes: `pnpm typecheck`, `pnpm test`, plus the checks for what changed
     (`pnpm build:web` and the URL/CSP audit for web; `pnpm check:schemas` and `pnpm import:check`
@@ -129,6 +131,43 @@ platform) and share one build lock, so don't run them by reflex.
   plus the manual checks in `docs/release/release-checklist.md`.
 - Record per-test results for the full runs you did in the task notes and PR body, and say
   which platforms you skipped and why.
+
+### Engineering-only audit-timeout disposition (owner decision 2026-12-14)
+
+Backlog `decision-3` (TASK-109) supersedes prior engineering stop/merge requirements **only**
+for fully evidenced XCTest accessibility-audit timeouts. This is manual coordinator/reviewer
+review of complete public results, not a classifier or a change to XCTest/CI outcomes.
+
+- After a full required lane completes, reconcile **every selected expected case** against
+  unique leaf results, summary counts/statuses, console/log results and per-test details. No
+  missing, extra, duplicate, contradictory, truncated or unreported result is eligible. Account
+  for every skip against the unchanged selection and existing documented skips (including the
+  three existing iPhone skips); no new or unexplained skip is permitted.
+- Every failure must show exact domain `com.apple.xcode.xctest.accessibilityAudit`, `Code=-56`
+  and message `Audit failed to complete in time` (same localized description when supplied).
+  A bare code, wrapper-only summary, different domain/message or unavailable detail is insufficient.
+- Any actual accessibility finding, failed assertion, crash, launch/setup/test-runner failure,
+  other failure or unknown diagnostic **blocks and stops normal qualification**. Missing evidence
+  or interpretation doubt fails closed. Review and record ancillary warnings separately; an
+  unclassified actual failure/crash is never just a warning. Post-run diagnostics-collection
+  warnings are separate only when test execution finished and all public results/details remain
+  available, complete and internally consistent; otherwise they block too.
+- Record the engineering disposition as **PASS** (reconciled passing outcomes, only existing
+  documented expected skips), **DEFERRED TIMEOUT** (all failures meet every condition above), or
+  **BLOCKED** (anything else, including incomplete/not-run lanes). Keep exact test names, per-test
+  `Failed` states, raw `xbuild` exit and suite status, logs and result bundles. A deferred timeout
+  is unresolved validation, never a pass, fix, harmlessness or root-cause claim.
+- Tests and separate plans still run in their normal required scope, including the quiet figure
+  runner. A completed figure plan with only eligible timeouts allows pending required platform
+  lanes to **proceed**, not an engineering merge yet. All required lanes must finish and receive
+  independent result review with no other regressions before merge, plus current CI/Copilot gates.
+  The figure plan is not generally nonblocking or untested; the consumed TASK-65.1.1 one-pass
+  figure run must not be repeated under this decision.
+- Keep every test method, plan, audit call, assertion, handler/helper, skip and approved exception
+  unchanged. No automatic retry, catch/filter, new skip/exception, test deletion or blanket
+  quarantine is authorized. Release-candidate/accessibility completion and all other release
+  gates remain blocking under `docs/release/release-checklist.md`; this is engineering-only,
+  not a release accepted-failure waiver or upload/deployment authorization.
 
 ### Approved accessibility audit exceptions
 - Owner-delegated decision 2026-10-22, TASK-71: measured-contrast verification is approved only
