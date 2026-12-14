@@ -1,11 +1,11 @@
 ---
 id: TASK-96.9
 title: 'Lesson clarity and structure: M5 basic electronics'
-status: Done
+status: In Progress
 assignee:
-  - '@copilot-worker'
+  - '@worker'
 created_date: '2026-12-08T02:40:33Z'
-updated_date: '2026-12-08T19:33:13Z'
+updated_date: '2026-12-14T02:43:49Z'
 labels:
   - content
 dependencies: []
@@ -40,6 +40,8 @@ Owner request 2026-12-07 (TASK-96): a deeper clarity pass over content/lessons/m
 6. Commit, record notes; keep In Progress while figure plan blocked.
 
 7. Owner chose to translate missing French original concept-check fields. Translate all M5 null French fields faithfully, update the two real-M5 French iOS quiz assertions while preserving accessibility audits and explicit fallback fixtures, then run focused checks and request review.
+
+8. Integration maintenance 2026-12-13 (PR #1286): ordinary merge of pinned main dc3cfe78e93541f4a2405335e6a2434928599e8c into task-96.9-m5-lesson-clarity at 91ca7ee7b652f137c4be9105809d1494a4c23a49 (no rebase/reset/force-push). Resolve any task-file conflict with the branch version via CLI only. Review the shared CanadianHamExamToolsUITests.swift so main's localized expectations and the M5 quiz assertions both survive. Verify main's four B-005 precision hints (006-007, 008-003, 008-009, 008-010), B-001 hints/rationales, About/status and guard files are byte-identical to main; confirm held PR #1472 B-005 explanation edits stay absent. Assign milestone m-2 (Engineering complete) after the merge brings it in. Run content/web checks once and macOS content-swift swift test; no xbuild/Apple runs. Figure Code=-56 gate and full iOS merge-batch gate stay open; task stays In Progress.
 <!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
