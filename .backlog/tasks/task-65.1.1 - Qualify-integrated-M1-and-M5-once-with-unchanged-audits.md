@@ -1,11 +1,11 @@
 ---
 id: TASK-65.1.1
 title: Qualify integrated M1 and M5 once with unchanged audits
-status: In Progress
+status: Done
 assignee:
   - '@coordinator'
 created_date: '2026-12-14T12:38:38Z'
-updated_date: '2026-12-14T23:27:36Z'
+updated_date: '2026-12-14T23:47:01Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -26,7 +26,7 @@ Owner explicitly authorized one fresh automated qualification of the integrated 
 - [x] #1 The exact main and integrated PR1282/1286 source pins are frozen and reviewed together; existing main content/hint fixes are preserved, no source/audit/helper/test-plan narrowing or new exceptions/skips are introduced.
 - [x] #2 Affected-platform full suites and the complete required figure plan each execute at most once under the unchanged xbuild/quiet-host/owned-device rules, with every per-test outcome, actual command/runtime/source and result artifact reconciled; any failure stops the qualification without automatic retry.
 - [x] #3 Existing failed runs remain preserved and no causal/audit-fix/hardware/manual/RC/legal/release claim is inferred from qualification; source fixes or reattempts require a separate explicit plan after failures.
-- [ ] #4 Independent result review and current-head CI/Copilot gates are checked before any merge; completed owned simulators/worktrees are safely cleaned and required logs/symbols/evidence retained.
+- [x] #4 Independent result review and current-head CI/Copilot gates are checked before any merge; completed owned simulators/worktrees are safely cleaned and required logs/symbols/evidence retained.
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -63,4 +63,30 @@ Deferred-set/coverage/history record requiredbydecision3: no newdeferredIDs in4p
 Warningsreviewedwithactualpubliclogs/earlierqualifiedpasses: iOS12runtimeadvisories exactmultisetmatches2priorruns, duplicateAppleAXclasses/TVbacklightXPC/RawCameraplugin/VisionAXduplicate samepriorframeworkwarnings, noobservedcrash/additionaltestfailures. Intentionalcorruptstore/MorseJSONerrorsmappedtopassingnegativefixturetests. macOSstartupCoreData134504 againstexistingdevelopersandboxProgress.store predatesthisbatchandmatchespriorfullmacpasses; NOTfixed/harmless orpersonalstoremigrationpass. Neverdeleted/reset/inspectedstorecontents; testcase226passesonlyunitvalidation. Separateisolationfollowup torecord. These reviewedcontextsnotCode56exceptionexpansion/RCclearance. Finalhead/sourceCI/Copilotchecks andmergedsourcecomparisonbeforecodemerge stillrequired, nofurtherAppletestsplanned.
 
 AC2 now complete under accepteddecision3/TASK109 supersedinghistoricengineeringstoponly: allrequiredlanesexecutedatmostonceandfullyreconciled (figureFailed65retained; fourpreviouslyunrunlanesraw0),noautomaticretry/audit/sourcechanges. Coverageprecision:46figuremethodsPassed,45audit-bearing (43figureclass+2Ohmsintegration),1structuralnonaudit testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. Notindividualauditcallcounts/2failedmethodsnotcompletion. CoordinatorrecordedSHA256allfilesinfiveRAWxcresultbundles afterreview /Users/david/lesson-engineering-platforms-20261214-ZXFL39/coordinator-raw-xcresult-sha256.json (2028files; no bundlechanged), addressingN2. Finalsourceprospectivemergeproofnoapp/test/content/fixture/plan/package/workflowinputdrift, onlydoc/Backlogchangesfromcf95. TrackingrecordPRlandsbeforelessonmetadatareferencesTASK110. AC4remainspendinglatestCI/Copilot+finalmainchecks/cleanup; taskstaysInProgressuntilthosecomplete.
+
+Post-merge completion and cleanup (decision-3 / TASK-109 engineering disposition; not a clean all-green pass).
+
+Landed main: 9ac17b8ad10ca67ceeb28f1d20c89b7e3903443b, after tracking PR 1486 (main 022072610b6412926734ba350b115919fb6d9b79), then M1 PR 1282 (main f5b21773), then M5 PR 1286 (main 9ac17b8a). Exact-head CI was all green and Copilot reported no open issues on each; coordinator policy/source confirmation comments were posted. The actual merged main tree cba52513fe11f9ad0072853c73eea1a4118bcbc5 equals the prospective combined tree, and all app/test/content/resources/fixtures/plans/packages/workflow inputs are byte-identical to frozen cf95ef4c9240292e8582f34dd28f48e41b7594dd; only non-compiled docs/Backlog files differ (proof: /Users/david/lesson-engineering-platforms-20261214-ZXFL39/coordinator-landed-source-identity.json). The four full Apple lanes ran before the merges and no further Apple lane was authorized or needed.
+
+Main post-merge checks, all PASS (logs in /Users/david/lesson-engineering-platforms-20261214-ZXFL39/postmerge-m1-m5): typecheck, test (321 web tests), check-links, check-schemas, import-check, check-hints, check-figures, build:web, backlog doctor, and the corrected web URL/CSP audit (pnpm --filter @canadian-ham/web audit:urls). Disclosure: one initial audit attempt used a nonexistent path (scripts/check-web-dist-urls.mjs) and failed with MODULE_NOT_FOUND before any audit ran; web-urls.log (wrong path) and web-audit-urls-corrected.log (real audit) are both preserved, nothing hidden.
+
+Frozen identity: frozen train cf95ef4c9240292e8582f34dd28f48e41b7594dd = main 61b0fbe515ca4e6b57628cb42cf29341ede3b028 + M1 PR 1282 pin 25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec, then M5 PR 1286 pin a4b0b5ba31bf5a7c09450ee2fbd791916d229d01.
+
+Results: 747 cases = 742 Passed + 2 raw Failed (figure) + 3 known Skipped. The combined result is DEFERRED TIMEOUT for engineering only, NOT all green. The four new full-platform lanes (iOS Default, macOS unit, tvOS, visionOS) have raw failures 0. The old figure run (48 expected = 46 Passed + 2 Failed, xbuild 65) is preserved and was not rerun; its two failed IDs are exactly testModule5LessonFiguresLightPart3NextLesson and testModule6LessonFiguresLightPart1NextLesson, each exact com.apple.xcode.xctest.accessibilityAudit Code=-56 only. Coverage precision: the 46 passing figure methods are 45 audit-bearing methods plus 1 structural non-audit method (testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce); 46 is NOT a count of individual audit calls, and at least 23 full-platform audit-bearing methods passed (lower bound).
+
+The earlier AC2 stop-on-any-failure note is historical and superseded ONLY by decision-3 for evidenced Code=-56 timeouts; the figure run is explicitly not a raw pass. Prior-run comparisons and warning reviews (iOS runtime advisories, duplicate AX class warnings, macOS Progress.store CoreData warning) were verified by the coordinator, not by an independent reviewer. They are not fixed/harmless/causal claims. All 2028 files in the five raw xcresult bundles were SHA-256 hashed (coordinator-raw-xcresult-sha256.json) and full artifacts are retained.
+
+Still unresolved/blocked: the two Code=-56 timeouts remain unresolved validation; RC, accessibility completion, legal/privacy and release gates stay blocked; PR 1472 hold and 1434 policy block untouched; no release/upload/deploy authority. TASK-110 (macOS unit-test host isolation follow-up) is now on main. All other TASK-65 / TASK-65.1 acceptance and status remain open.
+
+Cleanup (AC4), done without --force, without deleting branches, no DerivedData/simulator/other-worktree cleanup: completed worktrees /Users/david/Developer/canadian-ham-task-96.1 (HEAD 1716a1ba8d4d56bf4514d016acf12b7a90b1df64), /Users/david/Developer/canadian-ham-task-96.9 (HEAD 71e8be90c0b4ceb13599243a4f9f4955f4dcb5a8) and detached /Users/david/Developer/canadian-ham-train-20261214-lessons (HEAD cf95ef4c9240292e8582f34dd28f48e41b7594dd) were verified at those HEADs, clean, with no untracked files, no open handles and no active processes, then removed with plain git worktree remove. Ignored SwiftPM .build state and git worktree admin metadata were archived privately (0700) first at /Users/david/lesson-engineering-platforms-20261214-ZXFL39/cleanup-archive-20261214T234613Z (SHA256SUMS inside). Branches task-96.1-m1-lesson-clarity, task-96.9-m5-lesson-clarity and train-20261214-lessons are retained, as are all logs, xcresults, DerivedData and symbols. The main-checkout untracked HANDOFF-LESSON-AUDITS.md and status.md were untouched. This tracking worktree stays for review/PR.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+TASK-65.1.1 engineering qualification is complete under decision-3 / TASK-109 (not a clean all-green pass). Frozen source: cf95ef4c9240292e8582f34dd28f48e41b7594dd = main 61b0fbe515ca4e6b57628cb42cf29341ede3b028 + M1 PR 1282 pin 25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec, then M5 PR 1286 pin a4b0b5ba31bf5a7c09450ee2fbd791916d229d01. Landed main 9ac17b8ad10ca67ceeb28f1d20c89b7e3903443b has app/test/content/resource/fixture/plan/package/workflow inputs byte-identical to the frozen pin; exact-head CI was green and Copilot had no open issues.
+
+Results: 747 cases = 742 Passed + 2 raw Failed + 3 known Skipped; combined status DEFERRED TIMEOUT, not all green. The four new full-platform lanes (iOS Default, macOS, tvOS, visionOS) have 0 raw failures. The earlier one-pass figure run (46 Passed, 2 Failed, xbuild 65) is preserved and was not rerun; its two failures (testModule5LessonFiguresLightPart3NextLesson, testModule6LessonFiguresLightPart1NextLesson) are exact com.apple.xcode.xctest.accessibilityAudit Code=-56 timeouts only, unresolved validation and not fixed, harmless or causal. Of the 46 passing figure methods, 45 are audit-bearing and 1 is structural (not an audit call count); at least 23 full-platform audit-bearing methods passed. Main post-merge typecheck/test/links/schemas/import/hints/figures/build:web, the corrected web URL audit and backlog doctor passed; one initial wrong-path audit command failed with MODULE_NOT_FOUND before running and both logs are preserved. All 2028 raw xcresult bundle files were hashed and full artifacts retained.
+
+Prior-comparison and warning reviews were coordinator-verified, not independent reviewer-verified. RC/accessibility completion, legal/privacy and release gates remain blocked; no PR 1472/1434 or release/upload/deploy authority. TASK-110 follow-up is on main. Cleanup: completed worktrees task-96.1, task-96.9 and the detached train were verified clean and removed safely (no force, branches and train ref retained, ignored SwiftPM state archived privately, all logs/xcresults/DerivedData/symbols retained). Other TASK-65/65.1 work stays open.
+<!-- SECTION:FINAL_SUMMARY:END -->
