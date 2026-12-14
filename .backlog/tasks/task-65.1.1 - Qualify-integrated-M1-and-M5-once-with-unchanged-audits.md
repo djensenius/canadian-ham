@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-14T12:38:38Z'
-updated_date: '2026-12-14T23:19:34Z'
+updated_date: '2026-12-14T23:27:36Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -24,7 +24,7 @@ Owner explicitly authorized one fresh automated qualification of the integrated 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The exact main and integrated PR1282/1286 source pins are frozen and reviewed together; existing main content/hint fixes are preserved, no source/audit/helper/test-plan narrowing or new exceptions/skips are introduced.
-- [ ] #2 Affected-platform full suites and the complete required figure plan each execute at most once under the unchanged xbuild/quiet-host/owned-device rules, with every per-test outcome, actual command/runtime/source and result artifact reconciled; any failure stops the qualification without automatic retry.
+- [x] #2 Affected-platform full suites and the complete required figure plan each execute at most once under the unchanged xbuild/quiet-host/owned-device rules, with every per-test outcome, actual command/runtime/source and result artifact reconciled; any failure stops the qualification without automatic retry.
 - [x] #3 Existing failed runs remain preserved and no causal/audit-fix/hardware/manual/RC/legal/release claim is inferred from qualification; source fixes or reattempts require a separate explicit plan after failures.
 - [ ] #4 Independent result review and current-head CI/Copilot gates are checked before any merge; completed owned simulators/worktrees are safely cleaned and required logs/symbols/evidence retained.
 <!-- AC:END -->
@@ -61,4 +61,6 @@ ENGINEERING COMPLETE under decision3/TASK109: exactcf95ef4c source/3423hashes un
 Deferred-set/coverage/history record requiredbydecision3: no newdeferredIDs in4platforms, exactly2existingfigureIDs M5LightPart3NextLesson93.264s/M6LightPart1NextLesson141.291s. EarlierM1Part1Next/M5LightPart4 andoldproductM1FrenchLargestLight/Darktimeoutsallremainhistory; passedcorrespondingmethodsnowisnotcause/fixproof. Controlledfullbasebaselineforcf95unavailable. Atleast23source-checkedpassedfullplatformmethods callunchangedaudits; figure46passingmethodsincludetheNONAUDITstructuraltest, so46isNOTa countofcompletedindividualaudits (correctinglooseartifactreviewphrase). No material/systemic increase orzero completedauditcoverageobserved, noadditionaldeferral/ownerescalationtriggered. Fouractualxbuildinvocationsoncf95serial, originalfigure runusedoncepreviously. Full699newcases+48figure pertestJSON/durations/details/commands/runtime/logs preserved /Users/david/lesson-engineering-platforms-20261214-ZXFL39 and /Users/david/lesson-qualification-20261214-73Rk6J. InitialTVtypeguessfailedpretest146, correctedonceonlyafterexplicitcoordinatorverifiedtypeauthorization; noTVtestretry. Allownedplatformdevicesdeletedandverified, externaliPadsizechangedactorunknown/noowncommandtargeted; noprune/globalshutdown.
 
 Warningsreviewedwithactualpubliclogs/earlierqualifiedpasses: iOS12runtimeadvisories exactmultisetmatches2priorruns, duplicateAppleAXclasses/TVbacklightXPC/RawCameraplugin/VisionAXduplicate samepriorframeworkwarnings, noobservedcrash/additionaltestfailures. Intentionalcorruptstore/MorseJSONerrorsmappedtopassingnegativefixturetests. macOSstartupCoreData134504 againstexistingdevelopersandboxProgress.store predatesthisbatchandmatchespriorfullmacpasses; NOTfixed/harmless orpersonalstoremigrationpass. Neverdeleted/reset/inspectedstorecontents; testcase226passesonlyunitvalidation. Separateisolationfollowup torecord. These reviewedcontextsnotCode56exceptionexpansion/RCclearance. Finalhead/sourceCI/Copilotchecks andmergedsourcecomparisonbeforecodemerge stillrequired, nofurtherAppletestsplanned.
+
+AC2 now complete under accepteddecision3/TASK109 supersedinghistoricengineeringstoponly: allrequiredlanesexecutedatmostonceandfullyreconciled (figureFailed65retained; fourpreviouslyunrunlanesraw0),noautomaticretry/audit/sourcechanges. Coverageprecision:46figuremethodsPassed,45audit-bearing (43figureclass+2Ohmsintegration),1structuralnonaudit testLessonFigureTextEquivalentsStartCollapsedAndExposeEachRowOnce. Notindividualauditcallcounts/2failedmethodsnotcompletion. CoordinatorrecordedSHA256allfilesinfiveRAWxcresultbundles afterreview /Users/david/lesson-engineering-platforms-20261214-ZXFL39/coordinator-raw-xcresult-sha256.json (2028files; no bundlechanged), addressingN2. Finalsourceprospectivemergeproofnoapp/test/content/fixture/plan/package/workflowinputdrift, onlydoc/Backlogchangesfromcf95. TrackingrecordPRlandsbeforelessonmetadatareferencesTASK110. AC4remainspendinglatestCI/Copilot+finalmainchecks/cleanup; taskstaysInProgressuntilthosecomplete.
 <!-- SECTION:NOTES:END -->
