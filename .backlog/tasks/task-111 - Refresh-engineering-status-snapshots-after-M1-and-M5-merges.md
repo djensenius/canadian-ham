@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-14T23:56:07Z'
-updated_date: '2026-12-14T23:57:44Z'
+updated_date: '2026-12-15T00:00:40Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -41,4 +41,6 @@ Refresh current-facing documentation that predates completed frozen M1/M5 engine
 
 <!-- SECTION:NOTES:BEGIN -->
 Docs-only refresh committed b78ecdc1c31b8c7c2dc13a0fcf4c3c00c7cdb2a6 on task-111-refresh-engineering-status (base main 12e7d49ea74070f963dd5fa4c570455bdebccb1c): added dated 2026-12-14 current status sections to docs/testing/evidence.md and docs/release/readiness.md and a current-status note in docs/release/owner-gates.md; older pending/not-run/unmerged wording is labelled historical/superseded in place, raw failed figure history, older owner decisions/checklists and accepted decision-3 untouched. Checks: git diff --check and pnpm check:links passed (no Apple build/test/simulator, no push/PR). AC1-3 checked on that evidence. AC4 left unchecked: independent review, current CI and Copilot not yet run; task stays In Progress pending review/CI.
+
+Review notes 1,2,4,5 addressed in 5adf21d41d76642f38f77da54250dd4f5fa7e805: readiness supersession extended to the Milestones paragraph (historical note), header date clarified, current status notes TASK-96.2/96.10 not yet fully reviewed and dependencies Done without clearing held #1472 or blocked #1434, evidence notes tvOS setup correction was not a test retry. Checks: git diff --check, pnpm check:links passed. AC4 stays unchecked pending independent re-check, CI and Copilot.
 <!-- SECTION:NOTES:END -->
