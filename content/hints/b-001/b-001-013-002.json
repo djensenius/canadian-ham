@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Decide first whether the identification rule is built around a whole contact or around each single transmission.",
-      "fr": "Déterminez d’abord si la règle d’identification s’applique à un contact entier ou à chaque émission."
-    },
-    {
-      "level": 2,
-      "en": "Sketch a long contact of short exchanges on a timeline. Mark every point where a listener would need to hear your call sign, then compare each option’s timing with your marks.",
-      "fr": "Tracez un long contact fait de courts échanges sur une ligne du temps. Marquez chaque moment où un auditeur devrait entendre votre indicatif d’appel, puis comparez le calendrier de chaque option à vos marques."
+      "en": "Review the station identification rules for amateur operation.",
+      "fr": "Revoyez les règles d’identification des stations de radioamateur."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-make-the-station-traceable"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Procedure recall: a timeline or principle hint would restate the identification pattern or eliminate options; topic pointer and lesson link only."
 }

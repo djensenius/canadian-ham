@@ -234,3 +234,44 @@ test("hint check rejects answer and question wording leakage", async () => {
 test("hint checker self-test covers checker contract", async () => {
   await runHintCheckerSelfTest();
 });
+
+const taskNinetySixPointTwoRecallHintLessonLinks: ReadonlyArray<readonly [string, string, string]> = [
+  ["B-001-001-001", "L-001-01", "reference-facts-authority-comes-from-named-sources"],
+  ["B-001-001-002", "L-001-01", "reference-facts-authority-comes-from-named-sources"],
+  ["B-001-009-006", "L-001-02", "reference-facts-control-stays-with-responsible-people"],
+  ["B-001-013-002", "L-001-03", "reference-facts-make-the-station-traceable"],
+  ["B-001-013-009", "L-001-03", "reference-facts-make-the-station-traceable"],
+  ["B-001-014-008", "L-001-05", "reference-facts-a-guest-speaks-under-supervision"],
+  ["B-001-015-001", "L-001-04", "reference-facts-qualification-by-privilege-matrix-for-access-and-power"],
+  ["B-001-015-002", "L-001-04", "reference-facts-qualification-by-privilege-matrix-for-access-and-power"],
+  ["B-001-016-008", "L-001-04", "reference-facts-band-edges-contain-the-whole-signal"],
+  ["B-001-017-003", "L-001-04", "reference-facts-power-needs-a-quantity-and-a-measurement-point"],
+  ["B-001-017-004", "L-001-04", "reference-facts-qualification-by-privilege-matrix-for-access-and-power"],
+  ["B-001-017-005", "L-001-04", "reference-facts-qualification-by-privilege-matrix-for-access-and-power"],
+  ["B-001-017-008", "L-001-04", "reference-facts-power-needs-a-quantity-and-a-measurement-point"],
+];
+
+test("B-001 recall hints that once gave away their answer stay single-level topic pointers", async () => {
+  const hints = questionHintsByQuestionId(await loadQuestionHints({ hintRoot: path.join(repoRoot, "content/hints") }));
+  for (const [questionId, lessonId, sectionAnchor] of taskNinetySixPointTwoRecallHintLessonLinks) {
+    const hint = hints.get(questionId);
+    assert.ok(hint, `${questionId} has a hint file`);
+    assert.equal(hint.id, `HINT-${questionId}`);
+    assert.equal(hint.bankId, "basic-2025-07-15");
+    assert.deepEqual(hint.lessonLink, { lessonId, sectionAnchor }, `${questionId} keeps its lesson link`);
+    assert.equal(hint.hints.length, 1, `${questionId} has no second hint that could give the answer away`);
+    assert.match(hint.hints[0].en, /^Review /, `${questionId} English hint is a topic pointer`);
+    assert.match(hint.hints[0].fr, /^Revoyez /, `${questionId} French hint is a topic pointer`);
+    assert.match(hint.singleLevelReason ?? "", /topic pointer and lesson link only\.$/, `${questionId} explains why it is single-level`);
+  }
+});
+
+test("B-001 French hints put a no-break space before colons", async () => {
+  const hints = await loadQuestionHints({ hintRoot: path.join(repoRoot, "content/hints/b-001") });
+  assert.equal(hints.length, 199);
+  for (const hint of hints) {
+    for (const step of hint.hints) {
+      assert.doesNotMatch(step.fr, /[ ]:/u, `${hint.questionId} level ${step.level} French hint has an ordinary space before a colon`);
+    }
+  }
+});

@@ -7,7 +7,7 @@
     {
       "level": 1,
       "en": "Each power limit pairs a quantity with a certificate row: DC input to the final stage, SSB peak-envelope power, or carrier power for other emissions.",
-      "fr": "Chaque limite de puissance associe une grandeur à une ligne de compétence : puissance d’alimentation CC de l’étage final, puissance de sortie en crête de modulation (PEP) en BLU ou puissance porteuse pour les autres émissions."
+      "fr": "Chaque limite de puissance associe une grandeur à une ligne de compétence : puissance d’alimentation CC de l’étage final, puissance de sortie en crête de modulation (PEP) en BLU ou puissance porteuse pour les autres émissions."
     },
     {
       "level": 2,
