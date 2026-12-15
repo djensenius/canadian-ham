@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "The dial shows one frequency, but every signal occupies a span of spectrum around it: sidebands, FM deviation, or digital tones.",
-      "fr": "L’affichage indique une seule fréquence, mais tout signal occupe une plage du spectre autour de celle-ci : bandes latérales, excursion FM ou tonalités numériques."
-    },
-    {
-      "level": 2,
-      "en": "Near a band edge, sketch that span around your dial frequency and check whether any part of it crosses the edge. Then ask which precaution deals with that.",
-      "fr": "Près d’une limite de bande, tracez cette plage autour de la fréquence affichée et vérifiez si une partie dépasse la limite. Demandez-vous ensuite quelle précaution règle ce problème."
+      "en": "Review the rules for operating close to the edge of an amateur band.",
+      "fr": "Revoyez les règles d’exploitation à proximité de la limite d’une bande de radioamateur."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-band-edges-contain-the-whole-signal"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Procedure recall: any precaution hint would paraphrase the required action or eliminate options; topic pointer and lesson link only."
 }
