@@ -7,12 +7,12 @@
     {
       "level": 1,
       "en": "Use the metric-prefix ladder: mega is one 1 000 step above kilo, so moving from MHz to kHz makes the number larger.",
-      "fr": "Utilisez l'échelle des préfixes métriques : méga est une étape de 1 000 au-dessus de kilo; de MHz vers kHz, le nombre augmente."
+      "fr": "Utilisez l'échelle des préfixes métriques : méga est une étape de 1 000 au-dessus de kilo; de MHz vers kHz, le nombre augmente."
     },
     {
       "level": 2,
       "en": "Set it up as the MHz value x 1 000; keep the final unit as kHz after the conversion.",
-      "fr": "Posez la conversion ainsi : la valeur en MHz x 1 000; gardez kHz comme unité à la fin."
+      "fr": "Posez la conversion ainsi : la valeur en MHz x 1 000; gardez kHz comme unité à la fin."
     }
   ],
   "lessonLink": {

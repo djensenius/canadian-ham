@@ -6,19 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Use P = I x E and match units to the two symbols on the right side.",
-      "fr": "Utilisez P = I x E et associez les unités aux deux symboles du côté droit."
-    },
-    {
-      "level": 2,
-      "en": "Choose the unit pair for E and I; multiplying those unit types gives the unit for P.",
-      "fr": "Choisissez la paire d'unités pour E et I; la multiplication de ces types d'unités donne l'unité de P."
+      "en": "Review how the watt fits among the basic electrical units.",
+      "fr": "Revoyez la place du watt parmi les unités électriques de base."
     }
   ],
   "lessonLink": {
     "lessonId": "L-005-02",
     "sectionAnchor": "power-how-fast-energy-is-used"
   },
+  "singleLevelReason": "Pure unit recall: any second hint would name the power formula or the unit pair being asked for.",
   "referenceSheetSection": "power",
   "licenseClass": "original"
 }

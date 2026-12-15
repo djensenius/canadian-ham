@@ -8,17 +8,13 @@
       "level": 1,
       "en": "Use the decibel shortcut table for power ratios, not a linear watt difference.",
       "fr": "Utilisez le tableau des raccourcis en décibels pour les rapports de puissance, pas une différence linéaire en watts."
-    },
-    {
-      "level": 2,
-      "en": "Read the dB value on the shortcut-table row whose power ratio is 2.",
-      "fr": "Lisez la valeur en dB sur la ligne du tableau des raccourcis dont le rapport de puissance est 2."
     }
   ],
   "lessonLink": {
     "lessonId": "L-005-04",
     "sectionAnchor": "decibels-as-power-ratios"
   },
+  "singleLevelReason": "Pure shortcut recall: the stem already gives the power ratio, so any second hint would state the dB value or the table row.",
   "referenceSheetSection": "decibel-power-shortcuts",
   "licenseClass": "original"
 }

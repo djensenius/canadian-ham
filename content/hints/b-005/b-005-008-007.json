@@ -11,8 +11,8 @@
     },
     {
       "level": 2,
-      "en": "Read the dB value on the shortcut-table row whose power ratio is 2.",
-      "fr": "Lisez la valeur en dB sur la ligne du tableau des raccourcis dont le rapport de puissance est 2."
+      "en": "Recall how many decibels make one doubling of power, then count how many doublings take the starting power to the final power.",
+      "fr": "Rappelez-vous combien de décibels correspondent à un doublement de la puissance, puis comptez combien de doublements mènent de la puissance de départ à la puissance finale."
     }
   ],
   "lessonLink": {
