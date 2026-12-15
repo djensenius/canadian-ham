@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:17Z'
-updated_date: '2026-12-15T00:05:49Z'
+updated_date: '2026-12-15T00:12:26Z'
 labels:
   - content
 milestone: m-2
@@ -56,4 +56,8 @@ Local checks (all exit 0, raw logs retained privately): pnpm typecheck; pnpm tes
 REMAINING GATES: independent full-diff review; CI/Copilot; merge-batch Apple qualification. Hint JSON is bundled via content-swift/Apple resources, so affected targets likely all five (iOS, macOS, tvOS, visionOS, watchOS) per AGENTS.md target-membership rules; coordinator to confirm and run once in the serialized batch. ACs left unchecked until review/qualification; AC2 (EN/FR equivalence, no identify/eliminate) and AC4 local items are supported by this evidence but not yet reviewed; AC1 explanations have no edits needed per audit; AC3 anchors unchanged and validated by check:hints/check:links.
 
 Correction to the previous note: the explanation prose of all 199 pairs (not 186) was relied on from the audit and validators; no explanation file was edited.
+
+Independent review APPROVE WITH NOTES on c02a7478239b218d8b352b8860e828489dcbf3dc (all3 diff pages, all2 content-show pages). Coordinator disposition of N1: B-001-001-001/002 now reverse TASK-50.2 pilot two-level content, not the owner governing rule. The README A+C example is subject to its own no-answer/no-elimination self-test and permits one level with a specific reason where useful Hint2 leaks. Reading the actual four options shows the Act/regulation/department distinction selects or eliminates options here, so neutral single-level pointers are the conservative permitted application. No owner policy exception or broader single-level default is created; the useful distinction remains lesson/post-answer teaching, not these recall hints. A separate README clarification will be tracked rather than silently expanding this JSON-only scope.
+
+Reviewer target-membership correction: required merge-batch full suites are iOS CanadianHamDefault, macOS units (documented incompatible iOS UI-target exclusion), tvOS and visionOS. project.yml bundles content/hints in CanadianHam/TV/Vision and CanadianHamTests, NOT CanadianHamWatch; content-swift has no resources. Earlier likely-all-five wording is superseded. Watch, figures and title sweeps are not required for this diff; no string catalogue/SwiftUI text changes. No tests depend on the old two-level shape of these13 IDs. Web build and URL/CSP audit still needed locally or in current green CI before merge. Initial implementation is not Apple qualification.
 <!-- SECTION:NOTES:END -->
