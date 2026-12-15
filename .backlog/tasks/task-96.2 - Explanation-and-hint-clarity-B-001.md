@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:17Z'
-updated_date: '2026-12-15T00:05:45Z'
+updated_date: '2026-12-15T00:05:49Z'
 labels:
   - content
 milestone: m-2
@@ -54,4 +54,6 @@ FULL 199-ID COVERAGE RECORD (scout audit d48a4bd4, every explanation/hint/questi
 Local checks (all exit 0, raw logs retained privately): pnpm typecheck; pnpm test (content-tools 255, 127, plus web 321 etc.); pnpm check:schemas; pnpm import:check; pnpm check:links; check:explanations (984/984, 2952 notes); check:hints (984 files) and check:hints:self-test; check:quizzes; check:coverage; swift test in packages/content-swift on macOS with Xcode DEVELOPER_DIR (27 XCTest, 0 failures; Swift Testing run 0 tests). No Apple app xbuild/suites/simulators/figure plans/xcodebuild run. pnpm auto-ran an offline frozen install (no lockfile change).
 
 REMAINING GATES: independent full-diff review; CI/Copilot; merge-batch Apple qualification. Hint JSON is bundled via content-swift/Apple resources, so affected targets likely all five (iOS, macOS, tvOS, visionOS, watchOS) per AGENTS.md target-membership rules; coordinator to confirm and run once in the serialized batch. ACs left unchecked until review/qualification; AC2 (EN/FR equivalence, no identify/eliminate) and AC4 local items are supported by this evidence but not yet reviewed; AC1 explanations have no edits needed per audit; AC3 anchors unchanged and validated by check:hints/check:links.
+
+Correction to the previous note: the explanation prose of all 199 pairs (not 186) was relied on from the audit and validators; no explanation file was edited.
 <!-- SECTION:NOTES:END -->
