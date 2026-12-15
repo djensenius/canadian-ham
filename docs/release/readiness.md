@@ -1,8 +1,51 @@
 # Release readiness
 
-Status as of 2026-12-13 (UTC), after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103). Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
+Current engineering status as of 2026-12-14 (UTC) is in the first section below. The remaining sections are the 2026-12-13 (UTC) snapshot, written after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103), and are kept as history except where the current section supersedes them. Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
+
+## Current engineering status — 2026-12-14 (after M1/M5 merge; TASK-111)
+
+This dated summary is the current engineering status and supersedes the pending/not-run/
+unmerged status wording in the "Engineering policy update" snapshot below, the
+2026-12-13 "Status by area" table and the "Milestones" paragraph about TASK-96 branches and
+worktrees. Accepted `decision-3` and the raw failed figure history
+are unchanged. Detailed per-lane facts are in
+[testing evidence](../testing/evidence.md#current-engineering-status-2026-12-14-after-m1m5-merge-task-111).
+
+- **Merged to main:** tracking PR #1486, then M1 PR #1282, then M5 PR #1286, then closure PR
+  #1487 (main `12e7d49ea74070f963dd5fa4c570455bdebccb1c`). Qualified source was the frozen
+  `cf95ef4c9240292e8582f34dd28f48e41b7594dd` (main
+  `61b0fbe515ca4e6b57628cb42cf29341ede3b028` + M1 `25e6ba14dfd8d62ebbcc74afeb2b5f52a01808ec`,
+  then M5 `a4b0b5ba31bf5a7c09450ee2fbd791916d229d01`). The merged app, test, content,
+  resource, fixture, package, workflow and test-plan inputs equal the frozen pin; only
+  docs/Backlog metadata differ.
+- **Results — engineering DEFERRED TIMEOUT, not all green:** 747 cases = 742 Passed + 2 raw
+  Failed + 3 known Skipped. The four full-platform lanes (iOS Default 428 = 425 Passed +
+  3 known Skipped; macOS 226; tvOS 26; visionOS 19) completed with raw 0 failures. The
+  retained figure run (48 = 46 Passed + 2 Failed, raw `xbuild` exit 65) was not rerun; its
+  two Failed tests (`testModule5LessonFiguresLightPart3NextLesson()`,
+  `testModule6LessonFiguresLightPart1NextLesson()`) are exact audit-domain `Code=-56`
+  timeouts and remain **unresolved validation**, not fixed, harmless or causally explained.
+  The 46 passing figure methods are 45 audit-bearing plus 1 structural, not an individual
+  audit count.
+- **Tasks:** TASK-96.1, TASK-96.9 and TASK-65.1.1 are Done for engineering only. TASK-65 and
+  TASK-65.1 remain open with unresolved accessibility validation. TASK-110 tracks the
+  macOS unit-test host isolation follow-up. PR #1472 / TASK-96.10.1 stays held and draft PR
+  #1434 / TASK-96.20 stays policy-blocked, both untouched.
+- **Still uncleared:** release-candidate qualification, accessibility completion, manual,
+  legal/privacy and release gates. No upload, deployment, Xcode Cloud, App Store Connect,
+  submission, distribution, visibility or history action, retry, new skip or exception, or
+  wider policy is authorized.
+- **Content review and dependencies:** the lesson-clarity dependencies (TASK-96.1 and
+  TASK-96.9) are Done, but that does not clear held PR #1472 / TASK-96.10.1 or policy-blocked
+  PR #1434 / TASK-96.20. The B-001 review (TASK-96.2) and the B-005 review (TASK-96.10) are
+  not yet fully reviewed: their narrow completed child tasks cover only specific hint and
+  rationale fixes, and each parent's acceptance criteria stay open in Backlog.
 
 ## Engineering policy update — 2026-12-14
+
+> **Historical snapshot (2026-12-14 policy implementation).** Its pending-lane, "NOT RUN /
+> BLOCKED", "not yet qualified or merged" and open TASK-65.1.1 statements are superseded by
+> the current status above. The policy text itself stays in force.
 
 The owner explicitly approved Backlog `decision-3` (TASK-109): **fully evidenced XCTest
 accessibility-audit Code=-56 timeouts may be DEFERRED TIMEOUT for engineering merges only**.
@@ -61,6 +104,10 @@ These come from the owner's `decision-1` (TASK-102). The later `decision-2` (TAS
 
 ## Status by area (open and completed; the decisions above do not change these)
 
+> Historical 2026-12-13 snapshot. Where it conflicts with the 2026-12-14 current engineering
+> status above (for example, the lesson-figure content path and the figure-audit timeouts),
+> that status controls. Release-candidate, accessibility-completion and release rows are unchanged.
+
 | Area | Status | Tracked in |
 | --- | --- | --- |
 | Web deployment gate | `scripts/check-release-permission.mjs` (run by `deploy-web.yml`) accepts the `owner-attestation` basis (an exact, pinned owner attestation and request status for decision-1 dated 2026-12-13; "Not supplied by owner" for reference number, date, scope and evidence location; "Not established by attestation" for artifacts and coverage) as well as the original written-permission basis. The live record's "Release review status" is Blocked, so the real gate exits 1 (fails closed) until it is recorded as `Cleared on YYYY-MM-DD for: <action>[, <action>]` naming `web-deploy` (the action the workflow checks); a clearance of another action does not open it. A passing check would authorize nothing by itself: the workflow is manual-only and every release action needs the owner's explicit approval. | TASK-103 (implementation complete, PR #1458; live release review still Blocked), TASK-1.6, TASK-1.7 |
@@ -102,6 +149,8 @@ Work is grouped in three Backlog milestones, engineering first. A milestone is a
 3. **Post-v1** (`m-1`): later features and gated work such as Advanced content and the DebugCloudKit device checks (TASK-34).
 
 Epic-style parents (label `epic`): TASK-1 (release, `m-0`), TASK-65 (test-flake investigation, `m-2`), TASK-96 (content clarity, `m-2`) and TASK-11 (Advanced course, `m-1`).
+
+> Historical 2026-12-13 wording: since 2026-12-14, TASK-96.1 and TASK-96.9 are Done on main and their worktrees are removed (see the current status above). The sentence below is retained as history.
 
 TASK-96 leaf work on main (TASK-96.2, TASK-96.10) is assigned to `m-2`. TASK-96.1 and TASK-96.9 are active on their own branches/worktrees and TASK-96.20 exists only on its own branch (its draft PR stays policy-blocked); none was edited here. They belong to the Engineering complete stage: apply `m-2` to them when those branches integrate, so their branch task snapshots are not overwritten.
 
