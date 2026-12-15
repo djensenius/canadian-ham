@@ -33,7 +33,10 @@ run and its history below are unchanged. Accepted owner `decision-3` (TASK-109) 
   (see the AGENTS disposition); they establish no iPad audit coverage.
 - The four full-platform lanes each ran once, serially through `xbuild`, with every selected
   leaf, public detail, log and summary reconciled and raw exit 0. No test, plan, audit,
-  helper, skip or exception was changed, and nothing was retried.
+  helper, skip or exception was changed, and no test was rerun. (The first tvOS attempt used
+  a wrong simulator device type and failed in setup before any test ran; it was corrected
+  once, with explicit coordinator authorization, as a setup correction, not a test retry.
+  TASK-65.1.1 holds the record.)
 - The only two raw Failed tests remain exactly
   `testModule5LessonFiguresLightPart3NextLesson()` and
   `testModule6LessonFiguresLightPart1NextLesson()`, each an exact

@@ -1,12 +1,13 @@
 # Release readiness
 
-Status as of 2026-12-13 (UTC), after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103). Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
+Current engineering status as of 2026-12-14 (UTC) is in the first section below. The remaining sections are the 2026-12-13 (UTC) snapshot, written after the owner decision below (Backlog `decision-1`, TASK-102) and the coordinator's application of it (`decision-2`, TASK-103), and are kept as history except where the current section supersedes them. Backlog is the source of truth for task status; this page is the short, dated summary. Older release documents keep their original wording as historical evidence and carry a dated note that points here.
 
 ## Current engineering status — 2026-12-14 (after M1/M5 merge; TASK-111)
 
 This dated summary is the current engineering status and supersedes the pending/not-run/
-unmerged status wording in the "Engineering policy update" snapshot below and in the
-2026-12-13 "Status by area" table. Accepted `decision-3` and the raw failed figure history
+unmerged status wording in the "Engineering policy update" snapshot below, the
+2026-12-13 "Status by area" table and the "Milestones" paragraph about TASK-96 branches and
+worktrees. Accepted `decision-3` and the raw failed figure history
 are unchanged. Detailed per-lane facts are in
 [testing evidence](../testing/evidence.md#current-engineering-status-2026-12-14-after-m1m5-merge-task-111).
 
@@ -34,6 +35,11 @@ are unchanged. Detailed per-lane facts are in
   legal/privacy and release gates. No upload, deployment, Xcode Cloud, App Store Connect,
   submission, distribution, visibility or history action, retry, new skip or exception, or
   wider policy is authorized.
+- **Content review and dependencies:** the lesson-clarity dependencies (TASK-96.1 and
+  TASK-96.9) are Done, but that does not clear held PR #1472 / TASK-96.10.1 or policy-blocked
+  PR #1434 / TASK-96.20. The B-001 review (TASK-96.2) and the B-005 review (TASK-96.10) are
+  not yet fully reviewed: their narrow completed child tasks cover only specific hint and
+  rationale fixes, and each parent's acceptance criteria stay open in Backlog.
 
 ## Engineering policy update — 2026-12-14
 
@@ -143,6 +149,8 @@ Work is grouped in three Backlog milestones, engineering first. A milestone is a
 3. **Post-v1** (`m-1`): later features and gated work such as Advanced content and the DebugCloudKit device checks (TASK-34).
 
 Epic-style parents (label `epic`): TASK-1 (release, `m-0`), TASK-65 (test-flake investigation, `m-2`), TASK-96 (content clarity, `m-2`) and TASK-11 (Advanced course, `m-1`).
+
+> Historical 2026-12-13 wording: since 2026-12-14, TASK-96.1 and TASK-96.9 are Done on main and their worktrees are removed (see the current status above). The sentence below is retained as history.
 
 TASK-96 leaf work on main (TASK-96.2, TASK-96.10) is assigned to `m-2`. TASK-96.1 and TASK-96.9 are active on their own branches/worktrees and TASK-96.20 exists only on its own branch (its draft PR stays policy-blocked); none was edited here. They belong to the Engineering complete stage: apply `m-2` to them when those branches integrate, so their branch task snapshots are not overwritten.
 
