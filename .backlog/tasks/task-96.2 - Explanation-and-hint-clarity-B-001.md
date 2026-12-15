@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@worker'
 created_date: '2026-12-08T02:40:17Z'
-updated_date: '2026-12-15T00:12:26Z'
+updated_date: '2026-12-15T00:13:29Z'
 labels:
   - content
 milestone: m-2
@@ -60,4 +60,6 @@ Correction to the previous note: the explanation prose of all 199 pairs (not 186
 Independent review APPROVE WITH NOTES on c02a7478239b218d8b352b8860e828489dcbf3dc (all3 diff pages, all2 content-show pages). Coordinator disposition of N1: B-001-001-001/002 now reverse TASK-50.2 pilot two-level content, not the owner governing rule. The README A+C example is subject to its own no-answer/no-elimination self-test and permits one level with a specific reason where useful Hint2 leaks. Reading the actual four options shows the Act/regulation/department distinction selects or eliminates options here, so neutral single-level pointers are the conservative permitted application. No owner policy exception or broader single-level default is created; the useful distinction remains lesson/post-answer teaching, not these recall hints. A separate README clarification will be tracked rather than silently expanding this JSON-only scope.
 
 Reviewer target-membership correction: required merge-batch full suites are iOS CanadianHamDefault, macOS units (documented incompatible iOS UI-target exclusion), tvOS and visionOS. project.yml bundles content/hints in CanadianHam/TV/Vision and CanadianHamTests, NOT CanadianHamWatch; content-swift has no resources. Earlier likely-all-five wording is superseded. Watch, figures and title sweeps are not required for this diff; no string catalogue/SwiftUI text changes. No tests depend on the old two-level shape of these13 IDs. Web build and URL/CSP audit still needed locally or in current green CI before merge. Initial implementation is not Apple qualification.
+
+Ordinary merge (no rebase) of origin/main e1d81ca6d8cd1fd55de01fa1552e8e10dd38e5fb (TASK-111 status-doc refresh only vs base 12e7d49e) into this branch as merge 87d7cb260b4a24d4432e5d6cc3f7e87d164c04dc, no conflicts. Verified apps, packages, content, fixtures, scripts and .github trees are identical to reviewed c02a7478; only own Backlog files, TASK-96.2.3 and main's docs/release/owner-gates.md, readiness.md, docs/testing/evidence.md and TASK-111 differ. After merge: pnpm build:web, pnpm --filter @canadian-ham/web audit:urls and git diff --check all exit 0. No Apple, swift or full-suite rerun (metadata/docs-only merge). N1 and N4 are recorded above and in TASK-96.2.3. Apple merge-batch qualification (iOS, macOS units, tvOS, visionOS) is still pending; this is not an all-green claim.
 <!-- SECTION:NOTES:END -->
