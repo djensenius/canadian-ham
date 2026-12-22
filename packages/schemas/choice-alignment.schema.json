@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "choice-alignment.schema.json",
+  "title": "Project-authored EN/FR answer-choice alignment",
+  "type": "object",
+  "required": ["schemaVersion", "banks"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "banks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/bank" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "bank": {
+      "type": "object",
+      "required": ["bankId", "revisions"],
+      "properties": {
+        "bankId": { "$ref": "common.schema.json#/$defs/bankId" },
+        "revisions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/revision" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "revision": {
+      "type": "object",
+      "required": ["revision", "questions"],
+      "properties": {
+        "revision": { "type": "integer", "minimum": 1 },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/question" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "required": ["questionId", "frenchSourceIndexByEnglishSourceIndex"],
+      "properties": {
+        "questionId": { "$ref": "common.schema.json#/$defs/questionId" },
+        "frenchSourceIndexByEnglishSourceIndex": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "prefixItems": [{ "const": 0 }],
+          "items": { "type": "integer", "minimum": 0 }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -13,6 +13,7 @@ All schema files use JSON Schema draft 2020-12 and are intentionally data-only: 
 | `generated-bank-questions.schema.json` | `content/generated/basic-2025-07-15/questions.json` |
 | `generated-bank-subsections.schema.json` | `content/generated/basic-2025-07-15/subsections.json` |
 | `subsection-titles.schema.json` | `content/subsection-titles.json` |
+| `choice-alignment.schema.json` | `content/choice-alignment.json` project-authored EN/FR answer-choice position maps (TASK-96.20; IDs and positions only, not yet used by apps) |
 | `lesson-module-front-matter.schema.json` | `type: module` front matter in `content/lessons/**/*.md` |
 | `lesson-front-matter.schema.json` | `type: lesson` front matter in `content/lessons/**/*.md` |
 | `lesson-quiz.schema.json` | `content/quizzes/*.json`, including optional per-choice localized concept-check feedback |

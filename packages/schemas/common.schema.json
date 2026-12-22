@@ -26,6 +26,10 @@
         { "$ref": "#/$defs/advancedBankId" }
       ]
     },
+    "choiceIdentity": {
+      "type": "string",
+      "pattern": "^(?:basic|advanced)-[a-z0-9-]+:en-source:[1-9][0-9]{0,8}$"
+    },
     "basicCategoryId": {
       "enum": ["B-001", "B-002", "B-003", "B-004", "B-005", "B-006", "B-007", "B-008"]
     },
