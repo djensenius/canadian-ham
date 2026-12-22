@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-22T21:59:43Z'
+updated_date: '2026-12-22T22:00:42Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-22T21:59:43.263Z'
+  content: '2026-12-22T22:00:42.014Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -50,4 +50,6 @@ After independent review and exact-head CI/Copilot for B001 PR1490 and the B005 
 B001 #1490 at f6b595f397b6c8b09fc92f1f8feaadc4738920b1 has green CI, completed exact-head Copilot review and no review threads. B005 #1496 at 56cd8ed3197cddf80b95ed005bb8d3028cc502c3 received independent APPROVE WITH NOTES and is awaiting remote CI/Copilot. No frozen train or UI tests yet. Three existing French spaces before question marks are deferred noncritical polish, recorded in #1496.
 
 Exact frozen pins: main e1d81ca6d8cd1fd55de01fa1552e8e10dd38e5fb; #1490 f6b595f397b6c8b09fc92f1f8feaadc4738920b1; #1496 56cd8ed3197cddf80b95ed005bb8d3028cc502c3. Required CI and exact-head Copilot green/no findings on both PRs. Frozen train ac6fd62c45da08804a689acc493cd60c96cf2c6c/tree 90bcee37bfd8422752943029e735f45a98ae2472, clean worktree. Independent approval with notes e86d1ca9 verified all five pages of combined scope, parent order, resource membership and unchanged required test selection; coordinator verified tree ID, clean status and GitHub checks/reviews. Final iOS Default lane next; no watch/figure/title-plan or early UI reruns.
+
+macOS lane pending safe execution environment (TASK-110 / #1485): source review confirmed the unchanged app-hosted unit scheme starts the regular progress service; in-memory services in tests do not redirect app startup. No supported isolation on the current developer account was found. Do not use reset flags or access real progress. Run the identical frozen candidate, selection and signing only in an authorized isolated macOS environment; no data loss observed, no store inspected. Independent simulator work remains in scope and serial.
 <!-- SECTION:NOTES:END -->
