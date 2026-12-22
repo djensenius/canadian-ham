@@ -1,15 +1,25 @@
 ---
 id: TASK-112
 title: Qualify the reviewed B001 and B005 hint batch once
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
+updated_date: '2026-12-22T21:56:16Z'
+field_updated_at:
+  status: '2026-12-22T21:56:16.701Z'
+  assignee: '2026-12-22T21:56:16.701Z'
+  content: '2026-12-22T21:56:16.701Z'
 labels: []
 milestone: m-2
 dependencies: []
 priority: high
 type: task
 ordinal: 215000
+workflow_history:
+  - at: '2026-12-22T21:56:16Z'
+    from: To Do
+    status: In Progress
 ---
 
 ## Description
@@ -25,3 +35,15 @@ After independent review and exact-head CI/Copilot for B001 PR1490 and the B005 
 - [ ] #3 Manual result review preserves every raw failure and permits only fully evidenced exact accessibilityAudit Code=-56 timeouts as engineering DEFERRED TIMEOUT under decision3; actual findings, other failures, missing results or material/systemic coverage concerns block or escalate. History and unavailable controlled baseline are recorded; no pass/fix/RC/release claim is inferred.
 - [ ] #4 Independent evidence review, current exact-head CI/Copilot and landed-source input identity are verified before ordered engineering merges; per-test results are recorded in notes/PRs. Only completed owned resources are cleaned, with required logs/bundles/images/symbols and recovery state retained. No uploads/deployment or release workflows.
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Confirm exact B001 and B005 head reviews and green required CI; reuse applicable host evidence and keep held rationale/draft and maintenance work outside the batch. 2. Freeze and independently verify main plus B001 then B005 pins; use one owned destination per required platform and the unchanged test selection. Run UI tests only now, at final pre-merge readiness. 3. Reconcile each lane once against public per-test evidence under decision-3; stop on real failures or unresolved coverage. Report raw outcomes, merge approved pins in order and run required main checks; release is a separate gate.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+B001 #1490 at f6b595f397b6c8b09fc92f1f8feaadc4738920b1 has green CI, completed exact-head Copilot review and no review threads. B005 #1496 at 56cd8ed3197cddf80b95ed005bb8d3028cc502c3 received independent APPROVE WITH NOTES and is awaiting remote CI/Copilot. No frozen train or UI tests yet. Three existing French spaces before question marks are deferred noncritical polish, recorded in #1496.
+<!-- SECTION:NOTES:END -->
