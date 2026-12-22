@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-22T21:56:16Z'
+updated_date: '2026-12-22T21:59:43Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-22T21:56:16.701Z'
+  content: '2026-12-22T21:59:43.263Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -20,6 +20,8 @@ workflow_history:
   - at: '2026-12-22T21:56:16Z'
     from: To Do
     status: In Progress
+  - at: '2026-12-22T21:59:43Z'
+    checked: {ac: [1]}
 ---
 
 ## Description
@@ -30,7 +32,7 @@ After independent review and exact-head CI/Copilot for B001 PR1490 and the B005 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Final exact main/B001/B005 full commit pins and resulting train/tree/input manifests are frozen and independently reviewed after content CI/Copilot gates; official bank, explanations, lessons and held1472/blocked1434 inputs remain unchanged.
+- [x] #1 Final exact main/B001/B005 full commit pins and resulting train/tree/input manifests are frozen and independently reviewed after content CI/Copilot gates; official bank, explanations, lessons and held1472/blocked1434 inputs remain unchanged.
 - [ ] #2 Each required full platform lane executes at most once serially through xbuild on verified installed runtimes and explicit owned destinations, with raw command/exit/log/xcresult/runtime and every expected unique per-test outcome/detail reconciled. No automatic retries, new skips/exceptions, audit narrowing or hidden setup failures.
 - [ ] #3 Manual result review preserves every raw failure and permits only fully evidenced exact accessibilityAudit Code=-56 timeouts as engineering DEFERRED TIMEOUT under decision3; actual findings, other failures, missing results or material/systemic coverage concerns block or escalate. History and unavailable controlled baseline are recorded; no pass/fix/RC/release claim is inferred.
 - [ ] #4 Independent evidence review, current exact-head CI/Copilot and landed-source input identity are verified before ordered engineering merges; per-test results are recorded in notes/PRs. Only completed owned resources are cleaned, with required logs/bundles/images/symbols and recovery state retained. No uploads/deployment or release workflows.
@@ -46,4 +48,6 @@ After independent review and exact-head CI/Copilot for B001 PR1490 and the B005 
 
 <!-- SECTION:NOTES:BEGIN -->
 B001 #1490 at f6b595f397b6c8b09fc92f1f8feaadc4738920b1 has green CI, completed exact-head Copilot review and no review threads. B005 #1496 at 56cd8ed3197cddf80b95ed005bb8d3028cc502c3 received independent APPROVE WITH NOTES and is awaiting remote CI/Copilot. No frozen train or UI tests yet. Three existing French spaces before question marks are deferred noncritical polish, recorded in #1496.
+
+Exact frozen pins: main e1d81ca6d8cd1fd55de01fa1552e8e10dd38e5fb; #1490 f6b595f397b6c8b09fc92f1f8feaadc4738920b1; #1496 56cd8ed3197cddf80b95ed005bb8d3028cc502c3. Required CI and exact-head Copilot green/no findings on both PRs. Frozen train ac6fd62c45da08804a689acc493cd60c96cf2c6c/tree 90bcee37bfd8422752943029e735f45a98ae2472, clean worktree. Independent approval with notes e86d1ca9 verified all five pages of combined scope, parent order, resource membership and unchanged required test selection; coordinator verified tree ID, clean status and GitHub checks/reviews. Final iOS Default lane next; no watch/figure/title-plan or early UI reruns.
 <!-- SECTION:NOTES:END -->
