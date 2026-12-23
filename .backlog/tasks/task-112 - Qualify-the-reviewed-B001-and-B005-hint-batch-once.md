@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-23T00:20:38Z'
+updated_date: '2026-12-23T00:23:52Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-23T00:20:38.275Z'
+  content: '2026-12-23T00:23:52.232Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -58,4 +58,6 @@ iOS Default executed once on frozen ac6fd62c with iOS 27.3: raw xbuild exit 0, X
 Independent iOS evidence reviewer 15dcc730: APPROVE WITH NOTES / PASS, 428 expected and unique, 425 passed / three unchanged skips / no failures, diagnostics-collection warning post-execution with complete evidence. Reviewer confirmed only noncompiled AGENTS.md/.backlog/config.yml drift after compilation; both restored on train before tvOS handoff, not committed. Existing deferred figure history unaffected. No rerun.
 
 tvOS full CanadianHamTV ran once on frozen ac6fd62c, tvOS 27.3: 26/26 passed (8 unit, 18 UI), no skips/failures/timeouts, raw xbuild exit 0, six unchanged audit-bearing methods passed. Private evidence ~/task-112-tvos-qualification-20261223T000812Z, independent review pending. Only external generated Backlog metadata changes occurred 37 seconds after xbuild finished, no test inputs drifted. Same two metadata files restored only in the dedicated train before visionOS.
+
+Independent tvOS reviewer fb61ea3e confirmed PASS: 26/26 matching results/console/details, zero skips/failures/timeouts, six passing audit-bearing methods (16 call sites; no per-call success entries). tvOS post-run Backlog metadata drift did not alter compile/test inputs; restored from pin and verified clean before visionOS handoff, then the same generated metadata reappeared. Do not restore during active visionOS run; reconcile its pre/post manifests before accepting.
 <!-- SECTION:NOTES:END -->
