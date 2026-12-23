@@ -68,10 +68,29 @@ Every Fastlane upload so far is version 1.0.0, and all of them are above 2,147,4
 
 | Platform | Version | Highest Fastlane upload |
 | --- | --- | --- |
-| `ios` | 1.0.0 | 202611080035 |
+| `ios` | 1.0.0 | 202612230740 |
 | `macos` | 1.0.0 | 202611050836 |
 | `tvos` | 1.0.0 | 202611080112 |
 | `visionos` | 1.0.0 | 202611080120 |
+
+TASK-114's separately authorized 2026-12-23 internal fallback delivered B001/B005
+hints from accepted main `d1cafb53` (`d1cafb530687484e88a3d389e32a66ad6ad630e7`)
+as iOS/iPadOS with embedded watch 1.0.0 (`202612230740`), verified read-only in
+App Store Connect as `VALID`, `INTERNAL_ONLY`, `IN_BETA_TESTING`, external
+`NOT_APPLICABLE`, upload `COMPLETE` (0 errors/warnings), sole existing Internal
+group with no public links. Pre-upload verification passed fresh post-merge main
+checks (typecheck, `pnpm test`, schemas/import/hints, web build and URL/CSP
+audit, Apple network/iCloud/required-reasons guards, `pnpm test:fastlane`,
+`content-swift`) and full signed-artifact inspection (internal-only
+ExportOptions, Apple Distribution/team `9JALHNGRBQ`, deep/strict codesign, no
+iCloud/push entitlements, byte-identical privacy manifests, official sheet in
+phone only per decision 2A, all 984 hints and watch 988 Basic/explanation JSONs
+byte-identical, 0 permission/actool warnings). Apple/watch/content inputs matched
+the independently reviewed simulator qualification (iOS Default 425 passed / 3
+documented iPhone skips, tvOS 26/26, visionOS 19/19); the macOS hosted unit lane
+was **NOT RUN** under the owner's content-only beta waiver (`decision-4`,
+extended to this internal fallback; never passed or deferred timeout). No
+macOS, tvOS or visionOS upload occurred; their floors remain unchanged.
 
 TASK-95's separately authorized 2026-11-08 refresh verified iOS/watch
 `202611080035`, tvOS `202611080112` and visionOS `202611080120` from main
@@ -100,7 +119,7 @@ The check only stops mistakes early; App Store Connect still enforces its own ru
 
 The owner prefers Xcode Cloud. In every option below, Fastlane is only a temporary fallback whose internal uploads need separate explicit owner authorization.
 
-- **(a) One sequence for every platform.** Set Next Build Number to a plain integer above every floor, for example `202611080121`; Xcode Cloud then counts up by 1 from it. If App Store Connect accepts it, all four platforms continue at 1.0.0 from that number and nothing else changes.
+- **(a) One sequence for every platform.** Set Next Build Number to a plain integer above every floor, for example `202612230741`; Xcode Cloud then counts up by 1 from it. If App Store Connect accepts it, all four platforms continue at 1.0.0 from that number and nothing else changes.
 - **(b) App Store Connect refuses it (probably the 32-bit limit).** iOS, iPadOS, tvOS and visionOS ship a new marketing version, for example 1.0.1, starting from small Xcode Cloud numbers:
   1. The coordinator raises `MARKETING_VERSION` in `apps/apple/project.yml` to a new `x.y.z` (all targets share it, including the watch app), regenerates the project and merges it in a pull request.
   2. **From that version-bump merge onward (including that merge), the coordinator stops Fastlane uploads for iOS, tvOS and visionOS.** Do not upload any Fastlane timestamp build of those platforms at the new version, even one exported earlier for inspection: it would sit above every small Xcode Cloud number for that version and block them. The merge authorizes no upload or workflow trigger. A macOS fallback under (c) is optional and separately authorized, not a post-merge step.

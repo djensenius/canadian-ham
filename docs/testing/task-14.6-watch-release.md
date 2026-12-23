@@ -399,8 +399,11 @@ export-only build numbers above are **not processed TestFlight builds**. On
 2026-11-05, under separate explicit owner authorization, TASK-94 uploaded
 internal-only fallback builds for all four platforms; the iOS build contains the
 watch app (see the table). On 2026-11-08, TASK-95's separately authorized refresh
-uploaded and verified a newer internal-only iOS/watch build from main `20260a9c`;
-the earlier TASK-94 result is retained below. AC4 remains unchecked
+uploaded and verified a newer internal-only iOS/watch build from main `20260a9c`.
+On 2026-12-23, TASK-114's separately authorized internal-only fallback uploaded
+and verified iOS/iPadOS with embedded watch build `202612230740` from main
+`d1cafb53` (B001/B005 hints; macOS hosted unit lane NOT RUN per owner waiver);
+the earlier TASK-95 and TASK-94 results are retained below. AC4 remains unchecked
 and TASK-14.6 In Progress. Xcode Cloud is preferred: the owner connects/configures
 it and triggers the internal iOS build from main, embedding the watch. Agents do
 not automatically upload or trigger release workflows after merges, and do not
@@ -425,8 +428,8 @@ accessibility audits cannot establish heard speech or fixed-preset fidelity.
 
 | Owner gate | Result |
 | --- | --- |
-| Approved upload / latest processed ASC version/build/commit | Separately authorized internal-only Fastlane fallback upload, 2026-11-08 (TASK-95, main `20260a9c`): iOS 1.0.0 build `202611080035` with the embedded watch app (same version/build), verified `VALID`, `INTERNAL_ONLY`, `IN_BETA_TESTING`, external `NOT_APPLICABLE`; only the existing Internal group, no public link. Owner-triggered Xcode Cloud build still pending |
-| Previous processed iOS/watch build | Separately authorized internal-only Fastlane fallback upload, 2026-11-05 (TASK-94, main `a98b5375`): iOS 1.0.0 build `202611050831` with the embedded watch app (same `CFBundleVersion`), processed VALID in App Store Connect, internal testing only |
+| Approved upload / latest processed ASC version/build/commit | Separately authorized internal-only Fastlane fallback upload, 2026-12-23 (TASK-114, main `d1cafb53`, B001/B005 hints): iOS/iPadOS 1.0.0 build `202612230740` with the embedded watch app (same version/build, 988 byte-identical Basic/explanation JSONs, no hints/lessons/official sheet on watch), verified `VALID`, `INTERNAL_ONLY`, `IN_BETA_TESTING`, external `NOT_APPLICABLE`, upload `COMPLETE` (0 errors/warnings); only the existing Internal group, no public link. macOS hosted unit lane NOT RUN per owner waiver (`decision-4`). Owner-triggered Xcode Cloud build still pending |
+| Previous processed iOS/watch builds | 2026-11-08 (TASK-95, main `20260a9c`): iOS 1.0.0 build `202611080035` with embedded watch, verified `VALID`, `INTERNAL_ONLY`, `IN_BETA_TESTING`, external `NOT_APPLICABLE`; sole Internal group, no public link. 2026-11-05 (TASK-94, main `a98b5375`): iOS 1.0.0 build `202611050831` with embedded watch (same `CFBundleVersion`), processed VALID in App Store Connect, internal testing only |
 | Physical watch model/watchOS/install method/tester/date | Pending owner |
 | Practice, Morse, reference, EN/FR with phone absent and network off | Pending owner |
 | Same-session three-style haptics, Silent Mode, tone alignment/cancellation | Pending owner; TASK-14.3 AC2 still open |
