@@ -6,19 +6,15 @@
   "hints": [
     {
       "level": 1,
-      "en": "Use the power relationship P = I x E.",
-      "fr": "Utilisez la relation de puissance P = I x E."
-    },
-    {
-      "level": 2,
-      "en": "Name the two quantities represented by I and E in that formula.",
-      "fr": "Nommez les deux grandeurs représentées par I et E dans cette formule."
+      "en": "Review how electrical power relates to the quantities in a working circuit.",
+      "fr": "Revoyez comment la puissance électrique se rapporte aux grandeurs d'un circuit en fonctionnement."
     }
   ],
   "lessonLink": {
     "lessonId": "L-005-02",
     "sectionAnchor": "power-how-fast-energy-is-used"
   },
+  "singleLevelReason": "Pure formula recall: any second hint would name the power formula or the two quantities being asked for.",
   "referenceSheetSection": "power",
   "licenseClass": "original"
 }
