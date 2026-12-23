@@ -5,14 +5,16 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-23T04:21:08Z'
+updated_date: '2026-12-23T04:23:39Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-23T04:21:08.489Z'
+  content: '2026-12-23T04:23:39.655Z'
 labels: []
 milestone: m-2
 dependencies: []
+decisions:
+  - decision-4
 priority: high
 type: task
 ordinal: 215000
@@ -66,4 +68,6 @@ visionOS final CanadianHamVision full suite on ac6fd62c/visionOS 27.3 ran once, 
 Independent visionOS reviewer 52cb986f confirmed PASS, 19 unique expected/results/details/log cases, raw exit 0, no skips/failures/timeouts, frozen app/test inputs unchanged. Six passing audit-bearing tests exercise 18 call sites; public metadata does not show named per-audit success or prove which internal visual checks ran. Exported log-category pattern hits are false matches (audit test names, Backlight XPC, AppIntents metadata messages), not timeouts/build errors/test skips. Simulator totals independently reviewed: 473 selected, 470 passed, 3 documented iPhone skips, zero fails and zero deferred IDs; no rerun. Task remains In Progress: macOS hosted tests are not run, no merge or release until gates clear.
 
 Owner clarified that the hosted macOS run is not required for this hint-only beta merge and should not block delivery. Preserve the actual lane state as NOT RUN. Record and review the engineering-policy change separately before merging the content; CI, Copilot, data safety and release authorization remain unchanged.
+
+Policy proposal 2026-12-22 (decision-4): recorded accepted owner decision-4 and proposed narrow AGENTS.md testing-policy update in this branch for normal review/PR/CI/Copilot approval. After policy adoption, content-only beta slices (including this hint-only batch) do not require the macOS hosted unit lane for engineering merge solely due to shared content resources; macOS hosted unit status stays honestly NOT RUN (never passed or DEFERRED TIMEOUT) with no access to the ordinary progress store (TASK-110). Required macOS checks for native code/test/config affecting macOS, all non-Mac required suites (iOS Default/tvOS/visionOS simulator totals unchanged: 473 selected, 470 passed, 3 documented iPhone skips, 0 failures), CI/Copilot gates, decision-3, and release-candidate/release/upload policies remain unchanged. AC #2-#4 remain unchecked and task stays In Progress pending policy review/PR adoption and merge gates.
 <!-- SECTION:NOTES:END -->
