@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-23T00:56:54Z'
+updated_date: '2026-12-23T04:21:08Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-23T00:56:54.653Z'
+  content: '2026-12-23T04:21:08.489Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -64,4 +64,6 @@ Independent tvOS reviewer fb61ea3e confirmed PASS: 26/26 matching results/consol
 visionOS final CanadianHamVision full suite on ac6fd62c/visionOS 27.3 ran once, xbuild exit 0, 19/19 passed (6 unit, 13 UI), zero skips/failures/timeouts. Six audit-bearing methods passed; 18 unchanged call sites but no named passing per-audit entries. All 3429 tracked files pre/post identical. Pre-existing generated Backlog metadata diff vs pin was only AGENTS.md/.backlog/config.yml, zero build/test input drift. Evidence ~/task-112-visionos-qualification-20261223T002238Z; independent review pending. All three simulator lanes executed with zero raw failures, no reruns. macOS lane remains pending authorized clean environment; no merge or release.
 
 Independent visionOS reviewer 52cb986f confirmed PASS, 19 unique expected/results/details/log cases, raw exit 0, no skips/failures/timeouts, frozen app/test inputs unchanged. Six passing audit-bearing tests exercise 18 call sites; public metadata does not show named per-audit success or prove which internal visual checks ran. Exported log-category pattern hits are false matches (audit test names, Backlight XPC, AppIntents metadata messages), not timeouts/build errors/test skips. Simulator totals independently reviewed: 473 selected, 470 passed, 3 documented iPhone skips, zero fails and zero deferred IDs; no rerun. Task remains In Progress: macOS hosted tests are not run, no merge or release until gates clear.
+
+Owner clarified that the hosted macOS run is not required for this hint-only beta merge and should not block delivery. Preserve the actual lane state as NOT RUN. Record and review the engineering-policy change separately before merging the content; CI, Copilot, data safety and release authorization remain unchanged.
 <!-- SECTION:NOTES:END -->
