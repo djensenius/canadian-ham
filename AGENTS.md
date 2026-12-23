@@ -106,6 +106,12 @@ platform) and share one build lock, so don't run them by reflex.
     every app target that links it.
   - String catalogue or SwiftUI text: `pnpm check:apple-l10n` and
     `node scripts/check-apple-text-sources.ts`, plus the affected platforms.
+  - Content-only beta slices (macOS hosted unit-lane exception, owner decision 2026-12-22,
+    Backlog `decision-4`): for engineering merges only, when a content-only beta slice affects
+    macOS solely through shared content resources bundled into `CanadianHam` (with no changes to
+    native code, Apple tests, Swift packages, localization/SwiftUI text, or build/project
+    configuration affecting macOS), the macOS hosted unit lane is not required; see the narrow
+    engineering-only exception below.
 - **No Apple suites** for web-only, docs-only or Backlog-only changes, and never rerun suites
   after a commit that only changes `.backlog/` or docs.
 - **Fix rounds:** rerun only the failing or changed tests with `-only-testing:`; the single full
@@ -186,6 +192,33 @@ review of complete public results, not a classifier or a change to XCTest/CI out
   quarantine is authorized. Release-candidate/accessibility completion and all other release
   gates remain blocking under `docs/release/release-checklist.md`; this is engineering-only,
   not a release accepted-failure waiver or upload/deployment authorization.
+
+### Engineering-only macOS hosted unit-lane exception for content-only beta slices (owner decision 2026-12-22)
+
+Backlog `decision-4` (TASK-112) records a narrow engineering-only exception for the TASK-112
+hint-only beta merge batch and going forward for similar content-only beta slices.
+
+- **Scope:** for engineering merges only, when a content-only beta slice (such as question hints,
+  explanations, lessons, figures, or bank/content data) affects macOS solely because shared
+  content resources are bundled into the shared `CanadianHam` target, the macOS app-hosted
+  unit-test lane is not required for engineering merge.
+- **Honest status and progress-store safety:** when this exception applies, record the macOS
+  hosted unit lane explicitly as **NOT RUN** — never as `PASS`, `Passed`, timed out, or
+  `DEFERRED TIMEOUT`. Do not run the unisolated macOS test host against ordinary user progress
+  storage, and do not inspect, reset, or modify the ordinary macOS progress store (`TASK-110`
+  remains open to isolate the macOS unit-test host).
+- **When macOS checks stay required:** required macOS checks remain mandatory whenever native
+  code, Apple tests, Swift packages, string catalogues/SwiftUI text, or build/project/target
+  configuration affecting macOS change.
+- **Unchanged gates:** all non-Mac required checks and suites (web/content/schema/hint checks,
+  local macOS `swift test` in `packages/content-swift` when triggered by lesson Markdown, hint,
+  or figure-directive changes, and required iOS Default, tvOS, visionOS, and applicable
+  watchOS/figure/title suites), all CI and Copilot gates, independent result review,
+  `decision-3` (engineering-only accessibility-audit `Code=-56` timeout disposition), and all
+  release-candidate (`task-1.6`), release, privacy/data-safety, and upload/distribution policies
+  remain unchanged. No executable test target, scheme, test plan, guard, or CI workflow is
+  weakened or changed, and this engineering-only exception grants no release-gate waiver,
+  upload, deployment, Xcode Cloud, or distribution authorization.
 
 ### Approved accessibility audit exceptions
 - Owner-delegated decision 2026-10-22, TASK-71: measured-contrast verification is approved only
