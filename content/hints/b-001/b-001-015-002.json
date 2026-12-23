@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "A transmission must be allowed by the call sign being used and by the person responsible for control.",
-      "fr": "Une émission doit être permise par l’indicatif d’appel utilisé et par la personne responsable du contrôle."
-    },
-    {
-      "level": 2,
-      "en": "Identify whose call sign is on the air and which person has fewer privileges, then ask which set of limits the transmission can never exceed.",
-      "fr": "Repérez quel indicatif est en ondes et quelle personne a le moins de privilèges, puis demandez-vous quelles limites l’émission ne peut jamais dépasser."
+      "en": "Review the rules for stations shared between amateurs with different qualifications.",
+      "fr": "Revoyez les règles qui s’appliquent aux stations partagées entre radioamateurs ayant des compétences différentes."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-qualification-by-privilege-matrix-for-access-and-power"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Principle item: any content hint would restate the rule that selects one set of privileges; topic pointer and lesson link only."
 }

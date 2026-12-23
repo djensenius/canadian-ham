@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Focus on the authority behind a technical operating document, not on the document's title.",
-      "fr": "Concentrez-vous sur l'autorité qui permet d'établir une norme technique d'exploitation, et non sur son titre."
-    },
-    {
-      "level": 2,
-      "en": "An Act grants legal powers. Under those powers, regulations set binding rules and the department issues technical operating standards; the department also administers the Act.",
-      "fr": "Une loi confère des pouvoirs juridiques. En vertu de ces pouvoirs, les règlements fixent des règles obligatoires et le ministère publie des normes techniques d'exploitation ; le ministère applique aussi la loi."
+      "en": "Review how the amateur operating standards relate to Canada’s other radio documents.",
+      "fr": "Revoyez comment les normes d’exploitation du service de radioamateur se rattachent aux autres documents canadiens sur la radiocommunication."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-authority-comes-from-named-sources"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Pure recall: any content hint about how the documents relate names or eliminates the authority; topic pointer and lesson link only."
 }

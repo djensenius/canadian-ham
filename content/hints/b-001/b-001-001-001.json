@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Start with the source of legal power before looking at the more detailed radio rules that flow from it.",
-      "fr": "Commencez par la source du pouvoir juridique avant d'examiner les règles de radiocommunication plus détaillées qui en découlent."
-    },
-    {
-      "level": 2,
-      "en": "An Act grants legal powers. Under those powers, regulations set binding rules and the department issues technical operating standards; the department also administers the Act.",
-      "fr": "Une loi confère des pouvoirs juridiques. En vertu de ces pouvoirs, les règlements fixent des règles obligatoires et le ministère publie des normes techniques d'exploitation ; le ministère applique aussi la loi."
+      "en": "Review the documents that govern radiocommunication in Canada and how they relate to one another.",
+      "fr": "Revoyez les documents qui encadrent la radiocommunication au Canada et la façon dont ils se rattachent les uns aux autres."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-authority-comes-from-named-sources"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Pure recall: any content hint about how the documents relate names or eliminates the authority; topic pointer and lesson link only."
 }

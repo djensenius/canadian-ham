@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "The control operator’s job is to be able to change or stop the transmission immediately.",
-      "fr": "Le rôle de l’opérateur responsable est de pouvoir modifier ou arrêter l’émission immédiatement."
-    },
-    {
-      "level": 2,
-      "en": "For each location offered, ask whether the operator there could actually do that while the station is transmitting.",
-      "fr": "Pour chaque emplacement proposé, demandez-vous si l’opérateur pourrait réellement le faire pendant que la station émet."
+      "en": "Review the control operator’s responsibilities while a station is on the air.",
+      "fr": "Revoyez les responsabilités de l’opérateur responsable pendant que la station est en ondes."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-control-stays-with-responsible-people"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Procedure recall: any principle hint about the control operator’s role maps onto the correct location or eliminates options; topic pointer and lesson link only."
 }

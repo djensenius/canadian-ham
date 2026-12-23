@@ -6,13 +6,8 @@
   "hints": [
     {
       "level": 1,
-      "en": "Apply the definition: a third party is someone who takes part in amateur communication without holding amateur certification.",
-      "fr": "Appliquez la définition : un tiers est une personne qui participe à une communication radioamateur sans détenir de certificat d’opérateur radioamateur."
-    },
-    {
-      "level": 2,
-      "en": "List everyone in the scenario and test each person against that definition.",
-      "fr": "Dressez la liste de toutes les personnes du scénario et vérifiez chacune d’elles par rapport à cette définition."
+      "en": "Review how the rules define a third party in amateur radio communications.",
+      "fr": "Revoyez comment les règles définissent un tiers dans les communications de radioamateur."
     }
   ],
   "lessonLink": {
@@ -20,5 +15,6 @@
     "sectionAnchor": "reference-facts-a-guest-speaks-under-supervision"
   },
   "referenceSheetSection": null,
-  "licenseClass": "original"
+  "licenseClass": "original",
+  "singleLevelReason": "Definition item: any content hint would paraphrase the third-party definition or point at one option; topic pointer and lesson link only."
 }
