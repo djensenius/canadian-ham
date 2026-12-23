@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-23T00:06:29Z'
+updated_date: '2026-12-23T00:08:52Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-23T00:06:29.765Z'
+  content: '2026-12-23T00:08:52.000Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -54,4 +54,6 @@ Exact frozen pins: main e1d81ca6d8cd1fd55de01fa1552e8e10dd38e5fb; #1490 f6b595f3
 macOS lane pending safe execution environment (TASK-110 / #1485): source review confirmed the unchanged app-hosted unit scheme starts the regular progress service; in-memory services in tests do not redirect app startup. No supported isolation on the current developer account was found. Do not use reset flags or access real progress. Run the identical frozen candidate, selection and signing only in an authorized isolated macOS environment; no data loss observed, no store inspected. Independent simulator work remains in scope and serial.
 
 iOS Default executed once on frozen ac6fd62c with iOS 27.3: raw xbuild exit 0, XCTest Passed 425/428 with the same 3 documented iPhone skips, zero failures/timeout IDs. All 428 detail/log/results reconciled, 28 passing audit-bearing methods (lower bound); exact controlled iOS 27.3 baseline unavailable. Independent result review pending. Private artifacts under ~/task-112-ios-qualification-20261222T220319Z/ios; prior figure timeouts remain unresolved. During run, generated Backlog tool metadata changed AGENTS.md/.backlog/config.yml only after compilation; all remaining 3427 tracked files byte-identical. Restored only these generated files on the dedicated train to the frozen commit. Worker disclosed direct xcodebuild read-only discovery calls contrary to repo guidance, not used for build/tests; do not repeat. Mac remains blocked; next independent simulator lane tvOS.
+
+Independent iOS evidence reviewer 15dcc730: APPROVE WITH NOTES / PASS, 428 expected and unique, 425 passed / three unchanged skips / no failures, diagnostics-collection warning post-execution with complete evidence. Reviewer confirmed only noncompiled AGENTS.md/.backlog/config.yml drift after compilation; both restored on train before tvOS handoff, not committed. Existing deferred figure history unaffected. No rerun.
 <!-- SECTION:NOTES:END -->
