@@ -5,11 +5,11 @@ status: In Progress
 assignee:
   - '@coordinator'
 created_date: '2026-12-15T00:22:44Z'
-updated_date: '2026-12-23T00:08:52Z'
+updated_date: '2026-12-23T00:20:38Z'
 field_updated_at:
   status: '2026-12-22T21:56:16.701Z'
   assignee: '2026-12-22T21:56:16.701Z'
-  content: '2026-12-23T00:08:52.000Z'
+  content: '2026-12-23T00:20:38.275Z'
 labels: []
 milestone: m-2
 dependencies: []
@@ -56,4 +56,6 @@ macOS lane pending safe execution environment (TASK-110 / #1485): source review 
 iOS Default executed once on frozen ac6fd62c with iOS 27.3: raw xbuild exit 0, XCTest Passed 425/428 with the same 3 documented iPhone skips, zero failures/timeout IDs. All 428 detail/log/results reconciled, 28 passing audit-bearing methods (lower bound); exact controlled iOS 27.3 baseline unavailable. Independent result review pending. Private artifacts under ~/task-112-ios-qualification-20261222T220319Z/ios; prior figure timeouts remain unresolved. During run, generated Backlog tool metadata changed AGENTS.md/.backlog/config.yml only after compilation; all remaining 3427 tracked files byte-identical. Restored only these generated files on the dedicated train to the frozen commit. Worker disclosed direct xcodebuild read-only discovery calls contrary to repo guidance, not used for build/tests; do not repeat. Mac remains blocked; next independent simulator lane tvOS.
 
 Independent iOS evidence reviewer 15dcc730: APPROVE WITH NOTES / PASS, 428 expected and unique, 425 passed / three unchanged skips / no failures, diagnostics-collection warning post-execution with complete evidence. Reviewer confirmed only noncompiled AGENTS.md/.backlog/config.yml drift after compilation; both restored on train before tvOS handoff, not committed. Existing deferred figure history unaffected. No rerun.
+
+tvOS full CanadianHamTV ran once on frozen ac6fd62c, tvOS 27.3: 26/26 passed (8 unit, 18 UI), no skips/failures/timeouts, raw xbuild exit 0, six unchanged audit-bearing methods passed. Private evidence ~/task-112-tvos-qualification-20261223T000812Z, independent review pending. Only external generated Backlog metadata changes occurred 37 seconds after xbuild finished, no test inputs drifted. Same two metadata files restored only in the dedicated train before visionOS.
 <!-- SECTION:NOTES:END -->
