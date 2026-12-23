@@ -1396,22 +1396,34 @@ describe("App accessibility and flows", { timeout: appFlowTestTimeoutMs }, () =>
         await screen.findByRole("heading", { name: "QZ-L-005-01-A" });
         const section = getLessonQuizSection();
         const next = language === "fr" ? "Suivante" : "Next";
-        // Select a sheet-pointer hint deliberately: lesson quizzes remain hint-only.
-        while (within(section).queryAllByTestId("answer-choice").length === 0
-          || hintForQuestion(currentPracticeQuestionId(), bankId)?.referenceSheetSection == null) {
-          fireEvent.click(within(section).getByRole("button", { name: next }));
+        // Select a sheet-pointer hint deliberately (with an NBSP in French): lesson quizzes remain hint-only.
+        for (let index = 0; index < 11; index += 1) {
+          const candidate = within(section).queryAllByTestId("answer-choice").length > 0
+            ? hintForQuestion(currentPracticeQuestionId(), bankId)
+            : null;
+          if (candidate?.referenceSheetSection != null && (language !== "fr" || candidate.hints[0]!.fr.includes("\u00a0"))) {
+            break;
+          }
+          if (index < 10) fireEvent.click(within(section).getByRole("button", { name: next }));
         }
         assert.equal(within(section).queryByRole("button", { name: /Calculator|Calculatrice/ }), null);
         assert.equal(within(section).queryByRole("button", { name: /Reference sheet|Feuille de référence/ }), null);
         const hint = hintForQuestion(currentPracticeQuestionId(), bankId)!;
+        assert.ok(hint?.referenceSheetSection != null);
+        if (language === "fr") assert.equal(hint.hints[0]!.fr.includes("\u00a0"), true);
         const button = within(section).getByRole("button", { name: language === "fr" ? "Indice" : "Hint" });
         button.focus();
         await user.keyboard("{Enter}");
         await waitFor(() => assert.equal(button.getAttribute("aria-expanded"), "true"));
         await user.click(within(section).getByRole("button", { name: language === "fr" ? "Afficher l’indice 1" : "Show Hint 1" }));
         await waitFor(() => assert.match(document.activeElement?.textContent ?? "", /Indice 1|Hint 1/));
-        assert.ok(within(section).getByText(hint.hints[0]![language]));
-        if (hint.hints.length === 2) await user.click(within(section).getByRole("button", { name: language === "fr" ? "Afficher l’indice 2" : "Show Hint 2" }));
+        // French hints use no-break spaces, which the default text normalizer would collapse.
+        const exactText = { normalizer: (text: string) => text };
+        assert.ok(within(section).getByText(hint.hints[0]![language], exactText));
+        if (hint.hints.length === 2) {
+          await user.click(within(section).getByRole("button", { name: language === "fr" ? "Afficher l’indice 2" : "Show Hint 2" }));
+          assert.ok(within(section).getByText(hint.hints[1]![language], exactText));
+        }
         assert.ok(within(section).getByRole("link", { name: language === "fr" ? "Revoir dans la leçon" : "Review in lesson" }));
         if (language === "fr") assert.ok(within(section).getByText(/Leçon offerte en anglais seulement/));
         assert.equal(document.documentElement.dataset.theme, theme);
